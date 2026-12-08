@@ -215,7 +215,7 @@
           </button>
 
           <!-- Cloud Sync Status & Manual Sync Button Pill -->
-          <button id="sync-status-pill" onclick="manualSyncNow()" title="Klik untuk segerak sekarang dengan Google Sheets"
+          <button id="sync-status-pill" onclick="manualSyncNow()" title="Auto-sync setiap 30 saat • Klik untuk segerak sekarang"
             class="glass-pill hover:bg-white rounded-full px-3.5 py-2 flex items-center gap-2 text-xs font-medium text-[#0b1829] transition-all">
             <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
             <span id="sync-status-label">Sync Awan</span>
@@ -549,7 +549,7 @@
 
         <div class="glass-card rounded-[28px] overflow-hidden">
           <div class="px-6 py-3.5 border-b border-white/70 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
-            <span id="gantt-access-hint">Mod Lihat Sahaja: Hanya Admin boleh mengubah atau menambah tugasan jadual.</span>
+            <span id="gantt-access-hint">Mod Lihat Sahaja: Klik "Catatan" pada tugasan untuk melihat Catatan / Keputusan Mesyuarat.</span>
             <div class="flex items-center gap-4 font-medium">
               <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-600"></span> Selesai</span>
               <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#1e4b7a]"></span> Berjalan</span>
@@ -953,7 +953,7 @@
 
         <div>
           <label class="block text-xs font-semibold text-[#0b1829] mb-1">Sela Auto-Sync (Saat)</label>
-          <input type="number" id="sync-interval-input" min="15" max="600" value="60"
+          <input type="number" id="sync-interval-input" min="10" max="600" value="30"
             class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-[#0b1829] focus:outline-none" />
         </div>
 
@@ -1027,15 +1027,16 @@
     })();
 
     const STORAGE_KEY = 'protrack_my_ezpay_bento_v3';
-    const SYNC_SETTINGS_KEY = 'protrack_my_ezpay_sync_cfg_v2';
+    const SYNC_SETTINGS_KEY = 'protrack_my_ezpay_sync_cfg_v3';
     const ADMIN_SESSION_KEY = 'protrack_my_ezpay_admin_auth_v1';
     const REFERENCE_TODAY_STR = '2026-12-08';
     const DEFAULT_ADMIN_PIN = '4956';
+    const AUTO_SYNC_INTERVAL_SEC = 30;
 
     const DEFAULT_SYNC_CONFIG = {
       endpointUrl: 'https://script.google.com/macros/s/AKfycbwddFnAjpUmSlnNC1BQSIq7GzChgpKC7jzrwSkQ1Mdb94nKokc1UKTS6S-Rh8F09AH6/exec',
       deviceLabel: detectDeviceLabel(),
-      syncIntervalSec: 60,
+      syncIntervalSec: AUTO_SYNC_INTERVAL_SEC,
       adminPin: DEFAULT_ADMIN_PIN,
       lastSyncedAt: null
     };
@@ -1064,6 +1065,7 @@
             ...DEFAULT_SYNC_CONFIG,
             ...parsed,
             endpointUrl: (parsed.endpointUrl && parsed.endpointUrl.trim()) || DEFAULT_SYNC_CONFIG.endpointUrl,
+            syncIntervalSec: Math.max(10, parseInt(parsed.syncIntervalSec, 10) || AUTO_SYNC_INTERVAL_SEC),
             adminPin: (parsed.adminPin && String(parsed.adminPin).trim()) || DEFAULT_ADMIN_PIN
           };
         }
@@ -1231,25 +1233,30 @@
         label.textContent = customText || 'Ralat Sync';
       } else {
         dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
-        label.textContent = customText || 'Tersync';
+        label.textContent = customText || 'Tersync (30s)';
       }
 
       if (footerMeta) {
-        const syncTimeStr = state.lastUpdated || syncConfig.lastSyncedAt
-          ? new Date(state.lastUpdated || syncConfig.lastSyncedAt).toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit' })
+        const syncTimeStr = syncConfig.lastSyncedAt || state.lastUpdated
+          ? new Date(syncConfig.lastSyncedAt || state.lastUpdated).toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit', second: '2-digit' })
           : 'Belum disync';
-        footerMeta.textContent = `Penyelaras: Zainol Rashid Bin Razali • Peranti: ${syncConfig.deviceLabel} • Sync: ${syncTimeStr}`;
+        footerMeta.textContent = `Penyelaras: Zainol Rashid Bin Razali • Peranti: ${syncConfig.deviceLabel} • Sync (${syncConfig.syncIntervalSec}s): ${syncTimeStr}`;
       }
     }
 
-    async function pullFromCloud(silent = true, forceOverwrite = false) {
+    async function pullFromCloud(silent = true, forceOverwrite = false, pushIfNewer = false) {
       if (!syncConfig.endpointUrl || isSyncing) return;
       isSyncing = true;
-      setSyncIndicator('syncing', 'Menarik...');
+      setSyncIndicator('syncing', 'Menyegerak...');
+
+      let shouldPushLocal = false;
+      let pushReason = 'init-sheet';
 
       try {
         const sep = syncConfig.endpointUrl.includes('?') ? '&' : '?';
-        const res = await fetch(`${syncConfig.endpointUrl}${sep}mode=pull&t=${Date.now()}`);
+        const res = await fetch(`${syncConfig.endpointUrl}${sep}mode=pull&t=${Date.now()}`, {
+          cache: 'no-store'
+        });
         const json = await res.json();
 
         if (!json.ok) {
@@ -1259,31 +1266,33 @@
         }
 
         if (!json.data) {
-          isSyncing = false;
-          await pushToCloud(silent, 'init-sheet');
-          return;
-        }
-
-        const remoteTime = new Date(json.updatedAt || json.data.lastUpdated || 0).getTime();
-        const localTime = new Date(state.lastUpdated || 0).getTime();
-
-        if (forceOverwrite || remoteTime > localTime) {
-          state = {
-            ...getDefaultState(),
-            ...json.data,
-            lastUpdated: json.updatedAt || json.data.lastUpdated || new Date().toISOString()
-          };
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-          syncConfig.lastSyncedAt = new Date().toISOString();
-          saveSyncConfigToStorage();
-          renderAll();
-          setSyncIndicator('ok');
-          if (!silent) showToast('Data terkini dimuat turun dari awan');
+          shouldPushLocal = true;
+          pushReason = 'init-sheet';
         } else {
-          syncConfig.lastSyncedAt = new Date().toISOString();
-          saveSyncConfigToStorage();
-          setSyncIndicator('ok');
-          if (!silent) showToast('Data pada peranti sudah paling terkini');
+          const remoteTime = new Date(json.updatedAt || json.data.lastUpdated || 0).getTime();
+          const localTime = new Date(state.lastUpdated || 0).getTime();
+
+          if (forceOverwrite || remoteTime > localTime) {
+            state = {
+              ...getDefaultState(),
+              ...json.data,
+              lastUpdated: json.updatedAt || json.data.lastUpdated || new Date().toISOString()
+            };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            syncConfig.lastSyncedAt = new Date().toISOString();
+            saveSyncConfigToStorage();
+            renderAll();
+            setSyncIndicator('ok');
+            if (!silent) showToast('Data terkini dimuat turun dari awan');
+          } else if (pushIfNewer && localTime > remoteTime) {
+            shouldPushLocal = true;
+            pushReason = 'startup-local-newer';
+          } else {
+            syncConfig.lastSyncedAt = new Date().toISOString();
+            saveSyncConfigToStorage();
+            setSyncIndicator('ok');
+            if (!silent) showToast('Data pada peranti sudah paling terkini');
+          }
         }
       } catch (err) {
         console.warn('Ralat pullFromCloud:', err);
@@ -1291,6 +1300,10 @@
         if (!silent) showToast('Gagal berhubung ke Web App Google Sheets');
       } finally {
         isSyncing = false;
+      }
+
+      if (shouldPushLocal) {
+        await pushToCloud(silent, pushReason);
       }
     }
 
@@ -1331,25 +1344,25 @@
       }
     }
 
+    async function runFullAutoSync(silent = true) {
+      if (!syncConfig.endpointUrl) return;
+      await pullFromCloud(silent, false, true);
+    }
+
     async function manualSyncNow() {
       if (!syncConfig.endpointUrl) {
         openSyncModal();
         showToast('Masukkan URL Web App Google Apps Script terlebih dahulu');
         return;
       }
-      await pullFromCloud(false, false);
-      const remoteTime = state.lastUpdated ? new Date(state.lastUpdated).getTime() : 0;
-      const nowTime = Date.now();
-      if (!remoteTime || nowTime - remoteTime < 5000) {
-        await pushToCloud(false, 'manual-sync');
-      }
+      await pullFromCloud(false, false, true);
     }
 
     function restartAutoSyncTimer() {
       if (syncTimerId) clearInterval(syncTimerId);
-      const sec = Math.max(15, parseInt(syncConfig.syncIntervalSec, 10) || 60);
+      const sec = Math.max(10, parseInt(syncConfig.syncIntervalSec, 10) || AUTO_SYNC_INTERVAL_SEC);
       syncTimerId = setInterval(() => {
-        pullFromCloud(true, false);
+        runFullAutoSync(true);
       }, sec * 1000);
     }
 
@@ -1358,7 +1371,7 @@
       document.getElementById('sync-endpoint-input').value = syncConfig.endpointUrl || DEFAULT_SYNC_CONFIG.endpointUrl;
       document.getElementById('sync-device-input').value = syncConfig.deviceLabel || detectDeviceLabel();
       document.getElementById('sync-admin-pin-input').value = syncConfig.adminPin || DEFAULT_ADMIN_PIN;
-      document.getElementById('sync-interval-input').value = syncConfig.syncIntervalSec || 60;
+      document.getElementById('sync-interval-input').value = syncConfig.syncIntervalSec || AUTO_SYNC_INTERVAL_SEC;
       m.classList.remove('hidden');
       m.classList.add('flex');
     }
@@ -1373,14 +1386,14 @@
       syncConfig.endpointUrl = document.getElementById('sync-endpoint-input').value.trim() || DEFAULT_SYNC_CONFIG.endpointUrl;
       syncConfig.deviceLabel = document.getElementById('sync-device-input').value.trim() || detectDeviceLabel();
       syncConfig.adminPin = (document.getElementById('sync-admin-pin-input').value || '').trim() || DEFAULT_ADMIN_PIN;
-      syncConfig.syncIntervalSec = Math.max(15, parseInt(document.getElementById('sync-interval-input').value, 10) || 60);
+      syncConfig.syncIntervalSec = Math.max(10, parseInt(document.getElementById('sync-interval-input').value, 10) || AUTO_SYNC_INTERVAL_SEC);
       saveSyncConfigToStorage();
       restartAutoSyncTimer();
       setSyncIndicator(syncConfig.endpointUrl ? 'ok' : 'local');
       closeSyncModal();
-      showToast('Tetapan sync & Admin disimpan');
+      showToast(`Tetapan sync (${syncConfig.syncIntervalSec}s) & Admin disimpan`);
       if (syncConfig.endpointUrl) {
-        await pullFromCloud(false, false);
+        await runFullAutoSync(false);
       }
     }
 
@@ -1398,7 +1411,7 @@
       syncConfig.endpointUrl = document.getElementById('sync-endpoint-input').value.trim() || DEFAULT_SYNC_CONFIG.endpointUrl;
       saveSyncConfigToStorage();
       closeSyncModal();
-      await pullFromCloud(false, true);
+      await pullFromCloud(false, true, false);
     }
 
     const DEFAULT_PHASES = [
@@ -2908,6 +2921,7 @@
       renderActiveView();
     }
 
+    /* Auto-sync sebaik sahaja browser dibuka & setiap 30 saat */
     window.addEventListener('DOMContentLoaded', () => {
       saveSyncConfigToStorage();
       switchTab(state.activeTab || 'dashboard');
@@ -2915,7 +2929,20 @@
       renderAll();
       restartAutoSyncTimer();
       if (syncConfig.endpointUrl) {
-        pullFromCloud(true, false);
+        runFullAutoSync(true);
+      }
+    });
+
+    window.addEventListener('pageshow', () => {
+      restartAutoSyncTimer();
+      if (syncConfig.endpointUrl) {
+        runFullAutoSync(true);
+      }
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && syncConfig.endpointUrl) {
+        runFullAutoSync(true);
       }
     });
   </script>
