@@ -157,11 +157,14 @@
         </button>
       </nav>
 
-      <!-- Bottom Controls: Cloud Sync Settings & User Avatar "ZR" -->
+      <!-- Bottom Controls: Cloud Sync Settings (Admin Sahaja) & User Avatar "ZR" -->
       <div class="flex md:flex-col items-center gap-2.5">
-        <button onclick="openSyncModal()" title="Tetapan Sync Google Sheets & Admin"
-          class="w-9 h-9 rounded-full flex items-center justify-center text-slate-500 hover:text-[#0b1829] hover:bg-white/70 transition-colors">
+        <button id="rail-sync-settings-btn" onclick="openSyncModal()" title="Tetapan Sync Awan & Akses Admin (Admin Sahaja)"
+          class="w-9 h-9 rounded-full flex items-center justify-center text-slate-500 hover:text-[#0b1829] hover:bg-white/70 transition-colors relative">
           <i data-lucide="settings" class="w-4 h-4"></i>
+          <span id="rail-sync-lock-badge" class="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-white shadow-2xs flex items-center justify-center text-[#0b1829]">
+            <i data-lucide="lock" class="w-2 h-2"></i>
+          </span>
         </button>
 
         <button type="button" onclick="toggleAdminMode()" title="Klik untuk Log Masuk / Keluar Mod Admin"
@@ -919,18 +922,26 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL: TETAPAN SYNC GOOGLE SHEETS, PIN ADMIN & SET SEMULA DATA        -->
+  <!-- MODAL: TETAPAN SYNC GOOGLE SHEETS, PIN ADMIN & SET SEMULA (ADMIN)     -->
   <!-- ===================================================================== -->
   <div id="sync-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0b1829]/30 backdrop-blur-xs p-4">
     <div class="bg-white/95 backdrop-blur-xl rounded-[28px] border border-white shadow-2xl w-full max-w-md overflow-hidden">
       <div class="px-6 py-4 border-b border-slate-200/70 flex items-center justify-between">
-        <h3 class="font-bold text-sm text-[#0b1829]">Tetapan Sync Awan & Akses Admin</h3>
+        <div class="flex items-center gap-2">
+          <i data-lucide="shield-check" class="w-4 h-4 text-[#0b1829]"></i>
+          <h3 class="font-bold text-sm text-[#0b1829]">Tetapan Sync Awan & Akses Admin</h3>
+        </div>
         <button onclick="closeSyncModal()" class="text-slate-400 hover:text-[#0b1829] p-1 rounded-full">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
 
       <div class="p-6 space-y-4">
+        <div class="px-3.5 py-2 rounded-2xl bg-emerald-50/90 border border-emerald-200/70 flex items-center justify-between text-[11px] text-emerald-900">
+          <span class="font-semibold">Akses Kawalan Admin Disahkan</span>
+          <span class="font-bold uppercase tracking-wider text-[10px] bg-emerald-600 text-white px-2 py-0.5 rounded-full">Admin Sahaja</span>
+        </div>
+
         <div>
           <label class="block text-xs font-semibold text-[#0b1829] mb-1">URL Web App Google Apps Script</label>
           <input type="url" id="sync-endpoint-input" placeholder="https://script.google.com/macros/s/.../exec"
@@ -946,8 +957,14 @@
           </div>
           <div>
             <label class="block text-xs font-semibold text-[#0b1829] mb-1">PIN Admin</label>
-            <input type="text" id="sync-admin-pin-input" placeholder="4956"
-              class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-[#0b1829] focus:outline-none" />
+            <div class="relative">
+              <input type="password" id="sync-admin-pin-input" placeholder="••••"
+                class="w-full pl-3 pr-8 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-[#0b1829] focus:outline-none" />
+              <button type="button" onclick="toggleSyncPinVisibility()" title="Papar / Sembunyi PIN"
+                class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#0b1829]">
+                <i id="sync-pin-eye-icon" data-lucide="eye" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -1106,6 +1123,8 @@
       const addBtn = document.getElementById('gantt-add-task-btn');
       const portfolioHint = document.getElementById('portfolio-access-hint');
       const portfolioNewBtn = document.getElementById('portfolio-new-project-btn');
+      const syncSettingsBtn = document.getElementById('rail-sync-settings-btn');
+      const syncLockBadge = document.getElementById('rail-sync-lock-badge');
 
       if (dot && label) {
         if (isAdmin) {
@@ -1114,6 +1133,20 @@
         } else {
           dot.className = 'w-2 h-2 rounded-full bg-slate-400';
           label.textContent = 'Mod Lihat';
+        }
+      }
+
+      if (syncSettingsBtn) {
+        syncSettingsBtn.title = isAdmin
+          ? 'Tetapan Sync Awan & Akses Admin (Admin Aktif)'
+          : 'Tetapan Sync Awan & Akses Admin (Perlukan PIN Admin)';
+      }
+
+      if (syncLockBadge) {
+        if (isAdmin) {
+          syncLockBadge.classList.add('hidden');
+        } else {
+          syncLockBadge.classList.remove('hidden');
         }
       }
 
@@ -1218,6 +1251,8 @@
         closeTaskDrawer();
         closeProjectModal();
         closeImprovementModal();
+        closeSyncModal();
+        closeResetModal();
         renderAll();
         showToast('Keluar dari Mod Admin (Mod Lihat Sahaja)');
       } else {
@@ -1373,23 +1408,60 @@
       }, sec * 1000);
     }
 
+    /* Tetapan Sync Awan & Akses Admin — Hanya Admin Sahaja */
     function openSyncModal() {
+      if (!isAdmin) {
+        openAdminPinModal(openSyncModal);
+        return;
+      }
+
       const m = document.getElementById('sync-modal');
+      const pinInput = document.getElementById('sync-admin-pin-input');
+      const eyeIcon = document.getElementById('sync-pin-eye-icon');
+
       document.getElementById('sync-endpoint-input').value = syncConfig.endpointUrl;
       document.getElementById('sync-device-input').value = syncConfig.deviceLabel;
-      document.getElementById('sync-admin-pin-input').value = syncConfig.adminPin;
+      pinInput.type = 'password';
+      pinInput.value = syncConfig.adminPin;
+      if (eyeIcon) eyeIcon.setAttribute('data-lucide', 'eye');
       document.getElementById('sync-interval-input').value = syncConfig.syncIntervalSec;
+
       m.classList.remove('hidden');
       m.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function toggleSyncPinVisibility() {
+      if (!isAdmin) return;
+      const pinInput = document.getElementById('sync-admin-pin-input');
+      const eyeIcon = document.getElementById('sync-pin-eye-icon');
+      if (!pinInput) return;
+
+      if (pinInput.type === 'password') {
+        pinInput.type = 'text';
+        if (eyeIcon) eyeIcon.setAttribute('data-lucide', 'eye-off');
+      } else {
+        pinInput.type = 'password';
+        if (eyeIcon) eyeIcon.setAttribute('data-lucide', 'eye');
+      }
+      lucide.createIcons();
     }
 
     function closeSyncModal() {
       const m = document.getElementById('sync-modal');
+      const pinInput = document.getElementById('sync-admin-pin-input');
+      if (pinInput) pinInput.type = 'password';
       m.classList.add('hidden');
       m.classList.remove('flex');
     }
 
     async function saveSyncSettings() {
+      if (!isAdmin) {
+        closeSyncModal();
+        openAdminPinModal(openSyncModal);
+        return;
+      }
+
       syncConfig.endpointUrl = document.getElementById('sync-endpoint-input').value.trim() || syncConfig.endpointUrl;
       syncConfig.deviceLabel = document.getElementById('sync-device-input').value.trim() || detectDeviceLabel();
       syncConfig.adminPin = (document.getElementById('sync-admin-pin-input').value || '').trim() || DEFAULT_ADMIN_PIN;
@@ -1404,6 +1476,12 @@
     }
 
     async function forcePushCurrentState() {
+      if (!isAdmin) {
+        closeSyncModal();
+        openAdminPinModal(forcePushCurrentState);
+        return;
+      }
+
       syncConfig.endpointUrl = document.getElementById('sync-endpoint-input').value.trim() || syncConfig.endpointUrl;
       syncConfig.deviceLabel = document.getElementById('sync-device-input').value.trim() || detectDeviceLabel();
       state.lastUpdated = new Date().toISOString();
@@ -1412,6 +1490,12 @@
     }
 
     async function forcePullFromSheet() {
+      if (!isAdmin) {
+        closeSyncModal();
+        openAdminPinModal(forcePullFromSheet);
+        return;
+      }
+
       syncConfig.endpointUrl = document.getElementById('sync-endpoint-input').value.trim() || syncConfig.endpointUrl;
       closeSyncModal();
       await pullFromCloud(false);
