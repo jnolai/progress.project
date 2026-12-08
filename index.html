@@ -215,7 +215,7 @@
           </button>
 
           <!-- Cloud Sync Status & Manual Sync Button Pill -->
-          <button id="sync-status-pill" onclick="manualSyncNow()" title="Auto-sync setiap 30 saat • Klik untuk segerak sekarang"
+          <button id="sync-status-pill" onclick="manualSyncNow()" title="Auto-sync awan setiap 30 saat • Klik untuk tarik dari Google Sheets sekarang"
             class="glass-pill hover:bg-white rounded-full px-3.5 py-2 flex items-center gap-2 text-xs font-medium text-[#0b1829] transition-all">
             <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
             <span id="sync-status-label">Sync Awan</span>
@@ -309,7 +309,7 @@
                       </filter>
                     </defs>
 
-                    <!-- Layer 04 (Paling Bawah): Render secara dinamik mengikut kedudukan projek -->
+                    <!-- Layer 04 (Paling Bawah) -->
                     <g id="iso-group-3" class="iso-layer">
                       <polygon points="155,175 255,222 155,269 55,222" fill="url(#isoGrad3)" stroke="rgba(255,255,255,0.65)" stroke-width="1.2" filter="url(#isoShadow)"/>
                       <polygon points="55,222 155,269 155,277 55,230" fill="#0d1d31" opacity="0.9"/>
@@ -319,7 +319,7 @@
                       <text id="iso-text-3" x="285" y="235" font-size="10.2" font-weight="700" fill="#0b1829" font-family="Plus Jakarta Sans, sans-serif">04 Naik Taraf PHP 8</text>
                     </g>
 
-                    <!-- Layer 03: Render secara dinamik mengikut kedudukan projek -->
+                    <!-- Layer 03 -->
                     <g id="iso-group-2" class="iso-layer">
                       <polygon points="155,134 255,181 155,228 55,181" fill="url(#isoGrad2)" stroke="rgba(255,255,255,0.75)" stroke-width="1.2" filter="url(#isoShadow)"/>
                       <polygon points="55,181 155,228 155,235 55,188" fill="#2c5276" opacity="0.88"/>
@@ -329,7 +329,7 @@
                       <text id="iso-text-2" x="285" y="189" font-size="10.2" font-weight="700" fill="#0b1829" font-family="Plus Jakarta Sans, sans-serif">03 Kiosk eZpay</text>
                     </g>
 
-                    <!-- Layer 02: Render secara dinamik mengikut kedudukan projek -->
+                    <!-- Layer 02 -->
                     <g id="iso-group-1" class="iso-layer">
                       <polygon points="155,93 255,140 155,187 55,140" fill="url(#isoGrad1)" stroke="rgba(255,255,255,0.85)" stroke-width="1.3" filter="url(#isoShadow)"/>
                       <polygon points="55,140 155,187 155,193 55,146" fill="#6d9dc4" opacity="0.85"/>
@@ -339,7 +339,7 @@
                       <text id="iso-text-1" x="285" y="143" font-size="10.2" font-weight="700" fill="#0b1829" font-family="Plus Jakarta Sans, sans-serif">02 Handheld eZpay</text>
                     </g>
 
-                    <!-- Layer 01 (Paling Atas): Render secara dinamik mengikut kedudukan projek -->
+                    <!-- Layer 01 (Paling Atas) -->
                     <g id="iso-group-0" class="iso-layer">
                       <polygon points="155,52 255,99 155,146 55,99" fill="url(#isoGrad0)" stroke="#ffffff" stroke-width="1.5" filter="url(#isoShadow)"/>
                       <polygon points="55,99 155,146 155,152 55,105" fill="#bfd6ea" opacity="0.9"/>
@@ -924,7 +924,7 @@
   <div id="sync-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0b1829]/30 backdrop-blur-xs p-4">
     <div class="bg-white/95 backdrop-blur-xl rounded-[28px] border border-white shadow-2xl w-full max-w-md overflow-hidden">
       <div class="px-6 py-4 border-b border-slate-200/70 flex items-center justify-between">
-        <h3 class="font-bold text-sm text-[#0b1829]">Tetapan Sync & Akses Admin</h3>
+        <h3 class="font-bold text-sm text-[#0b1829]">Tetapan Sync Awan & Akses Admin</h3>
         <button onclick="closeSyncModal()" class="text-slate-400 hover:text-[#0b1829] p-1 rounded-full">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
@@ -935,7 +935,7 @@
           <label class="block text-xs font-semibold text-[#0b1829] mb-1">URL Web App Google Apps Script</label>
           <input type="url" id="sync-endpoint-input" placeholder="https://script.google.com/macros/s/.../exec"
             class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-[#0b1829] focus:outline-none" />
-          <p class="text-[11px] text-slate-500 mt-1">URL Web App sudah ditetapkan secara automatik; anda boleh menukarnya di sini jika perlu.</p>
+          <p class="text-[11px] text-slate-500 mt-1">Tiada data disimpan secara lokal. Semua data dibaca & ditulis terus ke Google Sheets.</p>
         </div>
 
         <div class="grid grid-cols-2 gap-3">
@@ -960,7 +960,7 @@
         <div class="flex flex-wrap items-center gap-2 pt-1">
           <button type="button" onclick="saveSyncSettings()"
             class="px-4 py-2 rounded-full text-xs font-semibold text-white bg-[#0b1829] hover:bg-[#162b46]">
-            Simpan Tetapan
+            Guna Tetapan
           </button>
           <button type="button" onclick="forcePushCurrentState()"
             class="px-3.5 py-2 rounded-full text-xs font-semibold text-[#0b1829] bg-slate-100 hover:bg-slate-200">
@@ -973,7 +973,7 @@
         </div>
 
         <div class="pt-4 border-t border-slate-200/70 flex items-center justify-between">
-          <span class="text-[11px] text-slate-500">Pulihkan data asal minit mesyuarat?</span>
+          <span class="text-[11px] text-slate-500">Pulihkan data asal minit mesyuarat ke Sheet?</span>
           <button type="button" onclick="closeSyncModal(); openResetModal();"
             class="text-xs font-semibold text-rose-600 hover:underline">
             Set Semula Data
@@ -990,7 +990,7 @@
     <div class="bg-white/95 backdrop-blur-xl rounded-[28px] border border-white shadow-2xl w-full max-w-sm p-6">
       <h3 class="font-bold text-sm text-[#0b1829]">Set Semula Data Minit Mesyuarat?</h3>
       <p class="text-xs text-slate-600 mt-2 leading-relaxed">
-        Semua suntingan semasa akan dipulihkan kepada data rasmi Minit Mesyuarat Penyelarasan Sistem eZpay DBKL (18 November 2026).
+        Semua data di Google Sheets akan dipulihkan kepada data rasmi Minit Mesyuarat Penyelarasan Sistem eZpay DBKL (18 November 2026).
       </p>
       <div class="mt-5 flex justify-end gap-2">
         <button onclick="closeResetModal()" class="px-4 py-2 rounded-full text-xs font-medium text-slate-600 hover:bg-slate-100">Batal</button>
@@ -1000,7 +1000,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- LOGIK JAVASCRIPT, AKSES ADMIN, SEKATAN INSPECT & SYNC GOOGLE APPS SCRIPT -->
+  <!-- LOGIK JAVASCRIPT: 100% CLOUD SYNC (TANPA STORAN LOKAL)                -->
   <!-- ===================================================================== -->
   <script>
     /* Sekatan klik kanan & pintasan DevTools / Inspect */
@@ -1026,15 +1026,25 @@
       }, true);
     })();
 
-    const STORAGE_KEY = 'protrack_my_ezpay_bento_v4';
-    const SYNC_SETTINGS_KEY = 'protrack_my_ezpay_sync_cfg_v3';
+    /* Bersihkan sebarang baki data lokal lama (tiada localStorage digunakan) */
+    (function purgeLegacyLocalData() {
+      try {
+        [
+          'protrack_my_ezpay_bento_v4',
+          'protrack_my_ezpay_bento_v3',
+          'protrack_my_ezpay_sync_cfg_v3',
+          'protrack_my_ezpay_sync_cfg_v2'
+        ].forEach(k => localStorage.removeItem(k));
+      } catch (_) {}
+    })();
+
     const ADMIN_SESSION_KEY = 'protrack_my_ezpay_admin_auth_v1';
     const REFERENCE_TODAY_STR = '2026-12-08';
     const DEFAULT_ADMIN_PIN = '4956';
     const AUTO_SYNC_INTERVAL_SEC = 30;
     const RANK_COLORS = ['#b7d5ec', '#7ca9ce', '#37628b', '#0b1829'];
 
-    const DEFAULT_SYNC_CONFIG = {
+    const syncConfig = {
       endpointUrl: 'https://script.google.com/macros/s/AKfycbwddFnAjpUmSlnNC1BQSIq7GzChgpKC7jzrwSkQ1Mdb94nKokc1UKTS6S-Rh8F09AH6/exec',
       deviceLabel: detectDeviceLabel(),
       syncIntervalSec: AUTO_SYNC_INTERVAL_SEC,
@@ -1042,7 +1052,6 @@
       lastSyncedAt: null
     };
 
-    let syncConfig = loadSyncConfig();
     let isAdmin = sessionStorage.getItem(ADMIN_SESSION_KEY) === 'true';
     let pendingTaskAction = null;
     let syncTimerId = null;
@@ -1055,33 +1064,6 @@
       if (/Android/i.test(ua)) return 'Android Device';
       if (/Mac|Macintosh/i.test(ua)) return 'Mac / iOS';
       return 'Windows PC';
-    }
-
-    function loadSyncConfig() {
-      try {
-        const raw = localStorage.getItem(SYNC_SETTINGS_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          return {
-            ...DEFAULT_SYNC_CONFIG,
-            ...parsed,
-            endpointUrl: (parsed.endpointUrl && parsed.endpointUrl.trim()) || DEFAULT_SYNC_CONFIG.endpointUrl,
-            syncIntervalSec: Math.max(10, parseInt(parsed.syncIntervalSec, 10) || AUTO_SYNC_INTERVAL_SEC),
-            adminPin: (parsed.adminPin && String(parsed.adminPin).trim()) || DEFAULT_ADMIN_PIN
-          };
-        }
-      } catch (e) {
-        console.warn('Gagal muat tetapan sync:', e);
-      }
-      return { ...DEFAULT_SYNC_CONFIG };
-    }
-
-    function saveSyncConfigToStorage() {
-      try {
-        localStorage.setItem(SYNC_SETTINGS_KEY, JSON.stringify(syncConfig));
-      } catch (e) {
-        console.warn('Gagal simpan tetapan sync:', e);
-      }
     }
 
     function normalizeProjectsOrder(projectsList) {
@@ -1258,7 +1240,7 @@
 
       if (!syncConfig.endpointUrl) {
         dot.className = 'w-2 h-2 rounded-full bg-slate-400';
-        label.textContent = customText || 'Lokal Sahaja';
+        label.textContent = customText || 'Tiada URL Sync';
       } else if (mode === 'syncing') {
         dot.className = 'w-2 h-2 rounded-full bg-amber-500 animate-pulse';
         label.textContent = customText || 'Menyegerak...';
@@ -1267,24 +1249,24 @@
         label.textContent = customText || 'Ralat Sync';
       } else {
         dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
-        label.textContent = customText || 'Tersync (30s)';
+        label.textContent = customText || 'Awan Aktif (30s)';
       }
 
       if (footerMeta) {
-        const syncTimeStr = syncConfig.lastSyncedAt || state.lastUpdated
-          ? new Date(syncConfig.lastSyncedAt || state.lastUpdated).toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit', second: '2-digit' })
-          : 'Belum disync';
-        footerMeta.textContent = `Penyelaras: Zainol Rashid Bin Razali • Peranti: ${syncConfig.deviceLabel} • Sync (${syncConfig.syncIntervalSec}s): ${syncTimeStr}`;
+        const syncTimeStr = syncConfig.lastSyncedAt
+          ? new Date(syncConfig.lastSyncedAt).toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit', second: '2-digit' })
+          : 'Memuatkan...';
+        footerMeta.textContent = `Penyelaras: Zainol Rashid Bin Razali • Peranti: ${syncConfig.deviceLabel} • Sync Awan (${syncConfig.syncIntervalSec}s): ${syncTimeStr}`;
       }
     }
 
-    async function pullFromCloud(silent = true, forceOverwrite = false, pushIfNewer = false) {
+    /* Tarik terus data terkini dari Google Sheets (100% Cloud) */
+    async function pullFromCloud(silent = true) {
       if (!syncConfig.endpointUrl || isSyncing) return;
       isSyncing = true;
-      setSyncIndicator('syncing', 'Menyegerak...');
+      setSyncIndicator('syncing', 'Menarik data...');
 
-      let shouldPushLocal = false;
-      let pushReason = 'init-sheet';
+      let shouldInitSheet = false;
 
       try {
         const sep = syncConfig.endpointUrl.includes('?') ? '&' : '?';
@@ -1300,34 +1282,29 @@
         }
 
         if (!json.data) {
-          shouldPushLocal = true;
-          pushReason = 'init-sheet';
+          shouldInitSheet = true;
         } else {
-          const remoteTime = new Date(json.updatedAt || json.data.lastUpdated || 0).getTime();
-          const localTime = new Date(state.lastUpdated || 0).getTime();
+          const currentTab = state.activeTab;
+          const currentFilter = state.selectedProjectId;
+          const currentScale = state.timelineScale;
+          const currentImpFilter = state.impStatusFilter;
+          const currentSearch = state.globalSearch;
 
-          if (forceOverwrite || remoteTime > localTime) {
-            state = {
-              ...getDefaultState(),
-              ...json.data,
-              projects: normalizeProjectsOrder(json.data.projects || getDefaultState().projects),
-              lastUpdated: json.updatedAt || json.data.lastUpdated || new Date().toISOString()
-            };
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-            syncConfig.lastSyncedAt = new Date().toISOString();
-            saveSyncConfigToStorage();
-            renderAll();
-            setSyncIndicator('ok');
-            if (!silent) showToast('Data terkini dimuat turun dari awan');
-          } else if (pushIfNewer && localTime > remoteTime) {
-            shouldPushLocal = true;
-            pushReason = 'startup-local-newer';
-          } else {
-            syncConfig.lastSyncedAt = new Date().toISOString();
-            saveSyncConfigToStorage();
-            setSyncIndicator('ok');
-            if (!silent) showToast('Data pada peranti sudah paling terkini');
-          }
+          state = {
+            ...getDefaultState(),
+            ...json.data,
+            activeTab: currentTab,
+            selectedProjectId: currentFilter,
+            timelineScale: currentScale,
+            impStatusFilter: currentImpFilter,
+            globalSearch: currentSearch,
+            projects: normalizeProjectsOrder(json.data.projects || getDefaultState().projects),
+            lastUpdated: json.updatedAt || json.data.lastUpdated || new Date().toISOString()
+          };
+          syncConfig.lastSyncedAt = new Date().toISOString();
+          renderAll();
+          setSyncIndicator('ok');
+          if (!silent) showToast('Data terkini dimuat turun dari Google Sheets');
         }
       } catch (err) {
         console.warn('Ralat pullFromCloud:', err);
@@ -1337,13 +1314,14 @@
         isSyncing = false;
       }
 
-      if (shouldPushLocal) {
-        await pushToCloud(silent, pushReason);
+      if (shouldInitSheet) {
+        await pushToCloud(silent, 'init-sheet');
       }
     }
 
+    /* Hantar terus perubahan ke Google Sheets tanpa storan lokal */
     async function pushToCloud(silent = true, actionName = 'sync') {
-      if (!syncConfig.endpointUrl || isSyncing) return;
+      if (!syncConfig.endpointUrl) return;
       isSyncing = true;
       setSyncIndicator('syncing', 'Menyimpan...');
 
@@ -1363,9 +1341,8 @@
 
         if (json.ok) {
           syncConfig.lastSyncedAt = new Date().toISOString();
-          saveSyncConfigToStorage();
           setSyncIndicator('ok');
-          if (!silent) showToast('Disegerakkan ke Google Sheets');
+          if (!silent) showToast('Disimpan terus ke Google Sheets');
         } else {
           setSyncIndicator('error');
           if (!silent) showToast(json.error || 'Gagal menyimpan ke Google Sheets');
@@ -1373,15 +1350,10 @@
       } catch (err) {
         console.warn('Ralat pushToCloud:', err);
         setSyncIndicator('error');
-        if (!silent) showToast('Ralat rangkaian — data kekal disimpan setempat');
+        if (!silent) showToast('Ralat rangkaian semasa menyimpan ke Google Sheets');
       } finally {
         isSyncing = false;
       }
-    }
-
-    async function runFullAutoSync(silent = true) {
-      if (!syncConfig.endpointUrl) return;
-      await pullFromCloud(silent, false, true);
     }
 
     async function manualSyncNow() {
@@ -1390,23 +1362,23 @@
         showToast('Masukkan URL Web App Google Apps Script terlebih dahulu');
         return;
       }
-      await pullFromCloud(false, false, true);
+      await pullFromCloud(false);
     }
 
     function restartAutoSyncTimer() {
       if (syncTimerId) clearInterval(syncTimerId);
       const sec = Math.max(10, parseInt(syncConfig.syncIntervalSec, 10) || AUTO_SYNC_INTERVAL_SEC);
       syncTimerId = setInterval(() => {
-        runFullAutoSync(true);
+        pullFromCloud(true);
       }, sec * 1000);
     }
 
     function openSyncModal() {
       const m = document.getElementById('sync-modal');
-      document.getElementById('sync-endpoint-input').value = syncConfig.endpointUrl || DEFAULT_SYNC_CONFIG.endpointUrl;
-      document.getElementById('sync-device-input').value = syncConfig.deviceLabel || detectDeviceLabel();
-      document.getElementById('sync-admin-pin-input').value = syncConfig.adminPin || DEFAULT_ADMIN_PIN;
-      document.getElementById('sync-interval-input').value = syncConfig.syncIntervalSec || AUTO_SYNC_INTERVAL_SEC;
+      document.getElementById('sync-endpoint-input').value = syncConfig.endpointUrl;
+      document.getElementById('sync-device-input').value = syncConfig.deviceLabel;
+      document.getElementById('sync-admin-pin-input').value = syncConfig.adminPin;
+      document.getElementById('sync-interval-input').value = syncConfig.syncIntervalSec;
       m.classList.remove('hidden');
       m.classList.add('flex');
     }
@@ -1418,35 +1390,31 @@
     }
 
     async function saveSyncSettings() {
-      syncConfig.endpointUrl = document.getElementById('sync-endpoint-input').value.trim() || DEFAULT_SYNC_CONFIG.endpointUrl;
+      syncConfig.endpointUrl = document.getElementById('sync-endpoint-input').value.trim() || syncConfig.endpointUrl;
       syncConfig.deviceLabel = document.getElementById('sync-device-input').value.trim() || detectDeviceLabel();
       syncConfig.adminPin = (document.getElementById('sync-admin-pin-input').value || '').trim() || DEFAULT_ADMIN_PIN;
       syncConfig.syncIntervalSec = Math.max(10, parseInt(document.getElementById('sync-interval-input').value, 10) || AUTO_SYNC_INTERVAL_SEC);
-      saveSyncConfigToStorage();
       restartAutoSyncTimer();
       setSyncIndicator(syncConfig.endpointUrl ? 'ok' : 'local');
       closeSyncModal();
-      showToast(`Tetapan sync (${syncConfig.syncIntervalSec}s) & Admin disimpan`);
+      showToast(`Tetapan sync awan (${syncConfig.syncIntervalSec}s) dikemas kini`);
       if (syncConfig.endpointUrl) {
-        await runFullAutoSync(false);
+        await pullFromCloud(false);
       }
     }
 
     async function forcePushCurrentState() {
-      syncConfig.endpointUrl = document.getElementById('sync-endpoint-input').value.trim() || DEFAULT_SYNC_CONFIG.endpointUrl;
+      syncConfig.endpointUrl = document.getElementById('sync-endpoint-input').value.trim() || syncConfig.endpointUrl;
       syncConfig.deviceLabel = document.getElementById('sync-device-input').value.trim() || detectDeviceLabel();
-      saveSyncConfigToStorage();
       state.lastUpdated = new Date().toISOString();
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       closeSyncModal();
       await pushToCloud(false, 'force-push');
     }
 
     async function forcePullFromSheet() {
-      syncConfig.endpointUrl = document.getElementById('sync-endpoint-input').value.trim() || DEFAULT_SYNC_CONFIG.endpointUrl;
-      saveSyncConfigToStorage();
+      syncConfig.endpointUrl = document.getElementById('sync-endpoint-input').value.trim() || syncConfig.endpointUrl;
       closeSyncModal();
-      await pullFromCloud(false, true, false);
+      await pullFromCloud(false);
     }
 
     const DEFAULT_PHASES = [
@@ -1763,34 +1731,11 @@
       };
     }
 
-    let state = loadState();
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.projects) && parsed.projects.length > 0) {
-            return {
-              ...parsed,
-              projects: normalizeProjectsOrder(parsed.projects)
-            };
-          }
-        }
-      } catch (e) {
-        console.error('Gagal memuatkan storan:', e);
-      }
-      return getDefaultState();
-    }
+    let state = getDefaultState();
 
     function saveState(actionName = 'update') {
       state.projects = normalizeProjectsOrder(state.projects);
       state.lastUpdated = new Date().toISOString();
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        console.error('Gagal menyimpan storan:', e);
-      }
       if (syncConfig.endpointUrl) {
         pushToCloud(true, actionName);
       }
@@ -1894,7 +1839,6 @@
 
     function switchTab(tab) {
       state.activeTab = tab;
-      saveState('tab-switch');
 
       ['dashboard', 'gantt', 'improvements', 'projects'].forEach(name => {
         const topBtn = document.getElementById(`tab-${name}`);
@@ -2216,7 +2160,6 @@
 
     function openProjectInGantt(projectId) {
       state.selectedProjectId = projectId;
-      saveState('select-project');
       switchTab('gantt');
     }
 
@@ -2244,13 +2187,11 @@
 
     function selectGanttWorkstream(id) {
       state.selectedProjectId = id;
-      saveState('filter-gantt');
       renderGantt();
     }
 
     function setScale(scale) {
       state.timelineScale = scale;
-      saveState('scale-change');
       const wBtn = document.getElementById('scale-week');
       const mBtn = document.getElementById('scale-month');
       if (scale === 'week') {
@@ -2540,7 +2481,7 @@
       imp.status = order[nextIdx];
       saveState('action-status');
       renderAll();
-      showToast(`Status dikemas kini: ${imp.status}`);
+      showToast(`Status dikemas kini ke awan: ${imp.status}`);
     }
 
     function deleteImprovement(projectId, impId) {
@@ -2554,7 +2495,7 @@
       proj.improvements = proj.improvements.filter(i => i.id !== impId);
       saveState('action-delete');
       renderAll();
-      showToast('Rekod tindakan dipadam');
+      showToast('Rekod tindakan dipadam dari awan');
     }
 
     function renderProjectsManagement() {
@@ -2735,10 +2676,10 @@
       if (id) {
         state.projects.forEach(p => { p.tasks = p.tasks.filter(t => t.id !== id); });
         proj.tasks.push({ id, phase, name, start, end, pic, progress, note });
-        showToast('Tugasan dikemas kini');
+        showToast('Tugasan dikemas kini ke awan');
       } else {
         proj.tasks.push({ id: 't_' + Date.now(), phase, name, start, end, pic, progress, note });
-        showToast('Tugasan baharu ditambah');
+        showToast('Tugasan baharu disimpan ke awan');
       }
 
       saveState('task-save');
@@ -2757,7 +2698,7 @@
       saveState('task-delete');
       closeTaskDrawer();
       renderAll();
-      showToast('Tugasan dipadam');
+      showToast('Tugasan dipadam dari awan');
     }
 
     function openImprovementModal() {
@@ -2813,7 +2754,7 @@
       saveState('action-add');
       closeImprovementModal();
       renderAll();
-      showToast('Tindakan baharu disimpan');
+      showToast('Tindakan baharu disimpan ke awan');
     }
 
     function openProjectModal(mode, projectId = null) {
@@ -2883,7 +2824,7 @@
           proj.startDate = startDate;
           proj.scope = scope;
         }
-        showToast('Maklumat projek dikemas kini');
+        showToast('Maklumat projek dikemas kini ke awan');
       } else {
         const nextNum = String(state.projects.length + 1).padStart(2, '0');
         state.projects.push({
@@ -2901,7 +2842,7 @@
           tasks: [],
           improvements: []
         });
-        showToast('Projek baharu didaftarkan');
+        showToast('Projek baharu disimpan ke awan');
       }
 
       saveState('project-save');
@@ -2921,7 +2862,7 @@
       saveState('project-delete');
       closeProjectModal();
       renderAll();
-      showToast('Projek dipadam');
+      showToast('Projek dipadam dari awan');
     }
 
     function openResetModal() {
@@ -2945,11 +2886,13 @@
         openAdminPinModal(confirmResetData);
         return;
       }
+      const currentTab = state.activeTab;
       state = getDefaultState();
+      state.activeTab = currentTab;
       saveState('reset-default');
       closeResetModal();
       renderAll();
-      showToast('Data rasmi Minit Mesyuarat dipulihkan');
+      showToast('Data rasmi Minit Mesyuarat dipulihkan ke awan');
     }
 
     function exportToCSV() {
@@ -2994,28 +2937,27 @@
       renderActiveView();
     }
 
-    /* Auto-sync sebaik sahaja browser dibuka & setiap 30 saat */
+    /* Tarik data terus dari Google Sheets sebaik sahaja halaman dibuka & setiap 30 saat */
     window.addEventListener('DOMContentLoaded', () => {
-      saveSyncConfigToStorage();
       switchTab(state.activeTab || 'dashboard');
       setScale(state.timelineScale || 'week');
       renderAll();
       restartAutoSyncTimer();
       if (syncConfig.endpointUrl) {
-        runFullAutoSync(true);
+        pullFromCloud(true);
       }
     });
 
     window.addEventListener('pageshow', () => {
       restartAutoSyncTimer();
       if (syncConfig.endpointUrl) {
-        runFullAutoSync(true);
+        pullFromCloud(true);
       }
     });
 
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible' && syncConfig.endpointUrl) {
-        runFullAutoSync(true);
+        pullFromCloud(true);
       }
     });
   </script>
