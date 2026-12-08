@@ -549,7 +549,7 @@
 
         <div class="glass-card rounded-[28px] overflow-hidden">
           <div class="px-6 py-3.5 border-b border-white/70 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
-            <span id="gantt-access-hint">Hanya Admin boleh mengubah atau menambah tugasan jadual. Klik tugasan untuk lihat butiran / kemaskini.</span>
+            <span id="gantt-access-hint">Mod Lihat Sahaja: Hanya Admin boleh mengubah atau menambah tugasan jadual.</span>
             <div class="flex items-center gap-4 font-medium">
               <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-600"></span> Selesai</span>
               <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#1e4b7a]"></span> Berjalan</span>
@@ -615,6 +615,42 @@
         <span>ProTrack MY &bull; UMKB Jabatan Kewangan DBKL</span>
         <span id="footer-sync-meta">Penyelaras: Zainol Rashid Bin Razali &bull; Pembekal: Laureate System Solutions Sdn Bhd</span>
       </footer>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: CATATAN / KEPUTUSAN MESYUARAT (MOD PENGGUNA & ADMIN)         -->
+  <!-- ===================================================================== -->
+  <div id="task-note-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0b1829]/35 backdrop-blur-xs p-4">
+    <div class="bg-white/95 backdrop-blur-xl rounded-[28px] border border-white shadow-2xl w-full max-w-md overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200/70 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="file-text" class="w-4 h-4 text-[#0b1829]"></i>
+          <h3 class="font-bold text-sm text-[#0b1829]">Catatan / Keputusan Mesyuarat</h3>
+        </div>
+        <button onclick="closeTaskNoteModal()" class="text-slate-400 hover:text-[#0b1829] p-1 rounded-full">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-3.5">
+        <div>
+          <p id="note-modal-project" class="text-[10px] font-bold uppercase tracking-wider text-slate-500"></p>
+          <h4 id="note-modal-task-name" class="text-sm font-bold text-[#0b1829] mt-0.5"></h4>
+          <p id="note-modal-meta" class="text-[11px] text-slate-500 mt-1"></p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-100/80 border border-slate-200/70">
+          <p id="note-modal-body" class="text-xs text-[#0b1829] leading-relaxed whitespace-pre-line"></p>
+        </div>
+
+        <div class="pt-2 flex justify-end">
+          <button type="button" onclick="closeTaskNoteModal()"
+            class="px-5 py-2 rounded-full text-xs font-semibold text-white bg-[#0b1829] hover:bg-[#162b46]">
+            Tutup
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1039,8 +1075,8 @@
 
       if (hint) {
         hint.textContent = isAdmin
-          ? 'Mod Admin aktif: Klik tugasan untuk kemaskini tarikh, peratusan pencapaian, atau PIC.'
-          : 'Mod Lihat Sahaja: Hanya Admin boleh mengubah atau menambah tugasan jadual.';
+          ? 'Mod Admin aktif: Klik tugasan untuk kemaskini tarikh, pencapaian, atau PIC.'
+          : 'Mod Lihat Sahaja: Klik "Catatan" pada tugasan untuk melihat Catatan / Keputusan Mesyuarat.';
       }
 
       if (addBtn) {
@@ -1050,6 +1086,35 @@
           addBtn.classList.add('opacity-60');
         }
       }
+    }
+
+    function openTaskNoteModal(taskId, projectId, event = null) {
+      if (event) event.stopPropagation();
+
+      const proj = state.projects.find(p => p.id === projectId);
+      const task = proj ? proj.tasks.find(t => t.id === taskId) : null;
+      if (!task) return;
+
+      document.getElementById('note-modal-project').textContent = `${proj.name} • ${task.phase}`;
+      document.getElementById('note-modal-task-name').textContent = task.name;
+      document.getElementById('note-modal-meta').textContent =
+        `${formatShortDate(task.start)} – ${formatShortDate(task.end)} • Pencapaian: ${task.progress}%${task.pic ? ` • PIC: ${task.pic}` : ''}`;
+
+      const noteText = (task.note && task.note.trim())
+        ? task.note.trim()
+        : 'Tiada catatan / keputusan mesyuarat direkodkan untuk tugasan ini.';
+      document.getElementById('note-modal-body').textContent = noteText;
+
+      const modal = document.getElementById('task-note-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeTaskNoteModal() {
+      const modal = document.getElementById('task-note-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
     }
 
     function openAdminPinModal(callbackAfterAuth = null) {
@@ -1078,7 +1143,7 @@
         sessionStorage.setItem(ADMIN_SESSION_KEY, 'true');
         const nextAction = pendingTaskAction;
         closeAdminPinModal();
-        renderAdminRoleBadge();
+        renderAll();
         showToast('Mod Admin diaktifkan');
         if (typeof nextAction === 'function') {
           nextAction();
@@ -1093,7 +1158,7 @@
         isAdmin = false;
         sessionStorage.removeItem(ADMIN_SESSION_KEY);
         closeTaskDrawer();
-        renderAdminRoleBadge();
+        renderAll();
         showToast('Keluar dari Mod Admin (Mod Lihat Sahaja)');
       } else {
         openAdminPinModal(null);
@@ -2205,6 +2270,14 @@
                     <div class="flex items-center gap-2">
                       <span class="w-2 h-2 rounded-full ${st.dot} shrink-0"></span>
                       <p class="text-xs font-semibold text-[#0b1829] truncate">${t.name}</p>
+                      ${!isAdmin ? `
+                        <button type="button" onclick="openTaskNoteModal('${t.id}', '${proj.id}', event)"
+                          title="Lihat Catatan / Keputusan Mesyuarat"
+                          class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/85 hover:bg-[#0b1829] text-[10px] font-semibold text-[#0b1829] hover:text-white border border-white transition-colors shrink-0">
+                          <i data-lucide="file-text" class="w-2.5 h-2.5"></i>
+                          <span>Catatan</span>
+                        </button>
+                      ` : ''}
                     </div>
                     <p class="text-[11px] text-slate-500 mt-0.5 pl-4">
                       ${formatShortDate(t.start)} – ${formatShortDate(t.end)} ${t.pic ? `&bull; ${t.pic}` : ''}
@@ -2232,6 +2305,7 @@
       });
 
       container.innerHTML = html;
+      lucide.createIcons();
     }
 
     function setImpStatusFilter(status) {
