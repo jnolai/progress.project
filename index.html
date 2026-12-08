@@ -1,0 +1,2359 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProTrack MY • Sistem eZpay DBKL</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            obsidian: {
+              DEFAULT: '#0b1829',
+              light: '#152a45',
+              muted: '#233d5d'
+            },
+            slateice: {
+              50: '#f5f9fc',
+              100: '#eaf2f8',
+              200: '#dce8f2',
+              300: '#c6daea'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #d7e5f1 0%, #e7f0f7 45%, #dbe8f3 100%);
+      color: #0b1829;
+      min-height: 100vh;
+    }
+
+    /* Frosted Glass Surfaces */
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.58);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 18px 42px -16px rgba(15, 35, 65, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .glass-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.72) 0%, rgba(244, 249, 254, 0.52) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 20px 44px -18px rgba(14, 34, 64, 0.1), inset 0 1px 1px rgba(255, 255, 255, 0.95);
+    }
+
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 6px 20px -6px rgba(15, 35, 65, 0.06);
+    }
+
+    .navy-card {
+      background: radial-gradient(circle at 82% 22%, #203d61 0%, #0d1f36 55%, #081322 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 24px 48px -16px rgba(8, 19, 34, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+
+    /* Custom Scrollbar */
+    .gantt-scroll::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    .gantt-scroll::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 9999px;
+    }
+    .gantt-scroll::-webkit-scrollbar-thumb {
+      background: rgba(11, 24, 41, 0.2);
+      border-radius: 9999px;
+    }
+    .gantt-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(11, 24, 41, 0.35);
+    }
+
+    /* Isometric Stack Transitions */
+    .iso-layer {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+      cursor: pointer;
+    }
+    .iso-layer:hover {
+      filter: brightness(1.06);
+    }
+
+    input[type="range"] {
+      accent-color: #0b1829;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#0b1829] selection:text-white">
+
+  <!-- Toast Minimalis -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- SHELL UTAMA: LEFT VERTICAL ICON RAIL + CONTENT AREA                   -->
+  <!-- ===================================================================== -->
+  <div class="min-h-screen flex flex-col md:flex-row max-w-[1540px] mx-auto p-2.5 sm:p-4 lg:p-5 gap-3 sm:gap-5">
+
+    <!-- =================================================================== -->
+    <!-- 1. LEFT VERTICAL ICON RAIL                                          -->
+    <!-- =================================================================== -->
+    <aside class="glass-panel rounded-3xl md:w-[68px] shrink-0 px-3 py-2.5 md:py-5 flex md:flex-col items-center justify-between gap-3 z-30">
+      <!-- Brand Mark -->
+      <button onclick="switchTab('dashboard')" title="ProTrack MY • Sistem eZpay DBKL"
+        class="w-10 h-10 rounded-2xl bg-white/90 border border-white shadow-sm flex items-center justify-center shrink-0 hover:scale-105 transition-transform">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <circle cx="8" cy="7" r="3" fill="#0b1829"/>
+          <circle cx="15.5" cy="10.5" r="2.6" fill="#4b7aa8"/>
+          <circle cx="8.5" cy="16.5" r="2.6" fill="#25486e"/>
+        </svg>
+      </button>
+
+      <!-- Navigation Icons -->
+      <nav class="flex md:flex-col items-center gap-1.5 sm:gap-2.5" aria-label="Navigasi Ikon">
+        <button id="rail-dashboard" onclick="switchTab('dashboard')" title="Overview (Dashboard)"
+          class="w-10 h-10 rounded-full flex items-center justify-center transition-all bg-[#0b1829] text-white shadow-md">
+          <i data-lucide="layout-grid" class="w-4 h-4"></i>
+        </button>
+
+        <button id="rail-gantt" onclick="switchTab('gantt')" title="Jadual & Carta Gantt"
+          class="w-10 h-10 rounded-full flex items-center justify-center transition-all text-slate-500 hover:text-[#0b1829] hover:bg-white/70">
+          <i data-lucide="git-branch" class="w-4 h-4"></i>
+        </button>
+
+        <button id="rail-improvements" onclick="switchTab('improvements')" title="Action Items (Minit 18 Nov 2026)"
+          class="w-10 h-10 rounded-full flex items-center justify-center transition-all text-slate-500 hover:text-[#0b1829] hover:bg-white/70 relative">
+          <i data-lucide="check-square" class="w-4 h-4"></i>
+        </button>
+
+        <button id="rail-projects" onclick="switchTab('projects')" title="Portfolio & Pengurusan Projek"
+          class="w-10 h-10 rounded-full flex items-center justify-center transition-all text-slate-500 hover:text-[#0b1829] hover:bg-white/70">
+          <i data-lucide="folder-kanban" class="w-4 h-4"></i>
+        </button>
+
+        <button onclick="openTaskDrawer()" title="Tambah Tugasan Baharu"
+          class="hidden sm:flex w-10 h-10 rounded-full items-center justify-center transition-all text-slate-500 hover:text-[#0b1829] hover:bg-white/70">
+          <i data-lucide="plus-circle" class="w-4 h-4"></i>
+        </button>
+      </nav>
+
+      <!-- Bottom Controls: Reset & User Avatar "ZR" -->
+      <div class="flex md:flex-col items-center gap-2.5">
+        <button onclick="openResetModal()" title="Set Semula Data Minit Mesyuarat"
+          class="w-9 h-9 rounded-full flex items-center justify-center text-slate-500 hover:text-[#0b1829] hover:bg-white/70 transition-colors">
+          <i data-lucide="settings" class="w-4 h-4"></i>
+        </button>
+
+        <div title="Zainol Rashid Bin Razali • UMKB, Jabatan Kewangan DBKL"
+          class="w-10 h-10 rounded-full bg-gradient-to-br from-[#1b3656] to-[#0b1829] text-white font-bold text-xs flex items-center justify-center border-2 border-white shadow-sm cursor-default select-none">
+          ZR
+        </div>
+      </div>
+    </aside>
+
+    <!-- =================================================================== -->
+    <!-- MAIN WORKSPACE                                                      -->
+    <!-- =================================================================== -->
+    <div class="flex-1 flex flex-col min-w-0 gap-4 sm:gap-5">
+
+      <!-- ================================================================= -->
+      <!-- 2. TOP HEADER BAR (PILL TABS + RIGHT CONTROLS)                    -->
+      <!-- ================================================================= -->
+      <header class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+        <!-- Left Pill Tab Switcher -->
+        <div class="glass-pill rounded-full p-1.5 inline-flex items-center gap-1 overflow-x-auto max-w-full self-start">
+          <button id="tab-dashboard" onclick="switchTab('dashboard')"
+            class="px-4 py-2 rounded-full text-xs font-semibold transition-all flex items-center gap-2 bg-[#0b1829] text-white shadow-sm shrink-0">
+            <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i>
+            <span>Overview</span>
+          </button>
+
+          <button id="tab-gantt" onclick="switchTab('gantt')"
+            class="px-4 py-2 rounded-full text-xs font-medium transition-all flex items-center gap-2 text-slate-600 hover:text-[#0b1829] shrink-0">
+            <span>Jadual & Gantt</span>
+          </button>
+
+          <button id="tab-improvements" onclick="switchTab('improvements')"
+            class="px-4 py-2 rounded-full text-xs font-medium transition-all flex items-center gap-2 text-slate-600 hover:text-[#0b1829] shrink-0">
+            <span>Action Items</span>
+            <span id="header-action-count" class="text-[10px] font-bold px-1.5 py-0.2 rounded-full bg-slate-200/80 text-[#0b1829]">7</span>
+          </button>
+
+          <button id="tab-projects" onclick="switchTab('projects')"
+            class="px-4 py-2 rounded-full text-xs font-medium transition-all flex items-center gap-2 text-slate-600 hover:text-[#0b1829] shrink-0">
+            <span>Portfolio</span>
+          </button>
+        </div>
+
+        <!-- Right Controls: Date/Sprint Pill, Global Search Pill, Notification Bell, Dark Eksport Pill -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+          <!-- Workstream Filter / Sprint Pill -->
+          <div class="glass-pill rounded-full px-3.5 py-2 flex items-center gap-2 text-xs font-medium text-[#0b1829]">
+            <i data-lucide="calendar" class="w-3.5 h-3.5 text-slate-500"></i>
+            <span class="hidden sm:inline">8 Dis 2026 &bull; Minggu 49</span>
+            <span class="sm:hidden">8 Dis 2026</span>
+          </div>
+
+          <!-- Global Search Input Pill -->
+          <div class="glass-pill rounded-full px-3.5 py-1.5 flex items-center gap-2 flex-1 sm:flex-initial sm:w-56 focus-within:ring-2 focus-within:ring-[#0b1829]/20">
+            <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
+            <input type="text" id="global-search-input" oninput="handleGlobalSearch(this.value)"
+              placeholder="Cari tugasan / PIC..."
+              class="bg-transparent border-none text-xs text-[#0b1829] placeholder:text-slate-400 focus:outline-none w-full" />
+          </div>
+
+          <!-- Notification Bell with Urgent Count -->
+          <button onclick="switchTab('improvements')" title="Tindakan Segera Minit Mesyuarat 18 Nov 2026"
+            class="glass-pill w-9 h-9 rounded-full flex items-center justify-center text-[#0b1829] hover:bg-white transition-colors relative shrink-0">
+            <i data-lucide="bell" class="w-4 h-4"></i>
+            <span id="urgent-bell-dot" class="absolute top-1.5 right-2 w-2 h-2 rounded-full bg-amber-500 ring-2 ring-white"></span>
+          </button>
+
+          <!-- Dark Navy Eksport CSV Pill -->
+          <button onclick="exportToCSV()"
+            class="bg-[#0b1829] hover:bg-[#162b46] text-white text-xs font-semibold px-4 py-2.5 rounded-full inline-flex items-center gap-2 shadow-md transition-all shrink-0">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>Eksport CSV</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- ================================================================= -->
+      <!-- 3. VIEW 1: OVERVIEW BENTO GRID (DEFAULT)                          -->
+      <!-- ================================================================= -->
+      <main id="view-dashboard" class="space-y-4 sm:space-y-5">
+
+        <!-- TOP BENTO SECTION: HERO CARD (LEFT) + 2 STACKED CARDS (RIGHT) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
+
+          <!-- HERO GLASS CARD (8 COLS / 2 COLS WIDE EQUIVALENT) -->
+          <section class="lg:col-span-8 glass-card rounded-[28px] p-5 sm:p-7 flex flex-col justify-between relative overflow-hidden">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+
+              <!-- Left Column: Greeting + 4 Stacked Workstream Metrics -->
+              <div class="md:col-span-6 space-y-5 z-10">
+                <div>
+                  <p class="text-[11px] font-bold tracking-[0.12em] uppercase text-slate-500">
+                    MINGGU 49 &bull; UMKB JABATAN KEWANGAN DBKL
+                  </p>
+                  <h1 class="text-2xl sm:text-[32px] font-bold tracking-tight text-[#0b1829] leading-[1.15] mt-1.5">
+                    Selamat pagi,<br/>Zainol.
+                  </h1>
+                  <p id="hero-summary-text" class="text-xs sm:text-[13px] text-slate-600 mt-2.5 leading-relaxed">
+                    Portfolio eZpay berada pada kemajuan <strong class="text-[#0b1829]">66%</strong> menjelang penghantaran fizikal Kiosk pertengahan Disember 2026.
+                  </p>
+                </div>
+
+                <!-- 4-Row Stacked Workstream Metrics -->
+                <div id="hero-workstream-rows" class="space-y-3 pt-1">
+                  <!-- Dijana secara dinamik -->
+                </div>
+              </div>
+
+              <!-- Right Column: Interactive 3D Isometric Stacked Translucent Glass Layers -->
+              <div class="md:col-span-6 flex flex-col items-center justify-between relative min-h-[290px] sm:min-h-[320px]">
+                <div class="w-full flex items-center justify-center my-auto">
+                  <svg id="isometric-stack-svg" viewBox="0 0 420 310" class="w-full max-w-[390px] h-auto overflow-visible select-none">
+                    <defs>
+                      <!-- Layer 01 Gradient (Top - Lightest Frosted Ice) -->
+                      <linearGradient id="isoGrad0" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.88"/>
+                        <stop offset="100%" stop-color="#cfe2f2" stop-opacity="0.65"/>
+                      </linearGradient>
+                      <!-- Layer 02 Gradient (Soft Sky Blue) -->
+                      <linearGradient id="isoGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#b7d5ec" stop-opacity="0.82"/>
+                        <stop offset="100%" stop-color="#7ca9ce" stop-opacity="0.72"/>
+                      </linearGradient>
+                      <!-- Layer 03 Gradient (Medium Steel Blue) -->
+                      <linearGradient id="isoGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#6997bf" stop-opacity="0.85"/>
+                        <stop offset="100%" stop-color="#37628b" stop-opacity="0.85"/>
+                      </linearGradient>
+                      <!-- Layer 04 Gradient (Bottom - Deep Obsidian Slate) -->
+                      <linearGradient id="isoGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#3b5675" stop-opacity="0.92"/>
+                        <stop offset="100%" stop-color="#13263e" stop-opacity="0.95"/>
+                      </linearGradient>
+
+                      <filter id="isoShadow" x="-20%" y="-20%" width="140%" height="140%">
+                        <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#0b1829" flood-opacity="0.12"/>
+                      </filter>
+                    </defs>
+
+                    <!-- Stacked Isometric Layers (Rendered from Bottom 04 to Top 01 for proper depth) -->
+                    <!-- Layer 04: Naik Taraf PHP 8.0 -->
+                    <g id="iso-group-3" class="iso-layer" onclick="handleIsoClick('proj_php8', 3)" onmouseenter="highlightIsoLayer(3)" onmouseleave="highlightIsoLayer(-1)">
+                      <polygon points="155,175 255,222 155,269 55,222" fill="url(#isoGrad3)" stroke="rgba(255,255,255,0.65)" stroke-width="1.2" filter="url(#isoShadow)"/>
+                      <polygon points="55,222 155,269 155,277 55,230" fill="#0d1d31" opacity="0.9"/>
+                      <polygon points="255,222 155,269 155,277 255,230" fill="#1e3857" opacity="0.9"/>
+                      <!-- Connector Line & Pill -->
+                      <line x1="232" y1="232" x2="274" y2="232" stroke="#64748b" stroke-width="1" stroke-dasharray="2,2"/>
+                      <rect x="274" y="219" width="128" height="25" rx="12.5" fill="rgba(255,255,255,0.78)" stroke="#ffffff" stroke-width="1"/>
+                      <text x="286" y="235" font-size="10.5" font-weight="700" fill="#0b1829" font-family="Plus Jakarta Sans, sans-serif">04 Naik Taraf PHP 8</text>
+                    </g>
+
+                    <!-- Layer 03: Mobile Handheld eZpay -->
+                    <g id="iso-group-2" class="iso-layer" onclick="handleIsoClick('proj_handheld', 2)" onmouseenter="highlightIsoLayer(2)" onmouseleave="highlightIsoLayer(-1)">
+                      <polygon points="155,134 255,181 155,228 55,181" fill="url(#isoGrad2)" stroke="rgba(255,255,255,0.75)" stroke-width="1.2" filter="url(#isoShadow)"/>
+                      <polygon points="55,181 155,228 155,235 55,188" fill="#2c5276" opacity="0.88"/>
+                      <polygon points="255,181 155,228 155,235 255,188" fill="#4676a2" opacity="0.88"/>
+                      <!-- Connector Line & Pill -->
+                      <line x1="232" y1="186" x2="274" y2="186" stroke="#64748b" stroke-width="1" stroke-dasharray="2,2"/>
+                      <rect x="274" y="173" width="128" height="25" rx="12.5" fill="rgba(255,255,255,0.82)" stroke="#ffffff" stroke-width="1"/>
+                      <text x="286" y="189" font-size="10.5" font-weight="700" fill="#0b1829" font-family="Plus Jakarta Sans, sans-serif">03 Handheld eZpay</text>
+                    </g>
+
+                    <!-- Layer 02: Portal Web & Laporan -->
+                    <g id="iso-group-1" class="iso-layer" onclick="handleIsoClick('proj_portal', 1)" onmouseenter="highlightIsoLayer(1)" onmouseleave="highlightIsoLayer(-1)">
+                      <polygon points="155,93 255,140 155,187 55,140" fill="url(#isoGrad1)" stroke="rgba(255,255,255,0.85)" stroke-width="1.3" filter="url(#isoShadow)"/>
+                      <polygon points="55,140 155,187 155,193 55,146" fill="#6d9dc4" opacity="0.85"/>
+                      <polygon points="255,140 155,187 155,193 255,146" fill="#92bddf" opacity="0.85"/>
+                      <!-- Connector Line & Pill -->
+                      <line x1="232" y1="140" x2="274" y2="140" stroke="#64748b" stroke-width="1" stroke-dasharray="2,2"/>
+                      <rect x="274" y="127" width="128" height="25" rx="12.5" fill="rgba(255,255,255,0.86)" stroke="#ffffff" stroke-width="1"/>
+                      <text x="286" y="143" font-size="10.5" font-weight="700" fill="#0b1829" font-family="Plus Jakarta Sans, sans-serif">02 Portal Web</text>
+                    </g>
+
+                    <!-- Layer 01: Kiosk Layan Diri (Top Highlighted Dark Pill) -->
+                    <g id="iso-group-0" class="iso-layer" onclick="handleIsoClick('proj_kiosk', 0)" onmouseenter="highlightIsoLayer(0)" onmouseleave="highlightIsoLayer(-1)">
+                      <polygon points="155,52 255,99 155,146 55,99" fill="url(#isoGrad0)" stroke="#ffffff" stroke-width="1.5" filter="url(#isoShadow)"/>
+                      <polygon points="55,99 155,146 155,152 55,105" fill="#bfd6ea" opacity="0.9"/>
+                      <polygon points="255,99 155,146 155,152 255,105" fill="#dfecf7" opacity="0.9"/>
+                      <!-- Connector Line & Dark Active Pill -->
+                      <line x1="232" y1="94" x2="274" y2="94" stroke="#0b1829" stroke-width="1.2" stroke-dasharray="2,2"/>
+                      <rect x="274" y="81" width="128" height="26" rx="13" fill="#0b1829"/>
+                      <text x="287" y="98" font-size="10.5" font-weight="700" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif">01 Kiosk eZpay</text>
+                    </g>
+                  </svg>
+                </div>
+
+                <!-- Subtle Action Pill at Bottom Right of Hero -->
+                <div class="w-full flex justify-end mt-1">
+                  <button onclick="switchTab('gantt')"
+                    class="glass-pill hover:bg-white text-[#0b1829] text-[11px] font-semibold px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5 transition-all">
+                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                    <span>Lihat Jadual Gantt</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- RIGHT COLUMN (4 COLS): 2 STACKED CARDS -->
+          <div class="lg:col-span-4 flex flex-col gap-4 sm:gap-5">
+
+            <!-- TOP RIGHT CARD: DARK NAVY HIGHLIGHT CARD (SASARAN GO-LIVE KIOSK) -->
+            <section class="navy-card rounded-[28px] p-6 text-white flex flex-col justify-between min-h-[195px] relative overflow-hidden">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-2 text-[10px] font-bold tracking-[0.12em] uppercase text-slate-300">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                  SASARAN GO-LIVE KIOSK
+                </span>
+                <button onclick="openProjectInGantt('proj_kiosk')" title="Buka Jadual Kiosk eZpay"
+                  class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors">
+                  <i data-lucide="arrow-up-right" class="w-4 h-4 text-white"></i>
+                </button>
+              </div>
+
+              <div class="my-3">
+                <div class="flex items-baseline gap-2.5">
+                  <span class="text-4xl sm:text-[42px] font-light tracking-tight text-white">Jan 2027</span>
+                  <span class="text-xs text-slate-300 font-medium">Pilot Rintis</span>
+                </div>
+                <p class="text-[11px] text-slate-300/90 mt-1">
+                  Hantar fizikal unit Kiosk: <strong class="text-white font-semibold">Pertengahan Dis 2026</strong>
+                </p>
+              </div>
+
+              <!-- Vertical Equalizer-style Progress Bars -->
+              <div class="flex items-end justify-between gap-1.5 h-9 pt-2" aria-hidden="true">
+                <span class="flex-1 h-3 rounded-full bg-white/25"></span>
+                <span class="flex-1 h-4 rounded-full bg-white/30"></span>
+                <span class="flex-1 h-5 rounded-full bg-white/35"></span>
+                <span class="flex-1 h-4 rounded-full bg-white/30"></span>
+                <span class="flex-1 h-6 rounded-full bg-white/40"></span>
+                <span class="flex-1 h-7 rounded-full bg-white/45"></span>
+                <span class="flex-1 h-5 rounded-full bg-white/35"></span>
+                <span class="flex-1 h-7 rounded-full bg-white/50"></span>
+                <span class="flex-1 h-6 rounded-full bg-white/40"></span>
+                <span class="flex-1 h-8 rounded-full bg-white/55"></span>
+                <span class="flex-1 h-7 rounded-full bg-white/45"></span>
+                <span class="flex-1 h-8 rounded-full bg-white/60"></span>
+                <span class="flex-1 h-9 rounded-full bg-white shadow-[0_0_12px_rgba(255,255,255,0.8)]"></span>
+              </div>
+            </section>
+
+            <!-- MIDDLE RIGHT CARD: SASARAN TINDAKAN MESYUARAT (7 SEGMENTED PILL BLOCKS) -->
+            <section class="glass-card rounded-[28px] p-6 flex flex-col justify-between flex-1">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-bold tracking-[0.12em] uppercase text-slate-500">
+                  SASARAN TINDAKAN MESYUARAT
+                </span>
+                <button onclick="switchTab('improvements')" title="Lihat Semua Action Items"
+                  class="w-7 h-7 rounded-full bg-white/70 hover:bg-white flex items-center justify-center text-slate-500 hover:text-[#0b1829] transition-colors">
+                  <i data-lucide="more-horizontal" class="w-4 h-4"></i>
+                </button>
+              </div>
+
+              <div class="my-3">
+                <div class="flex items-baseline gap-1.5">
+                  <span id="goal-done-big" class="text-4xl font-light tracking-tight text-[#0b1829]">2</span>
+                  <span id="goal-total-sub" class="text-sm font-medium text-slate-500">/ 7 tindakan rasmi</span>
+                </div>
+
+                <!-- 7 Segmented Vertical Pill Blocks -->
+                <div id="goal-segmented-pills" class="grid grid-cols-7 gap-2 mt-4">
+                  <!-- Dijana secara dinamik -->
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 pt-1">
+                <span id="goal-footer-text" class="text-[11px] font-medium text-slate-500">
+                  29% selesai &bull; 4 dalam tindakan
+                </span>
+                <span class="bg-[#0b1829] text-white text-[10px] font-bold px-2.5 py-1 rounded-full">
+                  Minit 18 Nov
+                </span>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <!-- BOTTOM BENTO SECTION: 3 COLUMNS (TREND | TINDAKAN UTAMA | AGIHAN PIC) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
+
+          <!-- BOTTOM LEFT CARD (5 COLS): TREND KEMAJUAN MINGGUAN (SVG LINE/AREA CHART) -->
+          <section class="lg:col-span-5 glass-card rounded-[28px] p-6 flex flex-col justify-between">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <h2 class="text-base font-bold text-[#0b1829]">Trend Kemajuan</h2>
+                <p class="text-[10px] font-bold tracking-[0.1em] uppercase text-slate-500 mt-0.5">
+                  PENCAPAIAN KUMULATIF &bull; NOV – JAN 2027
+                </p>
+                <div class="flex items-center gap-2.5 mt-2">
+                  <span id="trend-main-pct" class="text-3xl font-light tracking-tight text-[#0b1829]">66%</span>
+                  <span class="bg-[#0b1829] text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">
+                    +14% minggu ini
+                  </span>
+                </div>
+              </div>
+
+              <!-- Interactive Filter Pills -->
+              <div class="flex items-center gap-1.5">
+                <select id="trend-stream-filter" onchange="renderTrendChart()"
+                  class="glass-pill rounded-full px-3 py-1.5 text-[11px] font-semibold text-[#0b1829] focus:outline-none cursor-pointer">
+                  <option value="ALL">Semua Aliran</option>
+                  <option value="proj_kiosk">Kiosk eZpay</option>
+                  <option value="proj_portal">Portal Web</option>
+                  <option value="proj_handheld">Handheld</option>
+                  <option value="proj_php8">PHP 8.0</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Interactive SVG Line Chart -->
+            <div class="mt-4 relative">
+              <svg id="trend-svg-chart" viewBox="0 0 420 175" class="w-full h-auto overflow-visible">
+                <!-- Dijana secara dinamik -->
+              </svg>
+            </div>
+          </section>
+
+          <!-- BOTTOM MIDDLE CARD (4 COLS): TINDAKAN UTAMA & PIC (TOP LIST + DARK CTA PILL) -->
+          <section class="lg:col-span-4 glass-card rounded-[28px] p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <div>
+                  <h2 class="text-base font-bold text-[#0b1829]">Tindakan Utama</h2>
+                  <p class="text-[10px] font-bold tracking-[0.1em] uppercase text-slate-500 mt-0.5">
+                    RUMUSAN MINIT &bull; 18 NOV 2026
+                  </p>
+                </div>
+                <button onclick="switchTab('improvements')"
+                  class="w-8 h-8 rounded-full bg-white/75 hover:bg-white flex items-center justify-center text-[#0b1829] transition-colors">
+                  <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+
+              <div id="bottom-top-actions" class="mt-4 space-y-3.5">
+                <!-- 5 item tindakan utama dijana secara dinamik -->
+              </div>
+            </div>
+
+            <button onclick="switchTab('improvements')"
+              class="mt-5 w-full bg-[#0b1829] hover:bg-[#162c47] text-white text-xs font-semibold py-3 px-4 rounded-full flex items-center justify-center gap-2 shadow-md transition-all">
+              <span id="cta-all-actions-label">Lihat semua 7 tindakan</span>
+              <span>&rarr;</span>
+            </button>
+          </section>
+
+          <!-- BOTTOM RIGHT CARD (3 COLS): AGIHAN PEMILIK TUGAS (PILL PROGRESS BARS) -->
+          <section class="lg:col-span-3 glass-card rounded-[28px] p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <div>
+                  <h2 class="text-base font-bold text-[#0b1829]">Agihan PIC</h2>
+                  <p class="text-[10px] font-bold tracking-[0.1em] uppercase text-slate-500 mt-0.5">
+                    PERATUSAN BEBAN TUGAS
+                  </p>
+                </div>
+                <button onclick="switchTab('projects')"
+                  class="w-7 h-7 rounded-full bg-white/70 hover:bg-white flex items-center justify-center text-slate-500 hover:text-[#0b1829] transition-colors">
+                  <i data-lucide="more-horizontal" class="w-4 h-4"></i>
+                </button>
+              </div>
+
+              <div id="bottom-pic-bars" class="mt-5 space-y-3.5">
+                <!-- Pill progress bars mengikut PIC dijana secara dinamik -->
+              </div>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-white/60 text-[11px] text-slate-500 flex items-center justify-between">
+              <span>Pengerusi: Pn. Norzenith</span>
+              <span class="font-semibold text-[#0b1829]">DBKL</span>
+            </div>
+          </section>
+
+        </div>
+      </main>
+
+      <!-- ================================================================= -->
+      <!-- 4. VIEW 2: JADUAL & CARTA GANTT INTERAKTIF                        -->
+      <!-- ================================================================= -->
+      <section id="view-gantt" class="hidden space-y-4">
+        <div class="glass-card rounded-[24px] p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- Workstream Filter Pills -->
+            <div id="gantt-workstream-pills" class="flex flex-wrap items-center gap-1.5">
+              <!-- Dijana secara dinamik -->
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="glass-pill rounded-full p-1 inline-flex items-center">
+              <button id="scale-week" onclick="setScale('week')" class="px-3 py-1 rounded-full text-xs font-semibold bg-[#0b1829] text-white">Minggu</button>
+              <button id="scale-month" onclick="setScale('month')" class="px-3 py-1 rounded-full text-xs font-medium text-slate-600 hover:text-[#0b1829]">Bulan</button>
+            </div>
+
+            <button onclick="openTaskDrawer()"
+              class="bg-[#0b1829] hover:bg-[#162b46] text-white text-xs font-semibold px-4 py-2 rounded-full inline-flex items-center gap-1.5 shadow-sm transition-colors">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              <span>Tugasan</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-[28px] overflow-hidden">
+          <div class="px-6 py-3.5 border-b border-white/70 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+            <span>Klik mana-mana baris tugasan untuk melaraskan tarikh mula/tamat, peratusan pencapaian, dan PIC.</span>
+            <div class="flex items-center gap-4 font-medium">
+              <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-600"></span> Selesai</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#1e4b7a]"></span> Berjalan</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-rose-600"></span> Lewat</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-0.5 h-3 bg-rose-600"></span> Hari Ini (8 Dis)</span>
+            </div>
+          </div>
+
+          <div class="gantt-scroll overflow-x-auto">
+            <div id="gantt-container" class="min-w-[900px]">
+              <!-- Carta Gantt dijana oleh JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- 5. VIEW 3: ACTION ITEMS & LOG PENAMBAHBAIKAN                      -->
+      <!-- ================================================================= -->
+      <section id="view-improvements" class="hidden space-y-4">
+        <div class="glass-card rounded-[24px] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="setImpStatusFilter('ALL')" data-imp-filter="ALL"
+              class="imp-filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#0b1829] text-white">Semua</button>
+            <button onclick="setImpStatusFilter('Selesai Dilaksana')" data-imp-filter="Selesai Dilaksana"
+              class="imp-filter-pill px-3.5 py-1.5 rounded-full text-xs font-medium glass-pill text-slate-700 hover:bg-white">Selesai Dilaksana</button>
+            <button onclick="setImpStatusFilter('Dalam Pelaksanaan')" data-imp-filter="Dalam Pelaksanaan"
+              class="imp-filter-pill px-3.5 py-1.5 rounded-full text-xs font-medium glass-pill text-slate-700 hover:bg-white">Dalam Pelaksanaan</button>
+            <button onclick="setImpStatusFilter('Dirancang')" data-imp-filter="Dirancang"
+              class="imp-filter-pill px-3.5 py-1.5 rounded-full text-xs font-medium glass-pill text-slate-700 hover:bg-white">Dirancang</button>
+          </div>
+
+          <button onclick="openImprovementModal()"
+            class="bg-[#0b1829] hover:bg-[#162b46] text-white text-xs font-semibold px-4 py-2 rounded-full inline-flex items-center gap-1.5 shadow-sm transition-colors self-start sm:self-auto">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+            <span>Tambah Tindakan</span>
+          </button>
+        </div>
+
+        <div id="improvements-list" class="glass-card rounded-[28px] divide-y divide-white/70 overflow-hidden">
+          <!-- Senarai tindakan dijana oleh JS -->
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- 6. VIEW 4: PORTFOLIO & PENGURUSAN PROJEK                          -->
+      <!-- ================================================================= -->
+      <section id="view-projects" class="hidden space-y-4">
+        <div class="glass-card rounded-[24px] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold text-[#0b1829]">Portfolio Aliran Kerja & Projek DBKL</h2>
+            <p class="text-xs text-slate-600 mt-0.5">Urus aliran kerja eZpay semasa atau daftar projek baharu pada masa hadapan di bawah seliaan UMKB.</p>
+          </div>
+
+          <button onclick="openProjectModal('create')"
+            class="bg-[#0b1829] hover:bg-[#162b46] text-white text-xs font-semibold px-4 py-2.5 rounded-full inline-flex items-center gap-1.5 shadow-sm transition-colors self-start sm:self-auto">
+            <i data-lucide="folder-plus" class="w-3.5 h-3.5"></i>
+            <span>Projek Baharu</span>
+          </button>
+        </div>
+
+        <div id="projects-management-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+          <!-- Kad portfolio projek dijana oleh JS -->
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="pt-1 pb-2 px-2 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500">
+        <span>ProTrack MY &bull; UMKB Jabatan Kewangan DBKL</span>
+        <span>Penyelaras: Zainol Rashid Bin Razali &bull; Pembekal: Laureate System Solutions Sdn Bhd</span>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SLIDE-OVER DRAWER: SUNTING / TAMBAH TUGASAN                           -->
+  <!-- ===================================================================== -->
+  <div id="task-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="closeTaskDrawer()" class="fixed inset-0 bg-[#0b1829]/30 backdrop-blur-xs transition-opacity"></div>
+    <div class="fixed inset-y-0 right-0 max-w-md w-full bg-white/95 backdrop-blur-xl border-l border-white shadow-2xl flex flex-col z-10">
+      <div class="px-6 py-4 border-b border-slate-200/70 flex items-center justify-between">
+        <h3 id="drawer-title" class="font-bold text-sm text-[#0b1829]">Kemaskini Tugasan</h3>
+        <button onclick="closeTaskDrawer()" class="text-slate-400 hover:text-[#0b1829] p-1 rounded-full">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form id="task-form" onsubmit="handleTaskSave(event)" class="flex-1 overflow-y-auto p-6 space-y-4">
+        <input type="hidden" id="task-id" />
+
+        <div>
+          <label class="block text-xs font-semibold text-[#0b1829] mb-1.5">Aliran Kerja / Projek</label>
+          <select id="task-project-id" onchange="populateDrawerPhases()"
+            class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-[#0b1829] focus:outline-none focus:border-[#0b1829]">
+          </select>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="block text-xs font-semibold text-[#0b1829]">Fasa Pelaksanaan</label>
+            <button type="button" onclick="toggleNewPhaseField()" class="text-[11px] font-semibold text-[#1e4b7a] hover:underline">+ Fasa baharu</button>
+          </div>
+          <select id="task-phase"
+            class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-[#0b1829] focus:outline-none focus:border-[#0b1829]">
+          </select>
+          <div id="new-phase-box" class="hidden mt-2 flex gap-2">
+            <input type="text" id="new-phase-input" placeholder="Nama fasa baharu..."
+              class="flex-1 px-3 py-1.5 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#0b1829]" />
+            <button type="button" onclick="confirmNewPhase()" class="px-3 py-1.5 bg-[#0b1829] text-white text-xs font-medium rounded-xl">Tambah</button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-[#0b1829] mb-1.5">Nama Tugasan / Aktiviti</label>
+          <input type="text" id="task-name" required placeholder="Contoh: Penyediaan 3 Mockup UI Kiosk"
+            class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-[#0b1829] focus:outline-none focus:border-[#0b1829]" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-[#0b1829] mb-1.5">Tarikh Mula</label>
+            <input type="date" id="task-start" required
+              class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-[#0b1829] focus:outline-none focus:border-[#0b1829]" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[#0b1829] mb-1.5">Tarikh Tamat</label>
+            <input type="date" id="task-end" required
+              class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-[#0b1829] focus:outline-none focus:border-[#0b1829]" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-[#0b1829] mb-1.5">Pegawai Bertanggungjawab (PIC)</label>
+          <input type="text" id="task-pic" placeholder="cth: Laureate System Solutions / En. Zainol"
+            class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-[#0b1829] focus:outline-none focus:border-[#0b1829]" />
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-100/80 border border-slate-200/70 space-y-3">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-semibold text-[#0b1829]">Tahap Pencapaian</label>
+            <div class="flex items-center gap-1">
+              <input type="number" id="task-progress-num" min="0" max="100" value="0" oninput="syncProgress('num')"
+                class="w-16 px-2 py-1 bg-white border border-slate-200 rounded-lg text-xs font-bold text-right text-[#0b1829] focus:outline-none" />
+              <span class="text-xs font-medium text-slate-500">%</span>
+            </div>
+          </div>
+          <input type="range" id="task-progress-range" min="0" max="100" step="5" value="0" oninput="syncProgress('range')"
+            class="w-full h-1.5 bg-slate-300 rounded-lg cursor-pointer" />
+          <div class="flex justify-between text-[11px] text-slate-500">
+            <button type="button" onclick="setProgressVal(0)" class="hover:text-[#0b1829]">0%</button>
+            <button type="button" onclick="setProgressVal(25)" class="hover:text-[#0b1829]">25%</button>
+            <button type="button" onclick="setProgressVal(50)" class="hover:text-[#0b1829]">50%</button>
+            <button type="button" onclick="setProgressVal(75)" class="hover:text-[#0b1829]">75%</button>
+            <button type="button" onclick="setProgressVal(100)" class="hover:text-[#0b1829] font-bold">100%</button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-[#0b1829] mb-1.5">Catatan / Keputusan Mesyuarat</label>
+          <textarea id="task-note" rows="3" placeholder="Rekod catatan teknikal atau keputusan mesyuarat..."
+            class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-[#0b1829] focus:outline-none focus:border-[#0b1829]"></textarea>
+        </div>
+
+        <div class="pt-4 border-t border-slate-200/70 flex items-center justify-between gap-3">
+          <button type="button" id="btn-delete-task" onclick="deleteTask()"
+            class="hidden text-xs font-semibold text-rose-600 hover:underline px-1 py-1.5">
+            Padam Tugasan
+          </button>
+          <div class="flex items-center gap-2 ml-auto">
+            <button type="button" onclick="closeTaskDrawer()" class="px-4 py-2 rounded-full text-xs font-medium text-slate-600 hover:bg-slate-100">Batal</button>
+            <button type="submit" class="px-5 py-2 rounded-full text-xs font-semibold text-white bg-[#0b1829] hover:bg-[#162b46]">Simpan</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: TAMBAH ACTION ITEM / PENAMBAHBAIKAN                            -->
+  <!-- ===================================================================== -->
+  <div id="imp-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0b1829]/30 backdrop-blur-xs p-4">
+    <div class="bg-white/95 backdrop-blur-xl rounded-[28px] border border-white shadow-2xl w-full max-w-md overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200/70 flex items-center justify-between">
+        <h3 class="font-bold text-sm text-[#0b1829]">Rekod Tindakan / Penambahbaikan</h3>
+        <button onclick="closeImprovementModal()" class="text-slate-400 hover:text-[#0b1829] p-1 rounded-full">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form onsubmit="handleImprovementSave(event)" class="p-6 space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-[#0b1829] mb-1">Aliran Kerja / Projek</label>
+          <select id="imp-project-id"
+            class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-[#0b1829] focus:outline-none">
+          </select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-[#0b1829] mb-1">Tindakan Oleh (PIC)</label>
+            <input type="text" id="imp-owner" required placeholder="cth: Laureate System Solutions"
+              class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-[#0b1829] focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[#0b1829] mb-1">Sasaran Masa</label>
+            <input type="text" id="imp-target" required placeholder="cth: Segera / Sebelum Dis 2026"
+              class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-[#0b1829] focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-[#0b1829] mb-1">Status Pelaksanaan</label>
+            <select id="imp-status"
+              class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-[#0b1829] focus:outline-none">
+              <option value="Dalam Pelaksanaan">Dalam Pelaksanaan</option>
+              <option value="Dirancang">Dirancang / Akan Dikemukakan</option>
+              <option value="Selesai Dilaksana">Selesai Dilaksana</option>
+            </select>
+          </div>
+          <div class="flex items-end pb-2">
+            <label class="inline-flex items-center gap-2 text-xs text-[#0b1829] cursor-pointer">
+              <input type="checkbox" id="imp-urgent" class="rounded border-slate-300 text-[#0b1829]" />
+              <span>Keutamaan Tinggi</span>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-[#0b1829] mb-1">Tajuk Tindakan</label>
+          <input type="text" id="imp-title" required placeholder="Contoh: Penambahan medan Approval Code Bank Muamalat"
+            class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-[#0b1829] focus:outline-none" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-[#0b1829] mb-1">Huraian Terperinci</label>
+          <textarea id="imp-desc" rows="3" required placeholder="Nyatakan butiran pelaksanaan atau keputusan mesyuarat..."
+            class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-[#0b1829] focus:outline-none"></textarea>
+        </div>
+
+        <div class="pt-3 border-t border-slate-200/70 flex justify-end gap-2">
+          <button type="button" onclick="closeImprovementModal()" class="px-4 py-2 rounded-full text-xs font-medium text-slate-600 hover:bg-slate-100">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-full text-xs font-semibold text-white bg-[#0b1829] hover:bg-[#162b46]">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: PROJEK BAHARU / SUNTING PROJEK                                 -->
+  <!-- ===================================================================== -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0b1829]/30 backdrop-blur-xs p-4">
+    <div class="bg-white/95 backdrop-blur-xl rounded-[28px] border border-white shadow-2xl w-full max-w-md overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200/70 flex items-center justify-between">
+        <h3 id="project-modal-title" class="font-bold text-sm text-[#0b1829]">Daftar Projek Baharu</h3>
+        <button onclick="closeProjectModal()" class="text-slate-400 hover:text-[#0b1829] p-1 rounded-full">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form onsubmit="handleProjectSave(event)" class="p-6 space-y-4">
+        <input type="hidden" id="proj-mode" value="create" />
+        <input type="hidden" id="proj-edit-id" value="" />
+
+        <div>
+          <label class="block text-xs font-semibold text-[#0b1829] mb-1">Nama Aliran Kerja / Projek</label>
+          <input type="text" id="proj-name" required placeholder="Contoh: Modul Kutipan Cukai Taksiran Fasa 2"
+            class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-[#0b1829] focus:outline-none" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-[#0b1829] mb-1">Penyelaras / Pengurus Projek</label>
+          <input type="text" id="proj-manager" required value="Zainol Rashid Bin Razali"
+            class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-[#0b1829] focus:outline-none" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-[#0b1829] mb-1">Pembekal / Unit Pelaksana</label>
+            <input type="text" id="proj-vendor" required value="Laureate System Solutions Sdn Bhd"
+              class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-[#0b1829] focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[#0b1829] mb-1">Tarikh Mula</label>
+            <input type="date" id="proj-start" required
+              class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-[#0b1829] focus:outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-[#0b1829] mb-1">Ringkasan Skop Projek</label>
+          <textarea id="proj-scope" rows="2" placeholder="Keterangan ringkas skop projek..."
+            class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-[#0b1829] focus:outline-none"></textarea>
+        </div>
+
+        <div class="pt-3 border-t border-slate-200/70 flex items-center justify-between gap-2">
+          <button type="button" id="btn-delete-project" onclick="deleteEditedProject()"
+            class="hidden text-xs font-semibold text-rose-600 hover:underline px-1 py-1.5">
+            Padam Projek
+          </button>
+          <div class="flex items-center gap-2 ml-auto">
+            <button type="button" onclick="closeProjectModal()" class="px-4 py-2 rounded-full text-xs font-medium text-slate-600 hover:bg-slate-100">Batal</button>
+            <button type="submit" class="px-5 py-2 rounded-full text-xs font-semibold text-white bg-[#0b1829] hover:bg-[#162b46]">Simpan Projek</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: SET SEMULA DATA                                                -->
+  <!-- ===================================================================== -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0b1829]/30 backdrop-blur-xs p-4">
+    <div class="bg-white/95 backdrop-blur-xl rounded-[28px] border border-white shadow-2xl w-full max-w-sm p-6">
+      <h3 class="font-bold text-sm text-[#0b1829]">Set Semula Data Minit Mesyuarat?</h3>
+      <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+        Semua suntingan semasa akan dipulihkan kepada data rasmi Minit Mesyuarat Penyelarasan Sistem eZpay DBKL (18 November 2026).
+      </p>
+      <div class="mt-5 flex justify-end gap-2">
+        <button onclick="closeResetModal()" class="px-4 py-2 rounded-full text-xs font-medium text-slate-600 hover:bg-slate-100">Batal</button>
+        <button onclick="confirmResetData()" class="px-4 py-2 rounded-full text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700">Set Semula</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- LOGIK JAVASCRIPT                                                      -->
+  <!-- ===================================================================== -->
+  <script>
+    const STORAGE_KEY = 'protrack_my_ezpay_bento_v3';
+    const REFERENCE_TODAY_STR = '2026-12-08';
+
+    const DEFAULT_PHASES = [
+      '1. Reka Bentuk UI/UX & Penyelarasan Skop',
+      '2. Pembangunan Sistem & Integrasi API',
+      '3. Ujian Penerimaan (UAT) & Semakan Payload',
+      '4. Penghantaran Fizikal & Go-Live Operasi'
+    ];
+
+    function getDefaultState() {
+      return {
+        selectedProjectId: 'ALL',
+        activeTab: 'dashboard',
+        timelineScale: 'week',
+        impStatusFilter: 'ALL',
+        globalSearch: '',
+        projects: [
+          {
+            id: 'proj_kiosk',
+            shortCode: '01',
+            shortLabel: 'KIOSK LAYAN DIRI',
+            pillColor: '#b7d5ec',
+            name: 'Kiosk Layan Diri eZpay (Pilot)',
+            manager: 'Zainol Rashid Bin Razali',
+            vendor: 'Laureate System Solutions Sdn Bhd',
+            startDate: '2026-11-18',
+            scope: 'Pembangunan Kiosk Konsep A (pilihan modul dahulu), tema bendera Wilayah Persekutuan, integrasi API pecahan modul DREAMS, penghantaran pertengahan Dis 2026 & Go-Live Jan 2027.',
+            phases: [...DEFAULT_PHASES],
+            tasks: [
+              {
+                id: 'ks_1',
+                phase: '1. Reka Bentuk UI/UX & Penyelarasan Skop',
+                name: 'Penyediaan 3 Cadangan Mockup UI Kiosk (Tema Wilayah Persekutuan)',
+                start: '2026-11-19',
+                end: '2026-12-04',
+                progress: 100,
+                pic: 'Laureate System Solutions',
+                note: 'Warna asas Biru, Merah, Kuning/Putih berserta penafian jenis bil bagi setiap ikon modul.'
+              },
+              {
+                id: 'ks_2',
+                phase: '1. Reka Bentuk UI/UX & Penyelarasan Skop',
+                name: 'Penukaran Istilah Dalaman "Terima Pelbagai" kepada Ayat Mesra Awam',
+                start: '2026-11-19',
+                end: '2026-12-05',
+                progress: 100,
+                pic: 'En. Bilal',
+                note: 'Diselaraskan bersama pasukan En. Bilal untuk kegunaan orang awam (public user).'
+              },
+              {
+                id: 'ks_3',
+                phase: '2. Pembangunan Sistem & Integrasi API',
+                name: 'Pembangunan Aliran Kerja Konsep A & Integrasi API Pecahan Modul DREAMS',
+                start: '2026-11-23',
+                end: '2026-12-13',
+                progress: 75,
+                pic: 'Laureate System Solutions',
+                note: 'Pengguna memilih ikon/modul terlebih dahulu sebelum memasukkan no. akaun. Add-to-Cart ditangguh ke Versi 2.'
+              },
+              {
+                id: 'ks_4',
+                phase: '4. Penghantaran Fizikal & Go-Live Operasi',
+                name: 'Penghantaran Fizikal Unit Kiosk ke Lokasi DBKL',
+                start: '2026-12-14',
+                end: '2026-12-20',
+                progress: 20,
+                pic: 'Laureate System Solutions',
+                note: 'Sasaran penghantaran fizikal pada pertengahan Disember 2026.'
+              },
+              {
+                id: 'ks_5',
+                phase: '4. Penghantaran Fizikal & Go-Live Operasi',
+                name: 'Ujian Lapangan & Sasaran Go-Live Projek Rintis (Pilot)',
+                start: '2026-12-21',
+                end: '2027-01-15',
+                progress: 0,
+                pic: 'UMKB & Laureate',
+                note: 'Sasaran Go-Live rasmi projek rintis Kiosk eZpay pada Januari 2027.'
+              }
+            ],
+            improvements: [
+              {
+                id: 'act_1',
+                actionNo: 'Bil. 1',
+                title: '3 Cadangan Reka Bentuk Antaramuka (UI) Kiosk & Penafian Modul',
+                desc: 'Reka bentuk menggunakan warna tema bendera Wilayah Persekutuan (Biru, Merah, Kuning/Putih) dan penerangan jenis bil pada setiap modul.',
+                owner: 'Laureate System Solutions',
+                target: 'Sebelum Dis 2026',
+                status: 'Selesai Dilaksana',
+                urgent: true
+              },
+              {
+                id: 'act_2',
+                actionNo: 'Bil. 2',
+                title: 'Draf Ayat & Istilah Mesra Pengguna Awam bagi Modul Kiosk',
+                desc: 'Menggantikan istilah teknikal dalaman seperti "Terima Pelbagai" kepada bahasa mudah difahami orang awam.',
+                owner: 'En. Bilal',
+                target: 'Segera',
+                status: 'Selesai Dilaksana',
+                urgent: true
+              }
+            ]
+          },
+          {
+            id: 'proj_portal',
+            shortCode: '02',
+            shortLabel: 'PORTAL WEB & LAPORAN',
+            pillColor: '#7ca9ce',
+            name: 'Portal Web & Laporan eZpay',
+            manager: 'Zainol Rashid Bin Razali',
+            vendor: 'Laureate System Solutions Sdn Bhd',
+            startDate: '2026-11-18',
+            scope: 'Pembuangan label CIMB (Bank Muamalat), akses pengguna ALL 24 jabatan & 11 cawangan, carian terus TID/Mobile, Approval Code, Gateway ID DREAMS & Auto-Reconcile.',
+            phases: [...DEFAULT_PHASES],
+            tasks: [
+              {
+                id: 'pt_1',
+                phase: '2. Pembangunan Sistem & Integrasi API',
+                name: 'Pembuangan Label "CIMB" & Kemaskini Carian Terus TID / No. Mobile',
+                start: '2026-11-19',
+                end: '2026-12-06',
+                progress: 100,
+                pic: 'Laureate System Solutions',
+                note: 'Label CIMB ditukar kepada umum (Bank Muamalat) & kebergantungan carian berperingkat digugurkan.'
+              },
+              {
+                id: 'pt_2',
+                phase: '2. Pembangunan Sistem & Integrasi API',
+                name: 'Penetapan Akses Pengguna "ALL" (24 Jabatan & 11 Cawangan - View Only)',
+                start: '2026-11-24',
+                end: '2026-12-10',
+                progress: 85,
+                pic: 'Laureate System Solutions',
+                note: 'Khusus untuk penyelia/pentadbir Bahagian Hasil. Multi-select spesifik ditangguh ke Fasa 2.'
+              },
+              {
+                id: 'pt_3',
+                phase: '3. Ujian Penerimaan (UAT) & Semakan Payload',
+                name: 'Integrasi Medan Approval Code (Bank Muamalat) & Gateway ID DREAMS',
+                start: '2026-11-28',
+                end: '2026-12-15',
+                progress: 60,
+                pic: 'En. Zainol',
+                note: 'Semakan payload Bank Muamalat oleh En. Zainol dan penyelarasan feeder DREAMS oleh vendor.'
+              },
+              {
+                id: 'pt_4',
+                phase: '3. Ujian Penerimaan (UAT) & Semakan Payload',
+                name: 'Automasi Auto-Reconcile Kad/QR & Laporan Progresif Bersepadu',
+                start: '2026-12-01',
+                end: '2026-12-18',
+                progress: 50,
+                pic: 'Laureate System Solutions',
+                note: 'Auto-Reconcile berkala bagi transaksi bukan tunai; Kutipan Tunai kekal manual untuk kawalan audit.'
+              }
+            ],
+            improvements: [
+              {
+                id: 'act_3',
+                actionNo: 'Bil. 3',
+                title: 'Penambahbaikan Portal (Buang Label CIMB, Akses ALL Jabatan & Auto-Reconcile)',
+                desc: 'Pemprosesan Bank Muamalat, akses view-only 24 jabatan & 11 cawangan, carian pantas TID, serta Auto-Reconcile Kad/QR (kecuali Kutipan Tunai).',
+                owner: 'Laureate System Solutions',
+                target: 'Dalam Tindakan',
+                status: 'Dalam Pelaksanaan',
+                urgent: true
+              },
+              {
+                id: 'act_4',
+                actionNo: 'Bil. 4',
+                title: 'Semakan Payload Bank Muamalat bagi Medan Approval Code',
+                desc: 'Memastikan medan Approval Code dipaparkan dalam log transaksi portal dan eksport Excel sebagai bukti sah kemasukan wang.',
+                owner: 'En. Zainol',
+                target: 'Dalam Tindakan',
+                status: 'Dalam Pelaksanaan',
+                urgent: true
+              },
+              {
+                id: 'act_5',
+                actionNo: 'Bil. 5',
+                title: 'Penyelarasan Gateway ID & ID Pelanggan bersama Pasukan DREAMS',
+                desc: 'Penambahan medan pada laporan feeder bagi penyelarasan data yang tepat dengan sistem DREAMS.',
+                owner: 'Laureate System Solutions',
+                target: 'Dalam Tindakan',
+                status: 'Dalam Pelaksanaan',
+                urgent: false
+              },
+              {
+                id: 'act_7',
+                actionNo: 'Bil. 7',
+                title: 'Penghantaran Senarai Log Ralat (Bugs) Portal Semasa',
+                desc: 'Pengumpulan dan penghantaran log ralat operasi portal semasa oleh pihak Jabatan Kewangan DBKL.',
+                owner: 'DBKL (JKEW)',
+                target: 'Segera',
+                status: 'Dalam Pelaksanaan',
+                urgent: true
+              }
+            ]
+          },
+          {
+            id: 'proj_handheld',
+            shortCode: '03',
+            shortLabel: 'HANDHELD EZPAY',
+            pillColor: '#37628b',
+            name: 'Mobile Handheld eZpay',
+            manager: 'Zainol Rashid Bin Razali',
+            vendor: 'Laureate System Solutions Sdn Bhd',
+            startDate: '2026-10-05',
+            scope: 'Pengoperasian peranti Handheld di lapangan & kaunter jabatan, pemantauan log ralat timeout pelayan DREAMS, serta penyesuaian Laporan Progresif Bersepadu.',
+            phases: [...DEFAULT_PHASES],
+            tasks: [
+              {
+                id: 'hh_1',
+                phase: '1. Reka Bentuk UI/UX & Penyelarasan Skop',
+                name: 'Penyeragaman Aliran Kerja Modul Handheld sebagai Rujukan Kiosk',
+                start: '2026-10-05',
+                end: '2026-11-18',
+                progress: 100,
+                pic: 'UMKB & Laureate',
+                note: 'Struktur aliran kerja sedia ada Handheld dijadikan asas Konsep A bagi Kiosk Layan Diri.'
+              },
+              {
+                id: 'hh_2',
+                phase: '3. Ujian Penerimaan (UAT) & Semakan Payload',
+                name: 'Pemantauan & Penstabilan Isu Timeout Pelayan DREAMS',
+                start: '2026-11-19',
+                end: '2026-12-12',
+                progress: 70,
+                pic: 'Laureate System Solutions',
+                note: 'Pemantauan log ralat transaksi tergantung (pending/timeout) semasa semakan ID Pelanggan di pelayan DREAMS.'
+              },
+              {
+                id: 'hh_3',
+                phase: '4. Penghantaran Fizikal & Go-Live Operasi',
+                name: 'Penyelarasan Laporan Progresif Bersepadu (Handheld + Kiosk)',
+                start: '2026-12-08',
+                end: '2026-12-22',
+                progress: 40,
+                pic: 'Laureate System Solutions',
+                note: 'Penggabungan rekod kutipan Handheld dan Kiosk dalam satu paparan laporan bersepadu.'
+              }
+            ],
+            improvements: [
+              {
+                id: 'imp_hh_extra',
+                actionNo: 'Operasi',
+                title: 'Pemantauan Log Ralat Timeout Pelayan DREAMS & Kawalan Kutipan Tunai',
+                desc: 'Menangani transaksi tergantung akibat timeout semakan ID Pelanggan DREAMS dan mengekalkan pengesahan manual serahan tunai kaunter.',
+                owner: 'Laureate System Solutions',
+                target: 'Berterusan',
+                status: 'Dalam Pelaksanaan',
+                urgent: false
+              }
+            ]
+          },
+          {
+            id: 'proj_php8',
+            shortCode: '04',
+            shortLabel: 'NAIK TARAF PHP 8.0',
+            pillColor: '#0b1829',
+            name: 'Naik Taraf Pelayan & PHP 8.0 / Laravel',
+            manager: 'Zainol Rashid Bin Razali',
+            vendor: 'Laureate System Solutions Sdn Bhd',
+            startDate: '2026-11-18',
+            scope: 'Naik taraf persekitaran pelayan sistem Handheld (kini PHP 7.2) dan Kiosk kepada versi PHP 8.0 / Laravel terkini melalui kertas kerja & sebut harga berasingan.',
+            phases: [...DEFAULT_PHASES],
+            tasks: [
+              {
+                id: 'php_1',
+                phase: '1. Reka Bentuk UI/UX & Penyelarasan Skop',
+                name: 'Audit Keserasian Kod Sumber PHP 7.2 ke PHP 8.0 / Laravel Terkini',
+                start: '2026-11-19',
+                end: '2026-12-05',
+                progress: 80,
+                pic: 'Laureate System Solutions',
+                note: 'Penilaian teknikal bagi kedua-dua sistem Handheld dan Kiosk.'
+              },
+              {
+                id: 'php_2',
+                phase: '1. Reka Bentuk UI/UX & Penyelarasan Skop',
+                name: 'Penyediaan Kertas Cadangan & Sebut Harga Berasingan kepada JKEW',
+                start: '2026-12-01',
+                end: '2026-12-16',
+                progress: 35,
+                pic: 'Laureate System Solutions',
+                note: 'Skop berasingan daripada kos pembangunan Kiosk sedia ada untuk kelulusan kewangan DBKL.'
+              },
+              {
+                id: 'php_3',
+                phase: '2. Pembangunan Sistem & Integrasi API',
+                name: 'Pelaksanaan Migrasi Pelayan & Ujian Regresi Sistem',
+                start: '2026-12-17',
+                end: '2027-01-20',
+                progress: 0,
+                pic: 'Laureate System Solutions',
+                note: 'Tertakluk kepada kelulusan kertas kerja dan sebut harga oleh pihak kewangan DBKL.'
+              }
+            ],
+            improvements: [
+              {
+                id: 'act_6',
+                actionNo: 'Bil. 6',
+                title: 'Kertas Cadangan & Sebut Harga Naik Taraf PHP 8.0 (Handheld & Kiosk)',
+                desc: 'Naik taraf daripada PHP 7.2 ke PHP 8.0 / Laravel terkini dilaksanakan secara berasingan daripada kos pembangunan Kiosk sedia ada.',
+                owner: 'Laureate System Solutions',
+                target: 'Akan Dikemukakan',
+                status: 'Dirancang',
+                urgent: false
+              }
+            ]
+          }
+        ]
+      };
+    }
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.projects) && parsed.projects.length > 0) {
+            return parsed;
+          }
+        }
+      } catch (e) {
+        console.error('Gagal memuatkan storan:', e);
+      }
+      return getDefaultState();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.error('Gagal menyimpan storan:', e);
+      }
+    }
+
+    // Utiliti Tarikh
+    function parseDate(str) {
+      const [y, m, d] = str.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function formatShortDate(str) {
+      if (!str) return '-';
+      return parseDate(str).toLocaleDateString('ms-MY', { day: '2-digit', month: 'short' });
+    }
+
+    function formatFullDate(str) {
+      if (!str) return '-';
+      return parseDate(str).toLocaleDateString('ms-MY', { day: '2-digit', month: 'short', year: 'numeric' });
+    }
+
+    function diffDays(d1, d2) {
+      return Math.round((d2 - d1) / (1000 * 60 * 60 * 24));
+    }
+
+    function getReferenceToday() {
+      return parseDate(REFERENCE_TODAY_STR);
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'bg-[#0b1829] text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 transition-all duration-200 opacity-0 translate-y-2';
+      el.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>${msg}</span>`;
+      container.appendChild(el);
+      requestAnimationFrame(() => el.classList.remove('opacity-0', 'translate-y-2'));
+      setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => el.remove(), 200);
+      }, 2400);
+    }
+
+    function getActiveProjects() {
+      if (state.selectedProjectId === 'ALL') return state.projects;
+      const found = state.projects.find(p => p.id === state.selectedProjectId);
+      return found ? [found] : state.projects;
+    }
+
+    function getAllTasksWithProject(projectsList = state.projects) {
+      const list = [];
+      projectsList.forEach(proj => {
+        proj.tasks.forEach(t => {
+          list.push({ ...t, projectId: proj.id, projectName: proj.name });
+        });
+      });
+      return list;
+    }
+
+    function getAllImprovementsWithProject(projectsList = state.projects) {
+      const list = [];
+      projectsList.forEach(proj => {
+        proj.improvements.forEach(imp => {
+          list.push({ ...imp, projectId: proj.id, projectName: proj.name });
+        });
+      });
+      return list;
+    }
+
+    function calcProjectProgress(project) {
+      if (!project.tasks.length) return 0;
+      let weighted = 0;
+      let totalDays = 0;
+      project.tasks.forEach(t => {
+        const dur = Math.max(1, diffDays(parseDate(t.start), parseDate(t.end)) + 1);
+        weighted += t.progress * dur;
+        totalDays += dur;
+      });
+      return Math.round(weighted / totalDays);
+    }
+
+    function calcOverallProgress() {
+      const allTasks = getAllTasksWithProject(state.projects);
+      if (!allTasks.length) return 0;
+      let weighted = 0;
+      let totalDays = 0;
+      allTasks.forEach(t => {
+        const dur = Math.max(1, diffDays(parseDate(t.start), parseDate(t.end)) + 1);
+        weighted += t.progress * dur;
+        totalDays += dur;
+      });
+      return Math.round(weighted / totalDays);
+    }
+
+    function getTaskStatus(task) {
+      const today = getReferenceToday();
+      const end = parseDate(task.end);
+      if (task.progress >= 100) return { label: 'Selesai', dot: 'bg-emerald-600', bar: 'bg-emerald-600', text: 'text-emerald-700' };
+      if (end < today) return { label: 'Lewat', dot: 'bg-rose-600', bar: 'bg-rose-600', text: 'text-rose-700' };
+      if (task.progress > 0) return { label: 'Berjalan', dot: 'bg-[#1e4b7a]', bar: 'bg-[#1e4b7a]', text: 'text-[#1e4b7a]' };
+      return { label: 'Belum Mula', dot: 'bg-slate-400', bar: 'bg-slate-400', text: 'text-slate-500' };
+    }
+
+    // =====================================================================
+    // NAVIGASI & CARIAN GLOBAL
+    // =====================================================================
+    function switchTab(tab) {
+      state.activeTab = tab;
+      saveState();
+
+      ['dashboard', 'gantt', 'improvements', 'projects'].forEach(name => {
+        const topBtn = document.getElementById(`tab-${name}`);
+        const railBtn = document.getElementById(`rail-${name}`);
+        const view = document.getElementById(`view-${name}`);
+
+        if (name === tab) {
+          topBtn.className = 'px-4 py-2 rounded-full text-xs font-semibold transition-all flex items-center gap-2 bg-[#0b1829] text-white shadow-sm shrink-0';
+          if (railBtn) railBtn.className = 'w-10 h-10 rounded-full flex items-center justify-center transition-all bg-[#0b1829] text-white shadow-md';
+          view.classList.remove('hidden');
+        } else {
+          topBtn.className = 'px-4 py-2 rounded-full text-xs font-medium transition-all flex items-center gap-2 text-slate-600 hover:text-[#0b1829] shrink-0';
+          if (railBtn) railBtn.className = 'w-10 h-10 rounded-full flex items-center justify-center transition-all text-slate-500 hover:text-[#0b1829] hover:bg-white/70';
+          view.classList.add('hidden');
+        }
+      });
+
+      renderActiveView();
+    }
+
+    function handleGlobalSearch(val) {
+      state.globalSearch = val.trim().toLowerCase();
+      if (state.activeTab === 'dashboard' && state.globalSearch.length > 0) {
+        // Kekalkan di dashboard jika pengguna hanya menaip pantas, atau tapis paparan aktif
+      }
+      renderActiveView();
+    }
+
+    function renderHeaderBadges() {
+      const allImps = getAllImprovementsWithProject();
+      const officialCount = allImps.filter(i => i.actionNo && i.actionNo.startsWith('Bil.')).length || allImps.length;
+      document.getElementById('header-action-count').textContent = officialCount;
+
+      const urgentOpen = allImps.filter(i => i.urgent && i.status !== 'Selesai Dilaksana').length;
+      const bellDot = document.getElementById('urgent-bell-dot');
+      if (urgentOpen > 0) bellDot.classList.remove('hidden');
+      else bellDot.classList.add('hidden');
+    }
+
+    // =====================================================================
+    // RENDER VIEW 1: OVERVIEW BENTO GRID
+    // =====================================================================
+    function renderDashboard() {
+      const overallPct = calcOverallProgress();
+      document.getElementById('hero-summary-text').innerHTML = `
+        Portfolio eZpay berada pada kemajuan <strong class="text-[#0b1829]">${overallPct}%</strong> menjelang penghantaran fizikal Kiosk pertengahan Disember 2026.
+      `;
+
+      // 1. Hero Left 4-Row Workstream Metrics
+      const heroRows = document.getElementById('hero-workstream-rows');
+      heroRows.innerHTML = state.projects.slice(0, 4).map((proj, idx) => {
+        const pct = calcProjectProgress(proj);
+        const code = proj.shortCode || String(idx + 1).padStart(2, '0');
+        const label = (proj.shortLabel || proj.name).toUpperCase();
+        const pillBg = proj.pillColor || ['#b7d5ec', '#7ca9ce', '#37628b', '#0b1829'][idx % 4];
+        const doneTasks = proj.tasks.filter(t => t.progress >= 100).length;
+
+        return `
+          <div onclick="openProjectInGantt('${proj.id}')"
+            onmouseenter="highlightIsoLayer(${idx})" onmouseleave="highlightIsoLayer(-1)"
+            class="flex items-center justify-between gap-2 py-1 px-2 -mx-2 rounded-xl hover:bg-white/60 cursor-pointer transition-colors group">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-5 h-2.5 rounded-full shrink-0 border border-white/80 shadow-2xs" style="background-color: ${pillBg}"></span>
+              <span class="text-[11px] font-bold tracking-wider text-slate-600 group-hover:text-[#0b1829] truncate">
+                ${code} &bull; ${label}
+              </span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="text-lg sm:text-xl font-normal tracking-tight text-[#0b1829]">${pct}%</span>
+              <span class="bg-[#0b1829] text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
+                ${doneTasks}/${proj.tasks.length}
+              </span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // 2. Middle Right: Sasaran Tindakan Mesyuarat (7 Segmented Pill Blocks)
+      const allImps = getAllImprovementsWithProject();
+      const officialActions = allImps.filter(i => i.actionNo && i.actionNo.startsWith('Bil.'));
+      const pool = officialActions.length >= 7 ? officialActions.slice(0, 7) : allImps.slice(0, 7);
+
+      const doneCnt = pool.filter(i => i.status === 'Selesai Dilaksana').length;
+      const runCnt = pool.filter(i => i.status === 'Dalam Pelaksanaan').length;
+      const planCnt = Math.max(0, pool.length - doneCnt - runCnt);
+      const pctActions = pool.length > 0 ? Math.round((doneCnt / pool.length) * 100) : 0;
+
+      document.getElementById('goal-done-big').textContent = doneCnt;
+      document.getElementById('goal-total-sub').textContent = `/ ${pool.length} tindakan rasmi`;
+
+      // Susun pil: Selesai (dark navy), Dalam Pelaksanaan (medium slate blue), Dirancang (dashed outline)
+      const orderedStatuses = [
+        ...Array(doneCnt).fill('done'),
+        ...Array(runCnt).fill('run'),
+        ...Array(planCnt).fill('plan')
+      ];
+
+      document.getElementById('goal-segmented-pills').innerHTML = orderedStatuses.map(st => {
+        if (st === 'done') {
+          return `<div class="h-11 rounded-2xl bg-[#0b1829] shadow-xs transition-all" title="Selesai Dilaksana"></div>`;
+        } else if (st === 'run') {
+          return `<div class="h-11 rounded-2xl bg-[#4f7ba6] transition-all" title="Dalam Pelaksanaan"></div>`;
+        } else {
+          return `<div class="h-11 rounded-2xl border border-dashed border-slate-400/70 bg-white/35 transition-all" title="Dirancang / Akan Dikemukakan"></div>`;
+        }
+      }).join('');
+
+      document.getElementById('goal-footer-text').textContent = `${pctActions}% selesai • ${runCnt} dalam tindakan`;
+
+      // 3. Bottom Left: Trend Kemajuan Mingguan (SVG Line/Area Chart)
+      renderTrendChart();
+
+      // 4. Bottom Middle: Tindakan Utama (Top 5 List)
+      const topActionsEl = document.getElementById('bottom-top-actions');
+      const displayActions = allImps.slice(0, 5);
+      document.getElementById('cta-all-actions-label').textContent = `Lihat semua ${allImps.length} tindakan`;
+
+      topActionsEl.innerHTML = displayActions.map(item => {
+        let pctBar = 25;
+        let barColor = 'bg-slate-400';
+        let badgeTxt = 'Dirancang';
+        if (item.status === 'Selesai Dilaksana') {
+          pctBar = 100;
+          barColor = 'bg-[#0b1829]';
+          badgeTxt = '100%';
+        } else if (item.status === 'Dalam Pelaksanaan') {
+          pctBar = 65;
+          barColor = 'bg-[#3b6998]';
+          badgeTxt = '65%';
+        }
+
+        return `
+          <div onclick="cycleImprovementStatus('${item.projectId}', '${item.id}')" title="Klik untuk tukar status tindakan"
+            class="cursor-pointer group">
+            <div class="flex items-center justify-between gap-2 text-xs mb-1">
+              <span class="font-semibold text-[#0b1829] group-hover:text-[#1e4b7a] truncate">
+                ${item.actionNo ? `${item.actionNo}: ` : ''}${item.title}
+              </span>
+              <span class="text-[11px] font-bold text-slate-600 shrink-0">${badgeTxt}</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-white/80 overflow-hidden">
+              <div class="h-full ${barColor} rounded-full transition-all duration-300" style="width: ${pctBar}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // 5. Bottom Right: Agihan PIC (Horizontal Pill Bars)
+      const picDefinitions = [
+        { label: 'Laureate', match: 'laureate', grad: 'from-[#0b1829] to-[#2e5885]' },
+        { label: 'En. Zainol', match: 'zainol', grad: 'from-[#163150] to-[#4b7aa8]' },
+        { label: 'En. Bilal', match: 'bilal', grad: 'from-[#284f78] to-[#6d9cc5]' },
+        { label: 'DBKL JKEW', match: 'dbkl', grad: 'from-[#3c6a96] to-[#8cb6d8]' },
+        { label: 'UMKB', match: 'umkb', grad: 'from-[#4f7ea8] to-[#a7cae4]' }
+      ];
+
+      const allTasks = getAllTasksWithProject();
+      const totalItemsCount = allTasks.length + allImps.length || 1;
+
+      const picStats = picDefinitions.map(p => {
+        const count =
+          allTasks.filter(t => (t.pic || '').toLowerCase().includes(p.match)).length +
+          allImps.filter(i => (i.owner || '').toLowerCase().includes(p.match)).length;
+        const share = Math.max(8, Math.round((count / totalItemsCount) * 100));
+        return { ...p, count, share };
+      });
+
+      // Normalisasi supaya jumlah paparan mencecah ~100% secara visual kemas
+      const sumShare = picStats.reduce((acc, s) => acc + s.share, 0) || 1;
+      picStats.forEach(s => { s.normPct = Math.round((s.share / sumShare) * 100); });
+
+      document.getElementById('bottom-pic-bars').innerHTML = picStats.map(p => `
+        <div class="flex items-center justify-between gap-2.5">
+          <div class="flex-1 h-7 rounded-full bg-white/75 p-0.5 flex items-center overflow-hidden border border-white">
+            <div class="h-full rounded-full bg-gradient-to-r ${p.grad} flex items-center px-3 transition-all duration-500"
+              style="width: ${Math.max(36, p.normPct + 22)}%">
+              <span class="text-[11px] font-semibold text-white truncate">${p.label}</span>
+            </div>
+          </div>
+          <span class="text-xs font-bold text-[#0b1829] w-9 text-right shrink-0">${p.normPct}%</span>
+        </div>
+      `).join('');
+    }
+
+    function highlightIsoLayer(idx) {
+      for (let i = 0; i < 4; i++) {
+        const g = document.getElementById(`iso-group-${i}`);
+        if (!g) continue;
+        if (idx === -1) {
+          g.style.transform = 'translateY(0px)';
+        } else if (i === idx) {
+          g.style.transform = 'translateY(-7px)';
+        } else if (i < idx) {
+          g.style.transform = 'translateY(-4px)';
+        } else {
+          g.style.transform = 'translateY(3px)';
+        }
+      }
+    }
+
+    function handleIsoClick(projectId, idx) {
+      openProjectInGantt(projectId);
+    }
+
+    function renderTrendChart() {
+      const filterVal = document.getElementById('trend-stream-filter')?.value || 'ALL';
+      const svg = document.getElementById('trend-svg-chart');
+      if (!svg) return;
+
+      let currentPct = calcOverallProgress();
+      if (filterVal !== 'ALL') {
+        const found = state.projects.find(p => p.id === filterVal);
+        if (found) currentPct = calcProjectProgress(found);
+      }
+
+      document.getElementById('trend-main-pct').textContent = `${currentPct}%`;
+
+      // Titik progres 7 minggu (18 Nov -> Jan 2027)
+      const labels = ['18 NOV', '25 NOV', '2 DIS', '8 DIS', '15 DIS', '29 DIS', 'JAN 27'];
+      const pointsPct = [
+        Math.max(10, Math.round(currentPct * 0.22)),
+        Math.max(20, Math.round(currentPct * 0.45)),
+        Math.max(32, Math.round(currentPct * 0.78)),
+        currentPct,
+        Math.min(92, Math.round(currentPct + (100 - currentPct) * 0.42)),
+        Math.min(96, Math.round(currentPct + (100 - currentPct) * 0.74)),
+        100
+      ];
+
+      const chartLeft = 22;
+      const chartRight = 398;
+      const chartTop = 24;
+      const chartBottom = 142;
+      const stepX = (chartRight - chartLeft) / (labels.length - 1);
+
+      const coords = pointsPct.map((val, i) => {
+        const x = chartLeft + i * stepX;
+        const y = chartBottom - ((val / 100) * (chartBottom - chartTop));
+        return { x, y, val, label: labels[i] };
+      });
+
+      const polylinePts = coords.map(c => `${c.x},${c.y}`).join(' ');
+      const areaPts = `${coords[0].x},${chartBottom} ${polylinePts} ${coords[coords.length - 1].x},${chartBottom}`;
+
+      // Fokus titik semasa (8 Dis - index 3)
+      const activePt = coords[3];
+
+      svg.innerHTML = `
+        <defs>
+          <linearGradient id="trendAreaGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#28527a" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="#28527a" stop-opacity="0.01"/>
+          </linearGradient>
+          <pattern id="diagHatch" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+            <line x1="0" y1="0" x2="0" y2="6" stroke="#1e4b7a" stroke-width="1" stroke-opacity="0.14" />
+          </pattern>
+        </defs>
+
+        <!-- Vertical Grid Guides -->
+        ${coords.map(c => `<line x1="${c.x}" y1="${chartTop - 6}" x2="${c.x}" y2="${chartBottom}" stroke="#94a3b8" stroke-opacity="0.22" stroke-width="1" />`).join('')}
+
+        <!-- Highlight Window around Current Week (8 Dis) -->
+        <rect x="${activePt.x - 18}" y="${chartTop - 4}" width="36" height="${chartBottom - chartTop + 8}" rx="10" fill="rgba(255,255,255,0.65)" />
+
+        <!-- Area Fill -->
+        <polygon points="${areaPts}" fill="url(#trendAreaGrad)" />
+        <polygon points="${areaPts}" fill="url(#diagHatch)" />
+
+        <!-- Main Trend Line -->
+        <polyline fill="none" stroke="#0b1829" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${polylinePts}" />
+
+        <!-- Node Circles -->
+        ${coords.map((c, idx) => {
+          if (idx === 3) {
+            return `<circle cx="${c.x}" cy="${c.y}" r="5.5" fill="#ffffff" stroke="#0b1829" stroke-width="2.5" />`;
+          }
+          return `<circle cx="${c.x}" cy="${c.y}" r="3.2" fill="#0b1829" />`;
+        }).join('')}
+
+        <!-- Floating Glass Tooltip Card on Active Node -->
+        <g transform="translate(${Math.min(285, activePt.x + 12)}, ${Math.max(18, activePt.y - 6)})">
+          <rect x="0" y="0" width="112" height="44" rx="12" fill="rgba(255,255,255,0.9)" stroke="#ffffff" stroke-width="1.2" />
+          <text x="12" y="19" font-size="13" font-weight="700" fill="#0b1829" font-family="Plus Jakarta Sans, sans-serif">${activePt.val}% siap</text>
+          <text x="12" y="33" font-size="9.5" font-weight="600" fill="#64748b" font-family="Plus Jakarta Sans, sans-serif">Semasa • 8 Dis 2026</text>
+        </g>
+
+        <!-- X-Axis Date Labels -->
+        ${coords.map((c, idx) => `
+          <text x="${c.x}" y="164" text-anchor="middle" font-size="9" font-weight="${idx === 3 ? '700' : '600'}"
+            fill="${idx === 3 ? '#0b1829' : '#64748b'}" font-family="Plus Jakarta Sans, sans-serif">
+            ${c.label}
+          </text>
+        `).join('')}
+      `;
+    }
+
+    function openProjectInGantt(projectId) {
+      state.selectedProjectId = projectId;
+      saveState();
+      switchTab('gantt');
+    }
+
+    // =====================================================================
+    // RENDER VIEW 2: JADUAL & CARTA GANTT
+    // =====================================================================
+    function renderGanttWorkstreamPills() {
+      const container = document.getElementById('gantt-workstream-pills');
+      if (!container) return;
+
+      const pills = [
+        { id: 'ALL', label: 'Semua Aliran' },
+        ...state.projects.map(p => ({ id: p.id, label: p.name }))
+      ];
+
+      container.innerHTML = pills.map(p => {
+        const active = state.selectedProjectId === p.id;
+        return `
+          <button onclick="selectGanttWorkstream('${p.id}')"
+            class="px-3.5 py-1.5 rounded-full text-xs transition-all ${active
+              ? 'bg-[#0b1829] text-white font-semibold shadow-xs'
+              : 'glass-pill text-slate-700 hover:bg-white font-medium'}">
+            ${p.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectGanttWorkstream(id) {
+      state.selectedProjectId = id;
+      saveState();
+      renderGantt();
+    }
+
+    function setScale(scale) {
+      state.timelineScale = scale;
+      saveState();
+      const wBtn = document.getElementById('scale-week');
+      const mBtn = document.getElementById('scale-month');
+      if (scale === 'week') {
+        wBtn.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-[#0b1829] text-white';
+        mBtn.className = 'px-3 py-1 rounded-full text-xs font-medium text-slate-600 hover:text-[#0b1829]';
+      } else {
+        mBtn.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-[#0b1829] text-white';
+        wBtn.className = 'px-3 py-1 rounded-full text-xs font-medium text-slate-600 hover:text-[#0b1829]';
+      }
+      renderGantt();
+    }
+
+    function renderGantt() {
+      renderGanttWorkstreamPills();
+      const container = document.getElementById('gantt-container');
+      const activeProjs = getActiveProjects();
+      const q = state.globalSearch || '';
+
+      let tasks = getAllTasksWithProject(activeProjs).filter(t => {
+        if (!q) return true;
+        return t.name.toLowerCase().includes(q) ||
+               t.projectName.toLowerCase().includes(q) ||
+               (t.pic || '').toLowerCase().includes(q);
+      });
+
+      if (!tasks.length) {
+        container.innerHTML = `
+          <div class="py-16 text-center">
+            <p class="text-sm font-bold text-[#0b1829]">Tiada tugasan ditemui</p>
+            <p class="text-xs text-slate-500 mt-1">Ubah penapis atau klik "+ Tugasan" untuk menambah jadual baharu.</p>
+          </div>
+        `;
+        return;
+      }
+
+      let minDate = parseDate(tasks[0].start);
+      let maxDate = parseDate(tasks[0].end);
+      tasks.forEach(t => {
+        const s = parseDate(t.start);
+        const e = parseDate(t.end);
+        if (s < minDate) minDate = s;
+        if (e > maxDate) maxDate = e;
+      });
+
+      const dow = minDate.getDay();
+      minDate.setDate(minDate.getDate() + (dow === 0 ? -6 : 1 - dow));
+      maxDate.setDate(maxDate.getDate() + 5);
+
+      const totalDays = Math.max(14, diffDays(minDate, maxDate) + 1);
+      const columns = [];
+
+      if (state.timelineScale === 'week') {
+        let cur = new Date(minDate);
+        let wk = 1;
+        while (cur <= maxDate) {
+          const span = Math.min(7, diffDays(cur, maxDate) + 1);
+          columns.push({
+            top: `M${wk}`,
+            sub: cur.toLocaleDateString('ms-MY', { day: '2-digit', month: 'short' }),
+            days: span
+          });
+          cur.setDate(cur.getDate() + 7);
+          wk++;
+        }
+      } else {
+        let cur = new Date(minDate);
+        while (cur <= maxDate) {
+          const y = cur.getFullYear();
+          const m = cur.getMonth();
+          const endM = new Date(y, m + 1, 0);
+          const actualEnd = endM < maxDate ? endM : maxDate;
+          const span = diffDays(cur, actualEnd) + 1;
+          columns.push({
+            top: cur.toLocaleDateString('ms-MY', { month: 'short', year: '2-digit' }),
+            sub: '',
+            days: span
+          });
+          cur = new Date(y, m + 1, 1);
+        }
+      }
+
+      const today = getReferenceToday();
+      const todayOffset = diffDays(minDate, today);
+      const showToday = todayOffset >= 0 && todayOffset <= totalDays;
+      const todayPct = (todayOffset / totalDays) * 100;
+
+      let html = `
+        <div class="grid grid-cols-12 border-b border-white/80 bg-white/45 text-[11px] font-bold text-slate-500">
+          <div class="col-span-5 px-6 py-3 border-r border-white/80 flex items-center justify-between">
+            <span>TUGASAN & JULAT TARIKH</span>
+            <span>PENCAPAIAN</span>
+          </div>
+          <div class="col-span-7 flex">
+            ${columns.map(c => {
+              const w = (c.days / totalDays) * 100;
+              return `
+                <div style="width: ${w}%" class="py-2 px-1 border-r border-white/50 text-center truncate">
+                  <div class="text-[#0b1829]">${c.top}</div>
+                  ${c.sub ? `<div class="text-[10px] font-normal text-slate-500">${c.sub}</div>` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+
+      activeProjs.forEach(proj => {
+        const projTasks = tasks.filter(t => t.projectId === proj.id);
+        if (!projTasks.length) return;
+
+        if (state.selectedProjectId === 'ALL') {
+          html += `
+            <div class="px-6 py-2.5 bg-white/55 border-b border-white/80 flex items-center justify-between">
+              <span class="text-xs font-bold text-[#0b1829]">${proj.name}</span>
+              <span class="text-xs font-bold text-[#0b1829] bg-white px-2.5 py-0.5 rounded-full">${calcProjectProgress(proj)}% keseluruhan</span>
+            </div>
+          `;
+        }
+
+        const phaseOrder = [...proj.phases];
+        projTasks.forEach(t => { if (!phaseOrder.includes(t.phase)) phaseOrder.push(t.phase); });
+
+        phaseOrder.forEach(ph => {
+          const phTasks = projTasks.filter(t => t.phase === ph);
+          if (!phTasks.length) return;
+
+          html += `
+            <div class="px-6 py-2 bg-white/25 border-b border-white/60 text-[11px] font-semibold text-slate-600">
+              ${ph}
+            </div>
+          `;
+
+          phTasks.forEach(t => {
+            const s = parseDate(t.start);
+            const e = parseDate(t.end);
+            const startOff = Math.max(0, diffDays(minDate, s));
+            const dur = Math.max(1, diffDays(s, e) + 1);
+            const leftPct = (startOff / totalDays) * 100;
+            const widthPct = Math.min(100 - leftPct, (dur / totalDays) * 100);
+            const st = getTaskStatus(t);
+
+            html += `
+              <div onclick="openTaskDrawer('${t.id}', '${proj.id}')"
+                class="grid grid-cols-12 border-b border-white/60 hover:bg-white/55 cursor-pointer transition-colors group">
+                <div class="col-span-5 px-6 py-3.5 border-r border-white/80 flex items-center justify-between gap-3">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                      <span class="w-2 h-2 rounded-full ${st.dot} shrink-0"></span>
+                      <p class="text-xs font-semibold text-[#0b1829] truncate">${t.name}</p>
+                    </div>
+                    <p class="text-[11px] text-slate-500 mt-0.5 pl-4">
+                      ${formatShortDate(t.start)} – ${formatShortDate(t.end)} ${t.pic ? `&bull; ${t.pic}` : ''}
+                    </p>
+                  </div>
+                  <span class="text-xs font-bold ${st.text} shrink-0">${t.progress}%</span>
+                </div>
+
+                <div class="col-span-7 relative flex items-center py-3.5">
+                  <div class="absolute inset-0 flex pointer-events-none">
+                    ${columns.map(c => `<div style="width: ${(c.days / totalDays) * 100}%" class="h-full border-r border-white/40"></div>`).join('')}
+                  </div>
+
+                  ${showToday ? `<div style="left: ${todayPct}%" class="absolute top-0 bottom-0 w-px bg-rose-600 z-10 pointer-events-none"></div>` : ''}
+
+                  <div style="left: ${leftPct}%; width: ${Math.max(widthPct, 2)}%"
+                    class="relative h-5 rounded-full bg-white/85 border border-white overflow-hidden z-10 shadow-2xs">
+                    <div style="width: ${t.progress}%" class="h-full ${st.bar} rounded-full transition-all duration-300"></div>
+                  </div>
+                </div>
+              </div>
+            `;
+          });
+        });
+      });
+
+      container.innerHTML = html;
+    }
+
+    // =====================================================================
+    // RENDER VIEW 3: ACTION ITEMS (MINIT 18 NOV 2026)
+    // =====================================================================
+    function setImpStatusFilter(status) {
+      state.impStatusFilter = status;
+      document.querySelectorAll('.imp-filter-pill').forEach(btn => {
+        if (btn.dataset.impFilter === status) {
+          btn.className = 'imp-filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#0b1829] text-white';
+        } else {
+          btn.className = 'imp-filter-pill px-3.5 py-1.5 rounded-full text-xs font-medium glass-pill text-slate-700 hover:bg-white';
+        }
+      });
+      renderImprovements();
+    }
+
+    function renderImprovements() {
+      const listEl = document.getElementById('improvements-list');
+      const q = state.globalSearch || '';
+      const statusFilter = state.impStatusFilter || 'ALL';
+
+      const items = getAllImprovementsWithProject().filter(imp => {
+        const matchQ = !q ||
+          imp.title.toLowerCase().includes(q) ||
+          imp.desc.toLowerCase().includes(q) ||
+          (imp.owner || '').toLowerCase().includes(q) ||
+          (imp.actionNo || '').toLowerCase().includes(q);
+        const matchS = statusFilter === 'ALL' || imp.status === statusFilter;
+        return matchQ && matchS;
+      });
+
+      if (!items.length) {
+        listEl.innerHTML = `
+          <div class="py-14 text-center">
+            <p class="text-sm font-bold text-[#0b1829]">Tiada rekod tindakan ditemui</p>
+            <p class="text-xs text-slate-500 mt-1">Ubah penapis status atau klik "+ Tambah Tindakan" untuk merekod item baharu.</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = items.map(imp => {
+        let dotClass = 'bg-slate-400';
+        let badgeStyle = 'bg-white/80 text-slate-700 border-white';
+        if (imp.status === 'Selesai Dilaksana') {
+          dotClass = 'bg-emerald-500';
+          badgeStyle = 'bg-[#0b1829] text-white border-[#0b1829]';
+        } else if (imp.status === 'Dalam Pelaksanaan') {
+          dotClass = 'bg-amber-500';
+          badgeStyle = 'bg-white text-[#0b1829] border-white shadow-2xs';
+        }
+
+        return `
+          <div class="p-5 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-white/45 transition-colors">
+            <div class="space-y-1.5 max-w-3xl">
+              <div class="flex flex-wrap items-center gap-2 text-[11px]">
+                ${imp.actionNo ? `<span class="font-bold text-white bg-[#0b1829] px-2.5 py-0.5 rounded-full">${imp.actionNo}</span>` : ''}
+                <span class="font-semibold text-[#0b1829]">${imp.projectName}</span>
+                <span class="text-slate-400">&bull;</span>
+                <span class="text-slate-600">PIC: <strong class="text-[#0b1829]">${imp.owner || '-'}</strong></span>
+                <span class="text-slate-400">&bull;</span>
+                <span class="text-slate-600">Sasaran: ${imp.target || '-'}</span>
+              </div>
+              <h4 class="text-sm font-bold text-[#0b1829]">${imp.title}</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">${imp.desc}</p>
+            </div>
+
+            <div class="flex items-center gap-2.5 shrink-0 self-start sm:self-center">
+              <button onclick="cycleImprovementStatus('${imp.projectId}', '${imp.id}')" title="Klik untuk tukar status (1-klik)"
+                class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border ${badgeStyle} text-xs font-semibold hover:opacity-90 transition-opacity">
+                <span class="w-2 h-2 rounded-full ${dotClass}"></span>
+                <span>${imp.status}</span>
+              </button>
+
+              <button onclick="deleteImprovement('${imp.projectId}', '${imp.id}')" title="Padam Rekod"
+                class="text-slate-400 hover:text-rose-600 p-1.5 rounded-full transition-colors">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function cycleImprovementStatus(projectId, impId) {
+      const order = ['Dirancang', 'Dalam Pelaksanaan', 'Selesai Dilaksana'];
+      const proj = state.projects.find(p => p.id === projectId);
+      if (!proj) return;
+      const imp = proj.improvements.find(i => i.id === impId);
+      if (!imp) return;
+
+      const nextIdx = (order.indexOf(imp.status) + 1) % order.length;
+      imp.status = order[nextIdx];
+      saveState();
+      renderAll();
+      showToast(`Status dikemas kini: ${imp.status}`);
+    }
+
+    function deleteImprovement(projectId, impId) {
+      const proj = state.projects.find(p => p.id === projectId);
+      if (!proj) return;
+      proj.improvements = proj.improvements.filter(i => i.id !== impId);
+      saveState();
+      renderAll();
+      showToast('Rekod tindakan dipadam');
+    }
+
+    // =====================================================================
+    // RENDER VIEW 4: PORTFOLIO & PENGURUSAN PROJEK
+    // =====================================================================
+    function renderProjectsManagement() {
+      const grid = document.getElementById('projects-management-grid');
+      grid.innerHTML = state.projects.map(proj => {
+        const pct = calcProjectProgress(proj);
+        const doneTasks = proj.tasks.filter(t => t.progress >= 100).length;
+        const doneImps = proj.improvements.filter(i => i.status === 'Selesai Dilaksana').length;
+
+        return `
+          <div class="glass-card rounded-[28px] p-6 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h3 class="font-bold text-base text-[#0b1829]">${proj.name}</h3>
+                  <p class="text-xs text-slate-600 mt-0.5">${proj.manager} &bull; ${proj.vendor}</p>
+                </div>
+                <span class="text-sm font-bold text-white bg-[#0b1829] px-3 py-1 rounded-full">${pct}%</span>
+              </div>
+
+              <p class="text-xs text-slate-600 mt-3 leading-relaxed">${proj.scope || 'Tiada keterangan skop.'}</p>
+
+              <div class="mt-4 w-full bg-white/80 h-2 rounded-full overflow-hidden">
+                <div class="bg-[#0b1829] h-full rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-white/70 flex flex-wrap items-center justify-between gap-3">
+              <div class="text-xs text-slate-600">
+                <span>Mula: <strong class="text-[#0b1829]">${formatFullDate(proj.startDate)}</strong></span>
+                <span class="mx-2">&bull;</span>
+                <span>${doneTasks}/${proj.tasks.length} tugasan</span>
+                <span class="mx-2">&bull;</span>
+                <span>${doneImps}/${proj.improvements.length} tindakan</span>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <button onclick="openProjectModal('edit', '${proj.id}')"
+                  class="glass-pill hover:bg-white px-3.5 py-1.5 rounded-full text-xs font-semibold text-[#0b1829] transition-colors">
+                  Sunting
+                </button>
+                <button onclick="openProjectInGantt('${proj.id}')"
+                  class="px-3.5 py-1.5 rounded-full bg-[#0b1829] hover:bg-[#162b46] text-xs font-semibold text-white transition-colors">
+                  Buka Jadual
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =====================================================================
+    // SLIDE-OVER DRAWER & MODALS
+    // =====================================================================
+    function openTaskDrawer(taskId = null, projectId = null) {
+      const drawer = document.getElementById('task-drawer');
+      const titleEl = document.getElementById('drawer-title');
+      const delBtn = document.getElementById('btn-delete-task');
+      const projSelect = document.getElementById('task-project-id');
+
+      document.getElementById('new-phase-box').classList.add('hidden');
+      projSelect.innerHTML = state.projects.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+
+      const targetProjId = projectId || (state.selectedProjectId !== 'ALL' ? state.selectedProjectId : state.projects[0].id);
+      projSelect.value = targetProjId;
+      populateDrawerPhases();
+
+      if (taskId) {
+        const proj = state.projects.find(p => p.id === targetProjId);
+        const task = proj ? proj.tasks.find(t => t.id === taskId) : null;
+        if (!task) return;
+
+        titleEl.textContent = 'Kemaskini Tugasan Jadual';
+        document.getElementById('task-id').value = task.id;
+        document.getElementById('task-phase').value = task.phase;
+        document.getElementById('task-name').value = task.name;
+        document.getElementById('task-start').value = task.start;
+        document.getElementById('task-end').value = task.end;
+        document.getElementById('task-pic').value = task.pic || '';
+        document.getElementById('task-note').value = task.note || '';
+        setProgressVal(task.progress);
+        delBtn.classList.remove('hidden');
+      } else {
+        titleEl.textContent = 'Tambah Tugasan Baharu';
+        document.getElementById('task-id').value = '';
+        document.getElementById('task-name').value = '';
+        document.getElementById('task-start').value = REFERENCE_TODAY_STR;
+        document.getElementById('task-end').value = '2026-12-18';
+        document.getElementById('task-pic').value = 'Laureate System Solutions';
+        document.getElementById('task-note').value = '';
+        setProgressVal(0);
+        delBtn.classList.add('hidden');
+      }
+
+      drawer.classList.remove('hidden');
+    }
+
+    function closeTaskDrawer() {
+      document.getElementById('task-drawer').classList.add('hidden');
+    }
+
+    function populateDrawerPhases() {
+      const projId = document.getElementById('task-project-id').value;
+      const proj = state.projects.find(p => p.id === projId);
+      const select = document.getElementById('task-phase');
+      if (!proj) return;
+      select.innerHTML = proj.phases.map(ph => `<option value="${ph}">${ph}</option>`).join('');
+    }
+
+    function toggleNewPhaseField() {
+      const box = document.getElementById('new-phase-box');
+      box.classList.toggle('hidden');
+      if (!box.classList.contains('hidden')) document.getElementById('new-phase-input').focus();
+    }
+
+    function confirmNewPhase() {
+      const input = document.getElementById('new-phase-input');
+      const val = input.value.trim();
+      if (!val) return;
+      const projId = document.getElementById('task-project-id').value;
+      const proj = state.projects.find(p => p.id === projId);
+      if (proj && !proj.phases.includes(val)) {
+        proj.phases.push(val);
+        saveState();
+        populateDrawerPhases();
+      }
+      document.getElementById('task-phase').value = val;
+      input.value = '';
+      document.getElementById('new-phase-box').classList.add('hidden');
+    }
+
+    function syncProgress(src) {
+      const r = document.getElementById('task-progress-range');
+      const n = document.getElementById('task-progress-num');
+      let v = src === 'range' ? parseInt(r.value, 10) : parseInt(n.value, 10);
+      if (isNaN(v)) v = 0;
+      v = Math.max(0, Math.min(100, v));
+      r.value = v;
+      n.value = v;
+    }
+
+    function setProgressVal(v) {
+      document.getElementById('task-progress-range').value = v;
+      document.getElementById('task-progress-num').value = v;
+    }
+
+    function handleTaskSave(e) {
+      e.preventDefault();
+      const id = document.getElementById('task-id').value;
+      const projId = document.getElementById('task-project-id').value;
+      const phase = document.getElementById('task-phase').value;
+      const name = document.getElementById('task-name').value.trim();
+      const start = document.getElementById('task-start').value;
+      let end = document.getElementById('task-end').value;
+      const pic = document.getElementById('task-pic').value.trim();
+      const progress = parseInt(document.getElementById('task-progress-num').value, 10) || 0;
+      const note = document.getElementById('task-note').value.trim();
+
+      if (parseDate(end) < parseDate(start)) end = start;
+      const proj = state.projects.find(p => p.id === projId);
+      if (!proj) return;
+
+      if (id) {
+        state.projects.forEach(p => { p.tasks = p.tasks.filter(t => t.id !== id); });
+        proj.tasks.push({ id, phase, name, start, end, pic, progress, note });
+        showToast('Tugasan dikemas kini');
+      } else {
+        proj.tasks.push({ id: 't_' + Date.now(), phase, name, start, end, pic, progress, note });
+        showToast('Tugasan baharu ditambah');
+      }
+
+      saveState();
+      closeTaskDrawer();
+      renderAll();
+    }
+
+    function deleteTask() {
+      const id = document.getElementById('task-id').value;
+      if (!id) return;
+      state.projects.forEach(p => { p.tasks = p.tasks.filter(t => t.id !== id); });
+      saveState();
+      closeTaskDrawer();
+      renderAll();
+      showToast('Tugasan dipadam');
+    }
+
+    function openImprovementModal() {
+      const modal = document.getElementById('imp-modal');
+      const projSelect = document.getElementById('imp-project-id');
+      projSelect.innerHTML = state.projects.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+      projSelect.value = state.selectedProjectId !== 'ALL' ? state.selectedProjectId : state.projects[0].id;
+
+      document.getElementById('imp-owner').value = 'Laureate System Solutions';
+      document.getElementById('imp-target').value = 'Dalam Tindakan';
+      document.getElementById('imp-status').value = 'Dalam Pelaksanaan';
+      document.getElementById('imp-urgent').checked = false;
+      document.getElementById('imp-title').value = '';
+      document.getElementById('imp-desc').value = '';
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeImprovementModal() {
+      const modal = document.getElementById('imp-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleImprovementSave(e) {
+      e.preventDefault();
+      const projId = document.getElementById('imp-project-id').value;
+      const proj = state.projects.find(p => p.id === projId);
+      if (!proj) return;
+
+      proj.improvements.unshift({
+        id: 'imp_' + Date.now(),
+        actionNo: 'Baharu',
+        owner: document.getElementById('imp-owner').value.trim(),
+        target: document.getElementById('imp-target').value.trim(),
+        status: document.getElementById('imp-status').value,
+        urgent: document.getElementById('imp-urgent').checked,
+        title: document.getElementById('imp-title').value.trim(),
+        desc: document.getElementById('imp-desc').value.trim()
+      });
+
+      saveState();
+      closeImprovementModal();
+      renderAll();
+      showToast('Tindakan baharu disimpan');
+    }
+
+    function openProjectModal(mode, projectId = null) {
+      const modal = document.getElementById('project-modal');
+      const title = document.getElementById('project-modal-title');
+      const delBtn = document.getElementById('btn-delete-project');
+      document.getElementById('proj-mode').value = mode;
+      document.getElementById('proj-edit-id').value = projectId || '';
+
+      if (mode === 'edit' && projectId) {
+        const proj = state.projects.find(p => p.id === projectId);
+        if (!proj) return;
+        title.textContent = 'Sunting Maklumat Projek';
+        document.getElementById('proj-name').value = proj.name;
+        document.getElementById('proj-manager').value = proj.manager;
+        document.getElementById('proj-vendor').value = proj.vendor;
+        document.getElementById('proj-start').value = proj.startDate;
+        document.getElementById('proj-scope').value = proj.scope || '';
+        if (state.projects.length > 1) delBtn.classList.remove('hidden');
+        else delBtn.classList.add('hidden');
+      } else {
+        title.textContent = 'Daftar Projek Baharu';
+        document.getElementById('proj-name').value = '';
+        document.getElementById('proj-manager').value = 'Zainol Rashid Bin Razali';
+        document.getElementById('proj-vendor').value = 'Laureate System Solutions Sdn Bhd';
+        document.getElementById('proj-start').value = REFERENCE_TODAY_STR;
+        document.getElementById('proj-scope').value = '';
+        delBtn.classList.add('hidden');
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('project-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleProjectSave(e) {
+      e.preventDefault();
+      const mode = document.getElementById('proj-mode').value;
+      const editId = document.getElementById('proj-edit-id').value;
+      const name = document.getElementById('proj-name').value.trim();
+      const manager = document.getElementById('proj-manager').value.trim();
+      const vendor = document.getElementById('proj-vendor').value.trim();
+      const startDate = document.getElementById('proj-start').value;
+      const scope = document.getElementById('proj-scope').value.trim();
+
+      if (mode === 'edit' && editId) {
+        const proj = state.projects.find(p => p.id === editId);
+        if (proj) {
+          proj.name = name;
+          proj.manager = manager;
+          proj.vendor = vendor;
+          proj.startDate = startDate;
+          proj.scope = scope;
+        }
+        showToast('Maklumat projek dikemas kini');
+      } else {
+        const nextNum = String(state.projects.length + 1).padStart(2, '0');
+        state.projects.push({
+          id: 'proj_' + Date.now(),
+          shortCode: nextNum,
+          shortLabel: name.toUpperCase(),
+          pillColor: '#4f7ea8',
+          name,
+          manager,
+          vendor,
+          startDate,
+          scope,
+          phases: [...DEFAULT_PHASES],
+          tasks: [],
+          improvements: []
+        });
+        showToast('Projek baharu didaftarkan');
+      }
+
+      saveState();
+      closeProjectModal();
+      renderAll();
+    }
+
+    function deleteEditedProject() {
+      const editId = document.getElementById('proj-edit-id').value;
+      if (state.projects.length <= 1 || !editId) return;
+      state.projects = state.projects.filter(p => p.id !== editId);
+      if (state.selectedProjectId === editId) state.selectedProjectId = 'ALL';
+      saveState();
+      closeProjectModal();
+      renderAll();
+      showToast('Projek dipadam');
+    }
+
+    function openResetModal() {
+      const m = document.getElementById('reset-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const m = document.getElementById('reset-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function confirmResetData() {
+      state = getDefaultState();
+      saveState();
+      closeResetModal();
+      renderAll();
+      showToast('Data rasmi Minit Mesyuarat dipulihkan');
+    }
+
+    function exportToCSV() {
+      const headers = ['Aliran Kerja / Projek', 'Fasa', 'Tugasan', 'PIC', 'Tarikh Mula', 'Tarikh Tamat', 'Pencapaian (%)', 'Status', 'Catatan'];
+      const rows = getAllTasksWithProject().map(t => [
+        `"${t.projectName.replace(/"/g, '""')}"`,
+        `"${t.phase.replace(/"/g, '""')}"`,
+        `"${t.name.replace(/"/g, '""')}"`,
+        `"${(t.pic || '').replace(/"/g, '""')}"`,
+        t.start,
+        t.end,
+        t.progress,
+        `"${getTaskStatus(t).label}"`,
+        `"${(t.note || '').replace(/"/g, '""')}"`
+      ].join(','));
+
+      const csv = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ProTrack_eZpay_DBKL_${REFERENCE_TODAY_STR}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Laporan CSV berjaya dimuat turun');
+    }
+
+    function renderActiveView() {
+      if (state.activeTab === 'dashboard') renderDashboard();
+      else if (state.activeTab === 'gantt') renderGantt();
+      else if (state.activeTab === 'improvements') renderImprovements();
+      else renderProjectsManagement();
+      lucide.createIcons();
+    }
+
+    function renderAll() {
+      renderHeaderBadges();
+      renderActiveView();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      switchTab(state.activeTab || 'dashboard');
+      setScale(state.timelineScale || 'week');
+      renderAll();
+    });
+  </script>
+</body>
+</html>
