@@ -208,7 +208,7 @@
         <!-- Right Controls: Admin Role Pill, Sync Pill, Date Pill, Search Pill, Bell, Eksport CSV -->
         <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
           <!-- Admin Role Toggle Pill -->
-          <button id="admin-role-pill" type="button" onclick="toggleAdminMode()" title="Status akses Kemaskini Tugasan Jadual"
+          <button id="admin-role-pill" type="button" onclick="toggleAdminMode()" title="Status akses Admin"
             class="glass-pill hover:bg-white rounded-full px-3.5 py-2 flex items-center gap-2 text-xs font-semibold text-[#0b1829] transition-all">
             <span id="admin-role-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
             <span id="admin-role-label">Mod Lihat</span>
@@ -473,7 +473,7 @@
             </div>
           </section>
 
-          <!-- BOTTOM MIDDLE CARD (4 COLS): TINDAKAN UTAMA -->
+          <!-- BOTTOM MIDDLE CARD (4 COLS): TINDAKAN UTAMA (ADMIN SAHAJA BOLEH MENGUBAH) -->
           <section class="lg:col-span-4 glass-card rounded-[28px] p-6 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between">
@@ -591,17 +591,17 @@
       </section>
 
       <!-- ================================================================= -->
-      <!-- 6. VIEW 4: PORTFOLIO & PENGURUSAN PROJEK                          -->
+      <!-- 6. VIEW 4: PORTFOLIO & PENGURUSAN PROJEK (ADMIN SAHAJA)           -->
       <!-- ================================================================= -->
       <section id="view-projects" class="hidden space-y-4">
         <div class="glass-card rounded-[24px] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h2 class="text-base font-bold text-[#0b1829]">Portfolio Aliran Kerja & Projek DBKL</h2>
-            <p class="text-xs text-slate-600 mt-0.5">Urus aliran kerja eZpay semasa atau daftar projek baharu pada masa hadapan di bawah seliaan UMKB.</p>
+            <p id="portfolio-access-hint" class="text-xs text-slate-600 mt-0.5">Mod Lihat Sahaja: Hanya Admin boleh mendaftar atau menyunting aliran kerja projek.</p>
           </div>
 
-          <button onclick="openProjectModal('create')"
-            class="bg-[#0b1829] hover:bg-[#162b46] text-white text-xs font-semibold px-4 py-2.5 rounded-full inline-flex items-center gap-1.5 shadow-sm transition-colors self-start sm:self-auto">
+          <button id="portfolio-new-project-btn" onclick="openProjectModal('create')"
+            class="hidden bg-[#0b1829] hover:bg-[#162b46] text-white text-xs font-semibold px-4 py-2.5 rounded-full inline-flex items-center gap-1.5 shadow-sm transition-colors self-start sm:self-auto">
             <i data-lucide="folder-plus" class="w-3.5 h-3.5"></i>
             <span>Projek Baharu</span>
           </button>
@@ -655,7 +655,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL: LOG MASUK ADMIN UNTUK KEMASKINI TUGASAN JADUAL                 -->
+  <!-- MODAL: LOG MASUK ADMIN                                              -->
   <!-- ===================================================================== -->
   <div id="admin-pin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0b1829]/35 backdrop-blur-xs p-4">
     <div class="bg-white/95 backdrop-blur-xl rounded-[28px] border border-white shadow-2xl w-full max-w-sm overflow-hidden">
@@ -668,7 +668,7 @@
 
       <form onsubmit="handleAdminPinSubmit(event)" class="p-6 space-y-4">
         <p class="text-xs text-slate-600 leading-relaxed">
-          Hanya <strong>Admin</strong> dibenarkan mengubah, menambah, atau memadam tugasan jadual. Masukkan PIN Admin untuk meneruskan.
+          Hanya <strong>Admin</strong> dibenarkan mengubah, menambah, atau memadam data. Masukkan PIN Admin untuk meneruskan.
         </p>
         <div>
           <label class="block text-xs font-semibold text-[#0b1829] mb-1">Kod PIN Admin</label>
@@ -787,7 +787,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL: TAMBAH ACTION ITEM / PENAMBAHBAIKAN                            -->
+  <!-- MODAL: TAMBAH ACTION ITEM / PENAMBAHBAIKAN (ADMIN SAHAJA)            -->
   <!-- ===================================================================== -->
   <div id="imp-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0b1829]/30 backdrop-blur-xs p-4">
     <div class="bg-white/95 backdrop-blur-xl rounded-[28px] border border-white shadow-2xl w-full max-w-md overflow-hidden">
@@ -858,7 +858,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL: PROJEK BAHARU / SUNTING PROJEK                                 -->
+  <!-- MODAL: PROJEK BAHARU / SUNTING PROJEK (ADMIN SAHAJA)                  -->
   <!-- ===================================================================== -->
   <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0b1829]/30 backdrop-blur-xs p-4">
     <div class="bg-white/95 backdrop-blur-xl rounded-[28px] border border-white shadow-2xl w-full max-w-md overflow-hidden">
@@ -945,8 +945,8 @@
               class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-[#0b1829] focus:outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-[#0b1829] mb-1">PIN Admin (Kemaskini Jadual)</label>
-            <input type="text" id="sync-admin-pin-input" placeholder="2026"
+            <label class="block text-xs font-semibold text-[#0b1829] mb-1">PIN Admin</label>
+            <input type="text" id="sync-admin-pin-input" placeholder="4956"
               class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-[#0b1829] focus:outline-none" />
           </div>
         </div>
@@ -1000,19 +1000,43 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- LOGIK JAVASCRIPT, AKSES ADMIN & PENYEGERAKAN GOOGLE APPS SCRIPT      -->
+  <!-- LOGIK JAVASCRIPT, AKSES ADMIN, SEKATAN INSPECT & SYNC GOOGLE APPS SCRIPT -->
   <!-- ===================================================================== -->
   <script>
+    /* Sekatan klik kanan & pintasan DevTools / Inspect */
+    (function enableAntiInspectGuard() {
+      document.addEventListener('contextmenu', function (e) {
+        e.preventDefault();
+        showToast('Fungsi Inspect / Klik Kanan disekat');
+      });
+
+      document.addEventListener('keydown', function (e) {
+        const key = (e.key || '').toLowerCase();
+        const isF12 = e.keyCode === 123 || key === 'f12';
+        const isCtrlShiftInspect = (e.ctrlKey || e.metaKey) && e.shiftKey && ['i', 'j', 'c', 'k'].includes(key);
+        const isCtrlU = (e.ctrlKey || e.metaKey) && key === 'u';
+        const isCtrlS = (e.ctrlKey || e.metaKey) && key === 's';
+
+        if (isF12 || isCtrlShiftInspect || isCtrlU || isCtrlS) {
+          e.preventDefault();
+          e.stopPropagation();
+          showToast('Akses Inspect / Kod Sumber disekat');
+          return false;
+        }
+      }, true);
+    })();
+
     const STORAGE_KEY = 'protrack_my_ezpay_bento_v3';
-    const SYNC_SETTINGS_KEY = 'protrack_my_ezpay_sync_cfg_v1';
+    const SYNC_SETTINGS_KEY = 'protrack_my_ezpay_sync_cfg_v2';
     const ADMIN_SESSION_KEY = 'protrack_my_ezpay_admin_auth_v1';
     const REFERENCE_TODAY_STR = '2026-12-08';
+    const DEFAULT_ADMIN_PIN = '4956';
 
     const DEFAULT_SYNC_CONFIG = {
       endpointUrl: 'https://script.google.com/macros/s/AKfycbwddFnAjpUmSlnNC1BQSIq7GzChgpKC7jzrwSkQ1Mdb94nKokc1UKTS6S-Rh8F09AH6/exec',
       deviceLabel: detectDeviceLabel(),
       syncIntervalSec: 60,
-      adminPin: '2026',
+      adminPin: DEFAULT_ADMIN_PIN,
       lastSyncedAt: null
     };
 
@@ -1040,7 +1064,7 @@
             ...DEFAULT_SYNC_CONFIG,
             ...parsed,
             endpointUrl: (parsed.endpointUrl && parsed.endpointUrl.trim()) || DEFAULT_SYNC_CONFIG.endpointUrl,
-            adminPin: (parsed.adminPin && String(parsed.adminPin).trim()) || DEFAULT_SYNC_CONFIG.adminPin
+            adminPin: (parsed.adminPin && String(parsed.adminPin).trim()) || DEFAULT_ADMIN_PIN
           };
         }
       } catch (e) {
@@ -1062,6 +1086,8 @@
       const label = document.getElementById('admin-role-label');
       const hint = document.getElementById('gantt-access-hint');
       const addBtn = document.getElementById('gantt-add-task-btn');
+      const portfolioHint = document.getElementById('portfolio-access-hint');
+      const portfolioNewBtn = document.getElementById('portfolio-new-project-btn');
 
       if (dot && label) {
         if (isAdmin) {
@@ -1084,6 +1110,20 @@
           addBtn.classList.remove('opacity-60');
         } else {
           addBtn.classList.add('opacity-60');
+        }
+      }
+
+      if (portfolioHint) {
+        portfolioHint.textContent = isAdmin
+          ? 'Mod Admin aktif: Anda boleh mendaftar projek baharu atau menyunting maklumat aliran kerja.'
+          : 'Mod Lihat Sahaja: Hanya Admin boleh mendaftar atau menyunting aliran kerja projek.';
+      }
+
+      if (portfolioNewBtn) {
+        if (isAdmin) {
+          portfolioNewBtn.classList.remove('hidden');
+        } else {
+          portfolioNewBtn.classList.add('hidden');
         }
       }
     }
@@ -1137,7 +1177,7 @@
     function handleAdminPinSubmit(e) {
       e.preventDefault();
       const entered = (document.getElementById('admin-pin-input').value || '').trim();
-      const expected = String(syncConfig.adminPin || DEFAULT_SYNC_CONFIG.adminPin);
+      const expected = String(syncConfig.adminPin || DEFAULT_ADMIN_PIN);
       if (entered === expected) {
         isAdmin = true;
         sessionStorage.setItem(ADMIN_SESSION_KEY, 'true');
@@ -1158,6 +1198,8 @@
         isAdmin = false;
         sessionStorage.removeItem(ADMIN_SESSION_KEY);
         closeTaskDrawer();
+        closeProjectModal();
+        closeImprovementModal();
         renderAll();
         showToast('Keluar dari Mod Admin (Mod Lihat Sahaja)');
       } else {
@@ -1315,7 +1357,7 @@
       const m = document.getElementById('sync-modal');
       document.getElementById('sync-endpoint-input').value = syncConfig.endpointUrl || DEFAULT_SYNC_CONFIG.endpointUrl;
       document.getElementById('sync-device-input').value = syncConfig.deviceLabel || detectDeviceLabel();
-      document.getElementById('sync-admin-pin-input').value = syncConfig.adminPin || DEFAULT_SYNC_CONFIG.adminPin;
+      document.getElementById('sync-admin-pin-input').value = syncConfig.adminPin || DEFAULT_ADMIN_PIN;
       document.getElementById('sync-interval-input').value = syncConfig.syncIntervalSec || 60;
       m.classList.remove('hidden');
       m.classList.add('flex');
@@ -1330,7 +1372,7 @@
     async function saveSyncSettings() {
       syncConfig.endpointUrl = document.getElementById('sync-endpoint-input').value.trim() || DEFAULT_SYNC_CONFIG.endpointUrl;
       syncConfig.deviceLabel = document.getElementById('sync-device-input').value.trim() || detectDeviceLabel();
-      syncConfig.adminPin = (document.getElementById('sync-admin-pin-input').value || '').trim() || DEFAULT_SYNC_CONFIG.adminPin;
+      syncConfig.adminPin = (document.getElementById('sync-admin-pin-input').value || '').trim() || DEFAULT_ADMIN_PIN;
       syncConfig.syncIntervalSec = Math.max(15, parseInt(document.getElementById('sync-interval-input').value, 10) || 60);
       saveSyncConfigToStorage();
       restartAutoSyncTimer();
@@ -1969,11 +2011,15 @@
           badgeTxt = '65%';
         }
 
+        const actionTitle = isAdmin
+          ? 'Klik untuk tukar status tindakan (Admin)'
+          : 'Hanya Admin boleh mengubah status tindakan';
+
         return `
-          <div onclick="cycleImprovementStatus('${item.projectId}', '${item.id}')" title="Klik untuk tukar status tindakan"
-            class="cursor-pointer group">
+          <div onclick="cycleImprovementStatus('${item.projectId}', '${item.id}')" title="${actionTitle}"
+            class="${isAdmin ? 'cursor-pointer' : 'cursor-not-allowed opacity-95'} group">
             <div class="flex items-center justify-between gap-2 text-xs mb-1">
-              <span class="font-semibold text-[#0b1829] group-hover:text-[#1e4b7a] truncate">
+              <span class="font-semibold text-[#0b1829] ${isAdmin ? 'group-hover:text-[#1e4b7a]' : ''} truncate">
                 ${item.actionNo ? `${item.actionNo}: ` : ''}${item.title}
               </span>
               <span class="text-[11px] font-bold text-slate-600 shrink-0">${badgeTxt}</span>
@@ -2321,6 +2367,7 @@
     }
 
     function renderImprovements() {
+      renderAdminRoleBadge();
       const listEl = document.getElementById('improvements-list');
       const q = state.globalSearch || '';
       const statusFilter = state.impStatusFilter || 'ALL';
@@ -2372,16 +2419,18 @@
             </div>
 
             <div class="flex items-center gap-2.5 shrink-0 self-start sm:self-center">
-              <button onclick="cycleImprovementStatus('${imp.projectId}', '${imp.id}')" title="Klik untuk tukar status (1-klik)"
-                class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border ${badgeStyle} text-xs font-semibold hover:opacity-90 transition-opacity">
+              <button onclick="cycleImprovementStatus('${imp.projectId}', '${imp.id}')" title="${isAdmin ? 'Klik untuk tukar status (Admin)' : 'Hanya Admin boleh mengubah status'}"
+                class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border ${badgeStyle} text-xs font-semibold ${isAdmin ? 'hover:opacity-90' : 'opacity-80'} transition-opacity">
                 <span class="w-2 h-2 rounded-full ${dotClass}"></span>
                 <span>${imp.status}</span>
               </button>
 
-              <button onclick="deleteImprovement('${imp.projectId}', '${imp.id}')" title="Padam Rekod"
-                class="text-slate-400 hover:text-rose-600 p-1.5 rounded-full transition-colors">
-                <i data-lucide="trash-2" class="w-4 h-4"></i>
-              </button>
+              ${isAdmin ? `
+                <button onclick="deleteImprovement('${imp.projectId}', '${imp.id}')" title="Padam Rekod"
+                  class="text-slate-400 hover:text-rose-600 p-1.5 rounded-full transition-colors">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              ` : ''}
             </div>
           </div>
         `;
@@ -2391,6 +2440,11 @@
     }
 
     function cycleImprovementStatus(projectId, impId) {
+      if (!isAdmin) {
+        openAdminPinModal(() => cycleImprovementStatus(projectId, impId));
+        return;
+      }
+
       const order = ['Dirancang', 'Dalam Pelaksanaan', 'Selesai Dilaksana'];
       const proj = state.projects.find(p => p.id === projectId);
       if (!proj) return;
@@ -2405,6 +2459,11 @@
     }
 
     function deleteImprovement(projectId, impId) {
+      if (!isAdmin) {
+        openAdminPinModal(() => deleteImprovement(projectId, impId));
+        return;
+      }
+
       const proj = state.projects.find(p => p.id === projectId);
       if (!proj) return;
       proj.improvements = proj.improvements.filter(i => i.id !== impId);
@@ -2414,6 +2473,7 @@
     }
 
     function renderProjectsManagement() {
+      renderAdminRoleBadge();
       const grid = document.getElementById('projects-management-grid');
       grid.innerHTML = state.projects.map(proj => {
         const pct = calcProjectProgress(proj);
@@ -2448,10 +2508,12 @@
               </div>
 
               <div class="flex items-center gap-2">
-                <button onclick="openProjectModal('edit', '${proj.id}')"
-                  class="glass-pill hover:bg-white px-3.5 py-1.5 rounded-full text-xs font-semibold text-[#0b1829] transition-colors">
-                  Sunting
-                </button>
+                ${isAdmin ? `
+                  <button onclick="openProjectModal('edit', '${proj.id}')"
+                    class="glass-pill hover:bg-white px-3.5 py-1.5 rounded-full text-xs font-semibold text-[#0b1829] transition-colors">
+                    Sunting
+                  </button>
+                ` : ''}
                 <button onclick="openProjectInGantt('${proj.id}')"
                   class="px-3.5 py-1.5 rounded-full bg-[#0b1829] hover:bg-[#162b46] text-xs font-semibold text-white transition-colors">
                   Buka Jadual
@@ -2614,6 +2676,11 @@
     }
 
     function openImprovementModal() {
+      if (!isAdmin) {
+        openAdminPinModal(openImprovementModal);
+        return;
+      }
+
       const modal = document.getElementById('imp-modal');
       const projSelect = document.getElementById('imp-project-id');
       projSelect.innerHTML = state.projects.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
@@ -2638,6 +2705,11 @@
 
     function handleImprovementSave(e) {
       e.preventDefault();
+      if (!isAdmin) {
+        openAdminPinModal(() => handleImprovementSave(e));
+        return;
+      }
+
       const projId = document.getElementById('imp-project-id').value;
       const proj = state.projects.find(p => p.id === projId);
       if (!proj) return;
@@ -2660,6 +2732,11 @@
     }
 
     function openProjectModal(mode, projectId = null) {
+      if (!isAdmin) {
+        openAdminPinModal(() => openProjectModal(mode, projectId));
+        return;
+      }
+
       const modal = document.getElementById('project-modal');
       const title = document.getElementById('project-modal-title');
       const delBtn = document.getElementById('btn-delete-project');
@@ -2699,6 +2776,11 @@
 
     function handleProjectSave(e) {
       e.preventDefault();
+      if (!isAdmin) {
+        openAdminPinModal(() => handleProjectSave(e));
+        return;
+      }
+
       const mode = document.getElementById('proj-mode').value;
       const editId = document.getElementById('proj-edit-id').value;
       const name = document.getElementById('proj-name').value.trim();
@@ -2742,6 +2824,10 @@
     }
 
     function deleteEditedProject() {
+      if (!isAdmin) {
+        openAdminPinModal(deleteEditedProject);
+        return;
+      }
       const editId = document.getElementById('proj-edit-id').value;
       if (state.projects.length <= 1 || !editId) return;
       state.projects = state.projects.filter(p => p.id !== editId);
@@ -2753,6 +2839,10 @@
     }
 
     function openResetModal() {
+      if (!isAdmin) {
+        openAdminPinModal(openResetModal);
+        return;
+      }
       const m = document.getElementById('reset-modal');
       m.classList.remove('hidden');
       m.classList.add('flex');
@@ -2765,6 +2855,10 @@
     }
 
     function confirmResetData() {
+      if (!isAdmin) {
+        openAdminPinModal(confirmResetData);
+        return;
+      }
       state = getDefaultState();
       saveState('reset-default');
       closeResetModal();
