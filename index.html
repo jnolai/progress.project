@@ -553,11 +553,16 @@
         <div class="glass-card rounded-[28px] overflow-hidden">
           <div class="px-6 py-3.5 border-b border-white/70 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
             <span id="gantt-access-hint">Mod Lihat Sahaja: Klik "Catatan" pada tugasan untuk melihat Catatan / Keputusan Mesyuarat.</span>
-            <div class="flex items-center gap-4 font-medium">
+            <div class="flex flex-wrap items-center gap-3 sm:gap-4 font-medium">
               <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-600"></span> Selesai</span>
               <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#1e4b7a]"></span> Berjalan</span>
               <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-rose-600"></span> Lewat</span>
               <span class="inline-flex items-center gap-1.5"><span class="w-0.5 h-3 bg-rose-600"></span> Hari Ini (8 Dis)</span>
+              <button type="button" onclick="openProgressScaleModal()" title="Rujukan Skala Piawai Peratusan Tugasan (0% – 100%)"
+                class="glass-pill hover:bg-white text-[#0b1829] text-[11px] font-semibold px-2.5 py-1 rounded-full inline-flex items-center gap-1 transition-colors">
+                <i data-lucide="help-circle" class="w-3.5 h-3.5 text-[#1e4b7a]"></i>
+                <span>Skala %</span>
+              </button>
             </div>
           </div>
 
@@ -622,6 +627,78 @@
           <span class="text-[10px] font-medium text-slate-400/90 tracking-wide">&copy; 2026 Design by JnolAi</span>
         </div>
       </footer>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: SKALA PIAWAI PERATUSAN TUGASAN (0% – 100%)                     -->
+  <!-- ===================================================================== -->
+  <div id="progress-scale-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0b1829]/35 backdrop-blur-xs p-4">
+    <div class="bg-white/95 backdrop-blur-xl rounded-[28px] border border-white shadow-2xl w-full max-w-lg overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200/70 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="gauge" class="w-4 h-4 text-[#0b1829]"></i>
+          <h3 class="font-bold text-sm text-[#0b1829]">Skala Piawai Peratusan Tugasan (0% – 100%)</h3>
+        </div>
+        <button onclick="closeProgressScaleModal()" class="text-slate-400 hover:text-[#0b1829] p-1 rounded-full">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-3 max-h-[80vh] overflow-y-auto">
+        <p class="text-xs text-slate-600 leading-relaxed">
+          Gunakan penanda aras yang jelas bagi setiap paras peratusan untuk memastikan penilaian kemajuan tugasan seragam bagi semua aliran kerja:
+        </p>
+
+        <div class="space-y-2.5">
+          <div class="p-3 rounded-2xl bg-slate-100/85 border border-slate-200/70 flex items-start gap-3">
+            <span class="px-2.5 py-1 rounded-full bg-slate-500 text-white text-[11px] font-bold shrink-0">0%</span>
+            <div>
+              <p class="text-xs font-bold text-[#0b1829]">Belum Bermula</p>
+              <p class="text-[11px] text-slate-600 mt-0.5 leading-relaxed">Tugasan masih dirancang; tiada kerja teknikal, dokumen, atau koordinasi dimulakan.</p>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-2xl bg-slate-100/85 border border-slate-200/70 flex items-start gap-3">
+            <span class="px-2.5 py-1 rounded-full bg-[#4b7aa8] text-white text-[11px] font-bold shrink-0">25%</span>
+            <div>
+              <p class="text-xs font-bold text-[#0b1829]">Persediaan &amp; Analisis Awal</p>
+              <p class="text-[11px] text-slate-600 mt-0.5 leading-relaxed">Skop difahami, keperluan/URS disemak, atau perbincangan/persiapan awal dengan PIC atau pembekal telah berjalan.</p>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-2xl bg-slate-100/85 border border-slate-200/70 flex items-start gap-3">
+            <span class="px-2.5 py-1 rounded-full bg-[#1e4b7a] text-white text-[11px] font-bold shrink-0">50%</span>
+            <div>
+              <p class="text-xs font-bold text-[#0b1829]">Pelaksanaan Pertengahan</p>
+              <p class="text-[11px] text-slate-600 mt-0.5 leading-relaxed">Kerja utama sedang berjalan dan sebahagian komponen/modul/dokumen telah siap, tetapi belum lengkap untuk diuji atau diserahkan.</p>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-2xl bg-slate-100/85 border border-slate-200/70 flex items-start gap-3">
+            <span class="px-2.5 py-1 rounded-full bg-[#0b1829] text-white text-[11px] font-bold shrink-0">75%</span>
+            <div>
+              <p class="text-xs font-bold text-[#0b1829]">Hampir Siap / Menunggu Semakan atau Ujian</p>
+              <p class="text-[11px] text-slate-600 mt-0.5 leading-relaxed">Pembangunan, konfigurasi, atau penyediaan item hampir lengkap; berada di fasa semakan dalaman, SIT/UAT, atau pembetulan kecil (minor fix).</p>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-2xl bg-emerald-50/90 border border-emerald-200/80 flex items-start gap-3">
+            <span class="px-2.5 py-1 rounded-full bg-emerald-600 text-white text-[11px] font-bold shrink-0">100%</span>
+            <div>
+              <p class="text-xs font-bold text-emerald-950">Selesai Sepenuhnya</p>
+              <p class="text-[11px] text-emerald-900/90 mt-0.5 leading-relaxed">Semua kriteria penerimaan dipenuhi, disahkan/diluluskan, dan tiada isu kritikal berbaki.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-2 flex justify-end">
+          <button type="button" onclick="closeProgressScaleModal()"
+            class="px-5 py-2 rounded-full text-xs font-semibold text-white bg-[#0b1829] hover:bg-[#162b46]">
+            Tutup
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -753,23 +830,48 @@
             class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-[#0b1829] focus:outline-none focus:border-[#0b1829]" />
         </div>
 
+        <!-- TAHAP PENCAPAIAN + RUJUKAN SKALA PIAWAI INTERAKTIF -->
         <div class="p-4 rounded-2xl bg-slate-100/80 border border-slate-200/70 space-y-3">
           <div class="flex items-center justify-between">
-            <label class="text-xs font-semibold text-[#0b1829]">Tahap Pencapaian</label>
+            <div class="flex items-center gap-1.5">
+              <label class="text-xs font-semibold text-[#0b1829]">Tahap Pencapaian</label>
+              <button type="button" onclick="openProgressScaleModal()" title="Lihat Skala Piawai Penuh (0% – 100%)"
+                class="text-slate-400 hover:text-[#0b1829] transition-colors">
+                <i data-lucide="info" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
             <div class="flex items-center gap-1">
               <input type="number" id="task-progress-num" min="0" max="100" value="0" oninput="syncProgress('num')"
                 class="w-16 px-2 py-1 bg-white border border-slate-200 rounded-lg text-xs font-bold text-right text-[#0b1829] focus:outline-none" />
               <span class="text-xs font-medium text-slate-500">%</span>
             </div>
           </div>
+
           <input type="range" id="task-progress-range" min="0" max="100" step="5" value="0" oninput="syncProgress('range')"
             class="w-full h-1.5 bg-slate-300 rounded-lg cursor-pointer" />
-          <div class="flex justify-between text-[11px] text-slate-500">
-            <button type="button" onclick="setProgressVal(0)" class="hover:text-[#0b1829]">0%</button>
-            <button type="button" onclick="setProgressVal(25)" class="hover:text-[#0b1829]">25%</button>
-            <button type="button" onclick="setProgressVal(50)" class="hover:text-[#0b1829]">50%</button>
-            <button type="button" onclick="setProgressVal(75)" class="hover:text-[#0b1829]">75%</button>
-            <button type="button" onclick="setProgressVal(100)" class="hover:text-[#0b1829] font-bold">100%</button>
+
+          <div class="grid grid-cols-5 gap-1.5 text-[11px]">
+            <button type="button" onclick="setProgressVal(0)" data-scale-btn="0"
+              class="scale-preset-btn py-1.5 rounded-lg bg-white border border-slate-200 font-semibold text-slate-600 hover:border-[#0b1829] transition-all">0%</button>
+            <button type="button" onclick="setProgressVal(25)" data-scale-btn="25"
+              class="scale-preset-btn py-1.5 rounded-lg bg-white border border-slate-200 font-semibold text-slate-600 hover:border-[#0b1829] transition-all">25%</button>
+            <button type="button" onclick="setProgressVal(50)" data-scale-btn="50"
+              class="scale-preset-btn py-1.5 rounded-lg bg-white border border-slate-200 font-semibold text-slate-600 hover:border-[#0b1829] transition-all">50%</button>
+            <button type="button" onclick="setProgressVal(75)" data-scale-btn="75"
+              class="scale-preset-btn py-1.5 rounded-lg bg-white border border-slate-200 font-semibold text-slate-600 hover:border-[#0b1829] transition-all">75%</button>
+            <button type="button" onclick="setProgressVal(100)" data-scale-btn="100"
+              class="scale-preset-btn py-1.5 rounded-lg bg-white border border-slate-200 font-bold text-slate-600 hover:border-[#0b1829] transition-all">100%</button>
+          </div>
+
+          <!-- Kotak Rujukan Dinamik Penanda Aras Skala Piawai -->
+          <div id="progress-benchmark-box" class="p-3 rounded-xl bg-white/95 border border-slate-200/80 space-y-1 transition-all">
+            <div class="flex items-center justify-between gap-2">
+              <span id="benchmark-badge" class="text-[10px] font-bold uppercase tracking-wider text-white bg-[#0b1829] px-2 py-0.5 rounded-full">0% — Belum Bermula</span>
+              <span class="text-[10px] font-medium text-slate-400">Penanda Aras Piawai</span>
+            </div>
+            <p id="benchmark-desc" class="text-[11px] text-slate-600 leading-relaxed">
+              Tugasan masih dirancang; tiada kerja teknikal, dokumen, atau koordinasi dimulakan.
+            </p>
           </div>
         </div>
 
@@ -1060,6 +1162,88 @@
     const AUTO_REFRESH_INTERVAL_MS = 5 * 60 * 1000; // 5 minit untuk semua jenis browser & perkakasan
     const RANK_COLORS = ['#b7d5ec', '#7ca9ce', '#37628b', '#0b1829'];
 
+    /* Skala Piawai Peratusan Tugasan (0% – 100%) */
+    const PROGRESS_BENCHMARKS = [
+      {
+        level: 0,
+        title: '0% — Belum Bermula',
+        badgeBg: 'bg-slate-500',
+        desc: 'Tugasan masih dirancang; tiada kerja teknikal, dokumen, atau koordinasi dimulakan.'
+      },
+      {
+        level: 25,
+        title: '25% — Persediaan & Analisis Awal',
+        badgeBg: 'bg-[#4b7aa8]',
+        desc: 'Skop difahami, keperluan/URS disemak, atau perbincangan/persiapan awal dengan PIC atau pembekal telah berjalan.'
+      },
+      {
+        level: 50,
+        title: '50% — Pelaksanaan Pertengahan',
+        badgeBg: 'bg-[#1e4b7a]',
+        desc: 'Kerja utama sedang berjalan dan sebahagian komponen/modul/dokumen telah siap, tetapi belum lengkap untuk diuji atau diserahkan.'
+      },
+      {
+        level: 75,
+        title: '75% — Hampir Siap / Menunggu Semakan atau Ujian',
+        badgeBg: 'bg-[#0b1829]',
+        desc: 'Pembangunan, konfigurasi, atau penyediaan item hampir lengkap; berada di fasa semakan dalaman, SIT/UAT, atau pembetulan kecil (minor fix).'
+      },
+      {
+        level: 100,
+        title: '100% — Selesai Sepenuhnya',
+        badgeBg: 'bg-emerald-600',
+        desc: 'Semua kriteria penerimaan dipenuhi, disahkan/diluluskan, dan tiada isu kritikal berbaki.'
+      }
+    ];
+
+    function getBenchmarkForPct(pct) {
+      const val = Math.max(0, Math.min(100, Number(pct) || 0));
+      if (val >= 100) return PROGRESS_BENCHMARKS[4];
+      if (val >= 75) return PROGRESS_BENCHMARKS[3];
+      if (val >= 50) return PROGRESS_BENCHMARKS[2];
+      if (val >= 25) return PROGRESS_BENCHMARKS[1];
+      return PROGRESS_BENCHMARKS[0];
+    }
+
+    function updateProgressBenchmarkUI(val) {
+      const bm = getBenchmarkForPct(val);
+      const badgeEl = document.getElementById('benchmark-badge');
+      const descEl = document.getElementById('benchmark-desc');
+
+      if (badgeEl) {
+        badgeEl.textContent = bm.title;
+        badgeEl.className = `text-[10px] font-bold uppercase tracking-wider text-white ${bm.badgeBg} px-2 py-0.5 rounded-full`;
+      }
+      if (descEl) {
+        descEl.textContent = bm.desc;
+      }
+
+      document.querySelectorAll('.scale-preset-btn').forEach(btn => {
+        const btnLevel = Number(btn.dataset.scaleBtn);
+        if (btnLevel === bm.level) {
+          btn.className = 'scale-preset-btn py-1.5 rounded-lg bg-[#0b1829] border border-[#0b1829] font-bold text-white shadow-2xs transition-all';
+        } else {
+          btn.className = 'scale-preset-btn py-1.5 rounded-lg bg-white border border-slate-200 font-semibold text-slate-600 hover:border-[#0b1829] transition-all';
+        }
+      });
+    }
+
+    function openProgressScaleModal() {
+      const modal = document.getElementById('progress-scale-modal');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeProgressScaleModal() {
+      const modal = document.getElementById('progress-scale-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      if (pendingAutoRefresh) executeAutoRefreshIfSafe();
+    }
+
     const syncConfig = {
       endpointUrl: 'https://script.google.com/macros/s/AKfycbwddFnAjpUmSlnNC1BQSIq7GzChgpKC7jzrwSkQ1Mdb94nKokc1UKTS6S-Rh8F09AH6/exec',
       deviceLabel: detectDeviceLabel(),
@@ -1085,6 +1269,7 @@
 
     function hasOpenModalOrDrawer() {
       const overlayIds = [
+        'progress-scale-modal',
         'task-note-modal',
         'admin-pin-modal',
         'imp-modal',
@@ -2463,6 +2648,7 @@
             const leftPct = (startOff / totalDays) * 100;
             const widthPct = Math.min(100 - leftPct, (dur / totalDays) * 100);
             const st = getTaskStatus(t);
+            const bm = getBenchmarkForPct(t.progress);
 
             html += `
               <div onclick="openTaskDrawer('${t.id}', '${proj.id}')"
@@ -2485,7 +2671,7 @@
                       ${formatShortDate(t.start)} – ${formatShortDate(t.end)} ${t.pic ? `&bull; ${t.pic}` : ''}
                     </p>
                   </div>
-                  <span class="text-xs font-bold ${st.text} shrink-0">${t.progress}%</span>
+                  <span title="${bm.title}: ${bm.desc}" class="text-xs font-bold ${st.text} shrink-0">${t.progress}%</span>
                 </div>
 
                 <div class="col-span-7 relative flex items-center py-3.5">
@@ -2496,6 +2682,7 @@
                   ${showToday ? `<div style="left: ${todayPct}%" class="absolute top-0 bottom-0 w-px bg-rose-600 z-10 pointer-events-none"></div>` : ''}
 
                   <div style="left: ${leftPct}%; width: ${Math.max(widthPct, 2)}%"
+                    title="${bm.title}"
                     class="relative h-5 rounded-full bg-white/85 border border-white overflow-hidden z-10 shadow-2xs">
                     <div style="width: ${t.progress}%" class="h-full ${st.bar} rounded-full transition-all duration-300"></div>
                   </div>
@@ -2727,6 +2914,7 @@
       }
 
       drawer.classList.remove('hidden');
+      lucide.createIcons();
     }
 
     function closeTaskDrawer() {
@@ -2776,11 +2964,13 @@
       v = Math.max(0, Math.min(100, v));
       r.value = v;
       n.value = v;
+      updateProgressBenchmarkUI(v);
     }
 
     function setProgressVal(v) {
       document.getElementById('task-progress-range').value = v;
       document.getElementById('task-progress-num').value = v;
+      updateProgressBenchmarkUI(v);
     }
 
     function handleTaskSave(e) {
