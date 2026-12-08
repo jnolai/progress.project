@@ -210,7 +210,7 @@
           <!-- Cloud Sync Status & Manual Sync Button Pill -->
           <button id="sync-status-pill" onclick="manualSyncNow()" title="Klik untuk segerak sekarang dengan Google Sheets"
             class="glass-pill hover:bg-white rounded-full px-3.5 py-2 flex items-center gap-2 text-xs font-medium text-[#0b1829] transition-all">
-            <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+            <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
             <span id="sync-status-label">Sync Awan</span>
             <i id="sync-spin-icon" data-lucide="refresh-cw" class="w-3 h-3 text-slate-500"></i>
           </button>
@@ -866,7 +866,7 @@
           <label class="block text-xs font-semibold text-[#0b1829] mb-1">URL Web App Google Apps Script</label>
           <input type="url" id="sync-endpoint-input" placeholder="https://script.google.com/macros/s/.../exec"
             class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-[#0b1829] focus:outline-none" />
-          <p class="text-[11px] text-slate-500 mt-1">URL disimpan pada pelayar peranti ini supaya semua perkakasan berkongsi lembaran Google Sheets yang sama.</p>
+          <p class="text-[11px] text-slate-500 mt-1">URL Web App sudah ditetapkan secara automatik; anda boleh menukarnya di sini jika perlu.</p>
         </div>
 
         <div class="grid grid-cols-2 gap-3">
@@ -932,9 +932,9 @@
     const SYNC_SETTINGS_KEY = 'protrack_my_ezpay_sync_cfg_v1';
     const REFERENCE_TODAY_STR = '2026-12-08';
 
-    // Tetapan lalai sync — tampal URL Web App Google Apps Script anda di sini jika mahu dikongsi terus
+    // URL Web App Google Apps Script ditetapkan terus secara automatik pada semua peranti
     const DEFAULT_SYNC_CONFIG = {
-      endpointUrl: '',
+      endpointUrl: 'https://script.google.com/macros/s/AKfycbwddFnAjpUmSlnNC1BQSIq7GzChgpKC7jzrwSkQ1Mdb94nKokc1UKTS6S-Rh8F09AH6/exec',
       deviceLabel: detectDeviceLabel(),
       syncIntervalSec: 60,
       lastSyncedAt: null
@@ -957,7 +957,12 @@
       try {
         const raw = localStorage.getItem(SYNC_SETTINGS_KEY);
         if (raw) {
-          return { ...DEFAULT_SYNC_CONFIG, ...JSON.parse(raw) };
+          const parsed = JSON.parse(raw);
+          return {
+            ...DEFAULT_SYNC_CONFIG,
+            ...parsed,
+            endpointUrl: (parsed.endpointUrl && parsed.endpointUrl.trim()) || DEFAULT_SYNC_CONFIG.endpointUrl
+          };
         }
       } catch (e) {
         console.warn('Gagal muat tetapan sync:', e);
@@ -1025,8 +1030,8 @@
         }
 
         if (!json.data) {
-          // Jika lembaran masih kosong tetapi kita ada data setempat, tolak snapshot awal ke Sheet
-          await pushToCloud(silent, false);
+          isSyncing = false;
+          await pushToCloud(silent, 'init-sheet');
           return;
         }
 
@@ -1121,7 +1126,7 @@
 
     function openSyncModal() {
       const m = document.getElementById('sync-modal');
-      document.getElementById('sync-endpoint-input').value = syncConfig.endpointUrl || '';
+      document.getElementById('sync-endpoint-input').value = syncConfig.endpointUrl || DEFAULT_SYNC_CONFIG.endpointUrl;
       document.getElementById('sync-device-input').value = syncConfig.deviceLabel || detectDeviceLabel();
       document.getElementById('sync-interval-input').value = syncConfig.syncIntervalSec || 60;
       m.classList.remove('hidden');
@@ -1135,7 +1140,7 @@
     }
 
     async function saveSyncSettings() {
-      syncConfig.endpointUrl = document.getElementById('sync-endpoint-input').value.trim();
+      syncConfig.endpointUrl = document.getElementById('sync-endpoint-input').value.trim() || DEFAULT_SYNC_CONFIG.endpointUrl;
       syncConfig.deviceLabel = document.getElementById('sync-device-input').value.trim() || detectDeviceLabel();
       syncConfig.syncIntervalSec = Math.max(15, parseInt(document.getElementById('sync-interval-input').value, 10) || 60);
       saveSyncConfigToStorage();
@@ -1149,7 +1154,7 @@
     }
 
     async function forcePushCurrentState() {
-      syncConfig.endpointUrl = document.getElementById('sync-endpoint-input').value.trim();
+      syncConfig.endpointUrl = document.getElementById('sync-endpoint-input').value.trim() || DEFAULT_SYNC_CONFIG.endpointUrl;
       syncConfig.deviceLabel = document.getElementById('sync-device-input').value.trim() || detectDeviceLabel();
       saveSyncConfigToStorage();
       state.lastUpdated = new Date().toISOString();
@@ -1159,7 +1164,7 @@
     }
 
     async function forcePullFromSheet() {
-      syncConfig.endpointUrl = document.getElementById('sync-endpoint-input').value.trim();
+      syncConfig.endpointUrl = document.getElementById('sync-endpoint-input').value.trim() || DEFAULT_SYNC_CONFIG.endpointUrl;
       saveSyncConfigToStorage();
       closeSyncModal();
       await pullFromCloud(false, true);
@@ -2576,6 +2581,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      saveSyncConfigToStorage();
       switchTab(state.activeTab || 'dashboard');
       setScale(state.timelineScale || 'week');
       renderAll();
