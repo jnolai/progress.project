@@ -157,9 +157,9 @@
         </button>
       </nav>
 
-      <!-- Bottom Controls: Reset & User Avatar "ZR" -->
+      <!-- Bottom Controls: Cloud Sync Settings & User Avatar "ZR" -->
       <div class="flex md:flex-col items-center gap-2.5">
-        <button onclick="openResetModal()" title="Set Semula Data Minit Mesyuarat"
+        <button onclick="openSyncModal()" title="Tetapan Sync Google Sheets & Data"
           class="w-9 h-9 rounded-full flex items-center justify-center text-slate-500 hover:text-[#0b1829] hover:bg-white/70 transition-colors">
           <i data-lucide="settings" class="w-4 h-4"></i>
         </button>
@@ -205,9 +205,17 @@
           </button>
         </div>
 
-        <!-- Right Controls: Date/Sprint Pill, Global Search Pill, Notification Bell, Dark Eksport Pill -->
+        <!-- Right Controls: Sync Pill, Search Pill, Bell, Eksport CSV -->
         <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
-          <!-- Workstream Filter / Sprint Pill -->
+          <!-- Cloud Sync Status & Manual Sync Button Pill -->
+          <button id="sync-status-pill" onclick="manualSyncNow()" title="Klik untuk segerak sekarang dengan Google Sheets"
+            class="glass-pill hover:bg-white rounded-full px-3.5 py-2 flex items-center gap-2 text-xs font-medium text-[#0b1829] transition-all">
+            <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+            <span id="sync-status-label">Sync Awan</span>
+            <i id="sync-spin-icon" data-lucide="refresh-cw" class="w-3 h-3 text-slate-500"></i>
+          </button>
+
+          <!-- Date Pill -->
           <div class="glass-pill rounded-full px-3.5 py-2 flex items-center gap-2 text-xs font-medium text-[#0b1829]">
             <i data-lucide="calendar" class="w-3.5 h-3.5 text-slate-500"></i>
             <span class="hidden sm:inline">8 Dis 2026 &bull; Minggu 49</span>
@@ -215,7 +223,7 @@
           </div>
 
           <!-- Global Search Input Pill -->
-          <div class="glass-pill rounded-full px-3.5 py-1.5 flex items-center gap-2 flex-1 sm:flex-initial sm:w-56 focus-within:ring-2 focus-within:ring-[#0b1829]/20">
+          <div class="glass-pill rounded-full px-3.5 py-1.5 flex items-center gap-2 flex-1 sm:flex-initial sm:w-52 focus-within:ring-2 focus-within:ring-[#0b1829]/20">
             <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
             <input type="text" id="global-search-input" oninput="handleGlobalSearch(this.value)"
               placeholder="Cari tugasan / PIC..."
@@ -246,7 +254,7 @@
         <!-- TOP BENTO SECTION: HERO CARD (LEFT) + 2 STACKED CARDS (RIGHT) -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
 
-          <!-- HERO GLASS CARD (8 COLS / 2 COLS WIDE EQUIVALENT) -->
+          <!-- HERO GLASS CARD (8 COLS) -->
           <section class="lg:col-span-8 glass-card rounded-[28px] p-5 sm:p-7 flex flex-col justify-between relative overflow-hidden">
             <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
 
@@ -265,9 +273,7 @@
                 </div>
 
                 <!-- 4-Row Stacked Workstream Metrics -->
-                <div id="hero-workstream-rows" class="space-y-3 pt-1">
-                  <!-- Dijana secara dinamik -->
-                </div>
+                <div id="hero-workstream-rows" class="space-y-3 pt-1"></div>
               </div>
 
               <!-- Right Column: Interactive 3D Isometric Stacked Translucent Glass Layers -->
@@ -275,39 +281,32 @@
                 <div class="w-full flex items-center justify-center my-auto">
                   <svg id="isometric-stack-svg" viewBox="0 0 420 310" class="w-full max-w-[390px] h-auto overflow-visible select-none">
                     <defs>
-                      <!-- Layer 01 Gradient (Top - Lightest Frosted Ice) -->
                       <linearGradient id="isoGrad0" x1="0%" y1="0%" x2="100%" y2="100%">
                         <stop offset="0%" stop-color="#ffffff" stop-opacity="0.88"/>
                         <stop offset="100%" stop-color="#cfe2f2" stop-opacity="0.65"/>
                       </linearGradient>
-                      <!-- Layer 02 Gradient (Soft Sky Blue) -->
                       <linearGradient id="isoGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
                         <stop offset="0%" stop-color="#b7d5ec" stop-opacity="0.82"/>
                         <stop offset="100%" stop-color="#7ca9ce" stop-opacity="0.72"/>
                       </linearGradient>
-                      <!-- Layer 03 Gradient (Medium Steel Blue) -->
                       <linearGradient id="isoGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
                         <stop offset="0%" stop-color="#6997bf" stop-opacity="0.85"/>
                         <stop offset="100%" stop-color="#37628b" stop-opacity="0.85"/>
                       </linearGradient>
-                      <!-- Layer 04 Gradient (Bottom - Deep Obsidian Slate) -->
                       <linearGradient id="isoGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
                         <stop offset="0%" stop-color="#3b5675" stop-opacity="0.92"/>
                         <stop offset="100%" stop-color="#13263e" stop-opacity="0.95"/>
                       </linearGradient>
-
                       <filter id="isoShadow" x="-20%" y="-20%" width="140%" height="140%">
                         <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#0b1829" flood-opacity="0.12"/>
                       </filter>
                     </defs>
 
-                    <!-- Stacked Isometric Layers (Rendered from Bottom 04 to Top 01 for proper depth) -->
-                    <!-- Layer 04: Naik Taraf PHP 8.0 -->
+                    <!-- Layer 04: Naik Taraf PHP 8 -->
                     <g id="iso-group-3" class="iso-layer" onclick="handleIsoClick('proj_php8', 3)" onmouseenter="highlightIsoLayer(3)" onmouseleave="highlightIsoLayer(-1)">
                       <polygon points="155,175 255,222 155,269 55,222" fill="url(#isoGrad3)" stroke="rgba(255,255,255,0.65)" stroke-width="1.2" filter="url(#isoShadow)"/>
                       <polygon points="55,222 155,269 155,277 55,230" fill="#0d1d31" opacity="0.9"/>
                       <polygon points="255,222 155,269 155,277 255,230" fill="#1e3857" opacity="0.9"/>
-                      <!-- Connector Line & Pill -->
                       <line x1="232" y1="232" x2="274" y2="232" stroke="#64748b" stroke-width="1" stroke-dasharray="2,2"/>
                       <rect x="274" y="219" width="128" height="25" rx="12.5" fill="rgba(255,255,255,0.78)" stroke="#ffffff" stroke-width="1"/>
                       <text x="286" y="235" font-size="10.5" font-weight="700" fill="#0b1829" font-family="Plus Jakarta Sans, sans-serif">04 Naik Taraf PHP 8</text>
@@ -318,7 +317,6 @@
                       <polygon points="155,134 255,181 155,228 55,181" fill="url(#isoGrad2)" stroke="rgba(255,255,255,0.75)" stroke-width="1.2" filter="url(#isoShadow)"/>
                       <polygon points="55,181 155,228 155,235 55,188" fill="#2c5276" opacity="0.88"/>
                       <polygon points="255,181 155,228 155,235 255,188" fill="#4676a2" opacity="0.88"/>
-                      <!-- Connector Line & Pill -->
                       <line x1="232" y1="186" x2="274" y2="186" stroke="#64748b" stroke-width="1" stroke-dasharray="2,2"/>
                       <rect x="274" y="173" width="128" height="25" rx="12.5" fill="rgba(255,255,255,0.82)" stroke="#ffffff" stroke-width="1"/>
                       <text x="286" y="189" font-size="10.5" font-weight="700" fill="#0b1829" font-family="Plus Jakarta Sans, sans-serif">03 Handheld eZpay</text>
@@ -329,18 +327,16 @@
                       <polygon points="155,93 255,140 155,187 55,140" fill="url(#isoGrad1)" stroke="rgba(255,255,255,0.85)" stroke-width="1.3" filter="url(#isoShadow)"/>
                       <polygon points="55,140 155,187 155,193 55,146" fill="#6d9dc4" opacity="0.85"/>
                       <polygon points="255,140 155,187 155,193 255,146" fill="#92bddf" opacity="0.85"/>
-                      <!-- Connector Line & Pill -->
                       <line x1="232" y1="140" x2="274" y2="140" stroke="#64748b" stroke-width="1" stroke-dasharray="2,2"/>
                       <rect x="274" y="127" width="128" height="25" rx="12.5" fill="rgba(255,255,255,0.86)" stroke="#ffffff" stroke-width="1"/>
                       <text x="286" y="143" font-size="10.5" font-weight="700" fill="#0b1829" font-family="Plus Jakarta Sans, sans-serif">02 Portal Web</text>
                     </g>
 
-                    <!-- Layer 01: Kiosk Layan Diri (Top Highlighted Dark Pill) -->
+                    <!-- Layer 01: Kiosk Layan Diri -->
                     <g id="iso-group-0" class="iso-layer" onclick="handleIsoClick('proj_kiosk', 0)" onmouseenter="highlightIsoLayer(0)" onmouseleave="highlightIsoLayer(-1)">
                       <polygon points="155,52 255,99 155,146 55,99" fill="url(#isoGrad0)" stroke="#ffffff" stroke-width="1.5" filter="url(#isoShadow)"/>
                       <polygon points="55,99 155,146 155,152 55,105" fill="#bfd6ea" opacity="0.9"/>
                       <polygon points="255,99 155,146 155,152 255,105" fill="#dfecf7" opacity="0.9"/>
-                      <!-- Connector Line & Dark Active Pill -->
                       <line x1="232" y1="94" x2="274" y2="94" stroke="#0b1829" stroke-width="1.2" stroke-dasharray="2,2"/>
                       <rect x="274" y="81" width="128" height="26" rx="13" fill="#0b1829"/>
                       <text x="287" y="98" font-size="10.5" font-weight="700" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif">01 Kiosk eZpay</text>
@@ -348,7 +344,6 @@
                   </svg>
                 </div>
 
-                <!-- Subtle Action Pill at Bottom Right of Hero -->
                 <div class="w-full flex justify-end mt-1">
                   <button onclick="switchTab('gantt')"
                     class="glass-pill hover:bg-white text-[#0b1829] text-[11px] font-semibold px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5 transition-all">
@@ -363,7 +358,7 @@
           <!-- RIGHT COLUMN (4 COLS): 2 STACKED CARDS -->
           <div class="lg:col-span-4 flex flex-col gap-4 sm:gap-5">
 
-            <!-- TOP RIGHT CARD: DARK NAVY HIGHLIGHT CARD (SASARAN GO-LIVE KIOSK) -->
+            <!-- TOP RIGHT CARD: DARK NAVY HIGHLIGHT CARD -->
             <section class="navy-card rounded-[28px] p-6 text-white flex flex-col justify-between min-h-[195px] relative overflow-hidden">
               <div class="flex items-center justify-between">
                 <span class="inline-flex items-center gap-2 text-[10px] font-bold tracking-[0.12em] uppercase text-slate-300">
@@ -386,7 +381,6 @@
                 </p>
               </div>
 
-              <!-- Vertical Equalizer-style Progress Bars -->
               <div class="flex items-end justify-between gap-1.5 h-9 pt-2" aria-hidden="true">
                 <span class="flex-1 h-3 rounded-full bg-white/25"></span>
                 <span class="flex-1 h-4 rounded-full bg-white/30"></span>
@@ -404,7 +398,7 @@
               </div>
             </section>
 
-            <!-- MIDDLE RIGHT CARD: SASARAN TINDAKAN MESYUARAT (7 SEGMENTED PILL BLOCKS) -->
+            <!-- MIDDLE RIGHT CARD: SASARAN TINDAKAN MESYUARAT -->
             <section class="glass-card rounded-[28px] p-6 flex flex-col justify-between flex-1">
               <div class="flex items-center justify-between">
                 <span class="text-[10px] font-bold tracking-[0.12em] uppercase text-slate-500">
@@ -421,11 +415,7 @@
                   <span id="goal-done-big" class="text-4xl font-light tracking-tight text-[#0b1829]">2</span>
                   <span id="goal-total-sub" class="text-sm font-medium text-slate-500">/ 7 tindakan rasmi</span>
                 </div>
-
-                <!-- 7 Segmented Vertical Pill Blocks -->
-                <div id="goal-segmented-pills" class="grid grid-cols-7 gap-2 mt-4">
-                  <!-- Dijana secara dinamik -->
-                </div>
+                <div id="goal-segmented-pills" class="grid grid-cols-7 gap-2 mt-4"></div>
               </div>
 
               <div class="flex items-center justify-between gap-2 pt-1">
@@ -440,10 +430,10 @@
           </div>
         </div>
 
-        <!-- BOTTOM BENTO SECTION: 3 COLUMNS (TREND | TINDAKAN UTAMA | AGIHAN PIC) -->
+        <!-- BOTTOM BENTO SECTION: 3 COLUMNS -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
 
-          <!-- BOTTOM LEFT CARD (5 COLS): TREND KEMAJUAN MINGGUAN (SVG LINE/AREA CHART) -->
+          <!-- BOTTOM LEFT CARD (5 COLS): TREND KEMAJUAN MINGGUAN -->
           <section class="lg:col-span-5 glass-card rounded-[28px] p-6 flex flex-col justify-between">
             <div class="flex flex-wrap items-start justify-between gap-2">
               <div>
@@ -459,7 +449,6 @@
                 </div>
               </div>
 
-              <!-- Interactive Filter Pills -->
               <div class="flex items-center gap-1.5">
                 <select id="trend-stream-filter" onchange="renderTrendChart()"
                   class="glass-pill rounded-full px-3 py-1.5 text-[11px] font-semibold text-[#0b1829] focus:outline-none cursor-pointer">
@@ -472,15 +461,12 @@
               </div>
             </div>
 
-            <!-- Interactive SVG Line Chart -->
             <div class="mt-4 relative">
-              <svg id="trend-svg-chart" viewBox="0 0 420 175" class="w-full h-auto overflow-visible">
-                <!-- Dijana secara dinamik -->
-              </svg>
+              <svg id="trend-svg-chart" viewBox="0 0 420 175" class="w-full h-auto overflow-visible"></svg>
             </div>
           </section>
 
-          <!-- BOTTOM MIDDLE CARD (4 COLS): TINDAKAN UTAMA & PIC (TOP LIST + DARK CTA PILL) -->
+          <!-- BOTTOM MIDDLE CARD (4 COLS): TINDAKAN UTAMA -->
           <section class="lg:col-span-4 glass-card rounded-[28px] p-6 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between">
@@ -496,9 +482,7 @@
                 </button>
               </div>
 
-              <div id="bottom-top-actions" class="mt-4 space-y-3.5">
-                <!-- 5 item tindakan utama dijana secara dinamik -->
-              </div>
+              <div id="bottom-top-actions" class="mt-4 space-y-3.5"></div>
             </div>
 
             <button onclick="switchTab('improvements')"
@@ -508,7 +492,7 @@
             </button>
           </section>
 
-          <!-- BOTTOM RIGHT CARD (3 COLS): AGIHAN PEMILIK TUGAS (PILL PROGRESS BARS) -->
+          <!-- BOTTOM RIGHT CARD (3 COLS): AGIHAN PIC -->
           <section class="lg:col-span-3 glass-card rounded-[28px] p-6 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between">
@@ -524,9 +508,7 @@
                 </button>
               </div>
 
-              <div id="bottom-pic-bars" class="mt-5 space-y-3.5">
-                <!-- Pill progress bars mengikut PIC dijana secara dinamik -->
-              </div>
+              <div id="bottom-pic-bars" class="mt-5 space-y-3.5"></div>
             </div>
 
             <div class="mt-4 pt-3 border-t border-white/60 text-[11px] text-slate-500 flex items-center justify-between">
@@ -544,10 +526,7 @@
       <section id="view-gantt" class="hidden space-y-4">
         <div class="glass-card rounded-[24px] p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-2">
-            <!-- Workstream Filter Pills -->
-            <div id="gantt-workstream-pills" class="flex flex-wrap items-center gap-1.5">
-              <!-- Dijana secara dinamik -->
-            </div>
+            <div id="gantt-workstream-pills" class="flex flex-wrap items-center gap-1.5"></div>
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
@@ -576,9 +555,7 @@
           </div>
 
           <div class="gantt-scroll overflow-x-auto">
-            <div id="gantt-container" class="min-w-[900px]">
-              <!-- Carta Gantt dijana oleh JS -->
-            </div>
+            <div id="gantt-container" class="min-w-[900px]"></div>
           </div>
         </div>
       </section>
@@ -606,9 +583,7 @@
           </button>
         </div>
 
-        <div id="improvements-list" class="glass-card rounded-[28px] divide-y divide-white/70 overflow-hidden">
-          <!-- Senarai tindakan dijana oleh JS -->
-        </div>
+        <div id="improvements-list" class="glass-card rounded-[28px] divide-y divide-white/70 overflow-hidden"></div>
       </section>
 
       <!-- ================================================================= -->
@@ -628,15 +603,13 @@
           </button>
         </div>
 
-        <div id="projects-management-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
-          <!-- Kad portfolio projek dijana oleh JS -->
-        </div>
+        <div id="projects-management-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5"></div>
       </section>
 
       <!-- FOOTER -->
       <footer class="pt-1 pb-2 px-2 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500">
         <span>ProTrack MY &bull; UMKB Jabatan Kewangan DBKL</span>
-        <span>Penyelaras: Zainol Rashid Bin Razali &bull; Pembekal: Laureate System Solutions Sdn Bhd</span>
+        <span id="footer-sync-meta">Penyelaras: Zainol Rashid Bin Razali &bull; Pembekal: Laureate System Solutions Sdn Bhd</span>
       </footer>
     </div>
   </div>
@@ -877,6 +850,65 @@
   </div>
 
   <!-- ===================================================================== -->
+  <!-- MODAL: TETAPAN SYNC GOOGLE SHEETS & SET SEMULA DATA                   -->
+  <!-- ===================================================================== -->
+  <div id="sync-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0b1829]/30 backdrop-blur-xs p-4">
+    <div class="bg-white/95 backdrop-blur-xl rounded-[28px] border border-white shadow-2xl w-full max-w-md overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200/70 flex items-center justify-between">
+        <h3 class="font-bold text-sm text-[#0b1829]">Tetapan Sync Merentas Perkakasan</h3>
+        <button onclick="closeSyncModal()" class="text-slate-400 hover:text-[#0b1829] p-1 rounded-full">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-[#0b1829] mb-1">URL Web App Google Apps Script</label>
+          <input type="url" id="sync-endpoint-input" placeholder="https://script.google.com/macros/s/.../exec"
+            class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-[#0b1829] focus:outline-none" />
+          <p class="text-[11px] text-slate-500 mt-1">URL disimpan pada pelayar peranti ini supaya semua perkakasan berkongsi lembaran Google Sheets yang sama.</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-[#0b1829] mb-1">Nama / Label Peranti</label>
+            <input type="text" id="sync-device-input" placeholder="cth: Nothing Phone / PC DBKL"
+              class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-[#0b1829] focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[#0b1829] mb-1">Sela Auto-Sync (Saat)</label>
+            <input type="number" id="sync-interval-input" min="15" max="600" value="60"
+              class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-[#0b1829] focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <button type="button" onclick="saveSyncSettings()"
+            class="px-4 py-2 rounded-full text-xs font-semibold text-white bg-[#0b1829] hover:bg-[#162b46]">
+            Simpan Tetapan
+          </button>
+          <button type="button" onclick="forcePushCurrentState()"
+            class="px-3.5 py-2 rounded-full text-xs font-semibold text-[#0b1829] bg-slate-100 hover:bg-slate-200">
+            Tolak ke Sheet
+          </button>
+          <button type="button" onclick="forcePullFromSheet()"
+            class="px-3.5 py-2 rounded-full text-xs font-semibold text-[#0b1829] bg-slate-100 hover:bg-slate-200">
+            Tarik dari Sheet
+          </button>
+        </div>
+
+        <div class="pt-4 border-t border-slate-200/70 flex items-center justify-between">
+          <span class="text-[11px] text-slate-500">Pulihkan data asal minit mesyuarat?</span>
+          <button type="button" onclick="closeSyncModal(); openResetModal();"
+            class="text-xs font-semibold text-rose-600 hover:underline">
+            Set Semula Data
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
   <!-- MODAL: SET SEMULA DATA                                                -->
   <!-- ===================================================================== -->
   <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0b1829]/30 backdrop-blur-xs p-4">
@@ -893,11 +925,245 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- LOGIK JAVASCRIPT                                                      -->
+  <!-- LOGIK JAVASCRIPT & PENYEGERAKAN GOOGLE APPS SCRIPT                   -->
   <!-- ===================================================================== -->
   <script>
     const STORAGE_KEY = 'protrack_my_ezpay_bento_v3';
+    const SYNC_SETTINGS_KEY = 'protrack_my_ezpay_sync_cfg_v1';
     const REFERENCE_TODAY_STR = '2026-12-08';
+
+    // Tetapan lalai sync — tampal URL Web App Google Apps Script anda di sini jika mahu dikongsi terus
+    const DEFAULT_SYNC_CONFIG = {
+      endpointUrl: '',
+      deviceLabel: detectDeviceLabel(),
+      syncIntervalSec: 60,
+      lastSyncedAt: null
+    };
+
+    let syncConfig = loadSyncConfig();
+    let syncTimerId = null;
+    let isSyncing = false;
+
+    function detectDeviceLabel() {
+      const ua = navigator.userAgent || '';
+      if (/Nothing/i.test(ua)) return 'Nothing Phone';
+      if (/Redmi|XiaoMi/i.test(ua)) return 'Redmi Note';
+      if (/Android/i.test(ua)) return 'Android Device';
+      if (/Mac|Macintosh/i.test(ua)) return 'Mac / iOS';
+      return 'Windows PC';
+    }
+
+    function loadSyncConfig() {
+      try {
+        const raw = localStorage.getItem(SYNC_SETTINGS_KEY);
+        if (raw) {
+          return { ...DEFAULT_SYNC_CONFIG, ...JSON.parse(raw) };
+        }
+      } catch (e) {
+        console.warn('Gagal muat tetapan sync:', e);
+      }
+      return { ...DEFAULT_SYNC_CONFIG };
+    }
+
+    function saveSyncConfigToStorage() {
+      try {
+        localStorage.setItem(SYNC_SETTINGS_KEY, JSON.stringify(syncConfig));
+      } catch (e) {
+        console.warn('Gagal simpan tetapan sync:', e);
+      }
+    }
+
+    function setSyncIndicator(mode, customText = '') {
+      const dot = document.getElementById('sync-status-dot');
+      const label = document.getElementById('sync-status-label');
+      const icon = document.getElementById('sync-spin-icon');
+      const footerMeta = document.getElementById('footer-sync-meta');
+
+      if (!dot || !label) return;
+
+      if (icon) {
+        if (mode === 'syncing') icon.classList.add('animate-spin');
+        else icon.classList.remove('animate-spin');
+      }
+
+      if (!syncConfig.endpointUrl) {
+        dot.className = 'w-2 h-2 rounded-full bg-slate-400';
+        label.textContent = customText || 'Lokal Sahaja';
+      } else if (mode === 'syncing') {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-500 animate-pulse';
+        label.textContent = customText || 'Menyegerak...';
+      } else if (mode === 'error') {
+        dot.className = 'w-2 h-2 rounded-full bg-rose-500';
+        label.textContent = customText || 'Ralat Sync';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+        label.textContent = customText || 'Tersync';
+      }
+
+      if (footerMeta) {
+        const syncTimeStr = syncConfig.lastUpdated || syncConfig.lastSyncedAt
+          ? new Date(syncConfig.lastUpdated || syncConfig.lastSyncedAt).toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit' })
+          : 'Belum disync';
+        footerMeta.textContent = `Penyelaras: Zainol Rashid Bin Razali • Peranti: ${syncConfig.deviceLabel} • Sync: ${syncTimeStr}`;
+      }
+    }
+
+    async function pullFromCloud(silent = true, forceOverwrite = false) {
+      if (!syncConfig.endpointUrl || isSyncing) return;
+      isSyncing = true;
+      setSyncIndicator('syncing', 'Menarik...');
+
+      try {
+        const sep = syncConfig.endpointUrl.includes('?') ? '&' : '?';
+        const res = await fetch(`${syncConfig.endpointUrl}${sep}mode=pull&t=${Date.now()}`);
+        const json = await res.json();
+
+        if (!json.ok) {
+          setSyncIndicator('error');
+          if (!silent) showToast(json.error || 'Gagal menarik data dari Google Sheets');
+          return;
+        }
+
+        if (!json.data) {
+          // Jika lembaran masih kosong tetapi kita ada data setempat, tolak snapshot awal ke Sheet
+          await pushToCloud(silent, false);
+          return;
+        }
+
+        const remoteTime = new Date(json.updatedAt || json.data.lastUpdated || 0).getTime();
+        const localTime = new Date(state.lastUpdated || 0).getTime();
+
+        if (forceOverwrite || remoteTime > localTime) {
+          state = {
+            ...getDefaultState(),
+            ...json.data,
+            lastUpdated: json.updatedAt || json.data.lastUpdated || new Date().toISOString()
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          syncConfig.lastSyncedAt = new Date().toISOString();
+          saveSyncConfigToStorage();
+          renderAll();
+          setSyncIndicator('ok');
+          if (!silent) showToast('Data terkini dimuat turun dari awan');
+        } else {
+          syncConfig.lastSyncedAt = new Date().toISOString();
+          saveSyncConfigToStorage();
+          setSyncIndicator('ok');
+          if (!silent) showToast('Data pada peranti sudah paling terkini');
+        }
+      } catch (err) {
+        console.warn('Ralat pullFromCloud:', err);
+        setSyncIndicator('error');
+        if (!silent) showToast('Gagal berhubung ke Web App Google Sheets');
+      } finally {
+        isSyncing = false;
+      }
+    }
+
+    async function pushToCloud(silent = true, actionName = 'sync') {
+      if (!syncConfig.endpointUrl || isSyncing) return;
+      isSyncing = true;
+      setSyncIndicator('syncing', 'Menyimpan...');
+
+      try {
+        const nowIso = state.lastUpdated || new Date().toISOString();
+        const res = await fetch(syncConfig.endpointUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            updatedAt: nowIso,
+            device: syncConfig.deviceLabel,
+            action: actionName,
+            data: state
+          })
+        });
+        const json = await res.json();
+
+        if (json.ok) {
+          syncConfig.lastSyncedAt = new Date().toISOString();
+          saveSyncConfigToStorage();
+          setSyncIndicator('ok');
+          if (!silent) showToast('Disegerakkan ke Google Sheets');
+        } else {
+          setSyncIndicator('error');
+          if (!silent) showToast(json.error || 'Gagal menyimpan ke Google Sheets');
+        }
+      } catch (err) {
+        console.warn('Ralat pushToCloud:', err);
+        setSyncIndicator('error');
+        if (!silent) showToast('Ralat rangkaian — data kekal disimpan setempat');
+      } finally {
+        isSyncing = false;
+      }
+    }
+
+    async function manualSyncNow() {
+      if (!syncConfig.endpointUrl) {
+        openSyncModal();
+        showToast('Masukkan URL Web App Google Apps Script terlebih dahulu');
+        return;
+      }
+      await pullFromCloud(false, false);
+      const remoteTime = state.lastUpdated ? new Date(state.lastUpdated).getTime() : 0;
+      const nowTime = Date.now();
+      if (!remoteTime || nowTime - remoteTime < 5000) {
+        await pushToCloud(false, 'manual-sync');
+      }
+    }
+
+    function restartAutoSyncTimer() {
+      if (syncTimerId) clearInterval(syncTimerId);
+      const sec = Math.max(15, parseInt(syncConfig.syncIntervalSec, 10) || 60);
+      syncTimerId = setInterval(() => {
+        pullFromCloud(true, false);
+      }, sec * 1000);
+    }
+
+    function openSyncModal() {
+      const m = document.getElementById('sync-modal');
+      document.getElementById('sync-endpoint-input').value = syncConfig.endpointUrl || '';
+      document.getElementById('sync-device-input').value = syncConfig.deviceLabel || detectDeviceLabel();
+      document.getElementById('sync-interval-input').value = syncConfig.syncIntervalSec || 60;
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeSyncModal() {
+      const m = document.getElementById('sync-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    async function saveSyncSettings() {
+      syncConfig.endpointUrl = document.getElementById('sync-endpoint-input').value.trim();
+      syncConfig.deviceLabel = document.getElementById('sync-device-input').value.trim() || detectDeviceLabel();
+      syncConfig.syncIntervalSec = Math.max(15, parseInt(document.getElementById('sync-interval-input').value, 10) || 60);
+      saveSyncConfigToStorage();
+      restartAutoSyncTimer();
+      setSyncIndicator(syncConfig.endpointUrl ? 'ok' : 'local');
+      closeSyncModal();
+      showToast('Tetapan sync disimpan');
+      if (syncConfig.endpointUrl) {
+        await pullFromCloud(false, false);
+      }
+    }
+
+    async function forcePushCurrentState() {
+      syncConfig.endpointUrl = document.getElementById('sync-endpoint-input').value.trim();
+      syncConfig.deviceLabel = document.getElementById('sync-device-input').value.trim() || detectDeviceLabel();
+      saveSyncConfigToStorage();
+      state.lastUpdated = new Date().toISOString();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      closeSyncModal();
+      await pushToCloud(false, 'force-push');
+    }
+
+    async function forcePullFromSheet() {
+      syncConfig.endpointUrl = document.getElementById('sync-endpoint-input').value.trim();
+      saveSyncConfigToStorage();
+      closeSyncModal();
+      await pullFromCloud(false, true);
+    }
 
     const DEFAULT_PHASES = [
       '1. Reka Bentuk UI/UX & Penyelarasan Skop',
@@ -908,6 +1174,7 @@
 
     function getDefaultState() {
       return {
+        lastUpdated: '2026-12-08T00:00:00.000Z',
         selectedProjectId: 'ALL',
         activeTab: 'dashboard',
         timelineScale: 'week',
@@ -1229,15 +1496,18 @@
       return getDefaultState();
     }
 
-    function saveState() {
+    function saveState(actionName = 'update') {
+      state.lastUpdated = new Date().toISOString();
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {
         console.error('Gagal menyimpan storan:', e);
       }
+      if (syncConfig.endpointUrl) {
+        pushToCloud(true, actionName);
+      }
     }
 
-    // Utiliti Tarikh
     function parseDate(str) {
       const [y, m, d] = str.split('-').map(Number);
       return new Date(y, m - 1, d);
@@ -1334,12 +1604,9 @@
       return { label: 'Belum Mula', dot: 'bg-slate-400', bar: 'bg-slate-400', text: 'text-slate-500' };
     }
 
-    // =====================================================================
-    // NAVIGASI & CARIAN GLOBAL
-    // =====================================================================
     function switchTab(tab) {
       state.activeTab = tab;
-      saveState();
+      saveState('tab-switch');
 
       ['dashboard', 'gantt', 'improvements', 'projects'].forEach(name => {
         const topBtn = document.getElementById(`tab-${name}`);
@@ -1362,9 +1629,6 @@
 
     function handleGlobalSearch(val) {
       state.globalSearch = val.trim().toLowerCase();
-      if (state.activeTab === 'dashboard' && state.globalSearch.length > 0) {
-        // Kekalkan di dashboard jika pengguna hanya menaip pantas, atau tapis paparan aktif
-      }
       renderActiveView();
     }
 
@@ -1379,16 +1643,12 @@
       else bellDot.classList.add('hidden');
     }
 
-    // =====================================================================
-    // RENDER VIEW 1: OVERVIEW BENTO GRID
-    // =====================================================================
     function renderDashboard() {
       const overallPct = calcOverallProgress();
       document.getElementById('hero-summary-text').innerHTML = `
         Portfolio eZpay berada pada kemajuan <strong class="text-[#0b1829]">${overallPct}%</strong> menjelang penghantaran fizikal Kiosk pertengahan Disember 2026.
       `;
 
-      // 1. Hero Left 4-Row Workstream Metrics
       const heroRows = document.getElementById('hero-workstream-rows');
       heroRows.innerHTML = state.projects.slice(0, 4).map((proj, idx) => {
         const pct = calcProjectProgress(proj);
@@ -1417,7 +1677,6 @@
         `;
       }).join('');
 
-      // 2. Middle Right: Sasaran Tindakan Mesyuarat (7 Segmented Pill Blocks)
       const allImps = getAllImprovementsWithProject();
       const officialActions = allImps.filter(i => i.actionNo && i.actionNo.startsWith('Bil.'));
       const pool = officialActions.length >= 7 ? officialActions.slice(0, 7) : allImps.slice(0, 7);
@@ -1430,7 +1689,6 @@
       document.getElementById('goal-done-big').textContent = doneCnt;
       document.getElementById('goal-total-sub').textContent = `/ ${pool.length} tindakan rasmi`;
 
-      // Susun pil: Selesai (dark navy), Dalam Pelaksanaan (medium slate blue), Dirancang (dashed outline)
       const orderedStatuses = [
         ...Array(doneCnt).fill('done'),
         ...Array(runCnt).fill('run'),
@@ -1449,10 +1707,8 @@
 
       document.getElementById('goal-footer-text').textContent = `${pctActions}% selesai • ${runCnt} dalam tindakan`;
 
-      // 3. Bottom Left: Trend Kemajuan Mingguan (SVG Line/Area Chart)
       renderTrendChart();
 
-      // 4. Bottom Middle: Tindakan Utama (Top 5 List)
       const topActionsEl = document.getElementById('bottom-top-actions');
       const displayActions = allImps.slice(0, 5);
       document.getElementById('cta-all-actions-label').textContent = `Lihat semua ${allImps.length} tindakan`;
@@ -1487,7 +1743,6 @@
         `;
       }).join('');
 
-      // 5. Bottom Right: Agihan PIC (Horizontal Pill Bars)
       const picDefinitions = [
         { label: 'Laureate', match: 'laureate', grad: 'from-[#0b1829] to-[#2e5885]' },
         { label: 'En. Zainol', match: 'zainol', grad: 'from-[#163150] to-[#4b7aa8]' },
@@ -1507,7 +1762,6 @@
         return { ...p, count, share };
       });
 
-      // Normalisasi supaya jumlah paparan mencecah ~100% secara visual kemas
       const sumShare = picStats.reduce((acc, s) => acc + s.share, 0) || 1;
       picStats.forEach(s => { s.normPct = Math.round((s.share / sumShare) * 100); });
 
@@ -1540,7 +1794,7 @@
       }
     }
 
-    function handleIsoClick(projectId, idx) {
+    function handleIsoClick(projectId) {
       openProjectInGantt(projectId);
     }
 
@@ -1557,7 +1811,6 @@
 
       document.getElementById('trend-main-pct').textContent = `${currentPct}%`;
 
-      // Titik progres 7 minggu (18 Nov -> Jan 2027)
       const labels = ['18 NOV', '25 NOV', '2 DIS', '8 DIS', '15 DIS', '29 DIS', 'JAN 27'];
       const pointsPct = [
         Math.max(10, Math.round(currentPct * 0.22)),
@@ -1583,8 +1836,6 @@
 
       const polylinePts = coords.map(c => `${c.x},${c.y}`).join(' ');
       const areaPts = `${coords[0].x},${chartBottom} ${polylinePts} ${coords[coords.length - 1].x},${chartBottom}`;
-
-      // Fokus titik semasa (8 Dis - index 3)
       const activePt = coords[3];
 
       svg.innerHTML = `
@@ -1597,36 +1848,22 @@
             <line x1="0" y1="0" x2="0" y2="6" stroke="#1e4b7a" stroke-width="1" stroke-opacity="0.14" />
           </pattern>
         </defs>
-
-        <!-- Vertical Grid Guides -->
         ${coords.map(c => `<line x1="${c.x}" y1="${chartTop - 6}" x2="${c.x}" y2="${chartBottom}" stroke="#94a3b8" stroke-opacity="0.22" stroke-width="1" />`).join('')}
-
-        <!-- Highlight Window around Current Week (8 Dis) -->
         <rect x="${activePt.x - 18}" y="${chartTop - 4}" width="36" height="${chartBottom - chartTop + 8}" rx="10" fill="rgba(255,255,255,0.65)" />
-
-        <!-- Area Fill -->
         <polygon points="${areaPts}" fill="url(#trendAreaGrad)" />
         <polygon points="${areaPts}" fill="url(#diagHatch)" />
-
-        <!-- Main Trend Line -->
         <polyline fill="none" stroke="#0b1829" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${polylinePts}" />
-
-        <!-- Node Circles -->
         ${coords.map((c, idx) => {
           if (idx === 3) {
             return `<circle cx="${c.x}" cy="${c.y}" r="5.5" fill="#ffffff" stroke="#0b1829" stroke-width="2.5" />`;
           }
           return `<circle cx="${c.x}" cy="${c.y}" r="3.2" fill="#0b1829" />`;
         }).join('')}
-
-        <!-- Floating Glass Tooltip Card on Active Node -->
         <g transform="translate(${Math.min(285, activePt.x + 12)}, ${Math.max(18, activePt.y - 6)})">
           <rect x="0" y="0" width="112" height="44" rx="12" fill="rgba(255,255,255,0.9)" stroke="#ffffff" stroke-width="1.2" />
           <text x="12" y="19" font-size="13" font-weight="700" fill="#0b1829" font-family="Plus Jakarta Sans, sans-serif">${activePt.val}% siap</text>
           <text x="12" y="33" font-size="9.5" font-weight="600" fill="#64748b" font-family="Plus Jakarta Sans, sans-serif">Semasa • 8 Dis 2026</text>
         </g>
-
-        <!-- X-Axis Date Labels -->
         ${coords.map((c, idx) => `
           <text x="${c.x}" y="164" text-anchor="middle" font-size="9" font-weight="${idx === 3 ? '700' : '600'}"
             fill="${idx === 3 ? '#0b1829' : '#64748b'}" font-family="Plus Jakarta Sans, sans-serif">
@@ -1638,13 +1875,10 @@
 
     function openProjectInGantt(projectId) {
       state.selectedProjectId = projectId;
-      saveState();
+      saveState('select-project');
       switchTab('gantt');
     }
 
-    // =====================================================================
-    // RENDER VIEW 2: JADUAL & CARTA GANTT
-    // =====================================================================
     function renderGanttWorkstreamPills() {
       const container = document.getElementById('gantt-workstream-pills');
       if (!container) return;
@@ -1669,13 +1903,13 @@
 
     function selectGanttWorkstream(id) {
       state.selectedProjectId = id;
-      saveState();
+      saveState('filter-gantt');
       renderGantt();
     }
 
     function setScale(scale) {
       state.timelineScale = scale;
-      saveState();
+      saveState('scale-change');
       const wBtn = document.getElementById('scale-week');
       const mBtn = document.getElementById('scale-month');
       if (scale === 'week') {
@@ -1854,9 +2088,6 @@
       container.innerHTML = html;
     }
 
-    // =====================================================================
-    // RENDER VIEW 3: ACTION ITEMS (MINIT 18 NOV 2026)
-    // =====================================================================
     function setImpStatusFilter(status) {
       state.impStatusFilter = status;
       document.querySelectorAll('.imp-filter-pill').forEach(btn => {
@@ -1948,7 +2179,7 @@
 
       const nextIdx = (order.indexOf(imp.status) + 1) % order.length;
       imp.status = order[nextIdx];
-      saveState();
+      saveState('action-status');
       renderAll();
       showToast(`Status dikemas kini: ${imp.status}`);
     }
@@ -1957,14 +2188,11 @@
       const proj = state.projects.find(p => p.id === projectId);
       if (!proj) return;
       proj.improvements = proj.improvements.filter(i => i.id !== impId);
-      saveState();
+      saveState('action-delete');
       renderAll();
       showToast('Rekod tindakan dipadam');
     }
 
-    // =====================================================================
-    // RENDER VIEW 4: PORTFOLIO & PENGURUSAN PROJEK
-    // =====================================================================
     function renderProjectsManagement() {
       const grid = document.getElementById('projects-management-grid');
       grid.innerHTML = state.projects.map(proj => {
@@ -2015,9 +2243,6 @@
       }).join('');
     }
 
-    // =====================================================================
-    // SLIDE-OVER DRAWER & MODALS
-    // =====================================================================
     function openTaskDrawer(taskId = null, projectId = null) {
       const drawer = document.getElementById('task-drawer');
       const titleEl = document.getElementById('drawer-title');
@@ -2087,7 +2312,7 @@
       const proj = state.projects.find(p => p.id === projId);
       if (proj && !proj.phases.includes(val)) {
         proj.phases.push(val);
-        saveState();
+        saveState('phase-add');
         populateDrawerPhases();
       }
       document.getElementById('task-phase').value = val;
@@ -2135,7 +2360,7 @@
         showToast('Tugasan baharu ditambah');
       }
 
-      saveState();
+      saveState('task-save');
       closeTaskDrawer();
       renderAll();
     }
@@ -2144,7 +2369,7 @@
       const id = document.getElementById('task-id').value;
       if (!id) return;
       state.projects.forEach(p => { p.tasks = p.tasks.filter(t => t.id !== id); });
-      saveState();
+      saveState('task-delete');
       closeTaskDrawer();
       renderAll();
       showToast('Tugasan dipadam');
@@ -2190,7 +2415,7 @@
         desc: document.getElementById('imp-desc').value.trim()
       });
 
-      saveState();
+      saveState('action-add');
       closeImprovementModal();
       renderAll();
       showToast('Tindakan baharu disimpan');
@@ -2273,7 +2498,7 @@
         showToast('Projek baharu didaftarkan');
       }
 
-      saveState();
+      saveState('project-save');
       closeProjectModal();
       renderAll();
     }
@@ -2283,7 +2508,7 @@
       if (state.projects.length <= 1 || !editId) return;
       state.projects = state.projects.filter(p => p.id !== editId);
       if (state.selectedProjectId === editId) state.selectedProjectId = 'ALL';
-      saveState();
+      saveState('project-delete');
       closeProjectModal();
       renderAll();
       showToast('Projek dipadam');
@@ -2303,7 +2528,7 @@
 
     function confirmResetData() {
       state = getDefaultState();
-      saveState();
+      saveState('reset-default');
       closeResetModal();
       renderAll();
       showToast('Data rasmi Minit Mesyuarat dipulihkan');
@@ -2341,6 +2566,7 @@
       else if (state.activeTab === 'gantt') renderGantt();
       else if (state.activeTab === 'improvements') renderImprovements();
       else renderProjectsManagement();
+      setSyncIndicator(syncConfig.endpointUrl ? 'ok' : 'local');
       lucide.createIcons();
     }
 
@@ -2353,6 +2579,10 @@
       switchTab(state.activeTab || 'dashboard');
       setScale(state.timelineScale || 'week');
       renderAll();
+      restartAutoSyncTimer();
+      if (syncConfig.endpointUrl) {
+        pullFromCloud(true, false);
+      }
     });
   </script>
 </body>
