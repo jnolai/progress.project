@@ -151,7 +151,7 @@
           <i data-lucide="folder-kanban" class="w-4 h-4"></i>
         </button>
 
-        <button onclick="openTaskDrawer()" title="Tambah Tugasan Baharu"
+        <button onclick="openTaskDrawer()" title="Tambah Tugasan Baharu (Admin)"
           class="hidden sm:flex w-10 h-10 rounded-full items-center justify-center transition-all text-slate-500 hover:text-[#0b1829] hover:bg-white/70">
           <i data-lucide="plus-circle" class="w-4 h-4"></i>
         </button>
@@ -159,15 +159,15 @@
 
       <!-- Bottom Controls: Cloud Sync Settings & User Avatar "ZR" -->
       <div class="flex md:flex-col items-center gap-2.5">
-        <button onclick="openSyncModal()" title="Tetapan Sync Google Sheets & Data"
+        <button onclick="openSyncModal()" title="Tetapan Sync Google Sheets & Admin"
           class="w-9 h-9 rounded-full flex items-center justify-center text-slate-500 hover:text-[#0b1829] hover:bg-white/70 transition-colors">
           <i data-lucide="settings" class="w-4 h-4"></i>
         </button>
 
-        <div title="Zainol Rashid Bin Razali • UMKB, Jabatan Kewangan DBKL"
-          class="w-10 h-10 rounded-full bg-gradient-to-br from-[#1b3656] to-[#0b1829] text-white font-bold text-xs flex items-center justify-center border-2 border-white shadow-sm cursor-default select-none">
+        <button type="button" onclick="toggleAdminMode()" title="Klik untuk Log Masuk / Keluar Mod Admin"
+          class="w-10 h-10 rounded-full bg-gradient-to-br from-[#1b3656] to-[#0b1829] text-white font-bold text-xs flex items-center justify-center border-2 border-white shadow-sm cursor-pointer select-none">
           ZR
-        </div>
+        </button>
       </div>
     </aside>
 
@@ -205,8 +205,15 @@
           </button>
         </div>
 
-        <!-- Right Controls: Sync Pill, Date Pill, Search Pill, Bell, Eksport CSV -->
+        <!-- Right Controls: Admin Role Pill, Sync Pill, Date Pill, Search Pill, Bell, Eksport CSV -->
         <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+          <!-- Admin Role Toggle Pill -->
+          <button id="admin-role-pill" type="button" onclick="toggleAdminMode()" title="Status akses Kemaskini Tugasan Jadual"
+            class="glass-pill hover:bg-white rounded-full px-3.5 py-2 flex items-center gap-2 text-xs font-semibold text-[#0b1829] transition-all">
+            <span id="admin-role-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+            <span id="admin-role-label">Mod Lihat</span>
+          </button>
+
           <!-- Cloud Sync Status & Manual Sync Button Pill -->
           <button id="sync-status-pill" onclick="manualSyncNow()" title="Klik untuk segerak sekarang dengan Google Sheets"
             class="glass-pill hover:bg-white rounded-full px-3.5 py-2 flex items-center gap-2 text-xs font-medium text-[#0b1829] transition-all">
@@ -532,7 +539,7 @@
               <button id="scale-month" onclick="setScale('month')" class="px-3 py-1 rounded-full text-xs font-medium text-slate-600 hover:text-[#0b1829]">Bulan</button>
             </div>
 
-            <button onclick="openTaskDrawer()"
+            <button id="gantt-add-task-btn" onclick="openTaskDrawer()"
               class="bg-[#0b1829] hover:bg-[#162b46] text-white text-xs font-semibold px-4 py-2 rounded-full inline-flex items-center gap-1.5 shadow-sm transition-colors">
               <i data-lucide="plus" class="w-3.5 h-3.5"></i>
               <span>Tugasan</span>
@@ -542,7 +549,7 @@
 
         <div class="glass-card rounded-[28px] overflow-hidden">
           <div class="px-6 py-3.5 border-b border-white/70 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
-            <span>Klik mana-mana baris tugasan untuk melaraskan tarikh mula/tamat, peratusan pencapaian, dan PIC.</span>
+            <span id="gantt-access-hint">Hanya Admin boleh mengubah atau menambah tugasan jadual. Klik tugasan untuk lihat butiran / kemaskini.</span>
             <div class="flex items-center gap-4 font-medium">
               <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-600"></span> Selesai</span>
               <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#1e4b7a]"></span> Berjalan</span>
@@ -612,13 +619,42 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- SLIDE-OVER DRAWER: SUNTING / TAMBAH TUGASAN                           -->
+  <!-- MODAL: LOG MASUK ADMIN UNTUK KEMASKINI TUGASAN JADUAL                 -->
+  <!-- ===================================================================== -->
+  <div id="admin-pin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0b1829]/35 backdrop-blur-xs p-4">
+    <div class="bg-white/95 backdrop-blur-xl rounded-[28px] border border-white shadow-2xl w-full max-w-sm overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200/70 flex items-center justify-between">
+        <h3 class="font-bold text-sm text-[#0b1829]">Pengesahan Admin</h3>
+        <button onclick="closeAdminPinModal()" class="text-slate-400 hover:text-[#0b1829] p-1 rounded-full">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form onsubmit="handleAdminPinSubmit(event)" class="p-6 space-y-4">
+        <p class="text-xs text-slate-600 leading-relaxed">
+          Hanya <strong>Admin</strong> dibenarkan mengubah, menambah, atau memadam tugasan jadual. Masukkan PIN Admin untuk meneruskan.
+        </p>
+        <div>
+          <label class="block text-xs font-semibold text-[#0b1829] mb-1">Kod PIN Admin</label>
+          <input type="password" id="admin-pin-input" required placeholder="Masukkan PIN Admin"
+            class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-[#0b1829] focus:outline-none focus:border-[#0b1829]" />
+        </div>
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" onclick="closeAdminPinModal()" class="px-4 py-2 rounded-full text-xs font-medium text-slate-600 hover:bg-slate-100">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-full text-xs font-semibold text-white bg-[#0b1829] hover:bg-[#162b46]">Sahkan Admin</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SLIDE-OVER DRAWER: SUNTING / TAMBAH TUGASAN (ADMIN SAHAJA)            -->
   <!-- ===================================================================== -->
   <div id="task-drawer" class="fixed inset-0 z-50 hidden">
     <div onclick="closeTaskDrawer()" class="fixed inset-0 bg-[#0b1829]/30 backdrop-blur-xs transition-opacity"></div>
     <div class="fixed inset-y-0 right-0 max-w-md w-full bg-white/95 backdrop-blur-xl border-l border-white shadow-2xl flex flex-col z-10">
       <div class="px-6 py-4 border-b border-slate-200/70 flex items-center justify-between">
-        <h3 id="drawer-title" class="font-bold text-sm text-[#0b1829]">Kemaskini Tugasan</h3>
+        <h3 id="drawer-title" class="font-bold text-sm text-[#0b1829]">Kemaskini Tugasan Jadual</h3>
         <button onclick="closeTaskDrawer()" class="text-slate-400 hover:text-[#0b1829] p-1 rounded-full">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
@@ -847,12 +883,12 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL: TETAPAN SYNC GOOGLE SHEETS & SET SEMULA DATA                   -->
+  <!-- MODAL: TETAPAN SYNC GOOGLE SHEETS, PIN ADMIN & SET SEMULA DATA        -->
   <!-- ===================================================================== -->
   <div id="sync-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0b1829]/30 backdrop-blur-xs p-4">
     <div class="bg-white/95 backdrop-blur-xl rounded-[28px] border border-white shadow-2xl w-full max-w-md overflow-hidden">
       <div class="px-6 py-4 border-b border-slate-200/70 flex items-center justify-between">
-        <h3 class="font-bold text-sm text-[#0b1829]">Tetapan Sync Merentas Perkakasan</h3>
+        <h3 class="font-bold text-sm text-[#0b1829]">Tetapan Sync & Akses Admin</h3>
         <button onclick="closeSyncModal()" class="text-slate-400 hover:text-[#0b1829] p-1 rounded-full">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
@@ -873,10 +909,16 @@
               class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-[#0b1829] focus:outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-[#0b1829] mb-1">Sela Auto-Sync (Saat)</label>
-            <input type="number" id="sync-interval-input" min="15" max="600" value="60"
+            <label class="block text-xs font-semibold text-[#0b1829] mb-1">PIN Admin (Kemaskini Jadual)</label>
+            <input type="text" id="sync-admin-pin-input" placeholder="2026"
               class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-[#0b1829] focus:outline-none" />
           </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-[#0b1829] mb-1">Sela Auto-Sync (Saat)</label>
+          <input type="number" id="sync-interval-input" min="15" max="600" value="60"
+            class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-[#0b1829] focus:outline-none" />
         </div>
 
         <div class="flex flex-wrap items-center gap-2 pt-1">
@@ -922,22 +964,25 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- LOGIK JAVASCRIPT & PENYEGERAKAN GOOGLE APPS SCRIPT                   -->
+  <!-- LOGIK JAVASCRIPT, AKSES ADMIN & PENYEGERAKAN GOOGLE APPS SCRIPT      -->
   <!-- ===================================================================== -->
   <script>
     const STORAGE_KEY = 'protrack_my_ezpay_bento_v3';
     const SYNC_SETTINGS_KEY = 'protrack_my_ezpay_sync_cfg_v1';
+    const ADMIN_SESSION_KEY = 'protrack_my_ezpay_admin_auth_v1';
     const REFERENCE_TODAY_STR = '2026-12-08';
 
-    // URL Web App Google Apps Script ditetapkan terus secara automatik pada semua peranti
     const DEFAULT_SYNC_CONFIG = {
       endpointUrl: 'https://script.google.com/macros/s/AKfycbwddFnAjpUmSlnNC1BQSIq7GzChgpKC7jzrwSkQ1Mdb94nKokc1UKTS6S-Rh8F09AH6/exec',
       deviceLabel: detectDeviceLabel(),
       syncIntervalSec: 60,
+      adminPin: '2026',
       lastSyncedAt: null
     };
 
     let syncConfig = loadSyncConfig();
+    let isAdmin = sessionStorage.getItem(ADMIN_SESSION_KEY) === 'true';
+    let pendingTaskAction = null;
     let syncTimerId = null;
     let isSyncing = false;
 
@@ -958,7 +1003,8 @@
           return {
             ...DEFAULT_SYNC_CONFIG,
             ...parsed,
-            endpointUrl: (parsed.endpointUrl && parsed.endpointUrl.trim()) || DEFAULT_SYNC_CONFIG.endpointUrl
+            endpointUrl: (parsed.endpointUrl && parsed.endpointUrl.trim()) || DEFAULT_SYNC_CONFIG.endpointUrl,
+            adminPin: (parsed.adminPin && String(parsed.adminPin).trim()) || DEFAULT_SYNC_CONFIG.adminPin
           };
         }
       } catch (e) {
@@ -972,6 +1018,85 @@
         localStorage.setItem(SYNC_SETTINGS_KEY, JSON.stringify(syncConfig));
       } catch (e) {
         console.warn('Gagal simpan tetapan sync:', e);
+      }
+    }
+
+    function renderAdminRoleBadge() {
+      const dot = document.getElementById('admin-role-dot');
+      const label = document.getElementById('admin-role-label');
+      const hint = document.getElementById('gantt-access-hint');
+      const addBtn = document.getElementById('gantt-add-task-btn');
+
+      if (dot && label) {
+        if (isAdmin) {
+          dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+          label.textContent = 'Admin Aktif';
+        } else {
+          dot.className = 'w-2 h-2 rounded-full bg-slate-400';
+          label.textContent = 'Mod Lihat';
+        }
+      }
+
+      if (hint) {
+        hint.textContent = isAdmin
+          ? 'Mod Admin aktif: Klik tugasan untuk kemaskini tarikh, peratusan pencapaian, atau PIC.'
+          : 'Mod Lihat Sahaja: Hanya Admin boleh mengubah atau menambah tugasan jadual.';
+      }
+
+      if (addBtn) {
+        if (isAdmin) {
+          addBtn.classList.remove('opacity-60');
+        } else {
+          addBtn.classList.add('opacity-60');
+        }
+      }
+    }
+
+    function openAdminPinModal(callbackAfterAuth = null) {
+      pendingTaskAction = callbackAfterAuth;
+      const modal = document.getElementById('admin-pin-modal');
+      const input = document.getElementById('admin-pin-input');
+      if (input) input.value = '';
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => input && input.focus(), 50);
+    }
+
+    function closeAdminPinModal() {
+      pendingTaskAction = null;
+      const modal = document.getElementById('admin-pin-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleAdminPinSubmit(e) {
+      e.preventDefault();
+      const entered = (document.getElementById('admin-pin-input').value || '').trim();
+      const expected = String(syncConfig.adminPin || DEFAULT_SYNC_CONFIG.adminPin);
+      if (entered === expected) {
+        isAdmin = true;
+        sessionStorage.setItem(ADMIN_SESSION_KEY, 'true');
+        const nextAction = pendingTaskAction;
+        closeAdminPinModal();
+        renderAdminRoleBadge();
+        showToast('Mod Admin diaktifkan');
+        if (typeof nextAction === 'function') {
+          nextAction();
+        }
+      } else {
+        showToast('PIN Admin tidak sah');
+      }
+    }
+
+    function toggleAdminMode() {
+      if (isAdmin) {
+        isAdmin = false;
+        sessionStorage.removeItem(ADMIN_SESSION_KEY);
+        closeTaskDrawer();
+        renderAdminRoleBadge();
+        showToast('Keluar dari Mod Admin (Mod Lihat Sahaja)');
+      } else {
+        openAdminPinModal(null);
       }
     }
 
@@ -1125,6 +1250,7 @@
       const m = document.getElementById('sync-modal');
       document.getElementById('sync-endpoint-input').value = syncConfig.endpointUrl || DEFAULT_SYNC_CONFIG.endpointUrl;
       document.getElementById('sync-device-input').value = syncConfig.deviceLabel || detectDeviceLabel();
+      document.getElementById('sync-admin-pin-input').value = syncConfig.adminPin || DEFAULT_SYNC_CONFIG.adminPin;
       document.getElementById('sync-interval-input').value = syncConfig.syncIntervalSec || 60;
       m.classList.remove('hidden');
       m.classList.add('flex');
@@ -1139,12 +1265,13 @@
     async function saveSyncSettings() {
       syncConfig.endpointUrl = document.getElementById('sync-endpoint-input').value.trim() || DEFAULT_SYNC_CONFIG.endpointUrl;
       syncConfig.deviceLabel = document.getElementById('sync-device-input').value.trim() || detectDeviceLabel();
+      syncConfig.adminPin = (document.getElementById('sync-admin-pin-input').value || '').trim() || DEFAULT_SYNC_CONFIG.adminPin;
       syncConfig.syncIntervalSec = Math.max(15, parseInt(document.getElementById('sync-interval-input').value, 10) || 60);
       saveSyncConfigToStorage();
       restartAutoSyncTimer();
       setSyncIndicator(syncConfig.endpointUrl ? 'ok' : 'local');
       closeSyncModal();
-      showToast('Tetapan sync disimpan');
+      showToast('Tetapan sync & Admin disimpan');
       if (syncConfig.endpointUrl) {
         await pullFromCloud(false, false);
       }
@@ -1942,6 +2069,7 @@
 
     function renderGantt() {
       renderGanttWorkstreamPills();
+      renderAdminRoleBadge();
       const container = document.getElementById('gantt-container');
       const activeProjs = getActiveProjects();
       const q = state.globalSearch || '';
@@ -2262,6 +2390,11 @@
     }
 
     function openTaskDrawer(taskId = null, projectId = null) {
+      if (!isAdmin) {
+        openAdminPinModal(() => openTaskDrawer(taskId, projectId));
+        return;
+      }
+
       const drawer = document.getElementById('task-drawer');
       const titleEl = document.getElementById('drawer-title');
       const delBtn = document.getElementById('btn-delete-task');
@@ -2323,6 +2456,10 @@
     }
 
     function confirmNewPhase() {
+      if (!isAdmin) {
+        openAdminPinModal(confirmNewPhase);
+        return;
+      }
       const input = document.getElementById('new-phase-input');
       const val = input.value.trim();
       if (!val) return;
@@ -2355,6 +2492,11 @@
 
     function handleTaskSave(e) {
       e.preventDefault();
+      if (!isAdmin) {
+        openAdminPinModal(() => handleTaskSave(e));
+        return;
+      }
+
       const id = document.getElementById('task-id').value;
       const projId = document.getElementById('task-project-id').value;
       const phase = document.getElementById('task-phase').value;
@@ -2384,6 +2526,10 @@
     }
 
     function deleteTask() {
+      if (!isAdmin) {
+        openAdminPinModal(deleteTask);
+        return;
+      }
       const id = document.getElementById('task-id').value;
       if (!id) return;
       state.projects.forEach(p => { p.tasks = p.tasks.filter(t => t.id !== id); });
@@ -2584,6 +2730,7 @@
       else if (state.activeTab === 'gantt') renderGantt();
       else if (state.activeTab === 'improvements') renderImprovements();
       else renderProjectsManagement();
+      renderAdminRoleBadge();
       setSyncIndicator(syncConfig.endpointUrl ? 'ok' : 'local');
       lucide.createIcons();
     }
