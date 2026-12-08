@@ -205,7 +205,7 @@
           </button>
         </div>
 
-        <!-- Right Controls: Sync Pill, Search Pill, Bell, Eksport CSV -->
+        <!-- Right Controls: Sync Pill, Date Pill, Search Pill, Bell, Eksport CSV -->
         <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
           <!-- Cloud Sync Status & Manual Sync Button Pill -->
           <button id="sync-status-pill" onclick="manualSyncNow()" title="Klik untuk segerak sekarang dengan Google Sheets"
@@ -492,29 +492,26 @@
             </button>
           </section>
 
-          <!-- BOTTOM RIGHT CARD (3 COLS): AGIHAN PIC -->
+          <!-- BOTTOM RIGHT CARD (3 COLS): MILESTONE UTAMA & RINGKASAN TUGASAN -->
           <section class="lg:col-span-3 glass-card rounded-[28px] p-6 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between">
                 <div>
-                  <h2 class="text-base font-bold text-[#0b1829]">Agihan PIC</h2>
+                  <h2 class="text-base font-bold text-[#0b1829]">Milestone Utama</h2>
                   <p class="text-[10px] font-bold tracking-[0.1em] uppercase text-slate-500 mt-0.5">
-                    PERATUSAN BEBAN TUGAS
+                    JADUAL KRITIKAL &bull; DIS – JAN 2027
                   </p>
                 </div>
-                <button onclick="switchTab('projects')"
+                <button onclick="switchTab('gantt')" title="Buka Jadual Gantt"
                   class="w-7 h-7 rounded-full bg-white/70 hover:bg-white flex items-center justify-center text-slate-500 hover:text-[#0b1829] transition-colors">
-                  <i data-lucide="more-horizontal" class="w-4 h-4"></i>
+                  <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
                 </button>
               </div>
 
-              <div id="bottom-pic-bars" class="mt-5 space-y-3.5"></div>
+              <div id="bottom-milestone-list" class="mt-4 space-y-2.5"></div>
             </div>
 
-            <div class="mt-4 pt-3 border-t border-white/60 text-[11px] text-slate-500 flex items-center justify-between">
-              <span>Pengerusi: Pn. Norzenith</span>
-              <span class="font-semibold text-[#0b1829]">DBKL</span>
-            </div>
+            <div id="bottom-task-summary-bar" class="mt-4 pt-3 border-t border-white/60 flex items-center justify-between text-[11px] text-slate-600"></div>
           </section>
 
         </div>
@@ -1006,8 +1003,8 @@
       }
 
       if (footerMeta) {
-        const syncTimeStr = syncConfig.lastUpdated || syncConfig.lastSyncedAt
-          ? new Date(syncConfig.lastUpdated || syncConfig.lastSyncedAt).toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit' })
+        const syncTimeStr = state.lastUpdated || syncConfig.lastSyncedAt
+          ? new Date(state.lastUpdated || syncConfig.lastSyncedAt).toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit' })
           : 'Belum disync';
         footerMeta.textContent = `Penyelaras: Zainol Rashid Bin Razali • Peranti: ${syncConfig.deviceLabel} • Sync: ${syncTimeStr}`;
       }
@@ -1648,6 +1645,54 @@
       else bellDot.classList.add('hidden');
     }
 
+    function renderMilestoneCard() {
+      const listEl = document.getElementById('bottom-milestone-list');
+      const summaryEl = document.getElementById('bottom-task-summary-bar');
+      if (!listEl || !summaryEl) return;
+
+      const allTasks = getAllTasksWithProject(state.projects);
+      const priorityIds = ['ks_4', 'pt_3', 'ks_5'];
+      let milestones = priorityIds
+        .map(id => allTasks.find(t => t.id === id))
+        .filter(Boolean);
+
+      if (milestones.length < 3) {
+        const extra = allTasks.filter(t => !milestones.some(m => m.id === t.id)).slice(0, 3 - milestones.length);
+        milestones = [...milestones, ...extra];
+      }
+
+      listEl.innerHTML = milestones.map(m => {
+        const st = getTaskStatus(m);
+        return `
+          <div onclick="openProjectInGantt('${m.projectId}')"
+            class="p-2.5 rounded-2xl bg-white/65 hover:bg-white border border-white/80 cursor-pointer transition-all">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 truncate">${m.projectName}</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#0b1829] text-white shrink-0">${formatShortDate(m.end)}</span>
+            </div>
+            <p class="text-xs font-semibold text-[#0b1829] mt-1 truncate">${m.name}</p>
+            <div class="flex items-center justify-between gap-2 mt-1.5">
+              <span class="inline-flex items-center gap-1.5 text-[10px] font-semibold ${st.text}">
+                <span class="w-1.5 h-1.5 rounded-full ${st.dot}"></span>
+                ${st.label}
+              </span>
+              <span class="text-[11px] font-bold text-[#0b1829]">${m.progress}%</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const doneCount = allTasks.filter(t => t.progress >= 100).length;
+      const activeCount = allTasks.filter(t => t.progress > 0 && t.progress < 100).length;
+      const pendingCount = allTasks.filter(t => t.progress === 0).length;
+
+      summaryEl.innerHTML = `
+        <span class="inline-flex items-center gap-1"><strong class="text-emerald-700">${doneCount}</strong> Selesai</span>
+        <span class="inline-flex items-center gap-1"><strong class="text-[#1e4b7a]">${activeCount}</strong> Berjalan</span>
+        <span class="inline-flex items-center gap-1"><strong class="text-slate-700">${pendingCount}</strong> Belum Mula</span>
+      `;
+    }
+
     function renderDashboard() {
       const overallPct = calcOverallProgress();
       document.getElementById('hero-summary-text').innerHTML = `
@@ -1748,39 +1793,7 @@
         `;
       }).join('');
 
-      const picDefinitions = [
-        { label: 'Laureate', match: 'laureate', grad: 'from-[#0b1829] to-[#2e5885]' },
-        { label: 'En. Zainol', match: 'zainol', grad: 'from-[#163150] to-[#4b7aa8]' },
-        { label: 'En. Bilal', match: 'bilal', grad: 'from-[#284f78] to-[#6d9cc5]' },
-        { label: 'DBKL JKEW', match: 'dbkl', grad: 'from-[#3c6a96] to-[#8cb6d8]' },
-        { label: 'UMKB', match: 'umkb', grad: 'from-[#4f7ea8] to-[#a7cae4]' }
-      ];
-
-      const allTasks = getAllTasksWithProject();
-      const totalItemsCount = allTasks.length + allImps.length || 1;
-
-      const picStats = picDefinitions.map(p => {
-        const count =
-          allTasks.filter(t => (t.pic || '').toLowerCase().includes(p.match)).length +
-          allImps.filter(i => (i.owner || '').toLowerCase().includes(p.match)).length;
-        const share = Math.max(8, Math.round((count / totalItemsCount) * 100));
-        return { ...p, count, share };
-      });
-
-      const sumShare = picStats.reduce((acc, s) => acc + s.share, 0) || 1;
-      picStats.forEach(s => { s.normPct = Math.round((s.share / sumShare) * 100); });
-
-      document.getElementById('bottom-pic-bars').innerHTML = picStats.map(p => `
-        <div class="flex items-center justify-between gap-2.5">
-          <div class="flex-1 h-7 rounded-full bg-white/75 p-0.5 flex items-center overflow-hidden border border-white">
-            <div class="h-full rounded-full bg-gradient-to-r ${p.grad} flex items-center px-3 transition-all duration-500"
-              style="width: ${Math.max(36, p.normPct + 22)}%">
-              <span class="text-[11px] font-semibold text-white truncate">${p.label}</span>
-            </div>
-          </div>
-          <span class="text-xs font-bold text-[#0b1829] w-9 text-right shrink-0">${p.normPct}%</span>
-        </div>
-      `).join('');
+      renderMilestoneCard();
     }
 
     function highlightIsoLayer(idx) {
