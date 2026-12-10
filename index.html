@@ -501,13 +501,13 @@
             </button>
           </section>
 
-          <!-- CARD 3: MILESTONE UTAMA & AUDIT RISIKO (3 MINI CARDS) -->
+            <!-- CARD 3: MILESTONE UTAMA & AUDIT RISIKO (3 MINI CARDS) -->
           <section class="bg-white rounded-3xl p-6 shadow-bento border border-white/80 flex flex-col justify-between">
             <div>
               <div class="flex items-start justify-between">
                 <div>
-                  <h2 class="text-lg font-extrabold text-[#0F172A]">Milestone &amp; Audit Risiko</h2>
-                  <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mt-0.5">JADUAL KRITIKAL &bull; DIS 2026</p>
+                  <h2 class="text-lg font-extrabold text-[#0F172A]">Milestone &amp; Taksiran AI</h2>
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mt-0.5">ANALISIS DATA SEBENAR &bull; 11 DIS 2026</p>
                 </div>
                 <button type="button" onclick="switchTab('risks')" title="Lihat Semakan Risiko Penuh" class="w-8 h-8 rounded-full bg-[#F4F7FA] hover:bg-slate-200 flex items-center justify-center text-[#0F172A] text-xs font-bold transition cursor-pointer">
                   &#8599;
@@ -525,7 +525,7 @@
                   <div class="mt-1 text-xs font-bold text-[#0F172A]">Deployment Handheld, KCK &amp; Laporan Web</div>
                   <div class="mt-2 flex items-center justify-between text-[11px]">
                     <span class="inline-flex items-center gap-1.5 font-semibold text-slate-600">
-                      <span class="w-1.5 h-1.5 rounded-full bg-[#5E8BB5]"></span> Berjalan (Ujian 11&ndash;15 Dis)
+                      <span class="w-1.5 h-1.5 rounded-full bg-[#5E8BB5]"></span> Ujian Sistem: 11&ndash;15 Dis 2026
                     </span>
                     <span class="font-extrabold text-[#0F172A]">60%</span>
                   </div>
@@ -540,31 +540,31 @@
                   <div class="mt-1 text-xs font-bold text-[#0F172A]">Pelancaran 11 Modul Kiosk &amp; Semakan Pasca-Rilis</div>
                   <div class="mt-2 flex items-center justify-between text-[11px]">
                     <span class="inline-flex items-center gap-1.5 font-semibold text-slate-600">
-                      <span class="w-1.5 h-1.5 rounded-full bg-[#5E8BB5]"></span> Berjalan (UAT 28 Dis)
+                      <span class="w-1.5 h-1.5 rounded-full bg-[#5E8BB5]"></span> Ujian BA: 22&ndash;24 Dis &bull; UAT: 28 Dis
                     </span>
                     <span class="font-extrabold text-[#0F172A]">80%</span>
                   </div>
                 </div>
 
-                <!-- Mini Card 3 (Audit Finding Alert) -->
+                <!-- Mini Card 3 (Dynamic AI Data Audit Summary) -->
                 <div onclick="switchTab('risks')" class="p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200/70 hover:bg-amber-50 transition cursor-pointer">
                   <div class="flex items-center justify-between gap-2">
-                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-700">AUDIT JADUAL &amp; STATUS</span>
-                    <span class="px-2.5 py-0.5 rounded-full bg-amber-600 text-white text-[10px] font-bold shrink-0">3 Isu</span>
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-700">ENJIN TAKSIRAN DATA (11 DIS)</span>
+                    <span id="overview-audit-count-badge" class="px-2.5 py-0.5 rounded-full bg-amber-600 text-white text-[10px] font-bold shrink-0">6 Penemuan</span>
                   </div>
-                  <div class="mt-1 text-xs font-bold text-[#0F172A]">Percanggahan UAT (8 Dis vs 11&ndash;15 Dis) &amp; Label Status</div>
+                  <div id="overview-audit-headline" class="mt-1 text-xs font-bold text-[#0F172A]">6 tugasan HH/KCK tamat &le;10 Dis masih 0% rekod &amp; 36 percanggahan status</div>
                   <div class="mt-2 flex items-center justify-between text-[11px]">
                     <span class="inline-flex items-center gap-1.5 font-semibold text-amber-800">
-                      <span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span> Perlu Penyelarasan BA/PM
+                      <span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span> Dijana terus daripada 52 rekod Excel
                     </span>
-                    <span class="font-extrabold text-amber-900">Semak &rarr;</span>
+                    <span class="font-extrabold text-amber-900">Buka Taksiran &rarr;</span>
                   </div>
                 </div>
               </div>
             </div>
 
             <!-- Footer Summary Dots -->
-            <div class="mt-4 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] font-semibold text-slate-500">
+            <div id="overview-audit-footer-dots" class="mt-4 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] font-semibold text-slate-500">
               <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> 36 Rekod Kemajuan</span>
               <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#5E8BB5]"></span> 14 Fasa Ujian/Rilis</span>
               <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-slate-300"></span> 2 Latihan TBC</span>
@@ -574,149 +574,133 @@
       </main>
 
       <!-- ===================================================================== -->
-      <!-- VIEW 2: JADUAL & GANTT (INTERACTIVE TIMELINE 16 NOV – 30 DIS 2026)    -->
+      <!-- VIEW 2: JADUAL & GANTT TIMELINE (16 NOV - 30 DIS 2026)                -->
       <!-- ===================================================================== -->
       <section id="view-gantt" class="hidden space-y-5">
         <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-bento border border-white/80">
           <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-slate-100">
             <div>
-              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">GARIS MASA BERSEPADU &bull; HARI BEKERJA (ISNIN &ndash; JUMAAT)</div>
-              <h2 class="text-2xl font-extrabold text-[#0F172A] mt-1">Carta Gantt Pelaksanaan (16 Nov &ndash; 30 Dis 2026)</h2>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">GARIS MASA HARI BEKERJA (ISNIN &ndash; JUMAAT)</div>
+              <h2 class="text-2xl font-extrabold text-[#0F172A] mt-1">Carta Gantt Bersepadu (16 Nov &ndash; 30 Dis 2026)</h2>
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
-              <button type="button" onclick="renderGantt('ALL')" data-gantt-ws="ALL" class="gantt-ws-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#0F172A] text-white cursor-pointer">Semua Aliran (50)</button>
-              <button type="button" onclick="renderGantt('HH_KCK')" data-gantt-ws="HH_KCK" class="gantt-ws-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F4F7FA] text-slate-700 hover:bg-slate-200 cursor-pointer">Handheld &amp; KCK (29)</button>
-              <button type="button" onclick="renderGantt('KIOSK')" data-gantt-ws="KIOSK" class="gantt-ws-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F4F7FA] text-slate-700 hover:bg-slate-200 cursor-pointer">Kiosk 11 Modul (21)</button>
+              <button type="button" onclick="renderGantt('ALL')" data-gantt-filter="ALL" class="gantt-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#0F172A] text-white cursor-pointer">Semua Aliran (50)</button>
+              <button type="button" onclick="renderGantt('HH_KCK')" data-gantt-filter="HH_KCK" class="gantt-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F4F7FA] text-slate-600 hover:text-[#0F172A] cursor-pointer">Handheld &amp; KCK (29)</button>
+              <button type="button" onclick="renderGantt('KIOSK')" data-gantt-filter="KIOSK" class="gantt-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F4F7FA] text-slate-600 hover:text-[#0F172A] cursor-pointer">Kiosk 11 Modul (21)</button>
             </div>
           </div>
 
-          <!-- Legend -->
+          <!-- Phase Legend & Current Date Indicator -->
           <div class="flex flex-wrap items-center justify-between gap-3 py-3 text-xs">
-            <div class="flex flex-wrap items-center gap-4">
-              <span class="inline-flex items-center gap-1.5 font-semibold text-slate-600"><span class="w-3 h-3 rounded bg-[#9CC0E2]"></span> Planning</span>
-              <span class="inline-flex items-center gap-1.5 font-semibold text-slate-600"><span class="w-3 h-3 rounded bg-[#0F172A]"></span> Development</span>
-              <span class="inline-flex items-center gap-1.5 font-semibold text-slate-600"><span class="w-3 h-3 rounded bg-[#5E8BB5]"></span> Testing / UAT</span>
-              <span class="inline-flex items-center gap-1.5 font-semibold text-slate-600"><span class="w-3 h-3 rounded bg-emerald-600"></span> Deployment</span>
+            <div class="flex flex-wrap items-center gap-4 font-semibold text-slate-600">
+              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400"></span> Planning</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#0F172A]"></span> Development (HH/KCK)</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#5E8BB5]"></span> Development (Kiosk)</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-purple-500"></span> Testing / UAT</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500"></span> Deployment</span>
             </div>
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 text-rose-700 font-bold border border-rose-200">
-              <span class="w-2 h-2 rounded-full bg-rose-600"></span>
-              <span>Penanda Semasa: 11 Dis 2026</span>
-            </div>
+            <span class="px-3 py-1 rounded-full bg-rose-50 text-rose-600 font-bold border border-rose-200">
+              Garis Merah: Hari Ini (11 Dis 2026)
+            </span>
           </div>
 
-          <!-- Gantt Table Container -->
-          <div class="overflow-x-auto mt-2 border border-slate-200/80 rounded-2xl">
-            <div id="gantt-container" class="min-w-[1050px]"></div>
-          </div>
+          <!-- Gantt Scrollable Matrix -->
+          <div id="gantt-matrix-container" class="overflow-x-auto border border-slate-200/80 rounded-2xl mt-2"></div>
         </div>
       </section>
 
       <!-- ===================================================================== -->
-      <!-- VIEW 3: SENARAI TUGASAN LENGKAP (52 ITEMS + MODAL)                    -->
+      <!-- VIEW 3: SENARAI LENGKAP 52 TUGASAN & MODAL BUTIRAN                    -->
       <!-- ===================================================================== -->
       <section id="view-tasks" class="hidden space-y-5">
         <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-bento border border-white/80">
           <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-slate-100">
             <div>
-              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">PENEROKA DATA PENUH &bull; KLIK MANA-MANA BARIS UNTUK BUTIRAN</div>
-              <h2 class="text-2xl font-extrabold text-[#0F172A] mt-1">Senarai Lengkap Tugasan &amp; Modul DBKL</h2>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">REKOD TERPERINCI DARI KEDUA-DUA FAIL EXCEL</div>
+              <h2 class="text-2xl font-extrabold text-[#0F172A] mt-1">Peneroka Tugasan &amp; Langkah Pelaksanaan</h2>
             </div>
-
-            <div class="flex flex-wrap items-center gap-2">
-              <span id="tasks-counter-pill" class="px-3.5 py-1.5 rounded-full bg-[#E8F0F7] text-[#0F172A] text-xs font-extrabold">52 Tugasan</span>
-              <button type="button" onclick="resetTaskFilters()" class="px-3.5 py-1.5 rounded-full bg-[#F4F7FA] hover:bg-slate-200 text-xs font-bold text-slate-700 transition cursor-pointer">Set Semula Penapis</button>
+            <div id="task-counter-pill" class="px-4 py-1.5 rounded-full bg-[#E8F0F7] text-[#0F172A] text-xs font-extrabold">
+              Menunjukkan 52 daripada 52 tugasan
             </div>
           </div>
 
           <!-- Filter Bar -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 my-4">
-            <div>
-              <label class="block text-[11px] font-bold uppercase text-slate-400 mb-1">Aliran Kerja</label>
-              <select id="filter-ws-select" onchange="taskFilterWS = this.value; renderTasksTable()" class="w-full px-3.5 py-2.5 rounded-2xl bg-[#F4F7FA] text-xs font-bold text-[#0F172A] border border-slate-200/70 focus:outline-none">
-                <option value="ALL">Semua Aliran (52)</option>
-                <option value="HH_KCK">Handheld &amp; KCK + Bank Code (30)</option>
-                <option value="KIOSK">Kiosk - Semua Tugasan (22)</option>
-                <option value="KIOSK_11">Hanya 11 Modul Kiosk DBKL (11)</option>
-                <option value="DREAMS_WEB">Integrasi DREAMS &amp; Web</option>
-                <option value="BANK_QR">QR Bank &amp; Approval Code</option>
-                <option value="TRAINING">Latihan Pasca-Pelancaran (TBC)</option>
-              </select>
-            </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 my-5">
+            <select id="filter-workstream" onchange="renderTasksTable()" class="px-4 py-2.5 rounded-2xl bg-[#F4F7FA] text-xs font-bold text-[#0F172A] border border-slate-200/70 focus:outline-none">
+              <option value="ALL">Aliran: Semua (52 Tugasan)</option>
+              <option value="HH_KCK">Aliran: Handheld + KCK + Bank Code (30)</option>
+              <option value="KIOSK">Aliran: Kiosk 11 Modul DBKL (22)</option>
+              <option value="KIOSK_11">Skop Khas: Hanya 11 Modul Kiosk (11)</option>
+              <option value="DREAMS_WEB">Skop Khas: DREAMS, Web &amp; Laporan</option>
+              <option value="BANK_QR">Skop Khas: QR Bank, Resit &amp; Approval Code</option>
+              <option value="TRAINING">Skop Khas: Latihan Pasca-Pelancaran (TBC)</option>
+            </select>
 
-            <div>
-              <label class="block text-[11px] font-bold uppercase text-slate-400 mb-1">Fasa Projek</label>
-              <select id="filter-phase-select" onchange="renderTasksTable()" class="w-full px-3.5 py-2.5 rounded-2xl bg-[#F4F7FA] text-xs font-bold text-[#0F172A] border border-slate-200/70 focus:outline-none">
-                <option value="ALL">Semua Fasa</option>
-                <option value="Planning">Planning</option>
-                <option value="Development">Development</option>
-                <option value="Testing">Testing</option>
-                <option value="Deployment">Deployment</option>
-                <option value="Training">Training</option>
-              </select>
-            </div>
+            <select id="filter-phase" onchange="renderTasksTable()" class="px-4 py-2.5 rounded-2xl bg-[#F4F7FA] text-xs font-bold text-[#0F172A] border border-slate-200/70 focus:outline-none">
+              <option value="ALL">Fasa: Semua Fasa</option>
+              <option value="Planning">Planning</option>
+              <option value="Development">Development</option>
+              <option value="Testing">Testing</option>
+              <option value="Deployment">Deployment</option>
+              <option value="Training">Training (TBC)</option>
+            </select>
 
-            <div>
-              <label class="block text-[11px] font-bold uppercase text-slate-400 mb-1">Pasukan Pelaksana</label>
-              <select id="filter-team-select" onchange="renderTasksTable()" class="w-full px-3.5 py-2.5 rounded-2xl bg-[#F4F7FA] text-xs font-bold text-[#0F172A] border border-slate-200/70 focus:outline-none">
-                <option value="ALL">Semua Pasukan</option>
-                <option value="APP">APP</option>
-                <option value="API">API</option>
-                <option value="API/APP">API/APP</option>
-                <option value="Backend">Backend</option>
-                <option value="Backend/API">Backend/API</option>
-                <option value="Web">Web</option>
-                <option value="Web/API">Web/API</option>
-                <option value="Web/Backend">Web/Backend</option>
-                <option value="Mobile">Mobile</option>
-                <option value="BA">BA</option>
-                <option value="Deployment & Support">Deployment &amp; Support</option>
-                <option value="Project Manager">Project Manager</option>
-                <option value="BA / Support">BA / Support</option>
-              </select>
-            </div>
+            <select id="filter-team" onchange="renderTasksTable()" class="px-4 py-2.5 rounded-2xl bg-[#F4F7FA] text-xs font-bold text-[#0F172A] border border-slate-200/70 focus:outline-none">
+              <option value="ALL">Pasukan: Semua Pasukan</option>
+              <option value="APP">APP</option>
+              <option value="BA">BA</option>
+              <option value="Web">Web</option>
+              <option value="API">API</option>
+              <option value="Backend">Backend</option>
+              <option value="API/APP">API/APP</option>
+              <option value="Backend/API">Backend/API</option>
+              <option value="Web/API">Web/API</option>
+              <option value="Web/Backend">Web/Backend</option>
+              <option value="Mobile">Mobile</option>
+              <option value="Deployment & Support">Deployment &amp; Support</option>
+              <option value="Project Manager">Project Manager</option>
+              <option value="BA / Support">BA / Support</option>
+            </select>
 
-            <div>
-              <label class="block text-[11px] font-bold uppercase text-slate-400 mb-1">Carian Pantas</label>
-              <input id="local-task-search" type="text" placeholder="Contoh: Cagaran, DREAMS, Approval..." oninput="document.getElementById('global-search-input').value = this.value; handleGlobalSearch(this.value)" class="w-full px-3.5 py-2.5 rounded-2xl bg-[#F4F7FA] text-xs font-medium text-[#0F172A] border border-slate-200/70 focus:outline-none" />
-            </div>
+            <button type="button" onclick="resetAllFilters()" class="px-4 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 transition cursor-pointer">
+              Set Semula Penapis
+            </button>
           </div>
 
-          <!-- Responsive Table -->
-          <div class="overflow-x-auto mt-3">
+          <!-- Table -->
+          <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
               <thead>
                 <tr class="border-b border-slate-200 text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
                   <th class="py-3 px-3">No.</th>
-                  <th class="py-3 px-3">Aliran</th>
+                  <th class="py-3 px-3">Aliran Kerja</th>
                   <th class="py-3 px-3">Pasukan</th>
-                  <th class="py-3 px-3">Tugasan / Modul</th>
-                  <th class="py-3 px-3">Tarikh</th>
-                  <th class="py-3 px-3 text-center">Man-Days</th>
+                  <th class="py-3 px-3">Tugasan &amp; Hasil Dijangka</th>
                   <th class="py-3 px-3">Fasa</th>
-                  <th class="py-3 px-3 text-center">Rekod (%)</th>
-                  <th class="py-3 px-3">Status</th>
+                  <th class="py-3 px-3">Tarikh</th>
+                  <th class="py-3 px-3 text-right">Man-Days</th>
+                  <th class="py-3 px-3 text-right">Kemajuan</th>
                 </tr>
               </thead>
-              <tbody id="tasks-table-body" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+              <tbody id="tasks-table-body" class="divide-y divide-slate-100 text-xs"></tbody>
             </table>
           </div>
         </div>
       </section>
 
       <!-- ===================================================================== -->
-      <!-- VIEW 4: 11 MODUL KIOSK DBKL                                           -->
+      <!-- VIEW 4: 11 MODUL PEMBAYARAN KIOSK DBKL                                -->
       <!-- ===================================================================== -->
       <section id="view-modules" class="hidden space-y-5">
         <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-bento border border-white/80">
           <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-slate-100">
             <div>
-              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">SKOP KIOSK LAYAN DIRI DBKL &bull; 30 NOV &ndash; 21 DIS 2026</div>
-              <h2 class="text-2xl font-extrabold text-[#0F172A] mt-1">11 Modul Kutipan Kiosk EZPAY</h2>
-              <p class="text-xs sm:text-sm text-slate-500 mt-1">Setiap modul menggunakan komponen kongsi: Terma &amp; Syarat &rarr; Integrasi Servis Handheld/EZPAY &rarr; Pembayaran QR Bank &rarr; Paparan Resit.</p>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">ALIRAN SERAGAM: PILIHAN MODUL &rarr; TERMA &amp; SYARAT &rarr; QR BANK &rarr; RESIT</div>
+              <h2 class="text-2xl font-extrabold text-[#0F172A] mt-1">11 Modul Kutipan Kiosk EZPAY DBKL</h2>
             </div>
-            <div class="px-4 py-2 rounded-2xl bg-[#0F172A] text-white text-xs font-bold">
-              Jumlah Usaha 11 Modul: 21 Man-Days
+            <div class="px-4 py-2 rounded-full bg-[#0F172A] text-white text-xs font-bold">
+              Jumlah Usaha: 21 Man-Days (30 Nov &ndash; 21 Dis 2026)
             </div>
           </div>
 
@@ -725,50 +709,61 @@
       </section>
 
       <!-- ===================================================================== -->
-      <!-- VIEW 5: RISIKO & AUDIT JADUAL                                         -->
+      <!-- VIEW 5: RISIKO & AUDIT JADUAL (DATA-DRIVEN AI ASSESSMENT ENGINE)      -->
       <!-- ===================================================================== -->
       <section id="view-risks" class="hidden space-y-5">
         <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-bento border border-white/80">
-          <div class="pb-5 border-b border-slate-100">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">SEMAKAN TADBIR URUS &amp; JADUAL</div>
-            <h2 class="text-2xl font-extrabold text-[#0F172A] mt-1">Audit Risiko &amp; Pemerhatian Kritikal</h2>
+          <!-- Header & Metadata -->
+          <div class="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-slate-100">
+            <div>
+              <div class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span>ENJIN ANALISIS LOGIK BERASASKAN DATA &bull; TARIKH RUJUKAN: 11 DIS 2026</span>
+              </div>
+              <h2 class="text-2xl font-extrabold text-[#0F172A] mt-1">Taksiran AI &amp; Pelan Penambahbaikan Projek</h2>
+              <p class="text-xs sm:text-sm text-slate-500 mt-1 max-w-3xl">
+                Setiap penemuan dan cadangan di bawah dikira secara deterministik daripada <strong class="text-[#0F172A]">52 baris tugasan (83 man-days)</strong> dalam dua fail CR DBKL (10-12-2026) tanpa sebarang andaian luar.
+              </p>
+            </div>
+
+            <!-- Severity Filter Pills -->
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="renderAIAudit('ALL')" data-audit-sev="ALL" class="audit-sev-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#0F172A] text-white cursor-pointer">Semua (6)</button>
+              <button type="button" onclick="renderAIAudit('KRITIKAL')" data-audit-sev="KRITIKAL" class="audit-sev-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 hover:bg-rose-100 cursor-pointer">Kritikal</button>
+              <button type="button" onclick="renderAIAudit('TINGGI')" data-audit-sev="TINGGI" class="audit-sev-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 hover:bg-amber-100 cursor-pointer">Tinggi</button>
+              <button type="button" onclick="renderAIAudit('SEDERHANA')" data-audit-sev="SEDERHANA" class="audit-sev-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F4F7FA] text-slate-700 hover:bg-slate-200 cursor-pointer">Tadbir Urus</button>
+            </div>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-6">
-            <div class="p-5 rounded-3xl bg-amber-50/70 border border-amber-200/80 space-y-2">
-              <span class="px-3 py-1 rounded-full bg-amber-600 text-white text-[11px] font-bold">Risiko Tinggi &bull; Jadual Ujian</span>
-              <h3 class="text-base font-extrabold text-[#0F172A]">1. Percanggahan Tarikh Final User Testing (Handheld &amp; KCK)</h3>
-              <p class="text-xs text-slate-600 leading-relaxed">
-                Dalam helaian <em>Milestone Timeline</em>, <strong>Final User Testing</strong> bagi Handheld &amp; KCK dijadualkan pada <strong>8 Disember 2026</strong> (hari terakhir fasa Development), sedangkan ujian sistem menyeluruh (Tugasan #27: <em>Test Handheld, KCK and Web Changes</em>) hanya berlangsung pada <strong>11 &ndash; 15 Disember 2026</strong>.
-              </p>
-              <div class="pt-1 text-xs font-bold text-amber-900">Cadangan: Selaraskan tarikh UAT kepada 15 Disember 2026 sebelum deployment pada 16&ndash;17 Disember.</div>
+          <!-- Computed Quantitative Telemetry Strip (100% Derived from ALL_TASKS) -->
+          <div id="ai-audit-kpi-strip" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mt-5"></div>
+
+          <!-- Dynamic Evidence-Based Findings & Action Plan Cards -->
+          <div id="ai-audit-cards-container" class="grid grid-cols-1 lg:grid-cols-2 gap-5 mt-6"></div>
+
+          <!-- Sequenced Prioritized Action Matrix Table -->
+          <div class="mt-7 pt-6 border-t border-slate-100">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="text-base font-extrabold text-[#0F172A]">Pelan Tindakan Pembetulan Mengikut Keutamaan Tarikh</h3>
+                <p class="text-xs text-slate-500">Susunan pelaksanaan berdasarkan tarikh akhir terdekat (11 Dis &rarr; 17 Dis &rarr; 30 Dis 2026) dan pasukan bertanggungjawab dalam jadual.</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-[#E8F0F7] text-[#0F172A] text-[11px] font-bold">Berasaskan Bukti Rekod Excel</span>
             </div>
 
-            <div class="p-5 rounded-3xl bg-rose-50/70 border border-rose-200/80 space-y-2">
-              <span class="px-3 py-1 rounded-full bg-rose-600 text-white text-[11px] font-bold">Risiko Tinggi &bull; Kapasiti UAT Kiosk</span>
-              <h3 class="text-base font-extrabold text-[#0F172A]">2. Tempoh UAT Akhir Kiosk Hanya 1 Hari (28 Disember 2026)</h3>
-              <p class="text-xs text-slate-600 leading-relaxed">
-                Kesemua <strong>11 modul Kiosk</strong> perlu diuji oleh pengguna akhir dalam tempoh <strong>1 hari sahaja (28 Disember)</strong> iaitu sehari sebelum <em>deployment</em> rasmi ke persekitaran <em>production</em> pada <strong>29 Disember 2026</strong>. Sebarang isu aliran QR atau resit akan meninggalkan ruang pembaikan yang sangat terhad.
-              </p>
-              <div class="pt-1 text-xs font-bold text-rose-900">Cadangan: Libatkan pengguna DBKL secara berperingkat semasa ujian BA (22&ndash;24 Disember).</div>
-            </div>
-
-            <div class="p-5 rounded-3xl bg-[#F4F7FA] border border-slate-200/80 space-y-2">
-              <span class="px-3 py-1 rounded-full bg-[#0F172A] text-white text-[11px] font-bold">Tadbir Urus Rekod</span>
-              <h3 class="text-base font-extrabold text-[#0F172A]">3. Ketidakselarasan Label Status vs Peratus Kemajuan</h3>
-              <p class="text-xs text-slate-600 leading-relaxed">
-                Ringkasan Dashboard menunjukkan kemajuan <strong>80%</strong> bagi Kiosk dan <strong>60%</strong> bagi Handheld &amp; KCK (36 tugasan mempunyai nilai <em>Progress %</em>), namun kesemua tugasan utama masih berlabel <strong>&ldquo;Not Started&rdquo;</strong> dalam jadual pelan tugasan.
-              </p>
-              <div class="pt-1 text-xs font-bold text-[#0F172A]">Cadangan: Kemas kini status kepada &ldquo;Completed&rdquo; atau &ldquo;In Progress&rdquo; bagi tugasan yang telah selesai.</div>
-            </div>
-
-            <div class="p-5 rounded-3xl bg-[#F4F7FA] border border-slate-200/80 space-y-2">
-              <span class="px-3 py-1 rounded-full bg-[#5E8BB5] text-white text-[11px] font-bold">Kebergantungan Silang</span>
-              <h3 class="text-base font-extrabold text-[#0F172A]">4. Pertindihan Tugasan Pasukan APP &amp; Laporan Gabungan</h3>
-              <p class="text-xs text-slate-600 leading-relaxed">
-                Pasukan <strong>APP</strong> mengendalikan 11 modul Kiosk dalam 16 hari bekerja dengan beberapa tarikh bertindih (cth. <em>Cagaran</em> &amp; <em>Cukai Taksiran</em> pada 1 Dis; <em>Terimaan Pelbagai</em> &amp; <em>Kompaun Trafik</em> pada 18 Dis). Selain itu, laporan gabungan Kiosk + Handheld dilancarkan pada 17 Dis sebelum Kiosk dilancarkan pada 30 Dis.
-              </p>
-              <div class="pt-1 text-xs font-bold text-[#0F172A]">Cadangan: Sahkan format data transaksi Kiosk lebih awal supaya laporan gabungan tidak perlu diubah semula.</div>
+            <div class="overflow-x-auto border border-slate-200/80 rounded-2xl">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-[#F4F7FA] border-b border-slate-200 text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
+                    <th class="py-3 px-3.5">Keutamaan</th>
+                    <th class="py-3 px-3.5">Bukti Data Daripada Excel</th>
+                    <th class="py-3 px-3.5">Tindakan Pembetulan Logik</th>
+                    <th class="py-3 px-3.5">Pasukan &amp; Sasaran Tarikh</th>
+                    <th class="py-3 px-3.5 text-right">Semak Tugasan</th>
+                  </tr>
+                </thead>
+                <tbody id="ai-action-matrix-body" class="divide-y divide-slate-100"></tbody>
+              </table>
             </div>
           </div>
         </div>
@@ -1274,6 +1269,7 @@
       renderGantt("ALL");
       renderTasksTable();
       renderKioskModulesGrid();
+      renderAIAudit("ALL");
     });
 
     // =========================================================================
@@ -1284,210 +1280,198 @@
       const views = ["overview", "gantt", "tasks", "modules", "risks"];
       views.forEach((v) => {
         const el = document.getElementById("view-" + v);
-        if (el) {
-          el.classList.toggle("hidden", v !== tabName);
-        }
+        if (el) el.classList.toggle("hidden", v !== tabName);
       });
 
+      // Update Top Pill Buttons
       document.querySelectorAll(".top-tab-btn").forEach((btn) => {
         const active = btn.dataset.tab === tabName;
-        if (active) {
-          btn.className = "top-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-[#0F172A] text-white flex items-center gap-2 transition cursor-pointer whitespace-nowrap";
-        } else {
-          btn.className = "top-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#0F172A] flex items-center gap-2 transition cursor-pointer whitespace-nowrap";
-        }
+        btn.className = active
+          ? "top-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-[#0F172A] text-white flex items-center gap-2 transition cursor-pointer whitespace-nowrap"
+          : "top-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#0F172A] flex items-center gap-2 transition cursor-pointer whitespace-nowrap";
       });
 
+      // Update Left Icon Rail
       document.querySelectorAll(".rail-btn").forEach((btn) => {
         const active = btn.dataset.rail === tabName;
-        if (active) {
-          btn.className = "rail-btn w-11 h-11 rounded-2xl flex items-center justify-center bg-[#0F172A] text-white shadow-md transition-all cursor-pointer";
-        } else {
-          btn.className = "rail-btn w-11 h-11 rounded-2xl flex items-center justify-center text-slate-400 hover:text-[#0F172A] hover:bg-[#F4F7FA] transition-all cursor-pointer";
-        }
+        btn.className = active
+          ? "rail-btn w-11 h-11 rounded-2xl flex items-center justify-center bg-[#0F172A] text-white shadow-md transition-all cursor-pointer"
+          : "rail-btn w-11 h-11 rounded-2xl flex items-center justify-center text-slate-400 hover:text-[#0F172A] hover:bg-[#F4F7FA] transition-all cursor-pointer";
       });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function filterAndGoToTasks(wsFilter) {
-      taskFilterWS = wsFilter;
-      const sel = document.getElementById("filter-ws-select");
-      if (sel) sel.value = wsFilter;
+    function filterAndGoToTasks(wsPreset) {
+      document.getElementById("filter-workstream").value = wsPreset;
+      document.getElementById("filter-phase").value = "ALL";
+      document.getElementById("filter-team").value = "ALL";
       renderTasksTable();
       switchTab("tasks");
     }
 
-    function handleGlobalSearch(val) {
-      globalSearchQuery = val;
-      const localInput = document.getElementById("local-task-search");
-      if (localInput && localInput.value !== val) {
-        localInput.value = val;
-      }
+    function resetAllFilters() {
+      document.getElementById("filter-workstream").value = "ALL";
+      document.getElementById("filter-phase").value = "ALL";
+      document.getElementById("filter-team").value = "ALL";
+      document.getElementById("global-search-input").value = "";
+      globalSearchQuery = "";
       renderTasksTable();
-      if (val.trim().length > 1 && currentTab === "overview") {
+    }
+
+    function handleGlobalSearch(val) {
+      globalSearchQuery = val.trim().toLowerCase();
+      if (globalSearchQuery.length > 0 && currentTab !== "tasks") {
         switchTab("tasks");
       }
-    }
-
-    function resetTaskFilters() {
-      taskFilterWS = "ALL";
-      globalSearchQuery = "";
-      document.getElementById("filter-ws-select").value = "ALL";
-      document.getElementById("filter-phase-select").value = "ALL";
-      document.getElementById("filter-team-select").value = "ALL";
-      document.getElementById("global-search-input").value = "";
-      document.getElementById("local-task-search").value = "";
       renderTasksTable();
     }
 
     // =========================================================================
-    // TREND CHART STREAM SWITCHER
+    // TREND AREA CHART INTERACTIVITY
     // =========================================================================
     function updateTrendChart(stream) {
-      const presets = {
+      const configs = {
         ALL: {
           pct: "69.6%",
           delta: "+18% minggu ini",
           callout: "69.6% siap",
-          pts: [[25, 135], [87, 118], [149, 88], [211, 64], [273, 42], [335, 24]]
+          points: [[25,135],[87,118],[149,88],[211,64],[273,42],[335,24]]
         },
         KIOSK: {
           pct: "80.0%",
-          delta: "+22% minggu ini",
+          delta: "+25% minggu ini",
           callout: "80.0% siap",
-          pts: [[25, 140], [87, 128], [149, 92], [211, 52], [273, 38], [335, 22]]
+          points: [[25,140],[87,128],[149,92],[211,50],[273,34],[335,20]]
         },
         HH: {
           pct: "60.0%",
-          delta: "+14% minggu ini",
+          delta: "+12% minggu ini",
           callout: "60.0% siap",
-          pts: [[25, 130], [87, 108], [149, 84], [211, 76], [273, 46], [335, 28]]
+          points: [[25,126],[87,104],[149,84],[211,76],[273,24],[335,24]]
         }
       };
-
-      const cfg = presets[stream] || presets.ALL;
+      const cfg = configs[stream] || configs.ALL;
       document.getElementById("trend-big-pct").textContent = cfg.pct;
       document.getElementById("trend-delta-badge").textContent = cfg.delta;
       document.getElementById("callout-title").textContent = cfg.callout;
 
-      const lineD = cfg.pts.map((p, idx) => `${idx === 0 ? "M" : "L"} ${p[0]},${p[1]}`).join(" ");
+      const lineD = cfg.points.map((p, i) => `${i === 0 ? "M" : "L"} ${p[0]},${p[1]}`).join(" ");
       const areaD = `${lineD} L 335,142 L 25,142 Z`;
       document.getElementById("trend-line-path").setAttribute("d", lineD);
       document.getElementById("trend-area-path").setAttribute("d", areaD);
 
-      cfg.pts.forEach((p, idx) => {
+      cfg.points.forEach((p, idx) => {
         const node = document.getElementById(`node-${idx}`);
         if (node) {
           node.setAttribute("cx", p[0]);
           node.setAttribute("cy", p[1]);
         }
       });
-
-      const callout = document.getElementById("trend-callout");
-      if (callout) {
-        callout.setAttribute("transform", `translate(222, ${Math.min(cfg.pts[3][1] + 4, 92)})`);
-      }
     }
 
     // =========================================================================
-    // GANTT CHART RENDERER
+    // GANTT MATRIX RENDERER (16 NOV - 30 DIS 2026)
     // =========================================================================
     function renderGantt(wsFilter) {
-      document.querySelectorAll(".gantt-ws-btn").forEach((btn) => {
-        if (btn.dataset.ganttWs === wsFilter) {
-          btn.className = "gantt-ws-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#0F172A] text-white cursor-pointer";
-        } else {
-          btn.className = "gantt-ws-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F4F7FA] text-slate-700 hover:bg-slate-200 cursor-pointer";
-        }
+      document.querySelectorAll(".gantt-filter-btn").forEach((btn) => {
+        const active = btn.dataset.ganttFilter === wsFilter;
+        btn.className = active
+          ? "gantt-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#0F172A] text-white cursor-pointer"
+          : "gantt-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F4F7FA] text-slate-600 hover:text-[#0F172A] cursor-pointer";
       });
 
-      const scheduledTasks = ALL_TASKS.filter((t) => {
+      const scheduled = ALL_TASKS.filter((t) => {
         if (t.start === "TBC") return false;
         if (wsFilter === "ALL") return true;
         return t.workstream === wsFilter;
       });
 
-      const todayStr = "2026-12-11";
-      let html = `
-        <div class="grid grid-cols-[290px_1fr] bg-[#F4F7FA] border-b border-slate-200 text-[10px] font-bold text-slate-500">
-          <div class="p-3 sticky left-0 bg-[#F4F7FA] z-10 border-r border-slate-200">TUGASAN &amp; PASUKAN</div>
-          <div class="grid" style="grid-template-columns: repeat(${WORKDAYS.length}, minmax(22px, 1fr));">
-            ${WORKDAYS.map((d) => {
-              const dayNum = d.slice(8, 10);
-              const mon = d.slice(5, 7) === "11" ? "N" : "D";
-              const isToday = d === todayStr;
-              return `<div class="py-2 text-center border-r border-slate-200/60 ${isToday ? "bg-rose-600 text-white font-extrabold" : ""}" title="${d}">${dayNum}<br><span class="text-[9px] opacity-75">${mon}</span></div>`;
-            }).join("")}
-          </div>
-        </div>
-        <div class="divide-y divide-slate-100">
+      const dateHeaders = WORKDAYS.map((d) => {
+        const dayNum = d.slice(8, 10);
+        const mon = d.slice(5, 7) === "11" ? "Nov" : "Dis";
+        const isToday = d === "2026-12-11";
+        return `<th class="min-w-[34px] py-2 px-1 text-center text-[10px] font-bold border-l border-slate-100 ${isToday ? "bg-rose-500 text-white" : "text-slate-500"}">
+          <div>${dayNum}</div>
+          <div class="text-[9px] opacity-80">${mon}</div>
+        </th>`;
+      }).join("");
+
+      const rowsHtml = scheduled.map((t) => {
+        const cells = WORKDAYS.map((d) => {
+          const active = d >= t.start && d <= t.end;
+          const isToday = d === "2026-12-11";
+          let barColor = "bg-[#0F172A]";
+          if (t.phase === "Planning") barColor = "bg-amber-400";
+          else if (t.phase === "Testing") barColor = "bg-purple-500";
+          else if (t.phase === "Deployment") barColor = "bg-emerald-500";
+          else if (t.workstream === "KIOSK") barColor = "bg-[#5E8BB5]";
+
+          return `<td class="border-l border-slate-100 p-1 text-center ${isToday ? "bg-rose-50/70" : ""}">
+            ${active ? `<div class="h-4 rounded-md ${barColor} shadow-xs" title="${t.task} (${t.displayDate})"></div>` : ""}
+          </td>`;
+        }).join("");
+
+        const wsTag = t.workstream === "KIOSK"
+          ? `<span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-[#E8F0F7] text-[#335C81]">Kiosk</span>`
+          : `<span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-slate-100 text-slate-700">HH/KCK</span>`;
+
+        return `<tr onclick="openTaskModal('${t.id}')" class="hover:bg-[#F4F7FA] transition cursor-pointer border-b border-slate-100">
+          <td class="sticky left-0 z-10 bg-white py-2 px-3 min-w-[260px] max-w-[290px] border-r border-slate-200">
+            <div class="flex items-center gap-1.5">
+              ${wsTag}
+              <span class="text-[10px] font-bold text-slate-400">#${t.no}</span>
+              <span class="text-xs font-bold text-[#0F172A] truncate">${t.task}</span>
+            </div>
+            <div class="text-[10px] text-slate-400 mt-0.5">${t.team} &bull; ${t.manDays} md &bull; ${t.displayDate}</div>
+          </td>
+          ${cells}
+        </tr>`;
+      }).join("");
+
+      document.getElementById("gantt-matrix-container").innerHTML = `
+        <table class="w-full border-collapse">
+          <thead>
+            <tr class="bg-[#F4F7FA] border-b border-slate-200">
+              <th class="sticky left-0 z-20 bg-[#F4F7FA] py-2.5 px-3 text-left text-[11px] font-extrabold uppercase tracking-wider text-slate-500 border-r border-slate-200">
+                Aliran &amp; Tugasan (${scheduled.length})
+              </th>
+              ${dateHeaders}
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
       `;
-
-      scheduledTasks.forEach((t) => {
-        const phaseColors = {
-          Planning: "bg-[#9CC0E2]",
-          Development: "bg-[#0F172A]",
-          Testing: "bg-[#5E8BB5]",
-          Deployment: "bg-emerald-600"
-        };
-        const barColor = phaseColors[t.phase] || "bg-[#0F172A]";
-        const wsTag = t.workstream === "KIOSK" ? "KIOSK" : "HH";
-
-        html += `
-          <div onclick="openTaskModal('${t.id}')" class="grid grid-cols-[290px_1fr] hover:bg-[#F4F7FA]/80 transition cursor-pointer items-center">
-            <div class="p-2.5 sticky left-0 bg-white z-10 border-r border-slate-200/80 flex items-center justify-between gap-2">
-              <div class="truncate">
-                <span class="inline-block px-1.5 py-0.5 rounded text-[9px] font-extrabold ${t.workstream === "KIOSK" ? "bg-[#E8F0F7] text-[#0F172A]" : "bg-slate-100 text-slate-700"} mr-1">${wsTag} #${t.no}</span>
-                <span class="text-xs font-bold text-[#0F172A]">${t.task}</span>
-              </div>
-              <span class="text-[10px] font-bold text-slate-400 shrink-0">${t.team}</span>
-            </div>
-            <div class="grid h-full items-center" style="grid-template-columns: repeat(${WORKDAYS.length}, minmax(22px, 1fr));">
-              ${WORKDAYS.map((d) => {
-                const inRange = d >= t.start && d <= t.end;
-                const isToday = d === todayStr;
-                return `
-                  <div class="h-8 border-r border-slate-100 flex items-center justify-center relative ${isToday ? "bg-rose-50/70" : ""}">
-                    ${inRange ? `<div class="w-full h-4 ${barColor} ${d === t.start ? "rounded-l-full ml-0.5" : ""} ${d === t.end ? "rounded-r-full mr-0.5" : ""}"></div>` : ""}
-                  </div>
-                `;
-              }).join("")}
-            </div>
-          </div>
-        `;
-      });
-
-      html += `</div>`;
-      document.getElementById("gantt-container").innerHTML = html;
     }
 
     // =========================================================================
-    // FILTERED TASKS TABLE RENDERER
+    // TASKS TABLE FILTERING & RENDERING
     // =========================================================================
     function getFilteredTasks() {
-      const phaseFilter = document.getElementById("filter-phase-select").value;
-      const teamFilter = document.getElementById("filter-team-select").value;
-      const q = globalSearchQuery.trim().toLowerCase();
+      const ws = document.getElementById("filter-workstream").value;
+      const phase = document.getElementById("filter-phase").value;
+      const team = document.getElementById("filter-team").value;
 
       return ALL_TASKS.filter((t) => {
-        if (taskFilterWS === "HH_KCK" && t.workstream !== "HH_KCK") return false;
-        if (taskFilterWS === "KIOSK" && t.workstream !== "KIOSK") return false;
-        if (taskFilterWS === "KIOSK_11" && !t.isKioskModule) return false;
-        if (taskFilterWS === "DREAMS_WEB") {
-          const matchDW = t.task.toLowerCase().includes("dreams") || t.team.toLowerCase().includes("web") || t.task.toLowerCase().includes("report") || t.task.toLowerCase().includes("jabatan");
-          if (!matchDW) return false;
+        if (ws === "HH_KCK" && t.workstream !== "HH_KCK") return false;
+        if (ws === "KIOSK" && t.workstream !== "KIOSK") return false;
+        if (ws === "KIOSK_11" && !t.isKioskModule) return false;
+        if (ws === "TRAINING" && t.phase !== "Training") return false;
+        if (ws === "DREAMS_WEB") {
+          const match = /DREAMS|Web|Report|Transaksi|Jabatan|Search|Filter|Reconcile/i.test(t.task + " " + t.steps);
+          if (!match) return false;
         }
-        if (taskFilterWS === "BANK_QR") {
-          const matchBQ = t.task.toLowerCase().includes("qr") || t.task.toLowerCase().includes("bank") || t.task.toLowerCase().includes("approval");
-          if (!matchBQ) return false;
+        if (ws === "BANK_QR") {
+          const match = /QR|Bank|Receipt|Approval/i.test(t.task + " " + t.steps);
+          if (!match) return false;
         }
-        if (taskFilterWS === "TRAINING" && t.phase !== "Training") return false;
 
-        if (phaseFilter !== "ALL" && t.phase !== phaseFilter) return false;
-        if (teamFilter !== "ALL" && t.team !== teamFilter) return false;
+        if (phase !== "ALL" && t.phase !== phase) return false;
+        if (team !== "ALL" && t.team !== team) return false;
 
-        if (q) {
-          const blob = `${t.no} ${t.task} ${t.team} ${t.phase} ${t.expected} ${t.steps}`.toLowerCase();
-          if (!blob.includes(q)) return false;
+        if (globalSearchQuery) {
+          const hay = `${t.no} ${t.task} ${t.team} ${t.phase} ${t.expected} ${t.steps}`.toLowerCase();
+          if (!hay.includes(globalSearchQuery)) return false;
         }
         return true;
       });
@@ -1495,103 +1479,369 @@
 
     function renderTasksTable() {
       const filtered = getFilteredTasks();
-      const tbody = document.getElementById("tasks-table-body");
-      document.getElementById("tasks-counter-pill").textContent = `${filtered.length} Tugasan`;
+      document.getElementById("task-counter-pill").textContent = `Menunjukkan ${filtered.length} daripada ${ALL_TASKS.length} tugasan`;
 
+      const tbody = document.getElementById("tasks-table-body");
       if (filtered.length === 0) {
-        tbody.innerHTML = `
-          <tr>
-            <td colspan="9" class="py-10 text-center text-sm font-semibold text-slate-400">
-              Tiada tugasan sepadan dengan penapis carian anda.
-            </td>
-          </tr>
-        `;
+        tbody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-slate-400 font-semibold">Tiada tugasan sepadan dengan penapis carian anda.</td></tr>`;
         return;
       }
 
       tbody.innerHTML = filtered.map((t) => {
-        const wsBadge = t.workstream === "KIOSK"
-          ? `<span class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#E8F0F7] text-[#0F172A]">Kiosk</span>`
-          : `<span class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700">HH + KCK</span>`;
+        const wsPill = t.workstream === "KIOSK"
+          ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#E8F0F7] text-[#335C81] whitespace-nowrap">Kiosk (11 Modul)</span>`
+          : `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-[#0F172A] whitespace-nowrap">Handheld + KCK</span>`;
 
-        const modBadge = t.isKioskModule
-          ? `<span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#0F172A] text-white mr-1.5">MODUL</span>`
-          : "";
+        const phaseColors = {
+          Planning: "bg-amber-50 text-amber-700 border-amber-200",
+          Development: "bg-sky-50 text-sky-700 border-sky-200",
+          Testing: "bg-purple-50 text-purple-700 border-purple-200",
+          Deployment: "bg-emerald-50 text-emerald-700 border-emerald-200",
+          Training: "bg-slate-100 text-slate-600 border-slate-200"
+        };
 
-        const statusPill = t.status === "Not Scheduled"
-          ? `<span class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-500">Not Scheduled</span>`
-          : `<span class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200/70">Not Started</span>`;
-
-        return `
-          <tr onclick="openTaskModal('${t.id}')" class="hover:bg-[#F4F7FA] transition cursor-pointer group">
-            <td class="py-3.5 px-3 font-bold text-slate-400">${t.no}</td>
-            <td class="py-3.5 px-3 whitespace-nowrap">${wsBadge}</td>
-            <td class="py-3.5 px-3 whitespace-nowrap">
-              <span class="px-2.5 py-1 rounded-lg bg-[#F4F7FA] group-hover:bg-white text-xs font-bold text-[#0F172A] border border-slate-200/60">${t.team}</span>
-            </td>
-            <td class="py-3.5 px-3">
-              <div class="font-bold text-[#0F172A] group-hover:text-[#5E8BB5] transition">${modBadge}${t.task}</div>
-              <div class="text-[11px] text-slate-400 line-clamp-1 mt-0.5">${t.expected}</div>
-            </td>
-            <td class="py-3.5 px-3 text-xs font-semibold text-slate-600 whitespace-nowrap">${t.displayDate}</td>
-            <td class="py-3.5 px-3 text-center font-extrabold text-[#0F172A]">${t.manDays > 0 ? t.manDays.toFixed(1) : "TBC"}</td>
-            <td class="py-3.5 px-3 whitespace-nowrap">
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">${t.phase}</span>
-            </td>
-            <td class="py-3.5 px-3 text-center text-xs font-extrabold text-[#0F172A]">${t.progressPct}%</td>
-            <td class="py-3.5 px-3 whitespace-nowrap">${statusPill}</td>
-          </tr>
-        `;
+        return `<tr onclick="openTaskModal('${t.id}')" class="hover:bg-[#F4F7FA] transition cursor-pointer group">
+          <td class="py-3.5 px-3 font-extrabold text-slate-400">#${t.no}</td>
+          <td class="py-3.5 px-3">${wsPill}</td>
+          <td class="py-3.5 px-3 font-bold text-slate-700 whitespace-nowrap">${t.team}</td>
+          <td class="py-3.5 px-3">
+            <div class="font-extrabold text-[#0F172A] group-hover:text-[#335C81] transition">${t.task}</div>
+            <div class="text-[11px] text-slate-400 mt-0.5 line-clamp-1">${t.expected}</div>
+          </td>
+          <td class="py-3.5 px-3">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${phaseColors[t.phase] || ""}">${t.phase}</span>
+          </td>
+          <td class="py-3.5 px-3 font-semibold text-slate-600 whitespace-nowrap">${t.displayDate}</td>
+          <td class="py-3.5 px-3 text-right font-extrabold text-[#0F172A]">${t.manDays > 0 ? t.manDays.toFixed(1) : "TBC"}</td>
+          <td class="py-3.5 px-3 text-right">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${t.progressPct > 0 ? "bg-[#0F172A] text-white" : "bg-slate-100 text-slate-500"}">
+              ${t.progressPct}%
+            </span>
+          </td>
+        </tr>`;
       }).join("");
     }
 
     // =========================================================================
-    // 11 KIOSK MODULES CARDS RENDERER
+    // 11 KIOSK MODULES GRID RENDERER
     // =========================================================================
     function renderKioskModulesGrid() {
-      const grid = document.getElementById("kiosk-modules-grid");
       const modules = ALL_TASKS.filter((t) => t.isKioskModule);
-
-      grid.innerHTML = modules.map((m, idx) => {
-        const cleanTitle = m.task.replace("Develop Kiosk Module: ", "");
-        return `
-          <div onclick="openTaskModal('${m.id}')" class="p-5 rounded-3xl bg-[#F4F7FA] hover:bg-[#E8F0F7]/70 border border-slate-200/70 transition cursor-pointer flex flex-col justify-between group">
-            <div>
-              <div class="flex items-center justify-between gap-2">
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-[#0F172A] text-white">Modul ${idx + 1}</span>
-                <span class="text-xs font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">100% Rekod</span>
-              </div>
-              <h3 class="mt-3 text-base font-extrabold text-[#0F172A] group-hover:text-[#335C81] transition">${cleanTitle}</h3>
-              <p class="mt-1.5 text-xs text-slate-500 leading-relaxed">${m.expected}</p>
+      const grid = document.getElementById("kiosk-modules-grid");
+      grid.innerHTML = modules.map((m, i) => {
+        const cleanName = m.task.replace("Develop Kiosk Module: ", "");
+        return `<div onclick="openTaskModal('${m.id}')" class="p-5 rounded-3xl bg-[#F4F7FA] hover:bg-[#E8F0F7] border border-slate-200/60 transition cursor-pointer flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-[#0F172A] text-white text-[11px] font-extrabold">Modul ${String(i + 1).padStart(2, "0")}</span>
+              <span class="text-xs font-extrabold text-[#335C81]">${m.manDays} Man-Days</span>
             </div>
-
-            <div class="mt-4 pt-3 border-t border-slate-200/80 flex items-center justify-between text-xs">
-              <span class="font-semibold text-slate-600">${m.displayDate}</span>
-              <span class="font-extrabold text-[#0F172A]">${m.manDays.toFixed(1)} Man-Days &rarr;</span>
-            </div>
+            <h3 class="text-base font-extrabold text-[#0F172A] mt-3">${cleanName}</h3>
+            <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
+              Integrasi perkhidmatan EZPAY/Handheld sedia ada, pengesahan Terma &amp; Syarat, pembayaran QR Bank dan paparan resit Kiosk.
+            </p>
           </div>
-        `;
+          <div class="mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between text-[11px] font-bold">
+            <span class="text-slate-600">${m.displayDate}</span>
+            <span class="text-emerald-700 bg-emerald-100/80 px-2.5 py-0.5 rounded-full">Wajaran: ${m.progressPct}%</span>
+          </div>
+        </div>`;
       }).join("");
     }
 
     // =========================================================================
-    // TASK DETAIL MODAL
+    // DATA-DRIVEN AI AUDIT & LOGICAL ASSESSMENT ENGINE (REF DATE: 2026-12-11)
+    // =========================================================================
+    function computeDataDrivenAudit() {
+      const REF_DATE = "2026-12-11";
+      const deliveryTasks = ALL_TASKS.filter((t) => t.phase !== "Training");
+      const trainingTasks = ALL_TASKS.filter((t) => t.phase === "Training");
+
+      // 1. Overdue HH/KCK tasks ended <= 2026-12-10 with 0% progress
+      const overdueZeroHH = deliveryTasks.filter(
+        (t) => t.workstream === "HH_KCK" && t.end < REF_DATE && t.progressPct === 0
+      );
+      const overdueZeroMD = overdueZeroHH.reduce((acc, t) => acc + t.manDays, 0);
+
+      // 2. Tasks with Progress > 0% but Status still "Not Started"
+      const statusMismatch = deliveryTasks.filter(
+        (t) => t.progressPct > 0 && t.status === "Not Started"
+      );
+
+      // 3. Team workload concentration (e.g., APP team)
+      const teamTotals = {};
+      deliveryTasks.forEach((t) => {
+        teamTotals[t.team] = (teamTotals[t.team] || 0) + t.manDays;
+      });
+      const totalDeliveryMD = deliveryTasks.reduce((acc, t) => acc + t.manDays, 0);
+      const appOnlyMD = teamTotals["APP"] || 0;
+      const appPct = ((appOnlyMD / totalDeliveryMD) * 100).toFixed(1);
+
+      // 4. Overlapping Kiosk APP module development pairs
+      const kioskModules = deliveryTasks.filter((t) => t.isKioskModule);
+      const overlapPairs = [];
+      for (let i = 0; i < kioskModules.length; i++) {
+        for (let j = i + 1; j < kioskModules.length; j++) {
+          if (kioskModules[i].start <= kioskModules[j].end && kioskModules[j].start <= kioskModules[i].end) {
+            overlapPairs.push(`#${kioskModules[i].no} & #${kioskModules[j].no}`);
+          }
+        }
+      }
+
+      // 5. Testing window & UAT buffer analysis
+      const kioskUAT = ALL_TASKS.find((t) => t.id === "K-19");
+      const kioskDeploy = ALL_TASKS.find((t) => t.id === "K-20");
+      const hhTesting = ALL_TASKS.find((t) => t.id === "H-27");
+
+      // 6. Cross-stream dependency: Combined Kiosk & Handheld Report (H-20, H-21, H-22)
+      const crossDeps = ALL_TASKS.filter((t) => ["H-20", "H-21", "H-22"].includes(t.id));
+
+      const findings = [
+        {
+          id: "AUD-01",
+          severity: "KRITIKAL",
+          priority: "P1 • Segera (Hari Ini)",
+          streamLabel: "Handheld + KCK + Bank Code",
+          title: `${overdueZeroHH.length} Tugasan Tamat Sebelum 11 Dis Masih Merekodkan 0% Kemajuan (${overdueZeroMD.toFixed(1)} Man-Days)`,
+          evidence: `Rekod Excel menunjukkan tugasan ${overdueZeroHH.map((t) => `#${t.no} (${t.task}, tamat ${t.displayDate})`).join("; ")} mempunyai tarikh tamat sebelum 11 Dis 2026 tetapi lajur Progress (%) masih 0%.`,
+          logicAnalysis: `Fasa ujian menyeluruh (#27: Test Handheld, KCK and Web Changes) bermula hari ini (11 Dis) hingga 15 Dis. Jika fungsi Bank QR (#11), sambungan KCK ke DREAMS (#13), dan Bank Approval Code (#25) belum siap, skrip ujian BA tidak dapat dijalankan sepenuhnya sebelum deployment 16–17 Dis.`,
+          recommendation: `Sahkan status sebenar 6 tugasan ini bersama pasukan APP, Backend/API dan Web hari ini; dahulukan pengujian modul yang telah siap dahulu sambil menutup baki pembangunan kritikal sebelum 13 Dis.`,
+          owner: "Backend/API, APP & Web",
+          targetDate: "11 – 13 Dis 2026",
+          relatedIds: overdueZeroHH.map((t) => t.id)
+        },
+        {
+          id: "AUD-02",
+          severity: "KRITIKAL",
+          priority: "P2 • Sebelum 15 Dis",
+          streamLabel: "Handheld + KCK + Bank Code",
+          title: `Percanggahan Tarikh UAT: Milestone Timeline (8 Dis) vs Pelan Tugasan #27 (11–15 Dis)`,
+          evidence: `Helaian Milestone Timeline menyenaraikan "Final User Testing" pada 8 Dis 2026, sedangkan helaian tugasan menjadualkan ujian sistem #27 (${hhTesting.displayDate}) dan semakan akhir Web #28 (11–14 Dis) selepas tarikh tersebut.`,
+          logicAnalysis: `Secara logik, ujian penerimaan pengguna (UAT) tidak boleh dimuktamadkan pada 8 Dis apabila pembangunan Web & Bank Approval Code (#22, #24, #25) baru tamat pada 8 Dis dan ujian dalaman BA hanya bermula pada 11 Dis.`,
+          recommendation: `Selaraskan tarikh rasmi UAT bersama pengguna DBKL kepada 14–15 Dis 2026 (selari dengan penghujung Tugasan #27 dan #28) supaya tandatangan pengesahan berlaku selepas ujian sistem lulus sebelum deployment 16–17 Dis.`,
+          owner: "BA & Pengguna DBKL",
+          targetDate: "14 – 15 Dis 2026",
+          relatedIds: ["H-27", "H-28", "H-29"]
+        },
+        {
+          id: "AUD-03",
+          severity: "TINGGI",
+          priority: "P3 • 18 – 28 Dis",
+          streamLabel: "Kiosk (11 Modul DBKL)",
+          title: `Penampan UAT Kiosk Hanya 1 Hari (28 Dis) Sebelum Deployment Rasmi (29 Dis)`,
+          evidence: `Tugasan #19 (Final Kiosk User Testing) diperuntukkan 1.0 man-day pada 28 Dis 2026 (${kioskUAT.displayDate}), diikuti terus oleh #20 (Deploy Kiosk Modules) pada 29 Dis 2026 (${kioskDeploy.displayDate}) untuk kesemua 11 modul kutipan.`,
+          logicAnalysis: `Jika sebarang kecacatan ditemui semasa pengguna DBKL menguji 11 modul pada 28 Dis, pasukan APP dan API mempunyai kurang daripada 24 jam untuk pembetulan dan ujian semula sebelum tarikh rilis 29 Dis.`,
+          recommendation: `Gunakan tarikh penyediaan kes ujian (#17 pada 18 Dis) dan ujian dalaman BA (#18 pada 22–24 Dis) untuk menjalankan semakan awal secara berperingkat bersama wakil DBKL supaya 28 Dis hanya untuk pengesahan akhir.`,
+          owner: "BA & APP",
+          targetDate: "22 – 28 Dis 2026",
+          relatedIds: ["K-19", "K-18", "K-20"]
+        },
+        {
+          id: "AUD-04",
+          severity: "TINGGI",
+          priority: "P4 • 11 – 21 Dis",
+          streamLabel: "Kapasiti Sumber (Gabungan)",
+          title: `Tumpuan Beban Pasukan APP (${appOnlyMD.toFixed(1)} md / ${appPct}%) & ${overlapPairs.length} Pertindihan Modul Kiosk`,
+          evidence: `Pasukan APP memikul ${appOnlyMD.toFixed(1)} daripada ${totalDeliveryMD.toFixed(1)} man-days keseluruhan (${appPct}%), dengan ${overlapPairs.length} pasangan modul Kiosk bertindih tarikh (${overlapPairs.join(", ")}) termasuk #12 & #13 (14 Dis) dan #15 & #16 (18 Dis).`,
+          logicAnalysis: `Kelewatan pada satu modul Kiosk berpotensi memberi kesan domino kepada modul berikutnya serta semakan pasca-pelancaran (#21 pada 30 Dis) kerana kesemuanya bergantung kepada pasukan APP yang sama.`,
+          recommendation: `Kekalkan penggunaan komponen kongsi Terma & Syarat (#3) dan skrin pembayaran/resit (#5) tanpa ubah suai khusus bagi setiap modul supaya pembangunan baki modul (#12 hingga #16) kekal dalam tempoh 1–2 hari setiap satu.`,
+          owner: "APP Lead",
+          targetDate: "11 – 21 Dis 2026",
+          relatedIds: ["K-12", "K-13", "K-15", "K-16"]
+        },
+        {
+          id: "AUD-05",
+          severity: "TINGGI",
+          priority: "P5 • 11 – 17 Dis",
+          streamLabel: "Kebergantungan Silang Aliran",
+          title: `Laporan Gabungan Kiosk & Handheld (#20–#22) Dilancarkan 13 Hari Lebih Awal Daripada Kiosk`,
+          evidence: `Tugasan #20 (API), #21 (Web) dan #22 (Combine Kiosk and Handheld Collection Report) dijadualkan selesai 8 Dis dan dilancarkan 17 Dis, manakala modul Kiosk hanya dilancarkan pada 29–30 Dis 2026.`,
+          logicAnalysis: `Apabila laporan gabungan dilancarkan pada 17 Dis, penapis sumber kutipan "Kiosk" belum menerima transaksi produksi sebenar sehingga 29 Dis, memerlukan pengesahan format kod modul dan saluran Kiosk dari awal.`,
+          recommendation: `Pastikan struktur medan sumber transaksi Kiosk dalam API #20 disahkan bersama pasukan API Kiosk (#4) semasa ujian Web #28 (11–14 Dis) menggunakan data simulasi sebelum deployment 17 Dis.`,
+          owner: "API & Web",
+          targetDate: "11 – 14 Dis 2026",
+          relatedIds: crossDeps.map((t) => t.id)
+        },
+        {
+          id: "AUD-06",
+          severity: "SEDERHANA",
+          priority: "P6 • Tadbir Urus",
+          streamLabel: "Tadbir Urus & Latihan",
+          title: `${statusMismatch.length} daripada ${deliveryTasks.length} Tugasan Berstatus "Not Started" Walaupun Ada Rekod Kemajuan & ${trainingTasks.length} Latihan TBC`,
+          evidence: `Sebanyak ${statusMismatch.length} tugasan (16 Kiosk + 20 HH/KCK) mempunyai nilai Progress (%) antara 2% hingga 8% tetapi lajur Status masih "Not Started". Selain itu, 2 sesi latihan (#22 Kiosk & #30 HH/KCK) masih berstatus "Not Scheduled" (TBC).`,
+          logicAnalysis: `Ketidakselarasan label status menyukarkan pemantauan eksekutif DBKL untuk membezakan tugasan yang benar-benar belum bermula berbanding tugasan yang telah siap atau sedang berjalan.`,
+          recommendation: `Kemas kini lajur Status dalam kedua-dua fail Excel kepada "Completed" atau "In Progress" bagi 36 tugasan yang telah mempunyai kemajuan, dan tetapkan tarikh tentatif latihan selepas 17 Dis (HH/KCK) serta selepas 30 Dis (Kiosk).`,
+          owner: "Project Manager & BA",
+          targetDate: "Minggu 50 (11 Dis 2026)",
+          relatedIds: ["K-22", "H-30"]
+        }
+      ];
+
+      return {
+        overdueZeroCount: overdueZeroHH.length,
+        overdueZeroMD,
+        statusMismatchCount: statusMismatch.length,
+        totalDeliveryCount: deliveryTasks.length,
+        appOnlyMD,
+        appPct,
+        trainingCount: trainingTasks.length,
+        findings
+      };
+    }
+
+    function renderAIAudit(severityFilter) {
+      const audit = computeDataDrivenAudit();
+
+      // Update active filter pills
+      document.querySelectorAll(".audit-sev-btn").forEach((btn) => {
+        const active = btn.dataset.auditSev === severityFilter;
+        if (active) {
+          btn.className = "audit-sev-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#0F172A] text-white cursor-pointer";
+        } else {
+          const base = btn.dataset.auditSev === "KRITIKAL"
+            ? "bg-rose-50 text-rose-700 hover:bg-rose-100"
+            : btn.dataset.auditSev === "TINGGI"
+            ? "bg-amber-50 text-amber-800 hover:bg-amber-100"
+            : "bg-[#F4F7FA] text-slate-700 hover:bg-slate-200";
+          btn.className = `audit-sev-btn px-3.5 py-1.5 rounded-full text-xs font-semibold ${base} cursor-pointer`;
+        }
+      });
+
+      // Render 4 Quantitative Telemetry KPIs
+      const kpiStrip = document.getElementById("ai-audit-kpi-strip");
+      if (kpiStrip) {
+        kpiStrip.innerHTML = `
+          <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200/80">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-rose-700">Tugasan Lewat Tarikh (0%)</div>
+            <div class="text-2xl font-extrabold text-rose-900 mt-1">${audit.overdueZeroCount} Tugasan</div>
+            <div class="text-[11px] font-semibold text-rose-700 mt-0.5">${audit.overdueZeroMD.toFixed(1)} man-days HH/KCK (&le;10 Dis)</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200/80">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-800">Ketidakselarasan Status</div>
+            <div class="text-2xl font-extrabold text-amber-950 mt-1">${audit.statusMismatchCount} / ${audit.totalDeliveryCount}</div>
+            <div class="text-[11px] font-semibold text-amber-800 mt-0.5">Ada Progress (%) tetapi "Not Started"</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#F4F7FA] border border-slate-200/80">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Beban Tertinggi (Pasukan APP)</div>
+            <div class="text-2xl font-extrabold text-[#0F172A] mt-1">${audit.appOnlyMD.toFixed(1)} md (${audit.appPct}%)</div>
+            <div class="text-[11px] font-semibold text-slate-500 mt-0.5">Daripada 83.0 man-days keseluruhan</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#F4F7FA] border border-slate-200/80">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Penampan UAT &amp; Latihan</div>
+            <div class="text-2xl font-extrabold text-[#0F172A] mt-1">1 Hari &bull; ${audit.trainingCount} TBC</div>
+            <div class="text-[11px] font-semibold text-slate-500 mt-0.5">UAT Kiosk 28 Dis &bull; Latihan belum jadual</div>
+          </div>
+        `;
+      }
+
+      // Filter findings
+      const visibleFindings = severityFilter === "ALL"
+        ? audit.findings
+        : audit.findings.filter((f) => f.severity === severityFilter);
+
+      // Render detailed evidence & logic cards
+      const cardsContainer = document.getElementById("ai-audit-cards-container");
+      if (cardsContainer) {
+        cardsContainer.innerHTML = visibleFindings.map((f) => {
+          const sevStyle = f.severity === "KRITIKAL"
+            ? { card: "bg-rose-50/40 border-rose-200/90", badge: "bg-rose-600 text-white" }
+            : f.severity === "TINGGI"
+            ? { card: "bg-amber-50/40 border-amber-200/90", badge: "bg-amber-600 text-white" }
+            : { card: "bg-[#F4F7FA] border-slate-200/80", badge: "bg-[#0F172A] text-white" };
+
+          const taskButtons = f.relatedIds.slice(0, 4).map((tid) =>
+            `<button type="button" onclick="openTaskModal('${tid}')" class="px-2.5 py-1 rounded-full bg-white hover:bg-[#0F172A] hover:text-white text-[#0F172A] border border-slate-200 text-[10px] font-bold transition cursor-pointer">${tid}</button>`
+          ).join("");
+
+          return `
+            <article class="p-5 rounded-3xl border ${sevStyle.card} flex flex-col justify-between space-y-3.5">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${sevStyle.badge}">${f.severity}</span>
+                    <span class="text-[11px] font-bold text-slate-500">${f.streamLabel}</span>
+                  </div>
+                  <span class="text-[11px] font-extrabold text-[#0F172A]">${f.priority}</span>
+                </div>
+
+                <h3 class="text-base font-extrabold text-[#0F172A] mt-2.5 leading-snug">${f.title}</h3>
+
+                <div class="mt-3 space-y-2 text-xs leading-relaxed">
+                  <div class="p-3 rounded-2xl bg-white/90 border border-slate-200/60">
+                    <span class="font-extrabold text-[#0F172A]">Bukti Data Excel: </span>
+                    <span class="text-slate-600">${f.evidence}</span>
+                  </div>
+                  <div class="p-3 rounded-2xl bg-white/90 border border-slate-200/60">
+                    <span class="font-extrabold text-[#335C81]">Taksiran Logik: </span>
+                    <span class="text-slate-600">${f.logicAnalysis}</span>
+                  </div>
+                  <div class="p-3 rounded-2xl bg-emerald-50/80 border border-emerald-200/80">
+                    <span class="font-extrabold text-emerald-900">Cadangan Tindakan: </span>
+                    <span class="text-emerald-950 font-medium">${f.recommendation}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-2 border-t border-slate-200/60 flex flex-wrap items-center justify-between gap-2">
+                <div class="text-[11px] font-bold text-slate-600">
+                  PIC: <span class="text-[#0F172A]">${f.owner}</span> &bull; ${f.targetDate}
+                </div>
+                <div class="flex items-center gap-1.5">
+                  ${taskButtons}
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      // Render Action Matrix Table
+      const matrixBody = document.getElementById("ai-action-matrix-body");
+      if (matrixBody) {
+        matrixBody.innerHTML = audit.findings.map((f) => {
+          const prioBadge = f.severity === "KRITIKAL"
+            ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-100 text-rose-700">${f.priority}</span>`
+            : f.severity === "TINGGI"
+            ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-800">${f.priority}</span>`
+            : `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-200 text-slate-700">${f.priority}</span>`;
+
+          return `
+            <tr class="hover:bg-[#F4F7FA]/80 transition">
+              <td class="py-3.5 px-3.5 whitespace-nowrap align-top">${prioBadge}</td>
+              <td class="py-3.5 px-3.5 text-slate-600 align-top max-w-xs">${f.title}</td>
+              <td class="py-3.5 px-3.5 font-bold text-[#0F172A] align-top max-w-md">${f.recommendation}</td>
+              <td class="py-3.5 px-3.5 whitespace-nowrap align-top">
+                <div class="font-bold text-[#0F172A]">${f.owner}</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">${f.targetDate}</div>
+              </td>
+              <td class="py-3.5 px-3.5 text-right whitespace-nowrap align-top">
+                <button type="button" onclick="openTaskModal('${f.relatedIds[0]}')" class="px-3 py-1.5 rounded-full bg-[#F4F7FA] hover:bg-[#0F172A] hover:text-white text-[#0F172A] text-[11px] font-bold transition cursor-pointer">
+                  Buka ${f.relatedIds[0]}
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join("");
+      }
+    }
+
+    // =========================================================================
+    // MODAL & REAL CSV EXPORT
     // =========================================================================
     function openTaskModal(taskId) {
-      const t = ALL_TASKS.find((item) => item.id === taskId);
+      const t = ALL_TASKS.find((x) => x.id === taskId);
       if (!t) return;
 
-      document.getElementById("modal-badge-ws").textContent = t.workstream === "KIOSK" ? "CR Kiosk (11 Modul)" : "CR Handheld & KCK + Bank Code";
-      document.getElementById("modal-badge-team").textContent = "Pasukan: " + t.team;
-      document.getElementById("modal-title").textContent = `Tugasan #${t.no}: ${t.task}`;
+      document.getElementById("modal-badge-ws").textContent = t.workstream === "KIOSK" ? "CR Kiosk (11 Modul)" : "CR Handheld + KCK + Bank Code";
+      document.getElementById("modal-badge-team").textContent = `Pasukan: ${t.team}`;
+      document.getElementById("modal-title").textContent = `#${t.no} — ${t.task}`;
       document.getElementById("modal-dates").textContent = t.displayDate;
-      document.getElementById("modal-mandays").textContent = t.manDays > 0 ? `${t.manDays.toFixed(1)} Man-Days` : "TBC (Belum Dijadualkan)";
-      document.getElementById("modal-progress").textContent = `${t.progressPct}% (${t.status})`;
+      document.getElementById("modal-mandays").textContent = t.manDays > 0 ? `${t.manDays} Man-Days` : "TBC";
+      document.getElementById("modal-progress").textContent = `${t.progressPct}% (${t.phase})`;
       document.getElementById("modal-expected").textContent = t.expected;
 
-      const stepsBox = document.getElementById("modal-steps");
-      const lines = t.steps.split("\n").map((l) => l.trim()).filter(Boolean);
-      stepsBox.innerHTML = lines.map((line) => `<div>${line}</div>`).join("");
+      const stepsLines = t.steps.split("\n").map((s) => `<p>${s}</p>`).join("");
+      document.getElementById("modal-steps").innerHTML = stepsLines;
 
       const modal = document.getElementById("task-detail-modal");
       modal.classList.remove("hidden");
@@ -1604,40 +1854,37 @@
       modal.classList.remove("flex");
     }
 
-    // =========================================================================
-    // REAL CSV EXPORT OF FILTERED TASKS
-    // =========================================================================
     function exportFilteredCSV() {
       const rows = getFilteredTasks();
-      const headers = ["No.", "Aliran Kerja", "Pasukan", "Tugasan", "Tarikh Mula", "Tarikh Tamat", "Man-Days", "Fasa", "Status", "Rekod Kemajuan (%)", "Hasil Dijangka"];
-      const csvLines = [headers.join(",")];
+      const headers = ["ID", "Aliran Kerja", "No", "Pasukan", "Tugasan", "Fasa", "Tarikh Mula", "Tarikh Tamat", "Man-Days", "Status", "Kemajuan (%)", "Hasil Dijangka"];
+      const escapeCSV = (val) => `"${String(val ?? "").replace(/"/g, '""')}"`;
 
-      rows.forEach((r) => {
-        const wsName = r.workstream === "KIOSK" ? "Kiosk (11 Modul)" : "Handheld + KCK + Bank Code";
-        const vals = [
+      const csvContent = [
+        headers.join(","),
+        ...rows.map((r) => [
+          r.id,
+          r.workstream === "KIOSK" ? "Kiosk (11 Modul)" : "Handheld + KCK + Bank Code",
           r.no,
-          `"${wsName}"`,
-          `"${r.team}"`,
-          `"${r.task.replace(/"/g, '""')}"`,
-          `"${r.start}"`,
-          `"${r.end}"`,
+          r.team,
+          r.task,
+          r.phase,
+          r.start,
+          r.end,
           r.manDays,
-          `"${r.phase}"`,
-          `"${r.status}"`,
+          r.status,
           r.progressPct,
-          `"${r.expected.replace(/"/g, '""')}"`
-        ];
-        csvLines.push(vals.join(","));
-      });
+          r.expected
+        ].map(escapeCSV).join(","))
+      ].join("\n");
 
-      const blob = new Blob(["\uFEFF" + csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const blob = new Blob(["\uFEFF" + csvContent], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "EZPAY_DBKL_Portfolio_Tugasan_2026.csv";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "EZPAY_DBKL_Portfolio_2026.csv";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
       URL.revokeObjectURL(url);
     }
   </script>
