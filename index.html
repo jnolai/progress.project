@@ -79,6 +79,12 @@
           </svg>
         </button>
 
+        <button type="button" onclick="switchTab('teams')" data-rail="teams" title="Kategori Pasukan" class="rail-btn w-11 h-11 rounded-2xl flex items-center justify-center text-slate-400 hover:text-[#0F172A] hover:bg-[#F4F7FA] transition-all cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </button>
+
         <button type="button" onclick="switchTab('risks')" data-rail="risks" title="Semakan Risiko & Audit" class="rail-btn w-11 h-11 rounded-2xl flex items-center justify-center text-slate-400 hover:text-[#0F172A] hover:bg-[#F4F7FA] transition-all cursor-pointer">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
@@ -114,6 +120,9 @@
           <button type="button" onclick="switchTab('modules')" data-tab="modules" class="top-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#0F172A] transition cursor-pointer whitespace-nowrap">
             11 Modul Kiosk
           </button>
+          <button type="button" onclick="switchTab('teams')" data-tab="teams" class="top-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#0F172A] transition cursor-pointer whitespace-nowrap">
+            Pasukan
+          </button>
           <button type="button" onclick="switchTab('risks')" data-tab="risks" class="top-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#0F172A] transition cursor-pointer whitespace-nowrap">
             Risiko &amp; Audit
           </button>
@@ -121,6 +130,11 @@
 
         <!-- Right Status Badges, Search & Export CSV -->
         <div class="flex flex-wrap items-center gap-2.5">
+          <button type="button" id="admin-mode-pill" onclick="toggleAdminAuthBanner()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 shadow-pill border border-slate-200/70 transition cursor-pointer" title="Klik untuk log masuk / log keluar Mod Admin">
+            <span id="admin-mode-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+            <span id="admin-mode-label">Mod Paparan</span>
+          </button>
+
           <div id="cloud-sync-badge" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white text-xs font-semibold text-slate-700 shadow-pill" title="Status penyegerakan awan masa nyata merentasi peranti">
             <span id="cloud-sync-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
             <span id="cloud-sync-label">Menyambung Segerak...</span>
@@ -571,6 +585,20 @@
             </div>
           </section>
         </div>
+
+        <!-- TEAM CATEGORY QUICK STRIP ON OVERVIEW -->
+        <section class="bg-white rounded-3xl p-6 shadow-bento border border-white/80">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h2 class="text-base font-extrabold text-[#0F172A]">Agihan Tugasan &amp; Usaha Kerja Mengikut Pasukan</h2>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mt-0.5">KLIK MANA-MANA PASUKAN UNTUK MELIHAT SENARAI TUGASAN BERKAITAN</p>
+            </div>
+            <button type="button" onclick="switchTab('teams')" class="px-3.5 py-1.5 rounded-full bg-[#F4F7FA] hover:bg-[#0F172A] hover:text-white text-[#0F172A] text-xs font-bold transition cursor-pointer">
+              Lihat Pecahan Pasukan Penuh &rarr;
+            </button>
+          </div>
+          <div id="overview-team-pills-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></div>
+        </section>
       </main>
 
       <!-- ===================================================================== -->
@@ -588,6 +616,16 @@
               <button type="button" onclick="renderGantt('ALL')" data-gantt-filter="ALL" class="gantt-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#0F172A] text-white cursor-pointer">Semua Aliran (50)</button>
               <button type="button" onclick="renderGantt('HH_KCK')" data-gantt-filter="HH_KCK" class="gantt-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F4F7FA] text-slate-600 hover:text-[#0F172A] cursor-pointer">Handheld &amp; KCK (29)</button>
               <button type="button" onclick="renderGantt('KIOSK')" data-gantt-filter="KIOSK" class="gantt-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F4F7FA] text-slate-600 hover:text-[#0F172A] cursor-pointer">Kiosk 11 Modul (21)</button>
+              <select id="gantt-team-select" onchange="renderGantt(activeGanttFilter, this.value)" class="px-3.5 py-1.5 rounded-full bg-[#F4F7FA] border border-slate-200/80 text-xs font-bold text-[#0F172A] focus:outline-none cursor-pointer">
+                <option value="ALL">Pasukan: Semua</option>
+                <option value="APP">Pasukan: APP</option>
+                <option value="BA">Pasukan: BA</option>
+                <option value="Web">Pasukan: Web</option>
+                <option value="API">Pasukan: API</option>
+                <option value="Backend">Pasukan: Backend</option>
+                <option value="Mobile">Pasukan: Mobile</option>
+                <option value="Deployment & Support">Pasukan: Deployment &amp; Support</option>
+              </select>
             </div>
           </div>
 
@@ -709,6 +747,26 @@
       </section>
 
       <!-- ===================================================================== -->
+      <!-- VIEW 4B: KATEGORI PASUKAN & BEBAN KERJA (TEAM WORKLOAD EXPLORER)      -->
+      <!-- ===================================================================== -->
+      <section id="view-teams" class="hidden space-y-5">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-bento border border-white/80">
+          <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-slate-100">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">PECAHAN SUMBER &amp; TANGGUNGJAWAB PELAKSANAAN (83.0 MAN-DAYS)</div>
+              <h2 class="text-2xl font-extrabold text-[#0F172A] mt-1">Kategori Pasukan Projek EZPAY DBKL</h2>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="renderTeamsView('ALL')" data-team-group="ALL" class="team-group-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#0F172A] text-white cursor-pointer">Semua Pasukan (13 Label)</button>
+              <button type="button" onclick="renderTeamsView('CORE')" data-team-group="CORE" class="team-group-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F4F7FA] text-slate-600 hover:text-[#0F172A] cursor-pointer">Kumpulan Utama (6)</button>
+            </div>
+          </div>
+
+          <div id="teams-category-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 mt-6"></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
       <!-- VIEW 5: RISIKO & AUDIT JADUAL (DATA-DRIVEN AI ASSESSMENT ENGINE)      -->
       <!-- ===================================================================== -->
       <section id="view-risks" class="hidden space-y-5">
@@ -779,62 +837,90 @@
 
   <!-- TASK DETAIL & LIVE SYNC EDIT MODAL -->
   <div id="task-detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4" onclick="if(event.target === this) closeModal()">
-    <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-7 shadow-2xl border border-white space-y-4 max-h-[92vh] overflow-y-auto">
-      <div class="flex items-start justify-between gap-3">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-7 shadow-2xl border border-white space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4">
         <div>
-          <div class="flex items-center gap-2">
-            <span id="modal-badge-ws" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#E8F0F7] text-[#0F172A]">Aliran</span>
-            <span id="modal-badge-team" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#0F172A] text-white">Pasukan</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="modal-badge-ws" class="px-3 py-0.5 rounded-full text-[11px] font-bold bg-[#E8F0F7] text-[#0F172A]"></span>
+            <span id="modal-badge-team" class="px-3 py-0.5 rounded-full text-[11px] font-bold bg-[#0F172A] text-white"></span>
           </div>
-          <h3 id="modal-title" class="text-xl font-extrabold text-[#0F172A] mt-2">Tajuk Tugasan</h3>
+          <h3 id="modal-title" class="text-xl font-extrabold text-[#0F172A] mt-2"></h3>
         </div>
-        <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-full bg-[#F4F7FA] hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold cursor-pointer">&times;</button>
+        <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold cursor-pointer shrink-0">&times;</button>
       </div>
 
       <div class="grid grid-cols-3 gap-3 p-3.5 rounded-2xl bg-[#F4F7FA] text-xs">
         <div>
-          <div class="text-slate-400 font-semibold">Tempoh</div>
-          <div id="modal-dates" class="font-extrabold text-[#0F172A] mt-0.5">-</div>
+          <span class="text-slate-400 font-semibold block">Tempoh</span>
+          <span id="modal-dates" class="font-extrabold text-[#0F172A]"></span>
         </div>
         <div>
-          <div class="text-slate-400 font-semibold">Usaha Kerja</div>
-          <div id="modal-mandays" class="font-extrabold text-[#0F172A] mt-0.5">-</div>
+          <span class="text-slate-400 font-semibold block">Usaha Kerja</span>
+          <span id="modal-mandays" class="font-extrabold text-[#0F172A]"></span>
         </div>
         <div>
-          <div class="text-slate-400 font-semibold">Fasa &amp; Rekod</div>
-          <div id="modal-progress" class="font-extrabold text-[#0F172A] mt-0.5">-</div>
+          <span class="text-slate-400 font-semibold block">Fasa &amp; Rekod</span>
+          <span id="modal-progress" class="font-extrabold text-[#0F172A]"></span>
         </div>
       </div>
 
-      <!-- LIVE CROSS-DEVICE SYNC EDITOR -->
+      <!-- LIVE CROSS-DEVICE SYNC EDITOR (ADMIN PROTECTED: PIN 4956) -->
       <div class="p-4 rounded-2xl bg-[#E8F0F7]/70 border border-[#5E8BB5]/30 space-y-3">
-        <div class="flex items-center justify-between">
-          <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#0F172A]">Kemas Kini Langsung (Segerak Semua Peranti)</span>
-          <span id="modal-save-feedback" class="text-[11px] font-bold text-emerald-700 hidden">Disimpan &amp; disegerakkan!</span>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label for="modal-edit-status" class="block text-[11px] font-bold text-slate-600 mb-1">Status Tugasan</label>
-            <select id="modal-edit-status" class="w-full px-3 py-2 rounded-xl bg-white text-xs font-bold text-[#0F172A] border border-slate-200 focus:outline-none">
-              <option value="Not Started">Not Started</option>
-              <option value="In Progress">In Progress</option>
-              <option value="Completed">Completed</option>
-              <option value="Not Scheduled">Not Scheduled (TBC)</option>
-            </select>
-          </div>
-          <div>
-            <label for="modal-edit-pct" class="block text-[11px] font-bold text-slate-600 mb-1">Kemajuan Rekod (%)</label>
-            <input id="modal-edit-pct" type="number" min="0" max="100" step="1" class="w-full px-3 py-2 rounded-xl bg-white text-xs font-bold text-[#0F172A] border border-slate-200 focus:outline-none" />
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#0F172A]">Kemas Kini Langsung (Khas Admin Sahaja)</span>
+          <div class="flex items-center gap-2">
+            <span id="modal-save-feedback" class="text-[11px] font-bold text-emerald-700 hidden">Disimpan &amp; disegerakkan!</span>
+            <button type="button" id="modal-admin-logout-btn" onclick="logoutAdminMode()" class="hidden px-2.5 py-1 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-700 text-[10px] font-extrabold transition cursor-pointer">
+              Kunci Semula
+            </button>
           </div>
         </div>
-        <div>
-          <label for="modal-edit-note" class="block text-[11px] font-bold text-slate-600 mb-1">Nota Penyelarasan Pasukan / DBKL</label>
-          <input id="modal-edit-note" type="text" placeholder="Contoh: Selesai semakan payload dengan bank..." class="w-full px-3 py-2 rounded-xl bg-white text-xs font-medium text-[#0F172A] border border-slate-200 focus:outline-none" />
+
+        <!-- ADMIN LOCK GATE (SHOWN WHEN NOT AUTHENTICATED) -->
+        <div id="modal-admin-lock-box" class="p-3.5 rounded-xl bg-white/95 border border-slate-200/90 space-y-2.5">
+          <div class="flex items-center gap-2 text-xs font-bold text-[#0F172A]">
+            <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0110 0v4"></path>
+            </svg>
+            <span>Bahagian ini dikunci. Masukkan kata laluan Admin untuk mengemas kini:</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <input id="modal-admin-pin-input" type="password" inputmode="numeric" maxlength="10" placeholder="Kata laluan Admin..." onkeydown="if(event.key==='Enter') verifyAdminPin()" class="flex-1 px-3.5 py-2 rounded-xl bg-[#F4F7FA] text-xs font-bold text-[#0F172A] border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#0F172A]/20" />
+            <button type="button" onclick="verifyAdminPin()" class="px-4 py-2 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-bold transition cursor-pointer shrink-0">
+              Buka Kunci
+            </button>
+          </div>
+          <p id="modal-admin-error" class="text-[11px] font-bold text-rose-600 hidden">Kata laluan Admin tidak sah. Sila cuba lagi.</p>
+          <div id="modal-readonly-summary" class="pt-1 border-t border-slate-100 text-[11px] text-slate-500 font-medium"></div>
         </div>
-        <div class="flex justify-end">
-          <button type="button" id="modal-save-sync-btn" onclick="saveTaskSyncUpdate()" class="px-4 py-2 rounded-full bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-bold transition cursor-pointer">
-            Simpan &amp; Segerak
-          </button>
+
+        <!-- ADMIN EDIT FORM (SHOWN ONLY AFTER PIN 4956 VERIFIED) -->
+        <div id="modal-admin-edit-fields" class="hidden space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="modal-edit-status" class="block text-[11px] font-bold text-slate-600 mb-1">Status Tugasan</label>
+              <select id="modal-edit-status" class="w-full px-3 py-2 rounded-xl bg-white text-xs font-bold text-[#0F172A] border border-slate-200 focus:outline-none">
+                <option value="Not Started">Not Started</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Completed">Completed</option>
+                <option value="Not Scheduled">Not Scheduled (TBC)</option>
+              </select>
+            </div>
+            <div>
+              <label for="modal-edit-pct" class="block text-[11px] font-bold text-slate-600 mb-1">Kemajuan Rekod (%)</label>
+              <input id="modal-edit-pct" type="number" min="0" max="100" step="1" class="w-full px-3 py-2 rounded-xl bg-white text-xs font-bold text-[#0F172A] border border-slate-200 focus:outline-none" />
+            </div>
+          </div>
+          <div>
+            <label for="modal-edit-note" class="block text-[11px] font-bold text-slate-600 mb-1">Nota Penyelarasan Pasukan / DBKL</label>
+            <input id="modal-edit-note" type="text" placeholder="Contoh: Selesai semakan payload dengan bank..." class="w-full px-3 py-2 rounded-xl bg-white text-xs font-medium text-[#0F172A] border border-slate-200 focus:outline-none" />
+          </div>
+          <div class="flex justify-end">
+            <button type="button" id="modal-save-sync-btn" onclick="saveTaskSyncUpdate()" class="px-4 py-2 rounded-full bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-bold transition cursor-pointer">
+              Simpan &amp; Segerak
+            </button>
+          </div>
         </div>
       </div>
 
@@ -1358,27 +1444,106 @@
     let activeModalTaskId = null;
     let activeAuditSeverity = "ALL";
     let activeGanttFilter = "ALL";
+    let activeGanttTeam = "ALL";
+    let activeTeamGroupMode = "ALL";
+    const ADMIN_PASSCODE = "4956";
+    let isAdminAuthenticated = sessionStorage.getItem("ezpay_dbkl_admin_unlocked") === "true";
 
     // Preserve baseline Excel values so cloud overrides can be merged cleanly anytime
     const BASELINE_TASKS = ALL_TASKS.map((t) => ({ ...t, syncNote: "" }));
 
     const WORKDAYS = [
-      "2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20",
-      "2026-11-23","2026-11-24","2026-11-25","2026-11-26","2026-11-27",
-      "2026-11-30","2026-12-01","2026-12-02","2026-12-03","2026-12-04",
-      "2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11",
-      "2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18",
-      "2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25",
-      "2026-12-28","2026-12-29","2026-12-30"
+      "2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20",
+      "2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27",
+      "2026-11-30", "2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04",
+      "2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11",
+      "2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17", "2026-12-18",
+      "2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25",
+      "2026-12-28", "2026-12-29", "2026-12-30"
     ];
 
     window.addEventListener("DOMContentLoaded", () => {
+      updateAdminModeUI();
       refreshAllDashboardViews();
     });
 
+    function updateAdminModeUI() {
+      const pill = document.getElementById("admin-mode-pill");
+      const dot = document.getElementById("admin-mode-dot");
+      const label = document.getElementById("admin-mode-label");
+      if (pill && dot && label) {
+        if (isAdminAuthenticated) {
+          pill.className = "inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-emerald-50 text-xs font-extrabold text-emerald-800 shadow-pill border border-emerald-200 transition cursor-pointer";
+          dot.className = "w-2 h-2 rounded-full bg-emerald-500";
+          label.textContent = "Admin Aktif";
+        } else {
+          pill.className = "inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 shadow-pill border border-slate-200/70 transition cursor-pointer";
+          dot.className = "w-2 h-2 rounded-full bg-slate-400";
+          label.textContent = "Mod Paparan";
+        }
+      }
+
+      const lockBox = document.getElementById("modal-admin-lock-box");
+      const editFields = document.getElementById("modal-admin-edit-fields");
+      const logoutBtn = document.getElementById("modal-admin-logout-btn");
+      if (lockBox && editFields && logoutBtn) {
+        if (isAdminAuthenticated) {
+          lockBox.classList.add("hidden");
+          editFields.classList.remove("hidden");
+          logoutBtn.classList.remove("hidden");
+        } else {
+          lockBox.classList.remove("hidden");
+          editFields.classList.add("hidden");
+          logoutBtn.classList.add("hidden");
+        }
+      }
+    }
+
+    function toggleAdminAuthBanner() {
+      if (isAdminAuthenticated) {
+        logoutAdminMode();
+      } else {
+        openTaskModal(ALL_TASKS[0].id);
+        setTimeout(() => {
+          const pinInput = document.getElementById("modal-admin-pin-input");
+          if (pinInput) pinInput.focus();
+        }, 50);
+      }
+    }
+
+    function verifyAdminPin() {
+      const input = document.getElementById("modal-admin-pin-input");
+      const errEl = document.getElementById("modal-admin-error");
+      if (!input) return;
+
+      if (input.value.trim() === ADMIN_PASSCODE) {
+        isAdminAuthenticated = true;
+        sessionStorage.setItem("ezpay_dbkl_admin_unlocked", "true");
+        input.value = "";
+        if (errEl) errEl.classList.add("hidden");
+        updateAdminModeUI();
+      } else {
+        if (errEl) errEl.classList.remove("hidden");
+        input.focus();
+        input.select();
+      }
+    }
+
+    function logoutAdminMode() {
+      isAdminAuthenticated = false;
+      sessionStorage.removeItem("ezpay_dbkl_admin_unlocked");
+      updateAdminModeUI();
+    }
+
     function switchTab(tabId) {
       currentTab = tabId;
-      const views = ["overview", "gantt", "tasks", "modules", "risks"];
+      if (tabId === "tasks" && typeof renderTasksTable === "function") {
+        renderTasksTable();
+      }
+      if (tabId === "teams" && typeof renderTeamsView === "function") {
+        renderTeamsView(activeTeamGroupMode);
+      }
+      const views = ["overview", "gantt", "tasks", "modules", "teams", "risks"];
       views.forEach((v) => {
         const el = document.getElementById(`view-${v}`);
         if (el) {
@@ -1404,9 +1569,11 @@
 
     function refreshAllDashboardViews() {
       updateOverviewStreamSummary();
-      renderGantt(activeGanttFilter);
+      renderOverviewTeamStrip();
+      renderGantt(activeGanttFilter, activeGanttTeam);
       renderTasksTable();
       renderKioskModulesGrid();
+      renderTeamsView(activeTeamGroupMode);
       renderAIAudit(activeAuditSeverity);
     }
 
@@ -1446,6 +1613,238 @@
       switchTab("tasks");
     }
 
+    function filterByTeamAndGoToTasks(teamName) {
+      document.getElementById("filter-workstream").value = "ALL";
+      document.getElementById("filter-phase").value = "ALL";
+      const teamSelect = document.getElementById("filter-team");
+      const hasExactOption = Array.from(teamSelect.options).some((o) => o.value === teamName);
+      if (hasExactOption) {
+        teamSelect.value = teamName;
+        globalSearchQuery = "";
+        document.getElementById("global-search-input").value = "";
+      } else {
+        teamSelect.value = "ALL";
+        globalSearchQuery = teamName.toLowerCase();
+        document.getElementById("global-search-input").value = teamName;
+      }
+      renderTasksTable();
+      switchTab("tasks");
+    }
+
+    function renderOverviewTeamStrip() {
+      const container = document.getElementById("overview-team-pills-grid");
+      if (!container) return;
+
+      const coreBuckets = [
+        { key: "APP", label: "APP (Aplikasi)", match: (t) => t.team === "APP" || t.team === "API/APP" },
+        { key: "BA", label: "BA (Analisis & Ujian)", match: (t) => t.team === "BA" || t.team === "BA / Support" },
+        { key: "Web", label: "Web & Portal", match: (t) => t.team === "Web" || t.team === "Web/API" || t.team === "Web/Backend" },
+        { key: "API", label: "API & Integrasi", match: (t) => t.team === "API" || t.team === "Backend/API" },
+        { key: "Backend", label: "Backend & DREAMS", match: (t) => t.team === "Backend" },
+        { key: "Deployment & Support", label: "Rilis, Mobile & PM", match: (t) => ["Deployment & Support", "Mobile", "Project Manager"].includes(t.team) }
+      ];
+
+      container.innerHTML = coreBuckets.map((b) => {
+        const items = ALL_TASKS.filter(b.match);
+        const md = items.reduce((sum, x) => sum + (Number(x.manDays) || 0), 0);
+        const pctShare = ((md / 83.0) * 100).toFixed(0);
+        const filterTarget = ["APP", "BA", "Web", "API", "Backend", "Deployment & Support"].includes(b.key) ? b.key : "ALL";
+        return `
+          <button type="button" onclick="filterByTeamAndGoToTasks('${filterTarget}')" class="p-3.5 rounded-2xl bg-[#F4F7FA] hover:bg-[#0F172A] group text-left transition cursor-pointer border border-slate-200/60">
+            <div class="flex items-center justify-between text-[11px] font-bold text-slate-500 group-hover:text-slate-300">
+              <span class="truncate">${b.label}</span>
+              <span class="px-2 py-0.5 rounded-full bg-white group-hover:bg-white/15 text-[#0F172A] group-hover:text-white text-[10px] font-extrabold">${items.length}</span>
+            </div>
+            <div class="mt-2 flex items-baseline justify-between">
+              <span class="text-lg font-extrabold text-[#0F172A] group-hover:text-white">${md.toFixed(1)} md</span>
+              <span class="text-[11px] font-bold text-[#5E8BB5] group-hover:text-emerald-300">${pctShare}%</span>
+            </div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderTeamsView(mode) {
+      activeTeamGroupMode = mode || "ALL";
+      document.querySelectorAll(".team-group-btn").forEach((btn) => {
+        const active = btn.dataset.teamGroup === activeTeamGroupMode;
+        btn.className = active
+          ? "team-group-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#0F172A] text-white cursor-pointer"
+          : "team-group-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F4F7FA] text-slate-600 hover:text-[#0F172A] cursor-pointer";
+      });
+
+      const grid = document.getElementById("teams-category-grid");
+      if (!grid) return;
+
+      let groups = [];
+      if (activeTeamGroupMode === "CORE") {
+        const definitions = [
+          { name: "APP (Aplikasi Kiosk & Handheld)", filterVal: "APP", desc: "Pembangunan skrin 11 modul Kiosk, Terma & Syarat, resit kongsi serta aliran QR Bank Handheld.", matcher: (t) => t.team === "APP" || t.team === "API/APP" },
+          { name: "BA (Business Analyst & Ujian)", filterVal: "BA", desc: "Pengesahan keperluan projek, penyediaan kes ujian, ujian dalaman semua modul dan penyelarasan UAT.", matcher: (t) => t.team === "BA" || t.team === "BA / Support" },
+          { name: "Web (Portal & Laporan EZPAY)", filterVal: "Web", desc: "Laporan gabungan Kiosk & Handheld, penapis carian bebas, Jabatan ALL serta sokongan kod kelulusan bank.", matcher: (t) => t.team === "Web" || t.team === "Web/API" || t.team === "Web/Backend" },
+          { name: "API (Perkhidmatan & Gerbang Bank)", filterVal: "API", desc: "API Terma & Syarat Kiosk, integrasi pembayaran EZPAY, respons bank dan data transaksi laporan.", matcher: (t) => t.team === "API" || t.team === "Backend/API" },
+          { name: "Backend (Sistem Teras & DREAMS)", filterVal: "Backend", desc: "Pencegahan penghantaran berganda, penyimpanan resit, carian nombor telefon dan kerja auto-reconcile tanpa bil.", matcher: (t) => t.team === "Backend" },
+          { name: "Deployment, Mobile & PM", filterVal: "Deployment & Support", desc: "Pelancaran versi production (17 Dis & 29 Dis), paparan QR resit mudah alih serta latihan pasca-pelancaran.", matcher: (t) => ["Deployment & Support", "Mobile", "Project Manager"].includes(t.team) }
+        ];
+        groups = definitions.map((d) => ({
+          title: d.name,
+          filterVal: d.filterVal,
+          subtitle: d.desc,
+          tasks: ALL_TASKS.filter(d.matcher)
+        }));
+      } else {
+        const exactOrder = [
+          "APP", "BA", "Web", "API", "Backend", "Backend/API",
+          "Mobile", "API/APP", "Deployment & Support", "Web/API",
+          "Web/Backend", "Project Manager", "BA / Support"
+        ];
+        groups = exactOrder.map((teamLabel) => {
+          const items = ALL_TASKS.filter((t) => t.team === teamLabel);
+          const streams = [...new Set(items.map((x) => x.workstream === "KIOSK" ? "Kiosk (11 Modul)" : "Handheld & KCK"))].join(" + ");
+          return {
+            title: teamLabel,
+            filterVal: teamLabel,
+            subtitle: `Aliran terlibat: ${streams}`,
+            tasks: items
+          };
+        }).filter((g) => g.tasks.length > 0);
+      }
+
+      grid.innerHTML = groups.map((g) => {
+        const md = g.tasks.reduce((sum, x) => sum + (Number(x.manDays) || 0), 0);
+        const kioskCount = g.tasks.filter((x) => x.workstream === "KIOSK").length;
+        const hhCount = g.tasks.filter((x) => x.workstream === "HH_KCK").length;
+        const sampleTasks = g.tasks.slice(0, 3).map((t) =>
+          `<li onclick="event.stopPropagation(); openTaskModal('${t.id}')" class="flex items-center justify-between gap-2 text-[11px] py-1 px-2 rounded-lg hover:bg-white transition cursor-pointer">
+            <span class="truncate text-slate-700 font-medium"><strong class="text-[#0F172A]">#${t.no}</strong> ${t.task}</span>
+            <span class="text-[10px] font-bold text-slate-400 shrink-0">${t.manDays > 0 ? t.manDays + "d" : "TBC"}</span>
+          </li>`
+        ).join("");
+
+        return `
+          <div onclick="filterByTeamAndGoToTasks('${g.filterVal}')" class="p-5 rounded-3xl bg-[#F4F7FA] hover:bg-[#E8F0F7]/80 border border-slate-200/70 transition cursor-pointer flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-full bg-[#0F172A] text-white text-xs font-extrabold">${g.title}</span>
+                <span class="text-sm font-extrabold text-[#335C81]">${md > 0 ? md.toFixed(1) + " Man-Days" : "TBC"}</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-2.5 leading-relaxed">${g.subtitle}</p>
+
+              <div class="flex items-center gap-2 mt-3 text-[11px] font-bold">
+                <span class="px-2.5 py-0.5 rounded-full bg-white text-[#0F172A] border border-slate-200/70">Jumlah: ${g.tasks.length} Tugasan</span>
+                ${hhCount > 0 ? `<span class="px-2.5 py-0.5 rounded-full bg-slate-200/70 text-slate-700">HH/KCK: ${hhCount}</span>` : ""}
+                ${kioskCount > 0 ? `<span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800">Kiosk: ${kioskCount}</span>` : ""}
+              </div>
+
+              <div class="mt-3 pt-2.5 border-t border-slate-200/70">
+                <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">Contoh Tugasan Utama:</div>
+                <ul class="space-y-0.5">${sampleTasks}</ul>
+              </div>
+            </div>
+
+            <div class="pt-2 flex items-center justify-between text-xs font-extrabold text-[#0F172A]">
+              <span>Lihat semua ${g.tasks.length} tugasan pasukan</span>
+              <span>&rarr;</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // GANTT MATRIX RENDERER (16 NOV - 30 DIS 2026)
+    // =========================================================================
+    function renderGantt(wsFilter, teamFilter) {
+      activeGanttFilter = wsFilter || activeGanttFilter;
+      if (teamFilter !== undefined) {
+        activeGanttTeam = teamFilter;
+      }
+      document.querySelectorAll(".gantt-filter-btn").forEach((btn) => {
+        const active = btn.dataset.ganttFilter === activeGanttFilter;
+        btn.className = active
+          ? "gantt-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#0F172A] text-white cursor-pointer"
+          : "gantt-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F4F7FA] text-slate-600 hover:text-[#0F172A] cursor-pointer";
+      });
+
+      const scheduled = ALL_TASKS.filter((t) => {
+        if (t.start === "TBC") return false;
+        if (activeGanttFilter !== "ALL" && t.workstream !== activeGanttFilter) return false;
+        if (activeGanttTeam !== "ALL" && !t.team.includes(activeGanttTeam)) return false;
+        return true;
+      });
+
+      const container = document.getElementById("gantt-matrix-container");
+      if (!container) return;
+
+      const todayStr = "2026-12-11";
+      const headerCols = WORKDAYS.map((d) => {
+        const parts = d.split("-");
+        const dayNum = parts[2];
+        const monthLabel = parts[1] === "11" ? "Nov" : "Dis";
+        const isToday = d === todayStr;
+        return `<th class="py-2 px-1 text-center text-[10px] font-bold border-l border-slate-100 min-w-[30px] ${
+          isToday ? "bg-rose-50 text-rose-600 border-x-2 border-x-rose-400" : "text-slate-400"
+        }">
+          <div>${dayNum}</div>
+          <div class="text-[8px] font-semibold uppercase">${monthLabel}</div>
+        </th>`;
+      }).join("");
+
+      const bodyRows = scheduled.map((t) => {
+        const barColor =
+          t.phase === "Planning"
+            ? "bg-amber-400"
+            : t.phase === "Testing"
+            ? "bg-purple-500"
+            : t.phase === "Deployment"
+            ? "bg-emerald-500"
+            : t.workstream === "KIOSK"
+            ? "bg-[#5E8BB5]"
+            : "bg-[#0F172A]";
+
+        const cells = WORKDAYS.map((d) => {
+          const active = d >= t.start && d <= t.end;
+          const isToday = d === todayStr;
+          return `<td class="p-0.5 border-l border-slate-100 ${isToday ? "bg-rose-50/60 border-x border-x-rose-300" : ""}">
+            ${active ? `<div class="h-4 w-full rounded ${barColor} shadow-xs"></div>` : ""}
+          </td>`;
+        }).join("");
+
+        return `<tr onclick="openTaskModal('${t.id}')" class="hover:bg-[#F4F7FA] transition cursor-pointer border-b border-slate-100">
+          <td class="sticky left-0 z-10 bg-white py-2 px-3 text-[11px] font-bold text-[#0F172A] whitespace-nowrap border-r border-slate-200/80 max-w-[260px] truncate">
+            <span class="text-slate-400 mr-1">#${t.no}</span>${t.task}
+          </td>
+          <td class="py-2 px-2 text-[10px] font-bold text-slate-500 whitespace-nowrap">${t.team}</td>
+          ${cells}
+        </tr>`;
+      }).join("");
+
+      container.innerHTML = `
+        <table class="w-full border-collapse text-left">
+          <thead>
+            <tr class="bg-[#F4F7FA] border-b border-slate-200">
+              <th class="sticky left-0 z-20 bg-[#F4F7FA] py-2.5 px-3 text-[10px] font-extrabold uppercase tracking-wider text-slate-500 border-r border-slate-200/80">Tugasan</th>
+              <th class="py-2.5 px-2 text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Pasukan</th>
+              ${headerCols}
+            </tr>
+          </thead>
+          <tbody>${bodyRows}</tbody>
+        </table>
+      `;
+    }
+
+    // =========================================================================
+    // TASKS TABLE, SEARCH, TREND CHART & 11 KIOSK MODULES
+    // =========================================================================
+    function handleGlobalSearch(query) {
+      globalSearchQuery = (query || "").trim().toLowerCase();
+      if (globalSearchQuery && currentTab !== "tasks") {
+        switchTab("tasks");
+      } else {
+        renderTasksTable();
+      }
+    }
+
     function resetAllFilters() {
       document.getElementById("filter-workstream").value = "ALL";
       document.getElementById("filter-phase").value = "ALL";
@@ -1455,139 +1854,10 @@
       renderTasksTable();
     }
 
-    function handleGlobalSearch(val) {
-      globalSearchQuery = val.trim().toLowerCase();
-      if (globalSearchQuery.length > 0 && currentTab !== "tasks") {
-        switchTab("tasks");
-      }
-      renderTasksTable();
-    }
-
-    // =========================================================================
-    // TREND AREA CHART INTERACTIVITY
-    // =========================================================================
-    function updateTrendChart(stream) {
-      const configs = {
-        ALL: {
-          pct: "69.6%",
-          delta: "+18% minggu ini",
-          callout: "69.6% siap",
-          points: [[25,135],[87,118],[149,88],[211,64],[273,42],[335,24]]
-        },
-        KIOSK: {
-          pct: "80.0%",
-          delta: "+25% minggu ini",
-          callout: "80.0% siap",
-          points: [[25,140],[87,128],[149,92],[211,50],[273,34],[335,20]]
-        },
-        HH: {
-          pct: "60.0%",
-          delta: "+12% minggu ini",
-          callout: "60.0% siap",
-          points: [[25,126],[87,104],[149,84],[211,76],[273,24],[335,24]]
-        }
-      };
-      const cfg = configs[stream] || configs.ALL;
-      document.getElementById("trend-big-pct").textContent = cfg.pct;
-      document.getElementById("trend-delta-badge").textContent = cfg.delta;
-      document.getElementById("callout-title").textContent = cfg.callout;
-
-      const lineD = cfg.points.map((p, i) => `${i === 0 ? "M" : "L"} ${p[0]},${p[1]}`).join(" ");
-      const areaD = `${lineD} L 335,142 L 25,142 Z`;
-      document.getElementById("trend-line-path").setAttribute("d", lineD);
-      document.getElementById("trend-area-path").setAttribute("d", areaD);
-
-      cfg.points.forEach((p, idx) => {
-        const node = document.getElementById(`node-${idx}`);
-        if (node) {
-          node.setAttribute("cx", p[0]);
-          node.setAttribute("cy", p[1]);
-        }
-      });
-    }
-
-    // =========================================================================
-    // GANTT MATRIX RENDERER (16 NOV - 30 DIS 2026)
-    // =========================================================================
-    function renderGantt(wsFilter) {
-      activeGanttFilter = wsFilter;
-      document.querySelectorAll(".gantt-filter-btn").forEach((btn) => {
-        const active = btn.dataset.ganttFilter === wsFilter;
-        btn.className = active
-          ? "gantt-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#0F172A] text-white cursor-pointer"
-          : "gantt-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F4F7FA] text-slate-600 hover:text-[#0F172A] cursor-pointer";
-      });
-
-      const scheduled = ALL_TASKS.filter((t) => {
-        if (t.start === "TBC") return false;
-        if (wsFilter === "ALL") return true;
-        return t.workstream === wsFilter;
-      });
-
-      const dateHeaders = WORKDAYS.map((d) => {
-        const dayNum = d.slice(8, 10);
-        const mon = d.slice(5, 7) === "11" ? "Nov" : "Dis";
-        const isToday = d === "2026-12-11";
-        return `<th class="min-w-[34px] py-2 px-1 text-center text-[10px] font-bold border-l border-slate-100 ${isToday ? "bg-rose-500 text-white" : "text-slate-500"}">
-          <div>${dayNum}</div>
-          <div class="text-[9px] opacity-80">${mon}</div>
-        </th>`;
-      }).join("");
-
-      const rowsHtml = scheduled.map((t) => {
-        const cells = WORKDAYS.map((d) => {
-          const active = d >= t.start && d <= t.end;
-          const isToday = d === "2026-12-11";
-          let barColor = "bg-[#0F172A]";
-          if (t.phase === "Planning") barColor = "bg-amber-400";
-          else if (t.phase === "Testing") barColor = "bg-purple-500";
-          else if (t.phase === "Deployment") barColor = "bg-emerald-500";
-          else if (t.workstream === "KIOSK") barColor = "bg-[#5E8BB5]";
-
-          return `<td class="border-l border-slate-100 p-1 text-center ${isToday ? "bg-rose-50/70" : ""}">
-            ${active ? `<div class="h-4 rounded-md ${barColor} shadow-xs" title="${t.task} (${t.displayDate})"></div>` : ""}
-          </td>`;
-        }).join("");
-
-        const wsTag = t.workstream === "KIOSK"
-          ? `<span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-[#E8F0F7] text-[#335C81]">Kiosk</span>`
-          : `<span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-slate-100 text-slate-700">HH/KCK</span>`;
-
-        return `<tr onclick="openTaskModal('${t.id}')" class="hover:bg-[#F4F7FA] transition cursor-pointer border-b border-slate-100">
-          <td class="sticky left-0 z-10 bg-white py-2 px-3 min-w-[260px] max-w-[290px] border-r border-slate-200">
-            <div class="flex items-center gap-1.5">
-              ${wsTag}
-              <span class="text-[10px] font-bold text-slate-400">#${t.no}</span>
-              <span class="text-xs font-bold text-[#0F172A] truncate">${t.task}</span>
-            </div>
-            <div class="text-[10px] text-slate-400 mt-0.5">${t.team} &bull; ${t.manDays} md &bull; ${t.displayDate}</div>
-          </td>
-          ${cells}
-        </tr>`;
-      }).join("");
-
-      document.getElementById("gantt-matrix-container").innerHTML = `
-        <table class="w-full border-collapse">
-          <thead>
-            <tr class="bg-[#F4F7FA] border-b border-slate-200">
-              <th class="sticky left-0 z-20 bg-[#F4F7FA] py-2.5 px-3 text-left text-[11px] font-extrabold uppercase tracking-wider text-slate-500 border-r border-slate-200">
-                Aliran &amp; Tugasan (${scheduled.length})
-              </th>
-              ${dateHeaders}
-            </tr>
-          </thead>
-          <tbody>${rowsHtml}</tbody>
-        </table>
-      `;
-    }
-
-    // =========================================================================
-    // TASKS TABLE FILTERING & RENDERING
-    // =========================================================================
     function getFilteredTasks() {
-      const ws = document.getElementById("filter-workstream").value;
-      const phase = document.getElementById("filter-phase").value;
-      const team = document.getElementById("filter-team").value;
+      const ws = document.getElementById("filter-workstream")?.value || "ALL";
+      const phase = document.getElementById("filter-phase")?.value || "ALL";
+      const team = document.getElementById("filter-team")?.value || "ALL";
 
       return ALL_TASKS.filter((t) => {
         if (ws === "HH_KCK" && t.workstream !== "HH_KCK") return false;
@@ -1595,120 +1865,169 @@
         if (ws === "KIOSK_11" && !t.isKioskModule) return false;
         if (ws === "TRAINING" && t.phase !== "Training") return false;
         if (ws === "DREAMS_WEB") {
-          const match = /DREAMS|Web|Report|Transaksi|Jabatan|Search|Filter|Reconcile/i.test(t.task + " " + t.steps);
-          if (!match) return false;
+          const isDreamsWeb = ["Web", "Web/API", "Web/Backend", "Backend", "Backend/API"].includes(t.team) || t.task.toLowerCase().includes("report");
+          if (!isDreamsWeb) return false;
         }
         if (ws === "BANK_QR") {
-          const match = /QR|Bank|Receipt|Approval/i.test(t.task + " " + t.steps);
-          if (!match) return false;
+          const kw = `${t.task} ${t.steps}`.toLowerCase();
+          if (!kw.includes("qr") && !kw.includes("bank") && !kw.includes("approval")) return false;
         }
 
         if (phase !== "ALL" && t.phase !== phase) return false;
         if (team !== "ALL" && t.team !== team) return false;
 
         if (globalSearchQuery) {
-          const hay = `${t.no} ${t.task} ${t.team} ${t.phase} ${t.expected} ${t.steps}`.toLowerCase();
-          if (!hay.includes(globalSearchQuery)) return false;
+          const blob = `${t.id} ${t.no} ${t.team} ${t.task} ${t.expected} ${t.phase}`.toLowerCase();
+          if (!blob.includes(globalSearchQuery)) return false;
         }
         return true;
       });
     }
 
     function renderTasksTable() {
-      const filtered = getFilteredTasks();
-      document.getElementById("task-counter-pill").textContent = `Menunjukkan ${filtered.length} daripada ${ALL_TASKS.length} tugasan`;
-
       const tbody = document.getElementById("tasks-table-body");
-      if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-slate-400 font-semibold">Tiada tugasan sepadan dengan penapis carian anda.</td></tr>`;
+      const counter = document.getElementById("task-counter-pill");
+      if (!tbody) return;
+
+      const rows = getFilteredTasks();
+      if (counter) {
+        counter.textContent = `Menunjukkan ${rows.length} daripada ${ALL_TASKS.length} tugasan`;
+      }
+
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-slate-400 font-semibold">Tiada tugasan sepadan dengan penapis semasa.</td></tr>`;
         return;
       }
 
-      tbody.innerHTML = filtered.map((t) => {
-        const wsPill = t.workstream === "KIOSK"
-          ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#E8F0F7] text-[#335C81] whitespace-nowrap">Kiosk (11 Modul)</span>`
-          : `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-[#0F172A] whitespace-nowrap">Handheld + KCK</span>`;
+      tbody.innerHTML = rows.map((t) => {
+        const wsBadge = t.workstream === "KIOSK"
+          ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-sky-50 text-sky-800 border border-sky-200/70">Kiosk (11 Modul)</span>`
+          : `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700">Handheld &amp; KCK</span>`;
 
-        const phaseColors = {
-          Planning: "bg-amber-50 text-amber-700 border-amber-200",
-          Development: "bg-sky-50 text-sky-700 border-sky-200",
-          Testing: "bg-purple-50 text-purple-700 border-purple-200",
-          Deployment: "bg-emerald-50 text-emerald-700 border-emerald-200",
-          Training: "bg-slate-100 text-slate-600 border-slate-200"
-        };
+        const phaseBadge =
+          t.phase === "Planning"
+            ? "bg-amber-50 text-amber-700"
+            : t.phase === "Development"
+            ? "bg-[#E8F0F7] text-[#0F172A]"
+            : t.phase === "Testing"
+            ? "bg-purple-50 text-purple-700"
+            : t.phase === "Deployment"
+            ? "bg-emerald-50 text-emerald-700"
+            : "bg-slate-100 text-slate-500";
 
-        return `<tr onclick="openTaskModal('${t.id}')" class="hover:bg-[#F4F7FA] transition cursor-pointer group">
-          <td class="py-3.5 px-3 font-extrabold text-slate-400">#${t.no}</td>
-          <td class="py-3.5 px-3">${wsPill}</td>
-          <td class="py-3.5 px-3 font-bold text-slate-700 whitespace-nowrap">${t.team}</td>
-          <td class="py-3.5 px-3">
-            <div class="flex items-center gap-2">
-              <span class="font-extrabold text-[#0F172A] group-hover:text-[#335C81] transition">${t.task}</span>
-              ${t.status !== "Not Started" && t.status !== "Not Scheduled" ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">${t.status}</span>` : ""}
-            </div>
-            <div class="text-[11px] text-slate-400 mt-0.5 line-clamp-1">${t.syncNote ? `Nota Segerak: ${t.syncNote}` : t.expected}</div>
-          </td>
-          <td class="py-3.5 px-3">
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${phaseColors[t.phase] || ""}">${t.phase}</span>
-          </td>
-          <td class="py-3.5 px-3 font-semibold text-slate-600 whitespace-nowrap">${t.displayDate}</td>
-          <td class="py-3.5 px-3 text-right font-extrabold text-[#0F172A]">${t.manDays > 0 ? t.manDays.toFixed(1) : "TBC"}</td>
-          <td class="py-3.5 px-3 text-right">
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${t.progressPct > 0 ? "bg-[#0F172A] text-white" : "bg-slate-100 text-slate-500"}">
-              ${t.progressPct}%
-            </span>
-          </td>
-        </tr>`;
+        return `
+          <tr onclick="openTaskModal('${t.id}')" class="hover:bg-[#F4F7FA] transition cursor-pointer group">
+            <td class="py-3.5 px-3 font-extrabold text-[#0F172A] whitespace-nowrap">#${t.no}</td>
+            <td class="py-3.5 px-3 whitespace-nowrap">${wsBadge}</td>
+            <td class="py-3.5 px-3 whitespace-nowrap">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#0F172A] text-white">${t.team}</span>
+            </td>
+            <td class="py-3.5 px-3">
+              <div class="font-bold text-[#0F172A] group-hover:underline">${t.task}</div>
+              <div class="text-[11px] text-slate-400 mt-0.5 line-clamp-1">${t.expected}</div>
+            </td>
+            <td class="py-3.5 px-3 whitespace-nowrap">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${phaseBadge}">${t.phase}</span>
+            </td>
+            <td class="py-3.5 px-3 whitespace-nowrap text-slate-600 font-medium">${t.displayDate}</td>
+            <td class="py-3.5 px-3 text-right font-bold text-[#0F172A] whitespace-nowrap">${t.manDays > 0 ? t.manDays.toFixed(1) : "TBC"}</td>
+            <td class="py-3.5 px-3 text-right whitespace-nowrap">
+              <div class="inline-flex items-center gap-2">
+                <span class="font-extrabold text-[#0F172A]">${t.progressPct}%</span>
+                <span class="text-[10px] font-semibold text-slate-400">(${t.status})</span>
+              </div>
+            </td>
+          </tr>
+        `;
       }).join("");
     }
 
-    // =========================================================================
-    // 11 KIOSK MODULES GRID RENDERER
-    // =========================================================================
     function renderKioskModulesGrid() {
-      const modules = ALL_TASKS.filter((t) => t.isKioskModule);
       const grid = document.getElementById("kiosk-modules-grid");
-      grid.innerHTML = modules.map((m, i) => {
+      if (!grid) return;
+
+      const modules = ALL_TASKS.filter((t) => t.isKioskModule);
+      grid.innerHTML = modules.map((m, idx) => {
         const cleanName = m.task.replace("Develop Kiosk Module: ", "");
-        return `<div onclick="openTaskModal('${m.id}')" class="p-5 rounded-3xl bg-[#F4F7FA] hover:bg-[#E8F0F7] border border-slate-200/60 transition cursor-pointer flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between">
-              <span class="px-3 py-1 rounded-full bg-[#0F172A] text-white text-[11px] font-extrabold">Modul ${String(i + 1).padStart(2, "0")}</span>
-              <span class="text-xs font-extrabold text-[#335C81]">${m.manDays} Man-Days</span>
+        return `
+          <div onclick="openTaskModal('${m.id}')" class="p-5 rounded-3xl bg-[#F4F7FA] hover:bg-[#E8F0F7]/80 border border-slate-200/70 transition cursor-pointer flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-[#0F172A] text-white text-[10px] font-extrabold">MODUL ${String(idx + 1).padStart(2, "0")}</span>
+                <span class="text-xs font-extrabold text-[#335C81]">${m.manDays} Man-Days</span>
+              </div>
+              <h3 class="text-base font-extrabold text-[#0F172A] mt-3">${cleanName}</h3>
+              <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">${m.expected}</p>
             </div>
-            <h3 class="text-base font-extrabold text-[#0F172A] mt-3">${cleanName}</h3>
-            <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
-              Integrasi perkhidmatan EZPAY/Handheld sedia ada, pengesahan Terma &amp; Syarat, pembayaran QR Bank dan paparan resit Kiosk.
-            </p>
+            <div class="pt-3 border-t border-slate-200/70 flex items-center justify-between text-[11px] font-bold">
+              <span class="text-slate-600">${m.displayDate}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-white text-[#0F172A] border border-slate-200/80">Rekod: ${m.progressPct}%</span>
+            </div>
           </div>
-          <div class="mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between text-[11px] font-bold">
-            <span class="text-slate-600">${m.displayDate}</span>
-            <span class="text-emerald-700 bg-emerald-100/80 px-2.5 py-0.5 rounded-full">Wajaran: ${m.progressPct}%</span>
-          </div>
-        </div>`;
+        `;
       }).join("");
     }
 
+    function updateTrendChart(stream) {
+      const configs = {
+        ALL: {
+          pct: "69.6%",
+          delta: "+18% minggu ini",
+          callout: "69.6% siap",
+          path: "M 25,135 L 87,118 L 149,88 L 211,64 L 273,42 L 335,24",
+          area: "M 25,135 L 87,118 L 149,88 L 211,64 L 273,42 L 335,24 L 335,142 L 25,142 Z",
+          ys: [135, 118, 88, 64, 42, 24]
+        },
+        KIOSK: {
+          pct: "80.0%",
+          delta: "+22% minggu ini",
+          callout: "80.0% siap",
+          path: "M 25,140 L 87,125 L 149,80 L 211,48 L 273,32 L 335,20",
+          area: "M 25,140 L 87,125 L 149,80 L 211,48 L 273,32 L 335,20 L 335,142 L 25,142 Z",
+          ys: [140, 125, 80, 48, 32, 20]
+        },
+        HH: {
+          pct: "60.0%",
+          delta: "+14% minggu ini",
+          callout: "60.0% siap",
+          path: "M 25,130 L 87,110 L 149,92 L 211,76 L 273,36 L 335,26",
+          area: "M 25,130 L 87,110 L 149,92 L 211,76 L 273,36 L 335,26 L 335,142 L 25,142 Z",
+          ys: [130, 110, 92, 76, 36, 26]
+        }
+      };
+
+      const c = configs[stream] || configs.ALL;
+      document.getElementById("trend-big-pct").textContent = c.pct;
+      document.getElementById("trend-delta-badge").textContent = c.delta;
+      document.getElementById("callout-title").textContent = c.callout;
+      document.getElementById("trend-line-path").setAttribute("d", c.path);
+      document.getElementById("trend-area-path").setAttribute("d", c.area);
+      c.ys.forEach((y, i) => {
+        const node = document.getElementById(`node-${i}`);
+        if (node) node.setAttribute("cy", y);
+      });
+    }
+
     // =========================================================================
-    // DATA-DRIVEN AI AUDIT & LOGICAL ASSESSMENT ENGINE (REF DATE: 2026-12-11)
+    // DATA-DRIVEN AI AUDIT & ASSESSMENT ENGINE (100% DERIVED FROM ALL_TASKS)
     // =========================================================================
     function computeDataDrivenAudit() {
-      const REF_DATE = "2026-12-11";
+      const todayRef = "2026-12-11";
       const deliveryTasks = ALL_TASKS.filter((t) => t.phase !== "Training");
       const trainingTasks = ALL_TASKS.filter((t) => t.phase === "Training");
 
-      // 1. Overdue HH/KCK tasks ended <= 2026-12-10 with 0% progress
+      // 1. Overdue tasks on or before 10 Dec with 0% progress
       const overdueZeroHH = deliveryTasks.filter(
-        (t) => t.workstream === "HH_KCK" && t.end < REF_DATE && t.progressPct === 0
+        (t) => t.workstream === "HH_KCK" && t.end < todayRef && Number(t.progressPct) === 0
       );
-      const overdueZeroMD = overdueZeroHH.reduce((acc, t) => acc + t.manDays, 0);
+      const overdueZeroMD = overdueZeroHH.reduce((sum, t) => sum + t.manDays, 0);
 
-      // 2. Tasks with Progress > 0% but Status still "Not Started"
+      // 2. Status vs Progress (%) mismatch
       const statusMismatch = deliveryTasks.filter(
-        (t) => t.progressPct > 0 && t.status === "Not Started"
+        (t) => Number(t.progressPct) > 0 && t.status === "Not Started"
       );
 
-      // 3. Team workload concentration (e.g., APP team)
+      // 3. Team workload distribution
       const teamTotals = {};
       deliveryTasks.forEach((t) => {
         teamTotals[t.team] = (teamTotals[t.team] || 0) + t.manDays;
@@ -1987,6 +2306,16 @@
       document.getElementById("modal-edit-note").value = t.syncNote || "";
       document.getElementById("modal-save-feedback").classList.add("hidden");
 
+      const pinInput = document.getElementById("modal-admin-pin-input");
+      const errEl = document.getElementById("modal-admin-error");
+      const readonlySummary = document.getElementById("modal-readonly-summary");
+      if (pinInput) pinInput.value = "";
+      if (errEl) errEl.classList.add("hidden");
+      if (readonlySummary) {
+        readonlySummary.textContent = `Status Semasa: ${t.status} (${t.progressPct}%)${t.syncNote ? " • Nota: " + t.syncNote : ""}`;
+      }
+      updateAdminModeUI();
+
       const stepsLines = t.steps.split("\n").map((s) => `<p>${s}</p>`).join("");
       document.getElementById("modal-steps").innerHTML = stepsLines;
 
@@ -1996,7 +2325,7 @@
     }
 
     async function saveTaskSyncUpdate() {
-      if (!activeModalTaskId) return;
+      if (!activeModalTaskId || !isAdminAuthenticated) return;
       const newStatus = document.getElementById("modal-edit-status").value;
       const rawPct = Number(document.getElementById("modal-edit-pct").value);
       const newPct = Math.max(0, Math.min(100, isNaN(rawPct) ? 0 : rawPct));
