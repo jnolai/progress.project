@@ -136,12 +136,12 @@
           <i data-lucide="layout-grid" class="w-4 h-4"></i>
         </button>
 
-        <button id="rail-gantt" onclick="switchTab('gantt')" title="Jadual & Carta Gantt (55 Tugasan CR)"
+        <button id="rail-gantt" onclick="switchTab('gantt')" title="Jadual & Carta Gantt"
           class="w-10 h-10 rounded-full flex items-center justify-center transition-all text-slate-500 hover:text-[#0b1829] hover:bg-white/70">
           <i data-lucide="git-branch" class="w-4 h-4"></i>
         </button>
 
-        <button id="rail-improvements" onclick="switchTab('improvements')" title="Action Items & Penambahbaikan CR"
+        <button id="rail-improvements" onclick="switchTab('improvements')" title="Action Items (Minit 18 Nov 2026)"
           class="w-10 h-10 rounded-full flex items-center justify-center transition-all text-slate-500 hover:text-[#0b1829] hover:bg-white/70 relative">
           <i data-lucide="check-square" class="w-4 h-4"></i>
         </button>
@@ -157,14 +157,11 @@
         </button>
       </nav>
 
-      <!-- Bottom Controls: Cloud Sync Settings (Admin Sahaja) & User Avatar "ZR" -->
+      <!-- Bottom Controls: Cloud Sync Settings & User Avatar "ZR" -->
       <div class="flex md:flex-col items-center gap-2.5">
-        <button id="rail-sync-settings-btn" onclick="openSyncModal()" title="Tetapan Sync Awan & Akses Admin (Admin Sahaja)"
-          class="w-9 h-9 rounded-full flex items-center justify-center text-slate-500 hover:text-[#0b1829] hover:bg-white/70 transition-colors relative">
+        <button onclick="openSyncModal()" title="Tetapan Sync Google Sheets & Admin"
+          class="w-9 h-9 rounded-full flex items-center justify-center text-slate-500 hover:text-[#0b1829] hover:bg-white/70 transition-colors">
           <i data-lucide="settings" class="w-4 h-4"></i>
-          <span id="rail-sync-lock-badge" class="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-white shadow-2xs flex items-center justify-center text-[#0b1829]">
-            <i data-lucide="lock" class="w-2 h-2"></i>
-          </span>
         </button>
 
         <button type="button" onclick="toggleAdminMode()" title="Klik untuk Log Masuk / Keluar Mod Admin"
@@ -199,7 +196,7 @@
           <button id="tab-improvements" onclick="switchTab('improvements')"
             class="px-4 py-2 rounded-full text-xs font-medium transition-all flex items-center gap-2 text-slate-600 hover:text-[#0b1829] shrink-0">
             <span>Action Items</span>
-            <span id="header-action-count" class="text-[10px] font-bold px-1.5 py-0.2 rounded-full bg-slate-200/80 text-[#0b1829]">8</span>
+            <span id="header-action-count" class="text-[10px] font-bold px-1.5 py-0.2 rounded-full bg-slate-200/80 text-[#0b1829]">7</span>
           </button>
 
           <button id="tab-projects" onclick="switchTab('projects')"
@@ -218,7 +215,7 @@
           </button>
 
           <!-- Cloud Sync Status & Manual Sync Button Pill -->
-          <button id="sync-status-pill" onclick="manualSyncNow()" title="Auto-sync awan setiap 30 saat & auto-refresh setiap 5 minit"
+          <button id="sync-status-pill" onclick="manualSyncNow()" title="Auto-sync awan setiap 30 saat • Klik untuk tarik dari Google Sheets sekarang"
             class="glass-pill hover:bg-white rounded-full px-3.5 py-2 flex items-center gap-2 text-xs font-medium text-[#0b1829] transition-all">
             <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
             <span id="sync-status-label">Sync Awan</span>
@@ -228,20 +225,20 @@
           <!-- Date Pill -->
           <div class="glass-pill rounded-full px-3.5 py-2 flex items-center gap-2 text-xs font-medium text-[#0b1829]">
             <i data-lucide="calendar" class="w-3.5 h-3.5 text-slate-500"></i>
-            <span class="hidden sm:inline">10 Dis 2026 &bull; CR Vendor</span>
-            <span class="sm:hidden">10 Dis 2026</span>
+            <span class="hidden sm:inline">8 Dis 2026 &bull; Minggu 49</span>
+            <span class="sm:hidden">8 Dis 2026</span>
           </div>
 
           <!-- Global Search Input Pill -->
           <div class="glass-pill rounded-full px-3.5 py-1.5 flex items-center gap-2 flex-1 sm:flex-initial sm:w-52 focus-within:ring-2 focus-within:ring-[#0b1829]/20">
             <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
             <input type="text" id="global-search-input" oninput="handleGlobalSearch(this.value)"
-              placeholder="Cari tugasan / modul / tim..."
+              placeholder="Cari tugasan / PIC..."
               class="bg-transparent border-none text-xs text-[#0b1829] placeholder:text-slate-400 focus:outline-none w-full" />
           </div>
 
           <!-- Notification Bell with Urgent Count -->
-          <button onclick="switchTab('improvements')" title="Tindakan Segera & Semakan CR Vendor"
+          <button onclick="switchTab('improvements')" title="Tindakan Segera Minit Mesyuarat 18 Nov 2026"
             class="glass-pill w-9 h-9 rounded-full flex items-center justify-center text-[#0b1829] hover:bg-white transition-colors relative shrink-0">
             <i data-lucide="bell" class="w-4 h-4"></i>
             <span id="urgent-bell-dot" class="absolute top-1.5 right-2 w-2 h-2 rounded-full bg-amber-500 ring-2 ring-white"></span>
@@ -272,13 +269,13 @@
               <div class="md:col-span-6 space-y-5 z-10">
                 <div>
                   <p class="text-[11px] font-bold tracking-[0.12em] uppercase text-slate-500">
-                    JADUAL CR VENDOR (10 DIS 2026) &bull; UMKB JKEW DBKL
+                    MINGGU 49 &bull; UMKB JABATAN KEWANGAN DBKL
                   </p>
                   <h1 class="text-2xl sm:text-[32px] font-bold tracking-tight text-[#0b1829] leading-[1.15] mt-1.5">
                     Selamat pagi,<br/>Zainol.
                   </h1>
                   <p id="hero-summary-text" class="text-xs sm:text-[13px] text-slate-600 mt-2.5 leading-relaxed">
-                    Portfolio CR eZpay (50 tugasan utama • 83 Man-days) berada pada kemajuan <strong class="text-[#0b1829]">71%</strong> menjelang Go-Live Handheld/Web (17 Dis) &amp; Kiosk (30 Dis 2026).
+                    Portfolio eZpay berada pada kemajuan <strong class="text-[#0b1829]">66%</strong> menjelang penghantaran fizikal Kiosk pertengahan Disember 2026.
                   </p>
                 </div>
 
@@ -329,7 +326,7 @@
                       <polygon points="255,181 155,228 155,235 255,188" fill="#4676a2" opacity="0.88"/>
                       <line x1="232" y1="186" x2="274" y2="186" stroke="#64748b" stroke-width="1" stroke-dasharray="2,2"/>
                       <rect id="iso-badge-2" x="274" y="173" width="136" height="25" rx="12.5" fill="rgba(255,255,255,0.82)" stroke="#ffffff" stroke-width="1"/>
-                      <text id="iso-text-2" x="285" y="189" font-size="10.2" font-weight="700" fill="#0b1829" font-family="Plus Jakarta Sans, sans-serif">03 Kiosk (11 Modul)</text>
+                      <text id="iso-text-2" x="285" y="189" font-size="10.2" font-weight="700" fill="#0b1829" font-family="Plus Jakarta Sans, sans-serif">03 Kiosk eZpay</text>
                     </g>
 
                     <!-- Layer 02 -->
@@ -339,7 +336,7 @@
                       <polygon points="255,140 155,187 155,193 255,146" fill="#92bddf" opacity="0.85"/>
                       <line x1="232" y1="140" x2="274" y2="140" stroke="#64748b" stroke-width="1" stroke-dasharray="2,2"/>
                       <rect id="iso-badge-1" x="274" y="127" width="136" height="25" rx="12.5" fill="rgba(255,255,255,0.86)" stroke="#ffffff" stroke-width="1"/>
-                      <text id="iso-text-1" x="285" y="143" font-size="10.2" font-weight="700" fill="#0b1829" font-family="Plus Jakarta Sans, sans-serif">02 Handheld &amp; KCK</text>
+                      <text id="iso-text-1" x="285" y="143" font-size="10.2" font-weight="700" fill="#0b1829" font-family="Plus Jakarta Sans, sans-serif">02 Handheld eZpay</text>
                     </g>
 
                     <!-- Layer 01 (Paling Atas) -->
@@ -349,15 +346,14 @@
                       <polygon points="255,99 155,146 155,152 255,105" fill="#dfecf7" opacity="0.9"/>
                       <line x1="232" y1="94" x2="274" y2="94" stroke="#0b1829" stroke-width="1.2" stroke-dasharray="2,2"/>
                       <rect id="iso-badge-0" x="274" y="81" width="136" height="26" rx="13" fill="#0b1829"/>
-                      <text id="iso-text-0" x="286" y="98" font-size="10.2" font-weight="700" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif">01 Portal Web &amp; Bank</text>
+                      <text id="iso-text-0" x="286" y="98" font-size="10.2" font-weight="700" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif">01 Portal Web</text>
                     </g>
                   </svg>
                 </div>
 
-                <div class="w-full flex items-center justify-between gap-2 mt-1">
-                  <span class="text-[11px] text-slate-500 font-medium">Klik lapisan atau aliran untuk lihat 55 tugasan terperinci</span>
+                <div class="w-full flex justify-end mt-1">
                   <button onclick="switchTab('gantt')"
-                    class="glass-pill hover:bg-white text-[#0b1829] text-[11px] font-semibold px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5 transition-all shrink-0">
+                    class="glass-pill hover:bg-white text-[#0b1829] text-[11px] font-semibold px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5 transition-all">
                     <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
                     <span>Lihat Jadual Gantt</span>
                   </button>
@@ -374,9 +370,9 @@
               <div class="flex items-center justify-between">
                 <span class="inline-flex items-center gap-2 text-[10px] font-bold tracking-[0.12em] uppercase text-slate-300">
                   <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                  SASARAN PELANCARAN CR VENDOR
+                  SASARAN GO-LIVE KIOSK
                 </span>
-                <button onclick="openProjectInGantt('proj_kiosk')" title="Buka Jadual 11 Modul Kiosk"
+                <button onclick="openProjectInGantt('proj_kiosk')" title="Buka Jadual Kiosk eZpay"
                   class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors">
                   <i data-lucide="arrow-up-right" class="w-4 h-4 text-white"></i>
                 </button>
@@ -384,11 +380,11 @@
 
               <div class="my-3">
                 <div class="flex items-baseline gap-2.5">
-                  <span class="text-4xl sm:text-[42px] font-light tracking-tight text-white">30 Dis 2026</span>
-                  <span class="text-xs text-slate-300 font-medium">Kiosk (11 Modul)</span>
+                  <span class="text-4xl sm:text-[42px] font-light tracking-tight text-white">Jan 2027</span>
+                  <span class="text-xs text-slate-300 font-medium">Pilot Rintis</span>
                 </div>
                 <p class="text-[11px] text-slate-300/90 mt-1">
-                  Deploy Handheld, KCK &amp; Web: <strong class="text-white font-semibold">17 Dis 2026</strong> &bull; Jumlah: <strong class="text-white font-semibold">83 Man-days</strong>
+                  Hantar fizikal unit Kiosk: <strong class="text-white font-semibold">Pertengahan Dis 2026</strong>
                 </p>
               </div>
 
@@ -409,11 +405,11 @@
               </div>
             </section>
 
-            <!-- MIDDLE RIGHT CARD: SASARAN TINDAKAN & SKOP CR -->
+            <!-- MIDDLE RIGHT CARD: SASARAN TINDAKAN MESYUARAT -->
             <section class="glass-card rounded-[28px] p-6 flex flex-col justify-between flex-1">
               <div class="flex items-center justify-between">
                 <span class="text-[10px] font-bold tracking-[0.12em] uppercase text-slate-500">
-                  SASARAN SKOP CR &amp; MINIT MESYUARAT
+                  SASARAN TINDAKAN MESYUARAT
                 </span>
                 <button onclick="switchTab('improvements')" title="Lihat Semua Action Items"
                   class="w-7 h-7 rounded-full bg-white/70 hover:bg-white flex items-center justify-center text-slate-500 hover:text-[#0b1829] transition-colors">
@@ -434,7 +430,7 @@
                   29% selesai &bull; 4 dalam tindakan
                 </span>
                 <span class="bg-[#0b1829] text-white text-[10px] font-bold px-2.5 py-1 rounded-full">
-                  CR 10 Dis 2026
+                  Minit 18 Nov
                 </span>
               </div>
             </section>
@@ -448,14 +444,14 @@
           <section class="lg:col-span-5 glass-card rounded-[28px] p-6 flex flex-col justify-between">
             <div class="flex flex-wrap items-start justify-between gap-2">
               <div>
-                <h2 class="text-base font-bold text-[#0b1829]">Trend Kemajuan CR</h2>
+                <h2 class="text-base font-bold text-[#0b1829]">Trend Kemajuan</h2>
                 <p class="text-[10px] font-bold tracking-[0.1em] uppercase text-slate-500 mt-0.5">
-                  PENCAPAIAN BERPEMBERAT (MAN-DAYS) &bull; NOV – DIS 2026
+                  PENCAPAIAN KUMULATIF &bull; NOV – JAN 2027
                 </p>
                 <div class="flex items-center gap-2.5 mt-2">
-                  <span id="trend-main-pct" class="text-3xl font-light tracking-tight text-[#0b1829]">71%</span>
+                  <span id="trend-main-pct" class="text-3xl font-light tracking-tight text-[#0b1829]">66%</span>
                   <span class="bg-[#0b1829] text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">
-                    Kiosk 80% &bull; HH+Web 60%
+                    +14% minggu ini
                   </span>
                 </div>
               </div>
@@ -464,10 +460,10 @@
                 <select id="trend-stream-filter" onchange="renderTrendChart()"
                   class="glass-pill rounded-full px-3 py-1.5 text-[11px] font-semibold text-[#0b1829] focus:outline-none cursor-pointer">
                   <option value="ALL">Semua Aliran</option>
-                  <option value="proj_portal">Portal Web &amp; Bank</option>
-                  <option value="proj_handheld">Handheld &amp; KCK</option>
-                  <option value="proj_kiosk">Kiosk (11 Modul)</option>
-                  <option value="proj_php8">Naik Taraf PHP 8.0</option>
+                  <option value="proj_portal">Portal Web</option>
+                  <option value="proj_handheld">Handheld</option>
+                  <option value="proj_kiosk">Kiosk eZpay</option>
+                  <option value="proj_php8">PHP 8.0</option>
                 </select>
               </div>
             </div>
@@ -477,14 +473,14 @@
             </div>
           </section>
 
-          <!-- BOTTOM MIDDLE CARD (4 COLS): TINDAKAN UTAMA -->
+          <!-- BOTTOM MIDDLE CARD (4 COLS): TINDAKAN UTAMA (ADMIN SAHAJA BOLEH MENGUBAH) -->
           <section class="lg:col-span-4 glass-card rounded-[28px] p-6 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between">
                 <div>
                   <h2 class="text-base font-bold text-[#0b1829]">Tindakan Utama</h2>
                   <p class="text-[10px] font-bold tracking-[0.1em] uppercase text-slate-500 mt-0.5">
-                    PENYELARASAN MINIT &amp; FAIL CR VENDOR
+                    RUMUSAN MINIT &bull; 18 NOV 2026
                   </p>
                 </div>
                 <button onclick="switchTab('improvements')"
@@ -498,7 +494,7 @@
 
             <button onclick="switchTab('improvements')"
               class="mt-5 w-full bg-[#0b1829] hover:bg-[#162c47] text-white text-xs font-semibold py-3 px-4 rounded-full flex items-center justify-center gap-2 shadow-md transition-all">
-              <span id="cta-all-actions-label">Lihat semua 8 tindakan</span>
+              <span id="cta-all-actions-label">Lihat semua 7 tindakan</span>
               <span>&rarr;</span>
             </button>
           </section>
@@ -510,7 +506,7 @@
                 <div>
                   <h2 class="text-base font-bold text-[#0b1829]">Milestone Utama</h2>
                   <p class="text-[10px] font-bold tracking-[0.1em] uppercase text-slate-500 mt-0.5">
-                    JADUAL KRITIKAL CR &bull; 10 – 30 DIS 2026
+                    JADUAL KRITIKAL &bull; DIS – JAN 2027
                   </p>
                 </div>
                 <button onclick="switchTab('gantt')" title="Buka Jadual Gantt"
@@ -553,17 +549,12 @@
 
         <div class="glass-card rounded-[28px] overflow-hidden">
           <div class="px-6 py-3.5 border-b border-white/70 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
-            <span id="gantt-access-hint">Mod Lihat Sahaja: Klik "Catatan" pada tugasan untuk melihat Langkah Kerja, Man-days &amp; Hasil Dijangka.</span>
-            <div class="flex flex-wrap items-center gap-3 sm:gap-4 font-medium">
+            <span id="gantt-access-hint">Mod Lihat Sahaja: Klik "Catatan" pada tugasan untuk melihat Catatan / Keputusan Mesyuarat.</span>
+            <div class="flex items-center gap-4 font-medium">
               <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-600"></span> Selesai</span>
               <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#1e4b7a]"></span> Berjalan</span>
               <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-rose-600"></span> Lewat</span>
-              <span class="inline-flex items-center gap-1.5"><span class="w-0.5 h-3 bg-rose-600"></span> Hari Ini (10 Dis)</span>
-              <button type="button" onclick="openProgressScaleModal()" title="Rujukan Skala Piawai Peratusan Tugasan (0% – 100%)"
-                class="glass-pill hover:bg-white text-[#0b1829] text-[11px] font-semibold px-2.5 py-1 rounded-full inline-flex items-center gap-1 transition-colors">
-                <i data-lucide="help-circle" class="w-3.5 h-3.5 text-[#1e4b7a]"></i>
-                <span>Skala %</span>
-              </button>
+              <span class="inline-flex items-center gap-1.5"><span class="w-0.5 h-3 bg-rose-600"></span> Hari Ini (8 Dis)</span>
             </div>
           </div>
 
@@ -605,7 +596,7 @@
       <section id="view-projects" class="hidden space-y-4">
         <div class="glass-card rounded-[24px] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 class="text-base font-bold text-[#0b1829]">Portfolio Aliran Kerja &amp; Projek CR eZpay DBKL</h2>
+            <h2 class="text-base font-bold text-[#0b1829]">Portfolio Aliran Kerja & Projek DBKL</h2>
             <p id="portfolio-access-hint" class="text-xs text-slate-600 mt-0.5">Mod Lihat Sahaja: Hanya Admin boleh mendaftar atau menyunting aliran kerja projek.</p>
           </div>
 
@@ -622,133 +613,20 @@
       <!-- FOOTER -->
       <footer class="pt-1 pb-2 px-2 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500">
         <span>ProTrack MY &bull; UMKB Jabatan Kewangan DBKL</span>
-        <div class="flex flex-col sm:flex-row items-center gap-1 sm:gap-2.5 text-center sm:text-right">
-          <span id="footer-sync-meta">Penyelaras: Zainol Rashid Bin Razali &bull; Pembekal: Laureate System Solutions Sdn Bhd</span>
-          <span class="hidden sm:inline text-slate-400">&bull;</span>
-          <span class="text-[10px] font-medium text-slate-400/90 tracking-wide">&copy; 2026 Design by JnolAi</span>
-        </div>
+        <span id="footer-sync-meta">Penyelaras: Zainol Rashid Bin Razali &bull; Pembekal: Laureate System Solutions Sdn Bhd</span>
       </footer>
     </div>
   </div>
 
-
   <!-- ===================================================================== -->
-  <!-- MODAL: SENARAI PENUH PECAHAN TUGASAN MENGIKUT ALIRAN (KLIK PECAHAN)   -->
-  <!-- ===================================================================== -->
-  <div id="breakdown-tasks-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0b1829]/40 backdrop-blur-xs p-3 sm:p-5">
-    <div class="bg-white/95 backdrop-blur-xl rounded-[28px] border border-white shadow-2xl w-full max-w-4xl max-h-[88vh] flex flex-col overflow-hidden">
-      <div class="px-6 py-4 border-b border-slate-200/80 flex items-start justify-between gap-3 shrink-0">
-        <div>
-          <p id="bd-modal-subtitle" class="text-[10px] font-bold uppercase tracking-[0.12em] text-slate-500"></p>
-          <h3 id="bd-modal-title" class="text-base sm:text-lg font-bold text-[#0b1829] mt-0.5"></h3>
-          <p id="bd-modal-scope" class="text-xs text-slate-600 mt-1 leading-relaxed"></p>
-        </div>
-        <button type="button" onclick="closeBreakdownModal()" class="text-slate-400 hover:text-[#0b1829] p-1.5 rounded-full hover:bg-slate-100 shrink-0">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-      </div>
-
-      <!-- Ringkasan Statistik Pecahan -->
-      <div id="bd-modal-stats" class="px-6 py-3 bg-slate-100/80 border-b border-slate-200/70 flex flex-wrap items-center justify-between gap-2 text-xs shrink-0"></div>
-
-      <!-- Senarai Tugasan Terperinci -->
-      <div id="bd-modal-body" class="p-5 sm:p-6 overflow-y-auto space-y-3 flex-1"></div>
-
-      <div class="px-6 py-3.5 border-t border-slate-200/80 bg-white/80 flex flex-wrap items-center justify-between gap-2 shrink-0">
-        <button type="button" id="bd-modal-gantt-btn"
-          class="px-4 py-2 rounded-full text-xs font-semibold text-[#0b1829] bg-slate-100 hover:bg-slate-200 inline-flex items-center gap-1.5 transition-colors">
-          <i data-lucide="git-branch" class="w-3.5 h-3.5"></i>
-          <span>Buka dalam Carta Gantt</span>
-        </button>
-        <button type="button" onclick="closeBreakdownModal()"
-          class="px-5 py-2 rounded-full text-xs font-semibold text-white bg-[#0b1829] hover:bg-[#162b46]">
-          Tutup
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- MODAL: SKALA PIAWAI PERATUSAN TUGASAN (0% – 100%)                     -->
-  <!-- ===================================================================== -->
-  <div id="progress-scale-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0b1829]/35 backdrop-blur-xs p-4">
-    <div class="bg-white/95 backdrop-blur-xl rounded-[28px] border border-white shadow-2xl w-full max-w-lg overflow-hidden">
-      <div class="px-6 py-4 border-b border-slate-200/70 flex items-center justify-between">
-        <div class="flex items-center gap-2">
-          <i data-lucide="gauge" class="w-4 h-4 text-[#0b1829]"></i>
-          <h3 class="font-bold text-sm text-[#0b1829]">Skala Piawai Peratusan Tugasan (0% – 100%)</h3>
-        </div>
-        <button onclick="closeProgressScaleModal()" class="text-slate-400 hover:text-[#0b1829] p-1 rounded-full">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-      </div>
-
-      <div class="p-6 space-y-3 max-h-[80vh] overflow-y-auto">
-        <p class="text-xs text-slate-600 leading-relaxed">
-          Gunakan penanda aras yang jelas bagi setiap paras peratusan untuk memastikan penilaian kemajuan tugasan seragam bagi semua aliran kerja:
-        </p>
-
-        <div class="space-y-2.5">
-          <div class="p-3 rounded-2xl bg-slate-100/85 border border-slate-200/70 flex items-start gap-3">
-            <span class="px-2.5 py-1 rounded-full bg-slate-500 text-white text-[11px] font-bold shrink-0">0%</span>
-            <div>
-              <p class="text-xs font-bold text-[#0b1829]">Belum Bermula</p>
-              <p class="text-[11px] text-slate-600 mt-0.5 leading-relaxed">Tugasan masih dirancang; tiada kerja teknikal, dokumen, atau koordinasi dimulakan.</p>
-            </div>
-          </div>
-
-          <div class="p-3 rounded-2xl bg-slate-100/85 border border-slate-200/70 flex items-start gap-3">
-            <span class="px-2.5 py-1 rounded-full bg-[#4b7aa8] text-white text-[11px] font-bold shrink-0">25%</span>
-            <div>
-              <p class="text-xs font-bold text-[#0b1829]">Persediaan &amp; Analisis Awal</p>
-              <p class="text-[11px] text-slate-600 mt-0.5 leading-relaxed">Skop difahami, keperluan/URS disemak, atau perbincangan/persiapan awal dengan PIC atau pembekal telah berjalan.</p>
-            </div>
-          </div>
-
-          <div class="p-3 rounded-2xl bg-slate-100/85 border border-slate-200/70 flex items-start gap-3">
-            <span class="px-2.5 py-1 rounded-full bg-[#1e4b7a] text-white text-[11px] font-bold shrink-0">50%</span>
-            <div>
-              <p class="text-xs font-bold text-[#0b1829]">Pelaksanaan Pertengahan</p>
-              <p class="text-[11px] text-slate-600 mt-0.5 leading-relaxed">Kerja utama sedang berjalan dan sebahagian komponen/modul/dokumen telah siap, tetapi belum lengkap untuk diuji atau diserahkan.</p>
-            </div>
-          </div>
-
-          <div class="p-3 rounded-2xl bg-slate-100/85 border border-slate-200/70 flex items-start gap-3">
-            <span class="px-2.5 py-1 rounded-full bg-[#0b1829] text-white text-[11px] font-bold shrink-0">75%</span>
-            <div>
-              <p class="text-xs font-bold text-[#0b1829]">Hampir Siap / Menunggu Semakan atau Ujian</p>
-              <p class="text-[11px] text-slate-600 mt-0.5 leading-relaxed">Pembangunan, konfigurasi, atau penyediaan item hampir lengkap; berada di fasa semakan dalaman, SIT/UAT, atau pembetulan kecil (minor fix).</p>
-            </div>
-          </div>
-
-          <div class="p-3 rounded-2xl bg-emerald-50/90 border border-emerald-200/80 flex items-start gap-3">
-            <span class="px-2.5 py-1 rounded-full bg-emerald-600 text-white text-[11px] font-bold shrink-0">100%</span>
-            <div>
-              <p class="text-xs font-bold text-emerald-950">Selesai Sepenuhnya</p>
-              <p class="text-[11px] text-emerald-900/90 mt-0.5 leading-relaxed">Semua kriteria penerimaan dipenuhi, disahkan/diluluskan, dan tiada isu kritikal berbaki.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="pt-2 flex justify-end">
-          <button type="button" onclick="closeProgressScaleModal()"
-            class="px-5 py-2 rounded-full text-xs font-semibold text-white bg-[#0b1829] hover:bg-[#162b46]">
-            Tutup
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- MODAL: CATATAN / KEPUTUSAN MESYUARAT & LANGKAH KERJA CR               -->
+  <!-- MODAL: CATATAN / KEPUTUSAN MESYUARAT (MOD PENGGUNA & ADMIN)         -->
   <!-- ===================================================================== -->
   <div id="task-note-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0b1829]/35 backdrop-blur-xs p-4">
     <div class="bg-white/95 backdrop-blur-xl rounded-[28px] border border-white shadow-2xl w-full max-w-md overflow-hidden">
       <div class="px-6 py-4 border-b border-slate-200/70 flex items-center justify-between">
         <div class="flex items-center gap-2">
           <i data-lucide="file-text" class="w-4 h-4 text-[#0b1829]"></i>
-          <h3 class="font-bold text-sm text-[#0b1829]">Butiran Tugasan &amp; Langkah Kerja CR</h3>
+          <h3 class="font-bold text-sm text-[#0b1829]">Catatan / Keputusan Mesyuarat</h3>
         </div>
         <button onclick="closeTaskNoteModal()" class="text-slate-400 hover:text-[#0b1829] p-1 rounded-full">
           <i data-lucide="x" class="w-4 h-4"></i>
@@ -762,7 +640,7 @@
           <p id="note-modal-meta" class="text-[11px] text-slate-500 mt-1"></p>
         </div>
 
-        <div class="p-4 rounded-2xl bg-slate-100/80 border border-slate-200/70 max-h-64 overflow-y-auto">
+        <div class="p-4 rounded-2xl bg-slate-100/80 border border-slate-200/70">
           <p id="note-modal-body" class="text-xs text-[#0b1829] leading-relaxed whitespace-pre-line"></p>
         </div>
 
@@ -845,7 +723,7 @@
 
         <div>
           <label class="block text-xs font-semibold text-[#0b1829] mb-1.5">Nama Tugasan / Aktiviti</label>
-          <input type="text" id="task-name" required placeholder="Contoh: #11 Add Bank QR Payment to Handheld"
+          <input type="text" id="task-name" required placeholder="Contoh: Penyediaan 3 Mockup UI Kiosk"
             class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-[#0b1829] focus:outline-none focus:border-[#0b1829]" />
         </div>
 
@@ -863,59 +741,34 @@
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-[#0b1829] mb-1.5">Pasukan / Pegawai Bertanggungjawab (PIC)</label>
-          <input type="text" id="task-pic" placeholder="cth: Laureate (APP) / En. Zainol"
+          <label class="block text-xs font-semibold text-[#0b1829] mb-1.5">Pegawai Bertanggungjawab (PIC)</label>
+          <input type="text" id="task-pic" placeholder="cth: Laureate System Solutions / En. Zainol"
             class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-[#0b1829] focus:outline-none focus:border-[#0b1829]" />
         </div>
 
-        <!-- TAHAP PENCAPAIAN + RUJUKAN SKALA PIAWAI INTERAKTIF -->
         <div class="p-4 rounded-2xl bg-slate-100/80 border border-slate-200/70 space-y-3">
           <div class="flex items-center justify-between">
-            <div class="flex items-center gap-1.5">
-              <label class="text-xs font-semibold text-[#0b1829]">Tahap Pencapaian</label>
-              <button type="button" onclick="openProgressScaleModal()" title="Lihat Skala Piawai Penuh (0% – 100%)"
-                class="text-slate-400 hover:text-[#0b1829] transition-colors">
-                <i data-lucide="info" class="w-3.5 h-3.5"></i>
-              </button>
-            </div>
+            <label class="text-xs font-semibold text-[#0b1829]">Tahap Pencapaian</label>
             <div class="flex items-center gap-1">
               <input type="number" id="task-progress-num" min="0" max="100" value="0" oninput="syncProgress('num')"
                 class="w-16 px-2 py-1 bg-white border border-slate-200 rounded-lg text-xs font-bold text-right text-[#0b1829] focus:outline-none" />
               <span class="text-xs font-medium text-slate-500">%</span>
             </div>
           </div>
-
           <input type="range" id="task-progress-range" min="0" max="100" step="5" value="0" oninput="syncProgress('range')"
             class="w-full h-1.5 bg-slate-300 rounded-lg cursor-pointer" />
-
-          <div class="grid grid-cols-5 gap-1.5 text-[11px]">
-            <button type="button" onclick="setProgressVal(0)" data-scale-btn="0"
-              class="scale-preset-btn py-1.5 rounded-lg bg-white border border-slate-200 font-semibold text-slate-600 hover:border-[#0b1829] transition-all">0%</button>
-            <button type="button" onclick="setProgressVal(25)" data-scale-btn="25"
-              class="scale-preset-btn py-1.5 rounded-lg bg-white border border-slate-200 font-semibold text-slate-600 hover:border-[#0b1829] transition-all">25%</button>
-            <button type="button" onclick="setProgressVal(50)" data-scale-btn="50"
-              class="scale-preset-btn py-1.5 rounded-lg bg-white border border-slate-200 font-semibold text-slate-600 hover:border-[#0b1829] transition-all">50%</button>
-            <button type="button" onclick="setProgressVal(75)" data-scale-btn="75"
-              class="scale-preset-btn py-1.5 rounded-lg bg-white border border-slate-200 font-semibold text-slate-600 hover:border-[#0b1829] transition-all">75%</button>
-            <button type="button" onclick="setProgressVal(100)" data-scale-btn="100"
-              class="scale-preset-btn py-1.5 rounded-lg bg-white border border-slate-200 font-bold text-slate-600 hover:border-[#0b1829] transition-all">100%</button>
-          </div>
-
-          <!-- Kotak Rujukan Dinamik Penanda Aras Skala Piawai -->
-          <div id="progress-benchmark-box" class="p-3 rounded-xl bg-white/95 border border-slate-200/80 space-y-1 transition-all">
-            <div class="flex items-center justify-between gap-2">
-              <span id="benchmark-badge" class="text-[10px] font-bold uppercase tracking-wider text-white bg-[#0b1829] px-2 py-0.5 rounded-full">0% — Belum Bermula</span>
-              <span class="text-[10px] font-medium text-slate-400">Penanda Aras Piawai</span>
-            </div>
-            <p id="benchmark-desc" class="text-[11px] text-slate-600 leading-relaxed">
-              Tugasan masih dirancang; tiada kerja teknikal, dokumen, atau koordinasi dimulakan.
-            </p>
+          <div class="flex justify-between text-[11px] text-slate-500">
+            <button type="button" onclick="setProgressVal(0)" class="hover:text-[#0b1829]">0%</button>
+            <button type="button" onclick="setProgressVal(25)" class="hover:text-[#0b1829]">25%</button>
+            <button type="button" onclick="setProgressVal(50)" class="hover:text-[#0b1829]">50%</button>
+            <button type="button" onclick="setProgressVal(75)" class="hover:text-[#0b1829]">75%</button>
+            <button type="button" onclick="setProgressVal(100)" class="hover:text-[#0b1829] font-bold">100%</button>
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-[#0b1829] mb-1.5">Langkah Kerja / Catatan CR</label>
-          <textarea id="task-note" rows="4" placeholder="Rekod langkah kerja, man-days, atau keputusan mesyuarat..."
+          <label class="block text-xs font-semibold text-[#0b1829] mb-1.5">Catatan / Keputusan Mesyuarat</label>
+          <textarea id="task-note" rows="3" placeholder="Rekod catatan teknikal atau keputusan mesyuarat..."
             class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-[#0b1829] focus:outline-none focus:border-[#0b1829]"></textarea>
         </div>
 
@@ -961,7 +814,7 @@
           </div>
           <div>
             <label class="block text-xs font-semibold text-[#0b1829] mb-1">Sasaran Masa</label>
-            <input type="text" id="imp-target" required placeholder="cth: 17 Dis 2026"
+            <input type="text" id="imp-target" required placeholder="cth: Segera / Sebelum Dis 2026"
               class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-[#0b1829] focus:outline-none" />
           </div>
         </div>
@@ -986,7 +839,7 @@
 
         <div>
           <label class="block text-xs font-semibold text-[#0b1829] mb-1">Tajuk Tindakan</label>
-          <input type="text" id="imp-title" required placeholder="Contoh: Ujian UAT Bank Approval Code & KCK"
+          <input type="text" id="imp-title" required placeholder="Contoh: Penambahan medan Approval Code Bank Muamalat"
             class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-[#0b1829] focus:outline-none" />
         </div>
 
@@ -1036,12 +889,12 @@
           <div>
             <label class="block text-xs font-semibold text-[#0b1829] mb-1">Pembekal / Unit Pelaksana</label>
             <input type="text" id="proj-vendor" required value="Laureate System Solutions Sdn Bhd"
-              class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-[#0b1829] focus:outline-none" />
+              class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-[#0b1829] focus:outline-none" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-[#0b1829] mb-1">Tarikh Mula</label>
             <input type="date" id="proj-start" required
-              class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-[#0b1829] focus:outline-none" />
+              class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-[#0b1829] focus:outline-none" />
           </div>
         </div>
 
@@ -1066,31 +919,23 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL: TETAPAN SYNC GOOGLE SHEETS, PIN ADMIN & SET SEMULA (ADMIN)     -->
+  <!-- MODAL: TETAPAN SYNC GOOGLE SHEETS, PIN ADMIN & SET SEMULA DATA        -->
   <!-- ===================================================================== -->
   <div id="sync-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0b1829]/30 backdrop-blur-xs p-4">
     <div class="bg-white/95 backdrop-blur-xl rounded-[28px] border border-white shadow-2xl w-full max-w-md overflow-hidden">
       <div class="px-6 py-4 border-b border-slate-200/70 flex items-center justify-between">
-        <div class="flex items-center gap-2">
-          <i data-lucide="shield-check" class="w-4 h-4 text-[#0b1829]"></i>
-          <h3 class="font-bold text-sm text-[#0b1829]">Tetapan Sync Awan &amp; Akses Admin</h3>
-        </div>
+        <h3 class="font-bold text-sm text-[#0b1829]">Tetapan Sync Awan & Akses Admin</h3>
         <button onclick="closeSyncModal()" class="text-slate-400 hover:text-[#0b1829] p-1 rounded-full">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
 
       <div class="p-6 space-y-4">
-        <div class="px-3.5 py-2 rounded-2xl bg-emerald-50/90 border border-emerald-200/70 flex items-center justify-between text-[11px] text-emerald-900">
-          <span class="font-semibold">Akses Kawalan Admin Disahkan</span>
-          <span class="font-bold uppercase tracking-wider text-[10px] bg-emerald-600 text-white px-2 py-0.5 rounded-full">Admin Sahaja</span>
-        </div>
-
         <div>
           <label class="block text-xs font-semibold text-[#0b1829] mb-1">URL Web App Google Apps Script</label>
           <input type="url" id="sync-endpoint-input" placeholder="https://script.google.com/macros/s/.../exec"
             class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-[#0b1829] focus:outline-none" />
-          <p class="text-[11px] text-slate-500 mt-1">Klik "Tolak ke Sheet" untuk memuat naik jadual CR 10 Dis 2026 (55 tugasan) terus ke Google Sheets.</p>
+          <p class="text-[11px] text-slate-500 mt-1">Tiada data disimpan secara lokal. Semua data dibaca & ditulis terus ke Google Sheets.</p>
         </div>
 
         <div class="grid grid-cols-2 gap-3">
@@ -1101,15 +946,15 @@
           </div>
           <div>
             <label class="block text-xs font-semibold text-[#0b1829] mb-1">PIN Admin</label>
-            <div class="relative">
-              <input type="password" id="sync-admin-pin-input" placeholder="••••"
-                class="w-full pl-3 pr-8 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-[#0b1829] focus:outline-none" />
-              <button type="button" onclick="toggleSyncPinVisibility()" title="Papar / Sembunyi PIN"
-                class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#0b1829]">
-                <i id="sync-pin-eye-icon" data-lucide="eye" class="w-3.5 h-3.5"></i>
-              </button>
-            </div>
+            <input type="text" id="sync-admin-pin-input" placeholder="4956"
+              class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-[#0b1829] focus:outline-none" />
           </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-[#0b1829] mb-1">Sela Auto-Sync (Saat)</label>
+          <input type="number" id="sync-interval-input" min="10" max="600" value="30"
+            class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-[#0b1829] focus:outline-none" />
         </div>
 
         <div class="flex flex-wrap items-center gap-2 pt-1">
@@ -1128,7 +973,7 @@
         </div>
 
         <div class="pt-4 border-t border-slate-200/70 flex items-center justify-between">
-          <span class="text-[11px] text-slate-500">Pulihkan data jadual CR 10 Dis 2026 ke Sheet?</span>
+          <span class="text-[11px] text-slate-500">Pulihkan data asal minit mesyuarat ke Sheet?</span>
           <button type="button" onclick="closeSyncModal(); openResetModal();"
             class="text-xs font-semibold text-rose-600 hover:underline">
             Set Semula Data
@@ -1143,9 +988,9 @@
   <!-- ===================================================================== -->
   <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0b1829]/30 backdrop-blur-xs p-4">
     <div class="bg-white/95 backdrop-blur-xl rounded-[28px] border border-white shadow-2xl w-full max-w-sm p-6">
-      <h3 class="font-bold text-sm text-[#0b1829]">Set Semula Data Jadual CR 10 Dis 2026?</h3>
+      <h3 class="font-bold text-sm text-[#0b1829]">Set Semula Data Minit Mesyuarat?</h3>
       <p class="text-xs text-slate-600 mt-2 leading-relaxed">
-        Semua data di Google Sheets akan dipulihkan kepada jadual rasmi <strong>CR eZpay (10 Disember 2026)</strong> merangkumi 52 tugasan CR + 3 tugasan PHP 8.0.
+        Semua data di Google Sheets akan dipulihkan kepada data rasmi Minit Mesyuarat Penyelarasan Sistem eZpay DBKL (18 November 2026).
       </p>
       <div class="mt-5 flex justify-end gap-2">
         <button onclick="closeResetModal()" class="px-4 py-2 rounded-full text-xs font-medium text-slate-600 hover:bg-slate-100">Batal</button>
@@ -1155,7 +1000,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- LOGIK JAVASCRIPT: 100% CLOUD SYNC + AUTO-REFRESH 5 MINIT SEMUA BROWSER-->
+  <!-- LOGIK JAVASCRIPT: 100% CLOUD SYNC (TANPA STORAN LOKAL)                -->
   <!-- ===================================================================== -->
   <script>
     /* Sekatan klik kanan & pintasan DevTools / Inspect */
@@ -1194,97 +1039,15 @@
     })();
 
     const ADMIN_SESSION_KEY = 'protrack_my_ezpay_admin_auth_v1';
-    const REFERENCE_TODAY_STR = '2026-12-10';
+    const REFERENCE_TODAY_STR = '2026-12-08';
     const DEFAULT_ADMIN_PIN = '4956';
     const AUTO_SYNC_INTERVAL_SEC = 30;
-    const AUTO_REFRESH_INTERVAL_MS = 5 * 60 * 1000;
     const RANK_COLORS = ['#b7d5ec', '#7ca9ce', '#37628b', '#0b1829'];
-
-    /* Skala Piawai Peratusan Tugasan (0% – 100%) */
-    const PROGRESS_BENCHMARKS = [
-      {
-        level: 0,
-        title: '0% — Belum Bermula',
-        badgeBg: 'bg-slate-500',
-        desc: 'Tugasan masih dirancang; tiada kerja teknikal, dokumen, atau koordinasi dimulakan.'
-      },
-      {
-        level: 25,
-        title: '25% — Persediaan & Analisis Awal',
-        badgeBg: 'bg-[#4b7aa8]',
-        desc: 'Skop difahami, keperluan/URS disemak, atau perbincangan/persiapan awal dengan PIC atau pembekal telah berjalan.'
-      },
-      {
-        level: 50,
-        title: '50% — Pelaksanaan Pertengahan',
-        badgeBg: 'bg-[#1e4b7a]',
-        desc: 'Kerja utama sedang berjalan dan sebahagian komponen/modul/dokumen telah siap, tetapi belum lengkap untuk diuji atau diserahkan.'
-      },
-      {
-        level: 75,
-        title: '75% — Hampir Siap / Menunggu Semakan atau Ujian',
-        badgeBg: 'bg-[#0b1829]',
-        desc: 'Pembangunan, konfigurasi, atau penyediaan item hampir lengkap; berada di fasa semakan dalaman, SIT/UAT, atau pembetulan kecil (minor fix).'
-      },
-      {
-        level: 100,
-        title: '100% — Selesai Sepenuhnya',
-        badgeBg: 'bg-emerald-600',
-        desc: 'Semua kriteria penerimaan dipenuhi, disahkan/diluluskan, dan tiada isu kritikal berbaki.'
-      }
-    ];
-
-    function getBenchmarkForPct(pct) {
-      const val = Math.max(0, Math.min(100, Number(pct) || 0));
-      if (val >= 100) return PROGRESS_BENCHMARKS[4];
-      if (val >= 75) return PROGRESS_BENCHMARKS[3];
-      if (val >= 50) return PROGRESS_BENCHMARKS[2];
-      if (val >= 25) return PROGRESS_BENCHMARKS[1];
-      return PROGRESS_BENCHMARKS[0];
-    }
-
-    function updateProgressBenchmarkUI(val) {
-      const bm = getBenchmarkForPct(val);
-      const badgeEl = document.getElementById('benchmark-badge');
-      const descEl = document.getElementById('benchmark-desc');
-
-      if (badgeEl) {
-        badgeEl.textContent = bm.title;
-        badgeEl.className = `text-[10px] font-bold uppercase tracking-wider text-white ${bm.badgeBg} px-2 py-0.5 rounded-full`;
-      }
-      if (descEl) {
-        descEl.textContent = bm.desc;
-      }
-
-      document.querySelectorAll('.scale-preset-btn').forEach(btn => {
-        const btnLevel = Number(btn.dataset.scaleBtn);
-        if (btnLevel === bm.level) {
-          btn.className = 'scale-preset-btn py-1.5 rounded-lg bg-[#0b1829] border border-[#0b1829] font-bold text-white shadow-2xs transition-all';
-        } else {
-          btn.className = 'scale-preset-btn py-1.5 rounded-lg bg-white border border-slate-200 font-semibold text-slate-600 hover:border-[#0b1829] transition-all';
-        }
-      });
-    }
-
-    function openProgressScaleModal() {
-      const modal = document.getElementById('progress-scale-modal');
-      if (!modal) return;
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      lucide.createIcons();
-    }
-
-    function closeProgressScaleModal() {
-      const modal = document.getElementById('progress-scale-modal');
-      if (!modal) return;
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      if (pendingAutoRefresh) executeAutoRefreshIfSafe();
-    }
 
     const syncConfig = {
       endpointUrl: 'https://script.google.com/macros/s/AKfycbwddFnAjpUmSlnNC1BQSIq7GzChgpKC7jzrwSkQ1Mdb94nKokc1UKTS6S-Rh8F09AH6/exec',
       deviceLabel: detectDeviceLabel(),
+      syncIntervalSec: AUTO_SYNC_INTERVAL_SEC,
       adminPin: DEFAULT_ADMIN_PIN,
       lastSyncedAt: null
     };
@@ -1292,8 +1055,6 @@
     let isAdmin = sessionStorage.getItem(ADMIN_SESSION_KEY) === 'true';
     let pendingTaskAction = null;
     let syncTimerId = null;
-    let autoRefreshTimerId = null;
-    let pendingAutoRefresh = false;
     let isSyncing = false;
 
     function detectDeviceLabel() {
@@ -1303,52 +1064,6 @@
       if (/Android/i.test(ua)) return 'Android Device';
       if (/Mac|Macintosh/i.test(ua)) return 'Mac / iOS';
       return 'Windows PC';
-    }
-
-    function hasOpenModalOrDrawer() {
-      const overlayIds = [
-        'breakdown-tasks-modal',
-        'progress-scale-modal',
-        'task-note-modal',
-        'admin-pin-modal',
-        'imp-modal',
-        'project-modal',
-        'sync-modal',
-        'reset-modal'
-      ];
-      const modalOpen = overlayIds.some(id => {
-        const el = document.getElementById(id);
-        return el && !el.classList.contains('hidden');
-      });
-      const drawer = document.getElementById('task-drawer');
-      const drawerOpen = drawer && !drawer.classList.contains('hidden');
-      return modalOpen || drawerOpen;
-    }
-
-    function triggerPageRefresh() {
-      try {
-        const url = new URL(window.location.href);
-        url.searchParams.set('_r', Date.now().toString());
-        window.location.replace(url.toString());
-      } catch (_) {
-        window.location.reload();
-      }
-    }
-
-    function executeAutoRefreshIfSafe() {
-      if (document.visibilityState === 'hidden' || hasOpenModalOrDrawer() || isSyncing) {
-        pendingAutoRefresh = true;
-        return;
-      }
-      pendingAutoRefresh = false;
-      triggerPageRefresh();
-    }
-
-    function startAutoRefreshTimer() {
-      if (autoRefreshTimerId) clearInterval(autoRefreshTimerId);
-      autoRefreshTimerId = setInterval(() => {
-        executeAutoRefreshIfSafe();
-      }, AUTO_REFRESH_INTERVAL_MS);
     }
 
     function normalizeProjectsOrder(projectsList) {
@@ -1363,9 +1078,9 @@
       }
 
       const defaultMetaById = {
-        proj_portal: { shortLabel: 'PORTAL WEB & BANK CODE', isoLabel: '01 Portal Web & Bank' },
-        proj_handheld: { shortLabel: 'HANDHELD & KCK (DREAMS)', isoLabel: '02 Handheld & KCK' },
-        proj_kiosk: { shortLabel: 'KIOSK (11 MODUL)', isoLabel: '03 Kiosk (11 Modul)' },
+        proj_portal: { shortLabel: 'PORTAL WEB & LAPORAN', isoLabel: '01 Portal Web' },
+        proj_handheld: { shortLabel: 'HANDHELD EZPAY', isoLabel: '02 Handheld eZpay' },
+        proj_kiosk: { shortLabel: 'KIOSK LAYAN DIRI', isoLabel: '03 Kiosk eZpay' },
         proj_php8: { shortLabel: 'NAIK TARAF PHP 8.0', isoLabel: '04 Naik Taraf PHP 8' }
       };
 
@@ -1391,8 +1106,6 @@
       const addBtn = document.getElementById('gantt-add-task-btn');
       const portfolioHint = document.getElementById('portfolio-access-hint');
       const portfolioNewBtn = document.getElementById('portfolio-new-project-btn');
-      const syncSettingsBtn = document.getElementById('rail-sync-settings-btn');
-      const syncLockBadge = document.getElementById('rail-sync-lock-badge');
 
       if (dot && label) {
         if (isAdmin) {
@@ -1404,24 +1117,10 @@
         }
       }
 
-      if (syncSettingsBtn) {
-        syncSettingsBtn.title = isAdmin
-          ? 'Tetapan Sync Awan & Akses Admin (Admin Aktif)'
-          : 'Tetapan Sync Awan & Akses Admin (Perlukan PIN Admin)';
-      }
-
-      if (syncLockBadge) {
-        if (isAdmin) {
-          syncLockBadge.classList.add('hidden');
-        } else {
-          syncLockBadge.classList.remove('hidden');
-        }
-      }
-
       if (hint) {
         hint.textContent = isAdmin
           ? 'Mod Admin aktif: Klik tugasan untuk kemaskini tarikh, pencapaian, atau PIC.'
-          : 'Mod Lihat Sahaja: Klik "Catatan" pada tugasan untuk melihat Langkah Kerja, Man-days & Hasil Dijangka.';
+          : 'Mod Lihat Sahaja: Klik "Catatan" pada tugasan untuk melihat Catatan / Keputusan Mesyuarat.';
       }
 
       if (addBtn) {
@@ -1456,13 +1155,12 @@
 
       document.getElementById('note-modal-project').textContent = `${proj.name} • ${task.phase}`;
       document.getElementById('note-modal-task-name').textContent = task.name;
-      const mdLabel = task.manDays ? ` • ${task.manDays} Man-days` : '';
       document.getElementById('note-modal-meta').textContent =
-        `${formatShortDate(task.start)} – ${formatShortDate(task.end)}${mdLabel} • Pencapaian: ${task.progress}%${task.pic ? ` • ${task.pic}` : ''}`;
+        `${formatShortDate(task.start)} – ${formatShortDate(task.end)} • Pencapaian: ${task.progress}%${task.pic ? ` • PIC: ${task.pic}` : ''}`;
 
       const noteText = (task.note && task.note.trim())
         ? task.note.trim()
-        : 'Tiada catatan / langkah kerja direkodkan untuk tugasan ini.';
+        : 'Tiada catatan / keputusan mesyuarat direkodkan untuk tugasan ini.';
       document.getElementById('note-modal-body').textContent = noteText;
 
       const modal = document.getElementById('task-note-modal');
@@ -1475,7 +1173,6 @@
       const modal = document.getElementById('task-note-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
-      if (pendingAutoRefresh) executeAutoRefreshIfSafe();
     }
 
     function openAdminPinModal(callbackAfterAuth = null) {
@@ -1493,7 +1190,6 @@
       const modal = document.getElementById('admin-pin-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
-      if (pendingAutoRefresh) executeAutoRefreshIfSafe();
     }
 
     function handleAdminPinSubmit(e) {
@@ -1522,8 +1218,6 @@
         closeTaskDrawer();
         closeProjectModal();
         closeImprovementModal();
-        closeSyncModal();
-        closeResetModal();
         renderAll();
         showToast('Keluar dari Mod Admin (Mod Lihat Sahaja)');
       } else {
@@ -1555,17 +1249,18 @@
         label.textContent = customText || 'Ralat Sync';
       } else {
         dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
-        label.textContent = customText || `Awan Aktif (${AUTO_SYNC_INTERVAL_SEC}s)`;
+        label.textContent = customText || 'Awan Aktif (30s)';
       }
 
       if (footerMeta) {
         const syncTimeStr = syncConfig.lastSyncedAt
           ? new Date(syncConfig.lastSyncedAt).toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit', second: '2-digit' })
-          : 'Jadual CR 10 Dis 2026';
-        footerMeta.textContent = `Penyelaras: Zainol Rashid Bin Razali • Peranti: ${syncConfig.deviceLabel} • Sync (${AUTO_SYNC_INTERVAL_SEC}s) & Refresh (5m): ${syncTimeStr}`;
+          : 'Memuatkan...';
+        footerMeta.textContent = `Penyelaras: Zainol Rashid Bin Razali • Peranti: ${syncConfig.deviceLabel} • Sync Awan (${syncConfig.syncIntervalSec}s): ${syncTimeStr}`;
       }
     }
 
+    /* Tarik terus data terkini dari Google Sheets (100% Cloud) */
     async function pullFromCloud(silent = true) {
       if (!syncConfig.endpointUrl || isSyncing) return;
       isSyncing = true;
@@ -1617,7 +1312,6 @@
         if (!silent) showToast('Gagal berhubung ke Web App Google Sheets');
       } finally {
         isSyncing = false;
-        if (pendingAutoRefresh) executeAutoRefreshIfSafe();
       }
 
       if (shouldInitSheet) {
@@ -1625,6 +1319,7 @@
       }
     }
 
+    /* Hantar terus perubahan ke Google Sheets tanpa storan lokal */
     async function pushToCloud(silent = true, actionName = 'sync') {
       if (!syncConfig.endpointUrl) return;
       isSyncing = true;
@@ -1658,7 +1353,6 @@
         if (!silent) showToast('Ralat rangkaian semasa menyimpan ke Google Sheets');
       } finally {
         isSyncing = false;
-        if (pendingAutoRefresh) executeAutoRefreshIfSafe();
       }
     }
 
@@ -1673,83 +1367,43 @@
 
     function restartAutoSyncTimer() {
       if (syncTimerId) clearInterval(syncTimerId);
+      const sec = Math.max(10, parseInt(syncConfig.syncIntervalSec, 10) || AUTO_SYNC_INTERVAL_SEC);
       syncTimerId = setInterval(() => {
         pullFromCloud(true);
-      }, AUTO_SYNC_INTERVAL_SEC * 1000);
+      }, sec * 1000);
     }
 
     function openSyncModal() {
-      if (!isAdmin) {
-        openAdminPinModal(openSyncModal);
-        return;
-      }
-
       const m = document.getElementById('sync-modal');
-      const pinInput = document.getElementById('sync-admin-pin-input');
-      const eyeIcon = document.getElementById('sync-pin-eye-icon');
-
       document.getElementById('sync-endpoint-input').value = syncConfig.endpointUrl;
       document.getElementById('sync-device-input').value = syncConfig.deviceLabel;
-      pinInput.type = 'password';
-      pinInput.value = syncConfig.adminPin;
-      if (eyeIcon) eyeIcon.setAttribute('data-lucide', 'eye');
-
+      document.getElementById('sync-admin-pin-input').value = syncConfig.adminPin;
+      document.getElementById('sync-interval-input').value = syncConfig.syncIntervalSec;
       m.classList.remove('hidden');
       m.classList.add('flex');
-      lucide.createIcons();
-    }
-
-    function toggleSyncPinVisibility() {
-      if (!isAdmin) return;
-      const pinInput = document.getElementById('sync-admin-pin-input');
-      const eyeIcon = document.getElementById('sync-pin-eye-icon');
-      if (!pinInput) return;
-
-      if (pinInput.type === 'password') {
-        pinInput.type = 'text';
-        if (eyeIcon) eyeIcon.setAttribute('data-lucide', 'eye-off');
-      } else {
-        pinInput.type = 'password';
-        if (eyeIcon) eyeIcon.setAttribute('data-lucide', 'eye');
-      }
-      lucide.createIcons();
     }
 
     function closeSyncModal() {
       const m = document.getElementById('sync-modal');
-      const pinInput = document.getElementById('sync-admin-pin-input');
-      if (pinInput) pinInput.type = 'password';
       m.classList.add('hidden');
       m.classList.remove('flex');
-      if (pendingAutoRefresh) executeAutoRefreshIfSafe();
     }
 
     async function saveSyncSettings() {
-      if (!isAdmin) {
-        closeSyncModal();
-        openAdminPinModal(openSyncModal);
-        return;
-      }
-
       syncConfig.endpointUrl = document.getElementById('sync-endpoint-input').value.trim() || syncConfig.endpointUrl;
       syncConfig.deviceLabel = document.getElementById('sync-device-input').value.trim() || detectDeviceLabel();
       syncConfig.adminPin = (document.getElementById('sync-admin-pin-input').value || '').trim() || DEFAULT_ADMIN_PIN;
+      syncConfig.syncIntervalSec = Math.max(10, parseInt(document.getElementById('sync-interval-input').value, 10) || AUTO_SYNC_INTERVAL_SEC);
       restartAutoSyncTimer();
       setSyncIndicator(syncConfig.endpointUrl ? 'ok' : 'local');
       closeSyncModal();
-      showToast('Tetapan sync awan & akses admin dikemas kini');
+      showToast(`Tetapan sync awan (${syncConfig.syncIntervalSec}s) dikemas kini`);
       if (syncConfig.endpointUrl) {
         await pullFromCloud(false);
       }
     }
 
     async function forcePushCurrentState() {
-      if (!isAdmin) {
-        closeSyncModal();
-        openAdminPinModal(forcePushCurrentState);
-        return;
-      }
-
       syncConfig.endpointUrl = document.getElementById('sync-endpoint-input').value.trim() || syncConfig.endpointUrl;
       syncConfig.deviceLabel = document.getElementById('sync-device-input').value.trim() || detectDeviceLabel();
       state.lastUpdated = new Date().toISOString();
@@ -1758,28 +1412,21 @@
     }
 
     async function forcePullFromSheet() {
-      if (!isAdmin) {
-        closeSyncModal();
-        openAdminPinModal(forcePullFromSheet);
-        return;
-      }
-
       syncConfig.endpointUrl = document.getElementById('sync-endpoint-input').value.trim() || syncConfig.endpointUrl;
       closeSyncModal();
       await pullFromCloud(false);
     }
 
     const DEFAULT_PHASES = [
-      '1. Planning (Perancangan & Keperluan)',
-      '2. Development (Pembangunan & Integrasi)',
-      '3. Testing (Ujian Penerimaan & Semakan)',
-      '4. Deployment (Pelancaran & Semakan Pasca-Go-Live)',
-      '5. Post-Deployment Training (Latihan Pengguna)'
+      '1. Reka Bentuk UI/UX & Penyelarasan Skop',
+      '2. Pembangunan Sistem & Integrasi API',
+      '3. Ujian Penerimaan (UAT) & Semakan Payload',
+      '4. Penghantaran Fizikal & Go-Live Operasi'
     ];
 
     function getDefaultState() {
       return {
-        lastUpdated: '2026-12-10T00:00:00.000Z',
+        lastUpdated: '2026-12-08T00:00:00.000Z',
         selectedProjectId: 'ALL',
         activeTab: 'dashboard',
         timelineScale: 'week',
@@ -1789,210 +1436,94 @@
           {
             id: 'proj_portal',
             shortCode: '01',
-            shortLabel: 'PORTAL WEB & BANK CODE',
+            shortLabel: 'PORTAL WEB & LAPORAN',
             pillColor: '#b7d5ec',
-            name: 'Portal Web, Laporan & Bank Approval Code (CR)',
+            name: 'Portal Web & Laporan eZpay',
             manager: 'Zainol Rashid Bin Razali',
             vendor: 'Laureate System Solutions Sdn Bhd',
-            startDate: '2026-11-26',
-            scope: 'Skop Web/Backend daripada jadual CR 10 Dis 2026 (13 tugasan • 16 Man-days): Carian terus No. Mobile tanpa turutan Modul/Jabatan, pilihan Jabatan ALL, pengasingan paparan Transaksi Kiosk vs Laporan Bersepadu (All/Kiosk/Handheld), Auto-Reconcile tanpa bil & medan Bank Approval Code.',
+            startDate: '2026-11-18',
+            scope: 'Pembuangan label CIMB (Bank Muamalat), akses pengguna ALL 24 jabatan & 11 cawangan, carian terus TID/Mobile, Approval Code, Gateway ID DREAMS & Auto-Reconcile.',
             phases: [...DEFAULT_PHASES],
             tasks: [
               {
-                            "id": "pt_cr_12",
-                            "phase": "2. Development (Pembangunan & Integrasi)",
-                            "name": "#12 Update Payment Reports",
-                            "start": "2026-11-26",
-                            "end": "2026-11-26",
-                            "progress": 100,
-                            "manDays": 1.0,
-                            "weightPct": 2,
-                            "pic": "Laureate (Web)",
-                            "note": "[CR 10 Dis 2026 • 1 Man-days • Pemberat 2% • Status Vendor: Not Started]\nLangkah: 1. Add the new payment method to transaction and summary reports.\n2. Update filters, Excel downloads and PDF reports.\nHasil Dijangka: Reports support the new payment method."
+                id: 'pt_1',
+                phase: '2. Pembangunan Sistem & Integrasi API',
+                name: 'Pembuangan Label "CIMB" & Kemaskini Carian Terus TID / No. Mobile',
+                start: '2026-11-19',
+                end: '2026-12-06',
+                progress: 100,
+                pic: 'Laureate System Solutions',
+                note: 'Label CIMB ditukar kepada umum (Bank Muamalat) & kebergantungan carian berperingkat digugurkan.'
               },
               {
-                            "id": "pt_cr_15",
-                            "phase": "2. Development (Pembangunan & Integrasi)",
-                            "name": "#15 Search Using Mobile",
-                            "start": "2026-11-27",
-                            "end": "2026-11-27",
-                            "progress": 0,
-                            "manDays": 1.0,
-                            "weightPct": 2,
-                            "pic": "Laureate (Backend)",
-                            "note": "[CR 10 Dis 2026 • 1 Man-days • Pemberat 2% • Status Vendor: Not Started]\nLangkah: 1. Allow users to search by mobile number only.\n2. Do not require Modul, Jabatan or Kakitangan before searching.\n3. Keep existing user access checks.\nHasil Dijangka: Mobile number search works on its own."
+                id: 'pt_2',
+                phase: '2. Pembangunan Sistem & Integrasi API',
+                name: 'Penetapan Akses Pengguna "ALL" (24 Jabatan & 11 Cawangan - View Only)',
+                start: '2026-11-24',
+                end: '2026-12-10',
+                progress: 85,
+                pic: 'Laureate System Solutions',
+                note: 'Khusus untuk penyelia/pentadbir Bahagian Hasil. Multi-select spesifik ditangguh ke Fasa 2.'
               },
               {
-                            "id": "pt_cr_16",
-                            "phase": "2. Development (Pembangunan & Integrasi)",
-                            "name": "#16 Update Filter on Web",
-                            "start": "2026-11-30",
-                            "end": "2026-11-30",
-                            "progress": 100,
-                            "manDays": 1.0,
-                            "weightPct": 2,
-                            "pic": "Laureate (Web)",
-                            "note": "[CR 10 Dis 2026 • 1 Man-days • Pemberat 2% • Status Vendor: Not Started]\nLangkah: 1. Remove the fixed Modul > Jabatan > Kakitangan selection order.\n2. Let users enter a mobile and search directly.\nHasil Dijangka: Users can search by mobile number without other filters."
+                id: 'pt_3',
+                phase: '3. Ujian Penerimaan (UAT) & Semakan Payload',
+                name: 'Integrasi Medan Approval Code (Bank Muamalat) & Gateway ID DREAMS',
+                start: '2026-11-28',
+                end: '2026-12-15',
+                progress: 60,
+                pic: 'En. Zainol',
+                note: 'Semakan payload Bank Muamalat oleh En. Zainol dan penyelarasan feeder DREAMS oleh vendor.'
               },
               {
-                            "id": "pt_cr_17",
-                            "phase": "2. Development (Pembangunan & Integrasi)",
-                            "name": "#17 Auto-Reconcile Payments Without a Bill",
-                            "start": "2026-12-01",
-                            "end": "2026-12-02",
-                            "progress": 100,
-                            "manDays": 2.0,
-                            "weightPct": 5,
-                            "pic": "Laureate (Backend)",
-                            "note": "[CR 10 Dis 2026 • 2 Man-days • Pemberat 5% • Status Vendor: Not Started]\nLangkah: 1. When a payment tanpa bil is successful, start an auto-rekon job.\n2. Use the job to match and update the payment record.\n3. Prevent duplicate records and save any errors.\nHasil Dijangka: Payments without a bill are reconciled automatically."
-              },
-              {
-                            "id": "pt_cr_18",
-                            "phase": "2. Development (Pembangunan & Integrasi)",
-                            "name": "#18 Add Jabatan ALL",
-                            "start": "2026-12-02",
-                            "end": "2026-12-02",
-                            "progress": 0,
-                            "manDays": 1.0,
-                            "weightPct": 2,
-                            "pic": "Laureate (Web/Backend)",
-                            "note": "[CR 10 Dis 2026 • 1 Man-days • Pemberat 2% • Status Vendor: Not Started]\nLangkah: 1. Create an 'ALL' option in Senarai Jabatan.\n2. Link the ALL option to all involved modules.\nHasil Dijangka: Jabatan ALL option and module links ready."
-              },
-              {
-                            "id": "pt_cr_19",
-                            "phase": "2. Development (Pembangunan & Integrasi)",
-                            "name": "#19 Show Jabatan ALL in EZPAY Web",
-                            "start": "2026-12-03",
-                            "end": "2026-12-03",
-                            "progress": 100,
-                            "manDays": 1.0,
-                            "weightPct": 2,
-                            "pic": "Laureate (Web)",
-                            "note": "[CR 10 Dis 2026 • 1 Man-days • Pemberat 2% • Status Vendor: Not Started]\nLangkah: 1. Show the ALL option in Senarai Jabatan.\n2. Let users assign the involved modules using ALL.\nHasil Dijangka: Users can select ALL for module assignment."
-              },
-              {
-                            "id": "pt_cr_20",
-                            "phase": "2. Development (Pembangunan & Integrasi)",
-                            "name": "#20 Prepare Transaction and Report Data",
-                            "start": "2026-12-03",
-                            "end": "2026-12-07",
-                            "progress": 100,
-                            "manDays": 2.0,
-                            "weightPct": 5,
-                            "pic": "Laureate (API)",
-                            "note": "[CR 10 Dis 2026 • 2 Man-days • Pemberat 5% • Status Vendor: Not Started]\nLangkah: 1. Remove Kiosk payments from the normal Transaksi list.\n2. Include Kiosk and handheld payments in one collection report.\n3. Allow the report to filter by All, Kiosk or Handheld.\nHasil Dijangka: Correct transaction lists and combined report data."
-              },
-              {
-                            "id": "pt_cr_21",
-                            "phase": "2. Development (Pembangunan & Integrasi)",
-                            "name": "#21 Hide Kiosk Payments submodule from Transaksi",
-                            "start": "2026-12-04",
-                            "end": "2026-12-04",
-                            "progress": 100,
-                            "manDays": 1.0,
-                            "weightPct": 2,
-                            "pic": "Laureate (Web)",
-                            "note": "[CR 10 Dis 2026 • 1 Man-days • Pemberat 2% • Status Vendor: Not Started]\nLangkah: 1. Remove Kiosk payments from the normal Transaksi screen.\n2. Keep Kiosk payments visible in Transaksi Laporan.\nHasil Dijangka: Transaksi screen shows non-Kiosk payments only."
-              },
-              {
-                            "id": "pt_cr_22",
-                            "phase": "2. Development (Pembangunan & Integrasi)",
-                            "name": "#22 Combine Kiosk and Handheld Collection Report",
-                            "start": "2026-12-07",
-                            "end": "2026-12-08",
-                            "progress": 100,
-                            "manDays": 2.0,
-                            "weightPct": 5,
-                            "pic": "Laureate (Web)",
-                            "note": "[CR 10 Dis 2026 • 2 Man-days • Pemberat 5% • Status Vendor: Not Started]\nLangkah: 1. Show Kiosk and handheld collections in one Transaksi Laporan.\n2. Add filters for All, Kiosk and Handheld.\n3. Apply the selected filter to the screen, Excel and PDF reports.\nHasil Dijangka: One combined report with collection source filters."
-              },
-              {
-                            "id": "pt_cr_23",
-                            "phase": "2. Development (Pembangunan & Integrasi)",
-                            "name": "#23 Search by Jabatan or Modul",
-                            "start": "2026-12-07",
-                            "end": "2026-12-07",
-                            "progress": 100,
-                            "manDays": 1.0,
-                            "weightPct": 2,
-                            "pic": "Laureate (Web)",
-                            "note": "[CR 10 Dis 2026 • 1 Man-days • Pemberat 2% • Status Vendor: Not Started]\nLangkah: 1. Allow transaction search by Jabatan without selecting Modul first.\n2. Allow the other filters to be used separately.\nHasil Dijangka: Transaction search works without a fixed filter order."
-              },
-              {
-                            "id": "pt_cr_24",
-                            "phase": "2. Development (Pembangunan & Integrasi)",
-                            "name": "#24 Update Transaction Filters on Web",
-                            "start": "2026-12-08",
-                            "end": "2026-12-08",
-                            "progress": 100,
-                            "manDays": 1.0,
-                            "weightPct": 2,
-                            "pic": "Laureate (Web)",
-                            "note": "[CR 10 Dis 2026 • 1 Man-days • Pemberat 2% • Status Vendor: Not Started]\nLangkah: 1. Remove the fixed Modul > Jabatan selection order.\n2. Let users filter by Modul or Jabatan separately.\nHasil Dijangka: Modul and Jabatan filters work independently."
-              },
-              {
-                            "id": "pt_cr_25",
-                            "phase": "2. Development (Pembangunan & Integrasi)",
-                            "name": "#25 Use Bank Approval Code",
-                            "start": "2026-12-08",
-                            "end": "2026-12-08",
-                            "progress": 0,
-                            "manDays": 1.0,
-                            "weightPct": 2,
-                            "pic": "Laureate (Web/API)",
-                            "note": "[CR 10 Dis 2026 • 1 Man-days • Pemberat 2% • Status Vendor: Not Started]\nLangkah: 1. Receive the new approval code field from the bank.\n2. Save the approval code from the payment response.\n3. If the approval code has a value, change the bank status to Berjaya.\n4. Test payments with and without an approval code.\nHasil Dijangka: Approval code saved and bank status updated correctly."
-              },
-              {
-                            "id": "pt_cr_28",
-                            "phase": "3. Testing (Ujian Penerimaan & Semakan)",
-                            "name": "#28 Final Check for Web Enhancements",
-                            "start": "2026-12-11",
-                            "end": "2026-12-14",
-                            "progress": 0,
-                            "manDays": 1.0,
-                            "weightPct": 3,
-                            "pic": "Laureate (BA)",
-                            "note": "[CR 10 Dis 2026 • 1 Man-days • Pemberat 3% • Status Vendor: Not Started]\nLangkah: 1. Check the combined Kiosk and Handheld report.\n2. Check the payment matching job and department/module filters.\n3. Fix any issues found and record the final result.\nHasil Dijangka: Web enhancements confirmed before release."
+                id: 'pt_4',
+                phase: '3. Ujian Penerimaan (UAT) & Semakan Payload',
+                name: 'Automasi Auto-Reconcile Kad/QR & Laporan Progresif Bersepadu',
+                start: '2026-12-01',
+                end: '2026-12-18',
+                progress: 50,
+                pic: 'Laureate System Solutions',
+                note: 'Auto-Reconcile berkala bagi transaksi bukan tunai; Kutipan Tunai kekal manual untuk kawalan audit.'
               }
-],
+            ],
             improvements: [
               {
                 id: 'act_3',
                 actionNo: 'Bil. 3',
-                title: 'Penambahbaikan Portal (Jabatan ALL, Carian Mobile & Laporan Bersepadu Kiosk+Handheld)',
-                desc: 'Menambah pilihan Jabatan ALL (#18-#19), menggugurkan turutan wajib Modul > Jabatan > Kakitangan (#15-#16, #23-#24), mengasingkan Kiosk dari Transaksi biasa (#21) dan menggabungkannya dalam Transaksi Laporan (#22).',
-                owner: 'Laureate (Web / Backend / API)',
-                target: '17 Dis 2026',
+                title: 'Penambahbaikan Portal (Buang Label CIMB, Akses ALL Jabatan & Auto-Reconcile)',
+                desc: 'Pemprosesan Bank Muamalat, akses view-only 24 jabatan & 11 cawangan, carian pantas TID, serta Auto-Reconcile Kad/QR (kecuali Kutipan Tunai).',
+                owner: 'Laureate System Solutions',
+                target: 'Dalam Tindakan',
                 status: 'Dalam Pelaksanaan',
                 urgent: true
               },
               {
                 id: 'act_4',
                 actionNo: 'Bil. 4',
-                title: 'Integrasi Medan Bank Approval Code (#25) & Pengesahan Status Berjaya',
-                desc: 'Menerima medan Approval Code daripada bank, menyimpannya dalam log portal dan mengemas kini status bank kepada Berjaya secara automatik apabila kod wujud.',
-                owner: 'Laureate (Web/API) & En. Zainol',
-                target: '15 Dis 2026',
+                title: 'Semakan Payload Bank Muamalat bagi Medan Approval Code',
+                desc: 'Memastikan medan Approval Code dipaparkan dalam log transaksi portal dan eksport Excel sebagai bukti sah kemasukan wang.',
+                owner: 'En. Zainol',
+                target: 'Dalam Tindakan',
                 status: 'Dalam Pelaksanaan',
                 urgent: true
               },
               {
                 id: 'act_5',
                 actionNo: 'Bil. 5',
-                title: 'Automasi Auto-Reconcile Pembayaran Tanpa Bil (#17) & Feeder DREAMS',
-                desc: 'Menjalankan tugas auto-rekon secara berkala bagi transaksi tanpa bil yang berjaya tanpa rekod pendua.',
-                owner: 'Laureate (Backend)',
-                target: '14 Dis 2026',
-                status: 'Selesai Dilaksana',
+                title: 'Penyelarasan Gateway ID & ID Pelanggan bersama Pasukan DREAMS',
+                desc: 'Penambahan medan pada laporan feeder bagi penyelarasan data yang tepat dengan sistem DREAMS.',
+                owner: 'Laureate System Solutions',
+                target: 'Dalam Tindakan',
+                status: 'Dalam Pelaksanaan',
                 urgent: false
               },
               {
                 id: 'act_7',
                 actionNo: 'Bil. 7',
-                title: 'Semakan Akhir & UAT Penambahbaikan Web (#28)',
-                desc: 'Semakan menyeluruh laporan gabungan Kiosk + Handheld, auto-rekon dan penapis jabatan/modul sebelum pelancaran 17 Dis 2026.',
-                owner: 'DBKL (JKEW) & Laureate (BA)',
-                target: '14 Dis 2026',
+                title: 'Penghantaran Senarai Log Ralat (Bugs) Portal Semasa',
+                desc: 'Pengumpulan dan penghantaran log ralat operasi portal semasa oleh pihak Jabatan Kewangan DBKL.',
+                owner: 'DBKL (JKEW)',
+                target: 'Segera',
                 status: 'Dalam Pelaksanaan',
                 urgent: true
               }
@@ -2001,539 +1532,141 @@
           {
             id: 'proj_handheld',
             shortCode: '02',
-            shortLabel: 'HANDHELD & KCK (DREAMS)',
+            shortLabel: 'HANDHELD EZPAY',
             pillColor: '#7ca9ce',
-            name: 'Handheld eZpay & Integrasi KCK – DREAMS (CR)',
+            name: 'Mobile Handheld eZpay',
             manager: 'Zainol Rashid Bin Razali',
             vendor: 'Laureate System Solutions Sdn Bhd',
-            startDate: '2026-11-16',
-            scope: 'Skop Handheld & KCK daripada jadual CR 10 Dis 2026 (17 tugasan • 27 Man-days, sasaran siap 17 Dis 2026): Tetapan bayaran kad & Bank QR (#02, #11), cetakan & paparan QR resit bank/eZpay (#06, #07, #10, #14), menu Kutipan Kompaun tanpa no. plat mandatori (#09), sambungan KCK ke DREAMS (#13) & UAT/Deployment (#26-#29).',
+            startDate: '2026-10-05',
+            scope: 'Pengoperasian peranti Handheld di lapangan & kaunter jabatan, pemantauan log ralat timeout pelayan DREAMS, serta penyesuaian Laporan Progresif Bersepadu.',
             phases: [...DEFAULT_PHASES],
             tasks: [
               {
-                            "id": "hh_cr_1",
-                            "phase": "1. Planning (Perancangan & Keperluan)",
-                            "name": "#01 Confirm Project Requirements",
-                            "start": "2026-11-16",
-                            "end": "2026-11-17",
-                            "progress": 100,
-                            "manDays": 3.0,
-                            "weightPct": 5,
-                            "pic": "Laureate (BA)",
-                            "note": "[CR 10 Dis 2026 • 3 Man-days • Pemberat 5% • Status Vendor: Not Started]\nLangkah: 1. Confirm the work needed for EZPAY, KCK and handheld.\n2. Review how payment, QR codes, bank responses and receipts currently work.\n3. Prepare and get approval for the requirements document.\nHasil Dijangka: Approved requirements and list of work."
+                id: 'hh_1',
+                phase: '1. Reka Bentuk UI/UX & Penyelarasan Skop',
+                name: 'Penyeragaman Aliran Kerja Modul Handheld sebagai Rujukan Kiosk',
+                start: '2026-10-05',
+                end: '2026-11-18',
+                progress: 100,
+                pic: 'UMKB & Laureate',
+                note: 'Struktur aliran kerja sedia ada Handheld dijadikan asas Konsep A bagi Kiosk Layan Diri.'
               },
               {
-                            "id": "hh_cr_2",
-                            "phase": "2. Development (Pembangunan & Integrasi)",
-                            "name": "#02 Set Up Payment Options",
-                            "start": "2026-11-18",
-                            "end": "2026-11-18",
-                            "progress": 100,
-                            "manDays": 1.0,
-                            "weightPct": 3,
-                            "pic": "Laureate (API)",
-                            "note": "[CR 10 Dis 2026 • 1 Man-days • Pemberat 3% • Status Vendor: Not Started]\nLangkah: 1. Set up card and QR payment options.\n2. Save the bank connection settings for EZPAY.\nHasil Dijangka: Payment options and bank settings ready."
+                id: 'hh_2',
+                phase: '3. Ujian Penerimaan (UAT) & Semakan Payload',
+                name: 'Pemantauan & Penstabilan Isu Timeout Pelayan DREAMS',
+                start: '2026-11-19',
+                end: '2026-12-12',
+                progress: 70,
+                pic: 'Laureate System Solutions',
+                note: 'Pemantauan log ralat transaksi tergantung (pending/timeout) semasa semakan ID Pelanggan di pelayan DREAMS.'
               },
               {
-                            "id": "hh_cr_3",
-                            "phase": "2. Development (Pembangunan & Integrasi)",
-                            "name": "#03 Receive Bank Payment Result",
-                            "start": "2026-11-18",
-                            "end": "2026-11-19",
-                            "progress": 100,
-                            "manDays": 1.0,
-                            "weightPct": 3,
-                            "pic": "Laureate (API)",
-                            "note": "[CR 10 Dis 2026 • 1 Man-days • Pemberat 3% • Status Vendor: Not Started]\nLangkah: 1. Receive the payment result from the bank.\n2. Update the payment status and save bank errors, if any.\n3. Start the related processing job and generate a receipt number after successful payment.\nHasil Dijangka: Payment result, status and receipt number updated correctly."
-              },
-              {
-                            "id": "hh_cr_4",
-                            "phase": "2. Development (Pembangunan & Integrasi)",
-                            "name": "#04 Show Payment Errors in Handheld",
-                            "start": "2026-11-19",
-                            "end": "2026-11-19",
-                            "progress": 100,
-                            "manDays": 1.0,
-                            "weightPct": 3,
-                            "pic": "Laureate (API/APP)",
-                            "note": "[CR 10 Dis 2026 • 1 Man-days • Pemberat 3% • Status Vendor: Not Started]\nLangkah: 1. Show clear payment status and error messages in the handheld app.\n2. Save errors so the support team can check them.\nHasil Dijangka: Clear payment messages and error records."
-              },
-              {
-                            "id": "hh_cr_5",
-                            "phase": "2. Development (Pembangunan & Integrasi)",
-                            "name": "#05 Prevent Repeat Processing",
-                            "start": "2026-11-20",
-                            "end": "2026-11-20",
-                            "progress": 100,
-                            "manDays": 1.0,
-                            "weightPct": 2,
-                            "pic": "Laureate (Backend)",
-                            "note": "[CR 10 Dis 2026 • 1 Man-days • Pemberat 2% • Status Vendor: Not Started]\nLangkah: 1. Stop the same payment from being submitted more than once.\n2. Send the payment to DREAMS through a job.\nHasil Dijangka: No duplicate payment submissions."
-              },
-              {
-                            "id": "hh_cr_6",
-                            "phase": "2. Development (Pembangunan & Integrasi)",
-                            "name": "#06 Save Bank and EZPAY Receipts",
-                            "start": "2026-11-20",
-                            "end": "2026-11-23",
-                            "progress": 100,
-                            "manDays": 1.0,
-                            "weightPct": 2,
-                            "pic": "Laureate (Backend)",
-                            "note": "[CR 10 Dis 2026 • 1 Man-days • Pemberat 2% • Status Vendor: Not Started]\nLangkah: 1. Save receipts from the bank and EZPAY.\n2. Keep the receipt details so they can be opened later.\nHasil Dijangka: Bank and EZPAY receipts saved."
-              },
-              {
-                            "id": "hh_cr_7",
-                            "phase": "2. Development (Pembangunan & Integrasi)",
-                            "name": "#07 Print Receipt from Handheld",
-                            "start": "2026-11-23",
-                            "end": "2026-11-24",
-                            "progress": 100,
-                            "manDays": 1.0,
-                            "weightPct": 2,
-                            "pic": "Laureate (API/APP)",
-                            "note": "[CR 10 Dis 2026 • 1 Man-days • Pemberat 2% • Status Vendor: Not Started]\nLangkah: 1. Add the print_e-receipt API for the handheld app.\n2. Return the receipt details needed for printing.\nHasil Dijangka: Handheld receipt printing ready."
-              },
-              {
-                            "id": "hh_cr_8",
-                            "phase": "2. Development (Pembangunan & Integrasi)",
-                            "name": "#08 Show Payment Method in Transactions",
-                            "start": "2026-11-24",
-                            "end": "2026-11-24",
-                            "progress": 100,
-                            "manDays": 1.0,
-                            "weightPct": 2,
-                            "pic": "Laureate (APP)",
-                            "note": "[CR 10 Dis 2026 • 1 Man-days • Pemberat 2% • Status Vendor: Not Started]\nLangkah: 1. Show the payment method in the transaction list.\n2. Show the same details when users open a transaction.\nHasil Dijangka: Payment method shown in transaction details."
-              },
-              {
-                            "id": "hh_cr_9",
-                            "phase": "2. Development (Pembangunan & Integrasi)",
-                            "name": "#09 Update Kutipan Kompaun",
-                            "start": "2026-11-24",
-                            "end": "2026-11-24",
-                            "progress": 100,
-                            "manDays": 1.0,
-                            "weightPct": 2,
-                            "pic": "Laureate (APP)",
-                            "note": "[CR 10 Dis 2026 • 1 Man-days • Pemberat 2% • Status Vendor: Not Started]\nLangkah: 1. Rename the menu to 'Kutipan Kompaun'.\n2. After a compound number is selected, remove the mandatory vehicle plate number.\nHasil Dijangka: Updated Kutipan Kompaun screen and fields."
-              },
-              {
-                            "id": "hh_cr_10",
-                            "phase": "2. Development (Pembangunan & Integrasi)",
-                            "name": "#10 View and Print Bank Receipts",
-                            "start": "2026-11-25",
-                            "end": "2026-11-25",
-                            "progress": 100,
-                            "manDays": 1.0,
-                            "weightPct": 2,
-                            "pic": "Laureate (APP)",
-                            "note": "[CR 10 Dis 2026 • 1 Man-days • Pemberat 2% • Status Vendor: Not Started]\nLangkah: 1. Get the receipt format from the bank.\n2. Let users view EZPAY and bank receipts and print bank receipts.\n3. Keep the existing display for older receipts.\nHasil Dijangka: Users can view and print the correct receipt."
-              },
-              {
-                            "id": "hh_cr_11",
-                            "phase": "2. Development (Pembangunan & Integrasi)",
-                            "name": "#11 Add Bank QR Payment to Handheld",
-                            "start": "2026-11-25",
-                            "end": "2026-11-26",
-                            "progress": 0,
-                            "manDays": 3.0,
-                            "weightPct": 7,
-                            "pic": "Laureate (APP)",
-                            "note": "[CR 10 Dis 2026 • 3 Man-days • Pemberat 7% • Status Vendor: Not Started]\nLangkah: 1. Add Bank QR as a payment choice in the handheld app.\n2. Connect to the bank to create the payment and show its QR code.\n3. Update Cukai Taksiran, Cagaran, Kompaun/Caj Kapit, Sewaan, Gerai Pasar, Perumahan and Terimaan Pelbagai collections.\n4. Show the payment result and receipt.\nHasil Dijangka: Bank QR payments work across affected handheld collection modules."
-              },
-              {
-                            "id": "hh_cr_13",
-                            "phase": "2. Development (Pembangunan & Integrasi)",
-                            "name": "#13 Connect KCK to DREAMS",
-                            "start": "2026-11-27",
-                            "end": "2026-11-30",
-                            "progress": 0,
-                            "manDays": 3.0,
-                            "weightPct": 7,
-                            "pic": "Laureate (Backend/API)",
-                            "note": "[CR 10 Dis 2026 • 3 Man-days • Pemberat 7% • Status Vendor: Not Started]\nLangkah: 1. Connect KCK (Kutipan Caj Kapit) to DREAMS.\n2. Send and receive the correct payment details with DREAMS.\n3. Check transaction status, errors and payment flow.\nHasil Dijangka: KCK payment connection tested and ready."
-              },
-              {
-                            "id": "hh_cr_14",
-                            "phase": "2. Development (Pembangunan & Integrasi)",
-                            "name": "#14 Show EZPAY and Bank Receipt QR",
-                            "start": "2026-11-27",
-                            "end": "2026-11-30",
-                            "progress": 100,
-                            "manDays": 3.0,
-                            "weightPct": 7,
-                            "pic": "Laureate (Mobile)",
-                            "note": "[CR 10 Dis 2026 • 3 Man-days • Pemberat 7% • Status Vendor: Not Started]\nLangkah: 1. Show the EZPAY receipt QR code after payment.\n2. Show the bank receipt QR code using the bank receipt details.\nHasil Dijangka: EZPAY and bank receipt QR codes working."
-              },
-              {
-                            "id": "hh_cr_26",
-                            "phase": "3. Testing (Ujian Penerimaan & Semakan)",
-                            "name": "#26 Prepare Handheld, KCK and Web Test Cases",
-                            "start": "2026-12-09",
-                            "end": "2026-12-10",
-                            "progress": 0,
-                            "manDays": 2.0,
-                            "weightPct": 6,
-                            "pic": "Laureate (BA)",
-                            "note": "[CR 10 Dis 2026 • 2 Man-days • Pemberat 6% • Status Vendor: Not Started]\nLangkah: 1. Prepare payment test cases for Handheld and KCK.\n2. Include Web filters, Jabatan ALL, auto-rekon and collection reports.\n3. Prepare user instructions and a checklist.\nHasil Dijangka: Test cases and user checklist ready."
-              },
-              {
-                            "id": "hh_cr_27",
-                            "phase": "3. Testing (Ujian Penerimaan & Semakan)",
-                            "name": "#27 Test Handheld, KCK and Web Changes",
-                            "start": "2026-12-11",
-                            "end": "2026-12-15",
-                            "progress": 0,
-                            "manDays": 2.0,
-                            "weightPct": 6,
-                            "pic": "Laureate (BA)",
-                            "note": "[CR 10 Dis 2026 • 2 Man-days • Pemberat 6% • Status Vendor: Not Started]\nLangkah: 1. Test Handheld, KCK, EZPAY Web and related APIs.\n2. Check the new filters, report, auto-rekon and bank approval code.\n3. Record results and get user confirmation.\nHasil Dijangka: Handheld, KCK and Web tests passed."
-              },
-              {
-                            "id": "hh_cr_29",
-                            "phase": "4. Deployment (Pelancaran & Semakan Pasca-Go-Live)",
-                            "name": "#29 Deploy Handheld, KCK and Web",
-                            "start": "2026-12-16",
-                            "end": "2026-12-17",
-                            "progress": 0,
-                            "manDays": 2.0,
-                            "weightPct": 5,
-                            "pic": "Laureate (Deployment & Support)",
-                            "note": "[CR 10 Dis 2026 • 2 Man-days • Pemberat 5% • Status Vendor: Not Started]\nLangkah: 1. Prepare the Web, API and Handheld release files.\n2. Deploy the updates and confirm the system settings.\n3. Check payments, receipts, reports and bank approval code after release.\nHasil Dijangka: Handheld, KCK and Web updates live."
-              },
-              {
-                            "id": "hh_cr_30",
-                            "phase": "5. Post-Deployment Training (Latihan Pengguna)",
-                            "name": "#30 Conduct Post-Deployment User Training",
-                            "start": "2026-12-31",
-                            "end": "2026-12-31",
-                            "progress": 0,
-                            "manDays": 0.0,
-                            "weightPct": 0,
-                            "pic": "Laureate (BA / Support)",
-                            "note": "[CR 10 Dis 2026 • Post-Deployment (TBC) • Status Vendor: Not Scheduled]\nLangkah: 1. Prepare training materials for Handheld, KCK and EZPAY Web changes.\n2. Walk users through the updated payment, receipt, report and bank approval code flows.\n3. Record attendance, questions and notes.\nHasil Dijangka: Users trained and post-deployment completed."
+                id: 'hh_3',
+                phase: '4. Penghantaran Fizikal & Go-Live Operasi',
+                name: 'Penyelarasan Laporan Progresif Bersepadu (Handheld + Kiosk)',
+                start: '2026-12-08',
+                end: '2026-12-22',
+                progress: 40,
+                pic: 'Laureate System Solutions',
+                note: 'Penggabungan rekod kutipan Handheld dan Kiosk dalam satu paparan laporan bersepadu.'
               }
-],
+            ],
             improvements: [
               {
-                id: 'imp_hh_qr',
-                actionNo: 'CR #11',
-                title: 'Penambahan Pilihan Bayaran Bank QR pada Handheld bagi 7 Modul Kutipan',
-                desc: 'Menyokong bayaran Bank QR bagi Cukai Taksiran, Cagaran, Kompaun/Caj Kapit, Sewaan, Gerai Pasar, Perumahan dan Terimaan Pelbagai (#11 - 3 Man-days).',
-                owner: 'Laureate (APP)',
-                target: '15 Dis 2026 (UAT)',
+                id: 'imp_hh_extra',
+                actionNo: 'Operasi',
+                title: 'Pemantauan Log Ralat Timeout Pelayan DREAMS & Kawalan Kutipan Tunai',
+                desc: 'Menangani transaksi tergantung akibat timeout semakan ID Pelanggan DREAMS dan mengekalkan pengesahan manual serahan tunai kaunter.',
+                owner: 'Laureate System Solutions',
+                target: 'Berterusan',
                 status: 'Dalam Pelaksanaan',
-                urgent: true
-              },
-              {
-                id: 'imp_hh_kck',
-                actionNo: 'CR #13',
-                title: 'Integrasi Sambungan KCK (Kutipan Caj Kapit) ke Sistem DREAMS',
-                desc: 'Menghantar dan menerima maklumat bayaran KCK dengan DREAMS serta menyemak status transaksi dan ralat (#13 - 3 Man-days).',
-                owner: 'Laureate (Backend/API)',
-                target: '15 Dis 2026 (UAT)',
-                status: 'Dalam Pelaksanaan',
-                urgent: true
+                urgent: false
               }
             ]
           },
           {
             id: 'proj_kiosk',
             shortCode: '03',
-            shortLabel: 'KIOSK (11 MODUL)',
+            shortLabel: 'KIOSK LAYAN DIRI',
             pillColor: '#37628b',
-            name: 'Kiosk Layan Diri eZpay – 11 Modul Kutipan (CR)',
+            name: 'Kiosk Layan Diri eZpay (Pilot)',
             manager: 'Zainol Rashid Bin Razali',
             vendor: 'Laureate System Solutions Sdn Bhd',
-            startDate: '2026-11-23',
-            scope: 'Jadual rasmi CR Kiosk 10 Dis 2026 (21 tugasan pembangunan + 1 latihan • 40 Man-days, sasaran siap 30 Dis 2026): API & skrin Terma & Syarat (#02-#03), sambungan API Bayaran & Resit berpusat (#04-#05), pembangunan kesemua 11 modul kutipan (#06-#16), UAT 11 modul (#17-#19) dan Deployment (#20-#21).',
+            startDate: '2026-11-18',
+            scope: 'Pembangunan Kiosk Konsep A (pilihan modul dahulu), tema bendera Wilayah Persekutuan, integrasi API pecahan modul DREAMS, penghantaran pertengahan Dis 2026 & Go-Live Jan 2027.',
             phases: [...DEFAULT_PHASES],
             tasks: [
               {
-                            "id": "ks_cr_1",
-                            "phase": "1. Planning (Perancangan & Keperluan)",
-                            "name": "#01 Confirm Kiosk Module Requirements",
-                            "start": "2026-11-23",
-                            "end": "2026-11-23",
-                            "progress": 100,
-                            "manDays": 2.0,
-                            "weightPct": 5,
-                            "pic": "Laureate (BA)",
-                            "note": "[CR 10 Dis 2026 • 2 Man-days • Pemberat 5% • Status Vendor: Not Started]\nLangkah: 1. Review the 11 Kiosk modules and the existing Handheld payment steps.\n2. Confirm the details, payment steps and receipts needed for each module.\nHasil Dijangka: Confirmed scope and payment steps for all 11 modules."
+                id: 'ks_1',
+                phase: '1. Reka Bentuk UI/UX & Penyelarasan Skop',
+                name: 'Penyediaan 3 Cadangan Mockup UI Kiosk (Tema Wilayah Persekutuan)',
+                start: '2026-11-19',
+                end: '2026-12-04',
+                progress: 100,
+                pic: 'Laureate System Solutions',
+                note: 'Warna asas Biru, Merah, Kuning/Putih berserta penafian jenis bil bagi setiap ikon modul.'
               },
               {
-                            "id": "ks_cr_2",
-                            "phase": "2. Development (Pembangunan & Integrasi)",
-                            "name": "#02 Create Kiosk Terms & Conditions API",
-                            "start": "2026-11-24",
-                            "end": "2026-11-24",
-                            "progress": 100,
-                            "manDays": 2.0,
-                            "weightPct": 5,
-                            "pic": "Laureate (API)",
-                            "note": "[CR 10 Dis 2026 • 2 Man-days • Pemberat 5% • Status Vendor: Not Started]\nLangkah: 1. Create one API to return the Terms & Conditions for the selected Kiosk module.\n2. Return the information needed to show and confirm the terms before payment.\nHasil Dijangka: Terms & Conditions API ready for all modules."
+                id: 'ks_2',
+                phase: '1. Reka Bentuk UI/UX & Penyelarasan Skop',
+                name: 'Penukaran Istilah Dalaman "Terima Pelbagai" kepada Ayat Mesra Awam',
+                start: '2026-11-19',
+                end: '2026-12-05',
+                progress: 100,
+                pic: 'En. Bilal',
+                note: 'Diselaraskan bersama pasukan En. Bilal untuk kegunaan orang awam (public user).'
               },
               {
-                            "id": "ks_cr_3",
-                            "phase": "2. Development (Pembangunan & Integrasi)",
-                            "name": "#03 Implement Terms & Conditions on Kiosk",
-                            "start": "2026-11-25",
-                            "end": "2026-11-25",
-                            "progress": 100,
-                            "manDays": 2.0,
-                            "weightPct": 5,
-                            "pic": "Laureate (APP)",
-                            "note": "[CR 10 Dis 2026 • 2 Man-days • Pemberat 5% • Status Vendor: Not Started]\nLangkah: 1. Show Terms & Conditions before payment.\n2. Add the Agree button and allow payment only after agreement.\n3. Use the same screen for all 11 modules.\nHasil Dijangka: Terms & Conditions implemented in Kiosk."
+                id: 'ks_3',
+                phase: '2. Pembangunan Sistem & Integrasi API',
+                name: 'Pembangunan Aliran Kerja Konsep A & Integrasi API Pecahan Modul DREAMS',
+                start: '2026-11-23',
+                end: '2026-12-13',
+                progress: 75,
+                pic: 'Laureate System Solutions',
+                note: 'Pengguna memilih ikon/modul terlebih dahulu sebelum memasukkan no. akaun. Add-to-Cart ditangguh ke Versi 2.'
               },
               {
-                            "id": "ks_cr_4",
-                            "phase": "2. Development (Pembangunan & Integrasi)",
-                            "name": "#04 Connect Kiosk to EZPAY Payment API",
-                            "start": "2026-11-25",
-                            "end": "2026-11-26",
-                            "progress": 100,
-                            "manDays": 3.0,
-                            "weightPct": 8,
-                            "pic": "Laureate (API)",
-                            "note": "[CR 10 Dis 2026 • 3 Man-days • Pemberat 8% • Status Vendor: Not Started]\nLangkah: 1. Connect Kiosk payment requests to existing EZPAY payment services.\n2. Return the bank QR code, payment status and receipt details for Kiosk.\nHasil Dijangka: Kiosk can use the existing payment services."
+                id: 'ks_4',
+                phase: '4. Penghantaran Fizikal & Go-Live Operasi',
+                name: 'Penghantaran Fizikal Unit Kiosk ke Lokasi DBKL',
+                start: '2026-12-14',
+                end: '2026-12-20',
+                progress: 20,
+                pic: 'Laureate System Solutions',
+                note: 'Sasaran penghantaran fizikal pada pertengahan Disember 2026.'
               },
               {
-                            "id": "ks_cr_5",
-                            "phase": "2. Development (Pembangunan & Integrasi)",
-                            "name": "#05 Build Kiosk Payment and Receipt Screens",
-                            "start": "2026-11-26",
-                            "end": "2026-11-27",
-                            "progress": 100,
-                            "manDays": 2.0,
-                            "weightPct": 5,
-                            "pic": "Laureate (APP)",
-                            "note": "[CR 10 Dis 2026 • 2 Man-days • Pemberat 5% • Status Vendor: Not Started]\nLangkah: 1. Show payment options and the bank QR code on Kiosk.\n2. Display the payment result and receipt after payment.\n3. Use the shared payment screens for every module.\nHasil Dijangka: Common Kiosk payment and receipt flow ready."
-              },
-              {
-                            "id": "ks_cr_6",
-                            "phase": "2. Development (Pembangunan & Integrasi)",
-                            "name": "#06 Develop Kiosk Module: Cagaran",
-                            "start": "2026-11-30",
-                            "end": "2026-12-01",
-                            "progress": 100,
-                            "manDays": 2.0,
-                            "weightPct": 5,
-                            "pic": "Laureate (APP)",
-                            "note": "[CR 10 Dis 2026 • 2 Man-days • Pemberat 5% • Status Vendor: Not Started]\nLangkah: 1. Build the Cagaran screen on Kiosk.\n2. Connect it to the existing EZPAY/Handheld services to get the required collection details.\n3. Connect the module to Terms & Conditions, payment status and receipt screens.\nHasil Dijangka: Cagaran payment flow works on Kiosk."
-              },
-              {
-                            "id": "ks_cr_7",
-                            "phase": "2. Development (Pembangunan & Integrasi)",
-                            "name": "#07 Develop Kiosk Module: Cukai Taksiran",
-                            "start": "2026-12-01",
-                            "end": "2026-12-02",
-                            "progress": 100,
-                            "manDays": 2.0,
-                            "weightPct": 5,
-                            "pic": "Laureate (APP)",
-                            "note": "[CR 10 Dis 2026 • 2 Man-days • Pemberat 5% • Status Vendor: Not Started]\nLangkah: 1. Build the Cukai Taksiran screen on Kiosk.\n2. Connect it to the existing EZPAY/Handheld services to get the required collection details.\n3. Connect the module to Terms & Conditions, payment status and receipt screens.\nHasil Dijangka: Cukai Taksiran payment flow works on Kiosk."
-              },
-              {
-                            "id": "ks_cr_8",
-                            "phase": "2. Development (Pembangunan & Integrasi)",
-                            "name": "#08 Develop Kiosk Module: Sewa Rumah",
-                            "start": "2026-12-03",
-                            "end": "2026-12-04",
-                            "progress": 100,
-                            "manDays": 2.0,
-                            "weightPct": 5,
-                            "pic": "Laureate (APP)",
-                            "note": "[CR 10 Dis 2026 • 2 Man-days • Pemberat 5% • Status Vendor: Not Started]\nLangkah: 1. Build the Sewa Rumah screen on Kiosk.\n2. Connect it to the existing EZPAY/Handheld services to get the required collection details.\n3. Connect the module to Terms & Conditions, payment status and receipt screens.\nHasil Dijangka: Sewa Rumah payment flow works on Kiosk."
-              },
-              {
-                            "id": "ks_cr_9",
-                            "phase": "2. Development (Pembangunan & Integrasi)",
-                            "name": "#09 Develop Kiosk Module: Sewaan/Caj Perkhidmatan Gerai Pasar",
-                            "start": "2026-12-04",
-                            "end": "2026-12-08",
-                            "progress": 100,
-                            "manDays": 3.0,
-                            "weightPct": 8,
-                            "pic": "Laureate (APP)",
-                            "note": "[CR 10 Dis 2026 • 3 Man-days • Pemberat 8% • Status Vendor: Not Started]\nLangkah: 1. Build the Sewaan/Caj Perkhidmatan Gerai Pasar screen on Kiosk.\n2. Connect it to the existing EZPAY/Handheld services to get the required collection details.\n3. Connect the module to Terms & Conditions, payment status and receipt screens.\nHasil Dijangka: Sewaan/Caj Perkhidmatan Gerai Pasar payment flow works on Kiosk."
-              },
-              {
-                            "id": "ks_cr_10",
-                            "phase": "2. Development (Pembangunan & Integrasi)",
-                            "name": "#10 Develop Kiosk Module: Sewaan Hartanah",
-                            "start": "2026-12-08",
-                            "end": "2026-12-09",
-                            "progress": 100,
-                            "manDays": 2.0,
-                            "weightPct": 5,
-                            "pic": "Laureate (APP)",
-                            "note": "[CR 10 Dis 2026 • 2 Man-days • Pemberat 5% • Status Vendor: Not Started]\nLangkah: 1. Build the Sewaan Hartanah screen on Kiosk.\n2. Connect it to the existing EZPAY/Handheld services to get the required collection details.\n3. Connect the module to Terms & Conditions, payment status and receipt screens.\nHasil Dijangka: Sewaan Hartanah payment flow works on Kiosk."
-              },
-              {
-                            "id": "ks_cr_11",
-                            "phase": "2. Development (Pembangunan & Integrasi)",
-                            "name": "#11 Develop Kiosk Module: Sewaan Parkir Awam",
-                            "start": "2026-12-10",
-                            "end": "2026-12-10",
-                            "progress": 100,
-                            "manDays": 1.0,
-                            "weightPct": 2,
-                            "pic": "Laureate (APP)",
-                            "note": "[CR 10 Dis 2026 • 1 Man-days • Pemberat 2% • Status Vendor: Not Started]\nLangkah: 1. Build the Sewaan Parkir Awam screen on Kiosk.\n2. Connect it to the existing EZPAY/Handheld services to get the required collection details.\n3. Connect the module to Terms & Conditions, payment status and receipt screens.\nHasil Dijangka: Sewaan Parkir Awam payment flow works on Kiosk."
-              },
-              {
-                            "id": "ks_cr_12",
-                            "phase": "2. Development (Pembangunan & Integrasi)",
-                            "name": "#12 Develop Kiosk Module: Sewaan Pelbagai",
-                            "start": "2026-12-11",
-                            "end": "2026-12-14",
-                            "progress": 100,
-                            "manDays": 2.0,
-                            "weightPct": 5,
-                            "pic": "Laureate (APP)",
-                            "note": "[CR 10 Dis 2026 • 2 Man-days • Pemberat 5% • Status Vendor: Not Started]\nLangkah: 1. Build the Sewaan Pelbagai screen on Kiosk.\n2. Connect it to the existing EZPAY/Handheld services to get the required collection details.\n3. Connect the module to Terms & Conditions, payment status and receipt screens.\nHasil Dijangka: Sewaan Pelbagai payment flow works on Kiosk."
-              },
-              {
-                            "id": "ks_cr_13",
-                            "phase": "2. Development (Pembangunan & Integrasi)",
-                            "name": "#13 Develop Kiosk Module: Bil Air Rumah",
-                            "start": "2026-12-14",
-                            "end": "2026-12-15",
-                            "progress": 100,
-                            "manDays": 2.0,
-                            "weightPct": 5,
-                            "pic": "Laureate (APP)",
-                            "note": "[CR 10 Dis 2026 • 2 Man-days • Pemberat 5% • Status Vendor: Not Started]\nLangkah: 1. Build the Bil Air Rumah screen on Kiosk.\n2. Connect it to the existing EZPAY/Handheld services to get the required collection details.\n3. Connect the module to Terms & Conditions, payment status and receipt screens.\nHasil Dijangka: Bil Air Rumah payment flow works on Kiosk."
-              },
-              {
-                            "id": "ks_cr_14",
-                            "phase": "2. Development (Pembangunan & Integrasi)",
-                            "name": "#14 Develop Kiosk Module: Yuran Perkhidmatan Perumahan",
-                            "start": "2026-12-16",
-                            "end": "2026-12-16",
-                            "progress": 100,
-                            "manDays": 1.0,
-                            "weightPct": 2,
-                            "pic": "Laureate (APP)",
-                            "note": "[CR 10 Dis 2026 • 1 Man-days • Pemberat 2% • Status Vendor: Not Started]\nLangkah: 1. Build the Yuran Perkhidmatan Perumahan screen on Kiosk.\n2. Connect it to the existing EZPAY/Handheld services to get the required collection details.\n3. Connect the module to Terms & Conditions, payment status and receipt screens.\nHasil Dijangka: Yuran Perkhidmatan Perumahan payment flow works on Kiosk."
-              },
-              {
-                            "id": "ks_cr_15",
-                            "phase": "2. Development (Pembangunan & Integrasi)",
-                            "name": "#15 Develop Kiosk Module: Terimaan Pelbagai",
-                            "start": "2026-12-17",
-                            "end": "2026-12-18",
-                            "progress": 100,
-                            "manDays": 2.0,
-                            "weightPct": 5,
-                            "pic": "Laureate (APP)",
-                            "note": "[CR 10 Dis 2026 • 2 Man-days • Pemberat 5% • Status Vendor: Not Started]\nLangkah: 1. Build the Terimaan Pelbagai screen on Kiosk.\n2. Connect it to the existing EZPAY/Handheld services to get the required collection details.\n3. Connect the module to Terms & Conditions, payment status and receipt screens.\nHasil Dijangka: Terimaan Pelbagai payment flow works on Kiosk."
-              },
-              {
-                            "id": "ks_cr_16",
-                            "phase": "2. Development (Pembangunan & Integrasi)",
-                            "name": "#16 Develop Kiosk Module: Kompaun Trafik",
-                            "start": "2026-12-18",
-                            "end": "2026-12-21",
-                            "progress": 100,
-                            "manDays": 2.0,
-                            "weightPct": 5,
-                            "pic": "Laureate (APP)",
-                            "note": "[CR 10 Dis 2026 • 2 Man-days • Pemberat 5% • Status Vendor: Not Started]\nLangkah: 1. Build the Kompaun Trafik screen on Kiosk.\n2. Connect it to the existing EZPAY/Handheld services to get the required collection details.\n3. Connect the module to Terms & Conditions, payment status and receipt screens.\nHasil Dijangka: Kompaun Trafik payment flow works on Kiosk."
-              },
-              {
-                            "id": "ks_cr_17",
-                            "phase": "3. Testing (Ujian Penerimaan & Semakan)",
-                            "name": "#17 Prepare Kiosk Test Cases",
-                            "start": "2026-12-18",
-                            "end": "2026-12-18",
-                            "progress": 0,
-                            "manDays": 1.0,
-                            "weightPct": 3,
-                            "pic": "Laureate (BA)",
-                            "note": "[CR 10 Dis 2026 • 1 Man-days • Pemberat 3% • Status Vendor: Not Started]\nLangkah: 1. Prepare test steps for all 11 modules.\n2. Include Terms & Conditions, QR payment, payment status and receipt checks.\nHasil Dijangka: Kiosk test checklist ready."
-              },
-              {
-                            "id": "ks_cr_18",
-                            "phase": "3. Testing (Ujian Penerimaan & Semakan)",
-                            "name": "#18 Test All 11 Kiosk Modules",
-                            "start": "2026-12-22",
-                            "end": "2026-12-24",
-                            "progress": 0,
-                            "manDays": 4.0,
-                            "weightPct": 10,
-                            "pic": "Laureate (BA)",
-                            "note": "[CR 10 Dis 2026 • 4 Man-days • Pemberat 10% • Status Vendor: Not Started]\nLangkah: 1. Test each Kiosk module from selection to payment and receipt.\n2. Check correct collection details, Terms & Conditions and failed payments.\n3. Record issues and retest fixes.\nHasil Dijangka: All 11 module test results recorded."
-              },
-              {
-                            "id": "ks_cr_19",
-                            "phase": "3. Testing (Ujian Penerimaan & Semakan)",
-                            "name": "#19 Final Kiosk User Testing",
-                            "start": "2026-12-28",
-                            "end": "2026-12-28",
-                            "progress": 0,
-                            "manDays": 1.0,
-                            "weightPct": 2,
-                            "pic": "Laureate (BA)",
-                            "note": "[CR 10 Dis 2026 • 1 Man-days • Pemberat 2% • Status Vendor: Not Started]\nLangkah: 1. Let users test the 11 Kiosk modules.\n2. Confirm the modules and payment receipts are ready for release.\nHasil Dijangka: Final user testing completed."
-              },
-              {
-                            "id": "ks_cr_20",
-                            "phase": "4. Deployment (Pelancaran & Semakan Pasca-Go-Live)",
-                            "name": "#20 Deploy Kiosk Modules",
-                            "start": "2026-12-29",
-                            "end": "2026-12-29",
-                            "progress": 0,
-                            "manDays": 1.0,
-                            "weightPct": 3,
-                            "pic": "Laureate (Deployment & Support)",
-                            "note": "[CR 10 Dis 2026 • 1 Man-days • Pemberat 3% • Status Vendor: Not Started]\nLangkah: 1. Release all 11 modules and the shared payment screens.\n2. Set up Kiosk API access and confirm the production version.\nHasil Dijangka: Kiosk changes released."
-              },
-              {
-                            "id": "ks_cr_21",
-                            "phase": "4. Deployment (Pelancaran & Semakan Pasca-Go-Live)",
-                            "name": "#21 Check Kiosk After Deployment",
-                            "start": "2026-12-30",
-                            "end": "2026-12-30",
-                            "progress": 0,
-                            "manDays": 1.0,
-                            "weightPct": 2,
-                            "pic": "Laureate (APP)",
-                            "note": "[CR 10 Dis 2026 • 1 Man-days • Pemberat 2% • Status Vendor: Not Started]\nLangkah: 1. Open each Kiosk module after deployment.\n2. Check Terms & Conditions, payment screens and receipt display.\nHasil Dijangka: Kiosk release checked after deployment."
-              },
-              {
-                            "id": "ks_cr_22",
-                            "phase": "5. Post-Deployment Training (Latihan Pengguna)",
-                            "name": "#22 Conduct Post-Deployment User Training",
-                            "start": "2026-12-31",
-                            "end": "2026-12-31",
-                            "progress": 0,
-                            "manDays": 0.0,
-                            "weightPct": 0,
-                            "pic": "Laureate (Project Manager)",
-                            "note": "[CR 10 Dis 2026 • Post-Deployment (TBC) • Status Vendor: Not Scheduled]\nLangkah: 1. Prepare training materials for all 11 Kiosk modules.\n2. Demonstrate module selection, Terms & Conditions, QR payment and receipt flow.\n3. Record attendance, questions and notes.\nHasil Dijangka: Users trained on all 11 Kiosk modules completed."
+                id: 'ks_5',
+                phase: '4. Penghantaran Fizikal & Go-Live Operasi',
+                name: 'Ujian Lapangan & Sasaran Go-Live Projek Rintis (Pilot)',
+                start: '2026-12-21',
+                end: '2027-01-15',
+                progress: 0,
+                pic: 'UMKB & Laureate',
+                note: 'Sasaran Go-Live rasmi projek rintis Kiosk eZpay pada Januari 2027.'
               }
-],
+            ],
             improvements: [
               {
                 id: 'act_1',
                 actionNo: 'Bil. 1',
-                title: 'Pembangunan 11 Modul Kutipan Kiosk & Skrin Terma/Bayaran Sepunya (#02–#16)',
-                desc: 'Merangkumi Cagaran, Cukai Taksiran, Sewa Rumah, Gerai Pasar, Sewaan Hartanah, Parkir Awam, Sewaan Pelbagai, Bil Air Rumah, Yuran Perumahan, Terimaan Pelbagai dan Kompaun Trafik.',
-                owner: 'Laureate (API & APP)',
-                target: '21 Dis 2026',
+                title: '3 Cadangan Reka Bentuk Antaramuka (UI) Kiosk & Penafian Modul',
+                desc: 'Reka bentuk menggunakan warna tema bendera Wilayah Persekutuan (Biru, Merah, Kuning/Putih) dan penerangan jenis bil pada setiap modul.',
+                owner: 'Laureate System Solutions',
+                target: 'Sebelum Dis 2026',
                 status: 'Selesai Dilaksana',
                 urgent: true
               },
               {
                 id: 'act_2',
                 actionNo: 'Bil. 2',
-                title: 'Ujian Penerimaan (UAT) & Pelancaran 11 Modul Kiosk (#17–#21)',
-                desc: 'Ujian menyeluruh kesemua 11 modul Kiosk (22–28 Dis) diikuti Deployment & semakan pasca-pelancaran pada 29–30 Disember 2026.',
-                owner: 'Laureate (BA & Deployment)',
-                target: '30 Dis 2026',
-                status: 'Dalam Pelaksanaan',
+                title: 'Draf Ayat & Istilah Mesra Pengguna Awam bagi Modul Kiosk',
+                desc: 'Menggantikan istilah teknikal dalaman seperti "Terima Pelbagai" kepada bahasa mudah difahami orang awam.',
+                owner: 'En. Bilal',
+                target: 'Segera',
+                status: 'Selesai Dilaksana',
                 urgent: true
               }
             ]
@@ -2552,37 +1685,31 @@
             tasks: [
               {
                 id: 'php_1',
-                phase: '1. Planning (Perancangan & Keperluan)',
+                phase: '1. Reka Bentuk UI/UX & Penyelarasan Skop',
                 name: 'Audit Keserasian Kod Sumber PHP 7.2 ke PHP 8.0 / Laravel Terkini',
                 start: '2026-11-19',
                 end: '2026-12-05',
                 progress: 80,
-                manDays: 3,
-                weightPct: 40,
                 pic: 'Laureate System Solutions',
                 note: 'Penilaian teknikal bagi kedua-dua sistem Handheld dan Kiosk.'
               },
               {
                 id: 'php_2',
-                phase: '1. Planning (Perancangan & Keperluan)',
+                phase: '1. Reka Bentuk UI/UX & Penyelarasan Skop',
                 name: 'Penyediaan Kertas Cadangan & Sebut Harga Berasingan kepada JKEW',
                 start: '2026-12-01',
                 end: '2026-12-16',
                 progress: 35,
-                manDays: 3,
-                weightPct: 30,
                 pic: 'Laureate System Solutions',
                 note: 'Skop berasingan daripada kos pembangunan Kiosk sedia ada untuk kelulusan kewangan DBKL.'
               },
               {
                 id: 'php_3',
-                phase: '2. Development (Pembangunan & Integrasi)',
+                phase: '2. Pembangunan Sistem & Integrasi API',
                 name: 'Pelaksanaan Migrasi Pelayan & Ujian Regresi Sistem',
                 start: '2026-12-17',
                 end: '2027-01-20',
                 progress: 0,
-                manDays: 4,
-                weightPct: 30,
                 pic: 'Laureate System Solutions',
                 note: 'Tertakluk kepada kelulusan kertas kerja dan sebut harga oleh pihak kewangan DBKL.'
               }
@@ -2620,7 +1747,7 @@
     }
 
     function formatShortDate(str) {
-      if (!str || str === '2026-12-31') return 'TBC (Post-Deploy)';
+      if (!str) return '-';
       return parseDate(str).toLocaleDateString('ms-MY', { day: '2-digit', month: 'short' });
     }
 
@@ -2676,45 +1803,38 @@
       return list;
     }
 
-    /* Pengiraan kemajuan berpemberat berdasarkan Man-days / tempoh hari supaya selaras dengan angka CR Vendor (60% & 80%) */
     function calcProjectProgress(project) {
-      const activeTasks = project.tasks.filter(t => t.start !== '2026-12-31');
-      if (!activeTasks.length) return 0;
+      if (!project.tasks.length) return 0;
       let weighted = 0;
-      let totalWeight = 0;
-      activeTasks.forEach(t => {
-        const w = (typeof t.manDays === 'number' && t.manDays > 0)
-          ? t.manDays
-          : Math.max(1, diffDays(parseDate(t.start), parseDate(t.end)) + 1);
-        weighted += t.progress * w;
-        totalWeight += w;
+      let totalDays = 0;
+      project.tasks.forEach(t => {
+        const dur = Math.max(1, diffDays(parseDate(t.start), parseDate(t.end)) + 1);
+        weighted += t.progress * dur;
+        totalDays += dur;
       });
-      return Math.round(weighted / totalWeight);
+      return Math.round(weighted / totalDays);
     }
 
     function calcOverallProgress() {
-      const allTasks = getAllTasksWithProject(state.projects).filter(t => t.start !== '2026-12-31');
+      const allTasks = getAllTasksWithProject(state.projects);
       if (!allTasks.length) return 0;
       let weighted = 0;
-      let totalWeight = 0;
+      let totalDays = 0;
       allTasks.forEach(t => {
-        const w = (typeof t.manDays === 'number' && t.manDays > 0)
-          ? t.manDays
-          : Math.max(1, diffDays(parseDate(t.start), parseDate(t.end)) + 1);
-        weighted += t.progress * w;
-        totalWeight += w;
+        const dur = Math.max(1, diffDays(parseDate(t.start), parseDate(t.end)) + 1);
+        weighted += t.progress * dur;
+        totalDays += dur;
       });
-      return Math.round(weighted / totalWeight);
+      return Math.round(weighted / totalDays);
     }
 
     function getTaskStatus(task) {
       const today = getReferenceToday();
       const end = parseDate(task.end);
-      if (task.start === '2026-12-31') return { label: 'Post-Deploy', dot: 'bg-slate-400', bar: 'bg-slate-400', text: 'text-slate-500' };
       if (task.progress >= 100) return { label: 'Selesai', dot: 'bg-emerald-600', bar: 'bg-emerald-600', text: 'text-emerald-700' };
-      if (end < today) return { label: 'Perhatian / Tertangguh', dot: 'bg-rose-600', bar: 'bg-rose-600', text: 'text-rose-700' };
+      if (end < today) return { label: 'Lewat', dot: 'bg-rose-600', bar: 'bg-rose-600', text: 'text-rose-700' };
       if (task.progress > 0) return { label: 'Berjalan', dot: 'bg-[#1e4b7a]', bar: 'bg-[#1e4b7a]', text: 'text-[#1e4b7a]' };
-      return { label: 'Dijadualkan', dot: 'bg-slate-400', bar: 'bg-slate-400', text: 'text-slate-500' };
+      return { label: 'Belum Mula', dot: 'bg-slate-400', bar: 'bg-slate-400', text: 'text-slate-500' };
     }
 
     function switchTab(tab) {
@@ -2746,7 +1866,8 @@
 
     function renderHeaderBadges() {
       const allImps = getAllImprovementsWithProject();
-      document.getElementById('header-action-count').textContent = allImps.length;
+      const officialCount = allImps.filter(i => i.actionNo && i.actionNo.startsWith('Bil.')).length || allImps.length;
+      document.getElementById('header-action-count').textContent = officialCount;
 
       const urgentOpen = allImps.filter(i => i.urgent && i.status !== 'Selesai Dilaksana').length;
       const bellDot = document.getElementById('urgent-bell-dot');
@@ -2760,7 +1881,7 @@
       if (!listEl || !summaryEl) return;
 
       const allTasks = getAllTasksWithProject(state.projects);
-      const priorityIds = ['hh_cr_29', 'ks_cr_18', 'ks_cr_21'];
+      const priorityIds = ['ks_4', 'pt_3', 'ks_5'];
       let milestones = priorityIds
         .map(id => allTasks.find(t => t.id === id))
         .filter(Boolean);
@@ -2798,7 +1919,7 @@
       summaryEl.innerHTML = `
         <span class="inline-flex items-center gap-1"><strong class="text-emerald-700">${doneCount}</strong> Selesai</span>
         <span class="inline-flex items-center gap-1"><strong class="text-[#1e4b7a]">${activeCount}</strong> Berjalan</span>
-        <span class="inline-flex items-center gap-1"><strong class="text-slate-700">${pendingCount}</strong> Baki</span>
+        <span class="inline-flex items-center gap-1"><strong class="text-slate-700">${pendingCount}</strong> Belum Mula</span>
       `;
     }
 
@@ -2836,7 +1957,7 @@
       const orderedProjects = normalizeProjectsOrder(state.projects).slice(0, 4);
       const overallPct = calcOverallProgress();
       document.getElementById('hero-summary-text').innerHTML = `
-        Portfolio CR eZpay berada pada kemajuan <strong class="text-[#0b1829]">${overallPct}%</strong> menjelang Go-Live Handheld/Web (<strong class="text-[#0b1829]">17 Dis</strong>) &amp; 11 Modul Kiosk (<strong class="text-[#0b1829]">30 Dis 2026</strong>).
+        Portfolio eZpay berada pada kemajuan <strong class="text-[#0b1829]">${overallPct}%</strong> menjelang penghantaran fizikal Kiosk pertengahan Disember 2026.
       `;
 
       const heroRows = document.getElementById('hero-workstream-rows');
@@ -2845,11 +1966,10 @@
         const code = String(idx + 1).padStart(2, '0');
         const label = (proj.shortLabel || proj.name).toUpperCase();
         const pillBg = RANK_COLORS[idx % RANK_COLORS.length];
-        const activeList = proj.tasks.filter(t => t.start !== '2026-12-31');
-        const doneTasks = activeList.filter(t => t.progress >= 100).length;
+        const doneTasks = proj.tasks.filter(t => t.progress >= 100).length;
 
         return `
-          <div onclick="openBreakdownModal('${proj.id}')"
+          <div onclick="openProjectInGantt('${proj.id}')"
             onmouseenter="highlightIsoLayer(${idx})" onmouseleave="highlightIsoLayer(-1)"
             class="flex items-center justify-between gap-2 py-1 px-2 -mx-2 rounded-xl hover:bg-white/60 cursor-pointer transition-colors group">
             <div class="flex items-center gap-2.5 min-w-0">
@@ -2861,7 +1981,7 @@
             <div class="flex items-center gap-2 shrink-0">
               <span class="text-lg sm:text-xl font-normal tracking-tight text-[#0b1829]">${pct}%</span>
               <span class="bg-[#0b1829] text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
-                ${doneTasks}/${activeList.length}
+                ${doneTasks}/${proj.tasks.length}
               </span>
             </div>
           </div>
@@ -2960,7 +2080,7 @@
     }
 
     function handleIsoClick(projectId) {
-      openBreakdownModal(projectId);
+      openProjectInGantt(projectId);
     }
 
     function renderTrendChart() {
@@ -2976,14 +2096,14 @@
 
       document.getElementById('trend-main-pct').textContent = `${currentPct}%`;
 
-      const labels = ['16 NOV', '24 NOV', '2 DIS', '10 DIS', '17 DIS', '24 DIS', '30 DIS'];
+      const labels = ['18 NOV', '25 NOV', '2 DIS', '8 DIS', '15 DIS', '29 DIS', 'JAN 27'];
       const pointsPct = [
-        Math.max(5, Math.round(currentPct * 0.12)),
-        Math.max(18, Math.round(currentPct * 0.42)),
-        Math.max(30, Math.round(currentPct * 0.72)),
+        Math.max(10, Math.round(currentPct * 0.22)),
+        Math.max(20, Math.round(currentPct * 0.45)),
+        Math.max(32, Math.round(currentPct * 0.78)),
         currentPct,
-        Math.min(92, Math.round(currentPct + (100 - currentPct) * 0.55)),
-        Math.min(97, Math.round(currentPct + (100 - currentPct) * 0.85)),
+        Math.min(92, Math.round(currentPct + (100 - currentPct) * 0.42)),
+        Math.min(96, Math.round(currentPct + (100 - currentPct) * 0.74)),
         100
       ];
 
@@ -3025,9 +2145,9 @@
           return `<circle cx="${c.x}" cy="${c.y}" r="3.2" fill="#0b1829" />`;
         }).join('')}
         <g transform="translate(${Math.min(285, activePt.x + 12)}, ${Math.max(18, activePt.y - 6)})">
-          <rect x="0" y="0" width="118" height="44" rx="12" fill="rgba(255,255,255,0.9)" stroke="#ffffff" stroke-width="1.2" />
+          <rect x="0" y="0" width="112" height="44" rx="12" fill="rgba(255,255,255,0.9)" stroke="#ffffff" stroke-width="1.2" />
           <text x="12" y="19" font-size="13" font-weight="700" fill="#0b1829" font-family="Plus Jakarta Sans, sans-serif">${activePt.val}% siap</text>
-          <text x="12" y="33" font-size="9.5" font-weight="600" fill="#64748b" font-family="Plus Jakarta Sans, sans-serif">Semasa • 10 Dis 2026</text>
+          <text x="12" y="33" font-size="9.5" font-weight="600" fill="#64748b" font-family="Plus Jakarta Sans, sans-serif">Semasa • 8 Dis 2026</text>
         </g>
         ${coords.map((c, idx) => `
           <text x="${c.x}" y="164" text-anchor="middle" font-size="9" font-weight="${idx === 3 ? '700' : '600'}"
@@ -3038,111 +2158,9 @@
       `;
     }
 
-    function openProjectInGantt(projectId, showBreakdownPopup = false) {
+    function openProjectInGantt(projectId) {
       state.selectedProjectId = projectId;
       switchTab('gantt');
-      if (showBreakdownPopup && projectId && projectId !== 'ALL') {
-        openBreakdownModal(projectId);
-      }
-    }
-
-    function openBreakdownModal(projectId) {
-      const proj = state.projects.find(p => p.id === projectId);
-      if (!proj) return;
-
-      const pct = calcProjectProgress(proj);
-      const totalMd = proj.tasks.reduce((acc, item) => acc + (Number(item.manDays) || 0), 0);
-      const doneCnt = proj.tasks.filter(t => t.progress >= 100).length;
-      const runCnt = proj.tasks.filter(t => t.progress > 0 && t.progress < 100).length;
-      const notStartedCnt = proj.tasks.filter(t => t.progress === 0).length;
-
-      document.getElementById('bd-modal-subtitle').textContent =
-        `PECAHAN ALIRAN CR (10 DIS 2026) • ${proj.vendor || 'Laureate System Solutions Sdn Bhd'}`;
-      document.getElementById('bd-modal-title').textContent = proj.name;
-      document.getElementById('bd-modal-scope').textContent = proj.scope || '';
-
-      document.getElementById('bd-modal-stats').innerHTML = `
-        <div class="flex flex-wrap items-center gap-3">
-          <span class="font-bold text-[#0b1829] bg-white px-3 py-1 rounded-full border border-slate-200/80">
-            Jumlah: ${proj.tasks.length} Tugasan
-          </span>
-          <span class="font-bold text-[#0b1829] bg-white px-3 py-1 rounded-full border border-slate-200/80">
-            ${totalMd} Man-days
-          </span>
-          <span class="font-bold text-white bg-[#0b1829] px-3 py-1 rounded-full">
-            Kemajuan: ${pct}%
-          </span>
-        </div>
-        <div class="flex flex-wrap items-center gap-3 text-[11px] font-semibold">
-          <span class="text-emerald-700">${doneCnt} Selesai</span>
-          <span class="text-[#1e4b7a]">${runCnt} Berjalan</span>
-          <span class="text-slate-600">${notStartedCnt} Belum Mula / Dijadual</span>
-        </div>
-      `;
-
-      const bodyEl = document.getElementById('bd-modal-body');
-      if (!proj.tasks.length) {
-        bodyEl.innerHTML = `<p class="text-xs text-slate-500 text-center py-8">Tiada tugasan dalam pecahan ini.</p>`;
-      } else {
-        bodyEl.innerHTML = proj.tasks.map((t, idx) => {
-          const st = getTaskStatus(t);
-          const mdText = (typeof t.manDays === 'number' && t.manDays > 0) ? `${t.manDays} Man-days` : 'Post-Deploy (TBC)';
-          const noteClean = (t.note || '').trim();
-          return `
-            <div onclick="closeBreakdownModal(); openTaskDrawer('${t.id}', '${proj.id}');"
-              class="p-4 rounded-2xl bg-slate-50/90 hover:bg-white border border-slate-200/80 transition-all cursor-pointer space-y-2">
-              <div class="flex flex-wrap items-start justify-between gap-2">
-                <div class="min-w-0 flex-1">
-                  <div class="flex flex-wrap items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                    <span>#${idx + 1}</span>
-                    <span>&bull;</span>
-                    <span>${t.phase}</span>
-                    ${t.pic ? `<span>&bull;</span><span class="text-[#0b1829]">${t.pic}</span>` : ''}
-                  </div>
-                  <h4 class="text-xs sm:text-sm font-bold text-[#0b1829] mt-0.5">${t.name}</h4>
-                </div>
-                <div class="flex items-center gap-2 shrink-0">
-                  <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-slate-700">${mdText}</span>
-                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white border border-slate-200 ${st.text}">${st.label} (${t.progress}%)</span>
-                </div>
-              </div>
-
-              <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
-                <span>Tempoh: <strong class="text-[#0b1829]">${formatShortDate(t.start)} – ${formatShortDate(t.end)}</strong></span>
-                <button type="button" onclick="openTaskNoteModal('${t.id}', '${proj.id}', event)"
-                  class="text-[11px] font-semibold text-[#1e4b7a] hover:underline inline-flex items-center gap-1">
-                  <i data-lucide="file-text" class="w-3 h-3"></i>
-                  <span>Lihat Langkah &amp; Hasil</span>
-                </button>
-              </div>
-
-              ${noteClean ? `
-                <p class="text-[11px] text-slate-600 bg-white/80 rounded-xl p-2.5 border border-slate-200/60 whitespace-pre-line leading-relaxed">${noteClean}</p>
-              ` : ''}
-            </div>
-          `;
-        }).join('');
-      }
-
-      const ganttBtn = document.getElementById('bd-modal-gantt-btn');
-      ganttBtn.onclick = () => {
-        closeBreakdownModal();
-        state.selectedProjectId = proj.id;
-        switchTab('gantt');
-      };
-
-      const modal = document.getElementById('breakdown-tasks-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      lucide.createIcons();
-    }
-
-    function closeBreakdownModal() {
-      const modal = document.getElementById('breakdown-tasks-modal');
-      if (!modal) return;
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      if (pendingAutoRefresh) executeAutoRefreshIfSafe();
     }
 
     function renderGanttWorkstreamPills() {
@@ -3150,14 +2168,14 @@
       if (!container) return;
 
       const pills = [
-        { id: 'ALL', label: 'Semua Aliran (55 Tugasan)' },
-        ...state.projects.map(p => ({ id: p.id, label: `${p.name} (${p.tasks.length})` }))
+        { id: 'ALL', label: 'Semua Aliran' },
+        ...state.projects.map(p => ({ id: p.id, label: p.name }))
       ];
 
       container.innerHTML = pills.map(p => {
         const active = state.selectedProjectId === p.id;
         return `
-          <button onclick="selectGanttWorkstream('${p.id}'); ${p.id !== 'ALL' ? `openBreakdownModal('${p.id}')` : ''}"
+          <button onclick="selectGanttWorkstream('${p.id}')"
             class="px-3.5 py-1.5 rounded-full text-xs transition-all ${active
               ? 'bg-[#0b1829] text-white font-semibold shadow-xs'
               : 'glass-pill text-slate-700 hover:bg-white font-medium'}">
@@ -3197,8 +2215,7 @@
         if (!q) return true;
         return t.name.toLowerCase().includes(q) ||
                t.projectName.toLowerCase().includes(q) ||
-               (t.pic || '').toLowerCase().includes(q) ||
-               (t.note || '').toLowerCase().includes(q);
+               (t.pic || '').toLowerCase().includes(q);
       });
 
       if (!tasks.length) {
@@ -3265,7 +2282,7 @@
       let html = `
         <div class="grid grid-cols-12 border-b border-white/80 bg-white/45 text-[11px] font-bold text-slate-500">
           <div class="col-span-5 px-6 py-3 border-r border-white/80 flex items-center justify-between">
-            <span>TUGASAN &amp; JULAT TARIKH</span>
+            <span>TUGASAN & JULAT TARIKH</span>
             <span>PENCAPAIAN</span>
           </div>
           <div class="col-span-7 flex">
@@ -3286,16 +2303,11 @@
         const projTasks = tasks.filter(t => t.projectId === proj.id);
         if (!projTasks.length) return;
 
-        const projTotalMd = proj.tasks.reduce((acc, item) => acc + (Number(item.manDays) || 0), 0);
-
         if (state.selectedProjectId === 'ALL') {
           html += `
             <div class="px-6 py-2.5 bg-white/55 border-b border-white/80 flex items-center justify-between">
               <span class="text-xs font-bold text-[#0b1829]">${proj.name}</span>
-              <div class="flex items-center gap-2">
-                ${projTotalMd > 0 ? `<span class="text-[11px] font-semibold text-slate-600 bg-white/80 px-2.5 py-0.5 rounded-full">${projTotalMd} Man-days</span>` : ''}
-                <span class="text-xs font-bold text-[#0b1829] bg-white px-2.5 py-0.5 rounded-full">${calcProjectProgress(proj)}% keseluruhan</span>
-              </div>
+              <span class="text-xs font-bold text-[#0b1829] bg-white px-2.5 py-0.5 rounded-full">${calcProjectProgress(proj)}% keseluruhan</span>
             </div>
           `;
         }
@@ -3321,8 +2333,6 @@
             const leftPct = (startOff / totalDays) * 100;
             const widthPct = Math.min(100 - leftPct, (dur / totalDays) * 100);
             const st = getTaskStatus(t);
-            const bm = getBenchmarkForPct(t.progress);
-            const mdTag = t.manDays ? ` &bull; ${t.manDays}md` : '';
 
             html += `
               <div onclick="openTaskDrawer('${t.id}', '${proj.id}')"
@@ -3334,7 +2344,7 @@
                       <p class="text-xs font-semibold text-[#0b1829] truncate">${t.name}</p>
                       ${!isAdmin ? `
                         <button type="button" onclick="openTaskNoteModal('${t.id}', '${proj.id}', event)"
-                          title="Lihat Langkah Kerja & Butiran CR"
+                          title="Lihat Catatan / Keputusan Mesyuarat"
                           class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/85 hover:bg-[#0b1829] text-[10px] font-semibold text-[#0b1829] hover:text-white border border-white transition-colors shrink-0">
                           <i data-lucide="file-text" class="w-2.5 h-2.5"></i>
                           <span>Catatan</span>
@@ -3342,10 +2352,10 @@
                       ` : ''}
                     </div>
                     <p class="text-[11px] text-slate-500 mt-0.5 pl-4">
-                      ${formatShortDate(t.start)} – ${formatShortDate(t.end)}${mdTag} ${t.pic ? `&bull; ${t.pic}` : ''}
+                      ${formatShortDate(t.start)} – ${formatShortDate(t.end)} ${t.pic ? `&bull; ${t.pic}` : ''}
                     </p>
                   </div>
-                  <span title="${bm.title}: ${bm.desc}" class="text-xs font-bold ${st.text} shrink-0">${t.progress}%</span>
+                  <span class="text-xs font-bold ${st.text} shrink-0">${t.progress}%</span>
                 </div>
 
                 <div class="col-span-7 relative flex items-center py-3.5">
@@ -3356,7 +2366,6 @@
                   ${showToday ? `<div style="left: ${todayPct}%" class="absolute top-0 bottom-0 w-px bg-rose-600 z-10 pointer-events-none"></div>` : ''}
 
                   <div style="left: ${leftPct}%; width: ${Math.max(widthPct, 2)}%"
-                    title="${bm.title}"
                     class="relative h-5 rounded-full bg-white/85 border border-white overflow-hidden z-10 shadow-2xs">
                     <div style="width: ${t.progress}%" class="h-full ${st.bar} rounded-full transition-all duration-300"></div>
                   </div>
@@ -3496,7 +2505,6 @@
         const pct = calcProjectProgress(proj);
         const doneTasks = proj.tasks.filter(t => t.progress >= 100).length;
         const doneImps = proj.improvements.filter(i => i.status === 'Selesai Dilaksana').length;
-        const totalMd = proj.tasks.reduce((acc, item) => acc + (Number(item.manDays) || 0), 0);
 
         return `
           <div class="glass-card rounded-[28px] p-6 flex flex-col justify-between space-y-4">
@@ -3520,7 +2528,7 @@
               <div class="text-xs text-slate-600">
                 <span>Mula: <strong class="text-[#0b1829]">${formatFullDate(proj.startDate)}</strong></span>
                 <span class="mx-2">&bull;</span>
-                <span>${doneTasks}/${proj.tasks.length} tugasan (${totalMd} Man-days)</span>
+                <span>${doneTasks}/${proj.tasks.length} tugasan</span>
                 <span class="mx-2">&bull;</span>
                 <span>${doneImps}/${proj.improvements.length} tindakan</span>
               </div>
@@ -3582,19 +2590,17 @@
         document.getElementById('task-name').value = '';
         document.getElementById('task-start').value = REFERENCE_TODAY_STR;
         document.getElementById('task-end').value = '2026-12-18';
-        document.getElementById('task-pic').value = 'Laureate (APP)';
+        document.getElementById('task-pic').value = 'Laureate System Solutions';
         document.getElementById('task-note').value = '';
         setProgressVal(0);
         delBtn.classList.add('hidden');
       }
 
       drawer.classList.remove('hidden');
-      lucide.createIcons();
     }
 
     function closeTaskDrawer() {
       document.getElementById('task-drawer').classList.add('hidden');
-      if (pendingAutoRefresh) executeAutoRefreshIfSafe();
     }
 
     function populateDrawerPhases() {
@@ -3639,13 +2645,11 @@
       v = Math.max(0, Math.min(100, v));
       r.value = v;
       n.value = v;
-      updateProgressBenchmarkUI(v);
     }
 
     function setProgressVal(v) {
       document.getElementById('task-progress-range').value = v;
       document.getElementById('task-progress-num').value = v;
-      updateProgressBenchmarkUI(v);
     }
 
     function handleTaskSave(e) {
@@ -3669,17 +2673,12 @@
       const proj = state.projects.find(p => p.id === projId);
       if (!proj) return;
 
-      let existingMd = 1;
       if (id) {
-        state.projects.forEach(p => {
-          const found = p.tasks.find(t => t.id === id);
-          if (found && found.manDays) existingMd = found.manDays;
-          p.tasks = p.tasks.filter(t => t.id !== id);
-        });
-        proj.tasks.push({ id, phase, name, start, end, pic, progress, manDays: existingMd, note });
+        state.projects.forEach(p => { p.tasks = p.tasks.filter(t => t.id !== id); });
+        proj.tasks.push({ id, phase, name, start, end, pic, progress, note });
         showToast('Tugasan dikemas kini ke awan');
       } else {
-        proj.tasks.push({ id: 't_' + Date.now(), phase, name, start, end, pic, progress, manDays: 1, note });
+        proj.tasks.push({ id: 't_' + Date.now(), phase, name, start, end, pic, progress, note });
         showToast('Tugasan baharu disimpan ke awan');
       }
 
@@ -3714,7 +2713,7 @@
       projSelect.value = state.selectedProjectId !== 'ALL' ? state.selectedProjectId : state.projects[0].id;
 
       document.getElementById('imp-owner').value = 'Laureate System Solutions';
-      document.getElementById('imp-target').value = '17 Dis 2026';
+      document.getElementById('imp-target').value = 'Dalam Tindakan';
       document.getElementById('imp-status').value = 'Dalam Pelaksanaan';
       document.getElementById('imp-urgent').checked = false;
       document.getElementById('imp-title').value = '';
@@ -3728,7 +2727,6 @@
       const modal = document.getElementById('imp-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
-      if (pendingAutoRefresh) executeAutoRefreshIfSafe();
     }
 
     function handleImprovementSave(e) {
@@ -3800,7 +2798,6 @@
       const modal = document.getElementById('project-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
-      if (pendingAutoRefresh) executeAutoRefreshIfSafe();
     }
 
     function handleProjectSave(e) {
@@ -3882,7 +2879,6 @@
       const m = document.getElementById('reset-modal');
       m.classList.add('hidden');
       m.classList.remove('flex');
-      if (pendingAutoRefresh) executeAutoRefreshIfSafe();
     }
 
     function confirmResetData() {
@@ -3896,17 +2892,16 @@
       saveState('reset-default');
       closeResetModal();
       renderAll();
-      showToast('Data jadual CR 10 Dis 2026 dipulihkan ke awan');
+      showToast('Data rasmi Minit Mesyuarat dipulihkan ke awan');
     }
 
     function exportToCSV() {
-      const headers = ['Aliran Kerja / Projek', 'Fasa', 'Tugasan', 'PIC / Pasukan', 'Man-days', 'Tarikh Mula', 'Tarikh Tamat', 'Pencapaian (%)', 'Status', 'Catatan'];
+      const headers = ['Aliran Kerja / Projek', 'Fasa', 'Tugasan', 'PIC', 'Tarikh Mula', 'Tarikh Tamat', 'Pencapaian (%)', 'Status', 'Catatan'];
       const rows = getAllTasksWithProject().map(t => [
         `"${t.projectName.replace(/"/g, '""')}"`,
         `"${t.phase.replace(/"/g, '""')}"`,
         `"${t.name.replace(/"/g, '""')}"`,
         `"${(t.pic || '').replace(/"/g, '""')}"`,
-        t.manDays || 0,
         t.start,
         t.end,
         t.progress,
@@ -3919,7 +2914,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `ProTrack_eZpay_DBKL_CR_${REFERENCE_TODAY_STR}.csv`;
+      a.download = `ProTrack_eZpay_DBKL_${REFERENCE_TODAY_STR}.csv`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -3942,12 +2937,12 @@
       renderActiveView();
     }
 
+    /* Tarik data terus dari Google Sheets sebaik sahaja halaman dibuka & setiap 30 saat */
     window.addEventListener('DOMContentLoaded', () => {
       switchTab(state.activeTab || 'dashboard');
       setScale(state.timelineScale || 'week');
       renderAll();
       restartAutoSyncTimer();
-      startAutoRefreshTimer();
       if (syncConfig.endpointUrl) {
         pullFromCloud(true);
       }
@@ -3955,21 +2950,14 @@
 
     window.addEventListener('pageshow', () => {
       restartAutoSyncTimer();
-      startAutoRefreshTimer();
       if (syncConfig.endpointUrl) {
         pullFromCloud(true);
       }
     });
 
     document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible') {
-        if (pendingAutoRefresh) {
-          executeAutoRefreshIfSafe();
-          return;
-        }
-        if (syncConfig.endpointUrl) {
-          pullFromCloud(true);
-        }
+      if (document.visibilityState === 'visible' && syncConfig.endpointUrl) {
+        pullFromCloud(true);
       }
     });
   </script>
