@@ -631,6 +631,43 @@
     </div>
   </div>
 
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: SENARAI PENUH PECAHAN TUGASAN MENGIKUT ALIRAN (KLIK PECAHAN)   -->
+  <!-- ===================================================================== -->
+  <div id="breakdown-tasks-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0b1829]/40 backdrop-blur-xs p-3 sm:p-5">
+    <div class="bg-white/95 backdrop-blur-xl rounded-[28px] border border-white shadow-2xl w-full max-w-4xl max-h-[88vh] flex flex-col overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200/80 flex items-start justify-between gap-3 shrink-0">
+        <div>
+          <p id="bd-modal-subtitle" class="text-[10px] font-bold uppercase tracking-[0.12em] text-slate-500"></p>
+          <h3 id="bd-modal-title" class="text-base sm:text-lg font-bold text-[#0b1829] mt-0.5"></h3>
+          <p id="bd-modal-scope" class="text-xs text-slate-600 mt-1 leading-relaxed"></p>
+        </div>
+        <button type="button" onclick="closeBreakdownModal()" class="text-slate-400 hover:text-[#0b1829] p-1.5 rounded-full hover:bg-slate-100 shrink-0">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Ringkasan Statistik Pecahan -->
+      <div id="bd-modal-stats" class="px-6 py-3 bg-slate-100/80 border-b border-slate-200/70 flex flex-wrap items-center justify-between gap-2 text-xs shrink-0"></div>
+
+      <!-- Senarai Tugasan Terperinci -->
+      <div id="bd-modal-body" class="p-5 sm:p-6 overflow-y-auto space-y-3 flex-1"></div>
+
+      <div class="px-6 py-3.5 border-t border-slate-200/80 bg-white/80 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <button type="button" id="bd-modal-gantt-btn"
+          class="px-4 py-2 rounded-full text-xs font-semibold text-[#0b1829] bg-slate-100 hover:bg-slate-200 inline-flex items-center gap-1.5 transition-colors">
+          <i data-lucide="git-branch" class="w-3.5 h-3.5"></i>
+          <span>Buka dalam Carta Gantt</span>
+        </button>
+        <button type="button" onclick="closeBreakdownModal()"
+          class="px-5 py-2 rounded-full text-xs font-semibold text-white bg-[#0b1829] hover:bg-[#162b46]">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- ===================================================================== -->
   <!-- MODAL: SKALA PIAWAI PERATUSAN TUGASAN (0% – 100%)                     -->
   <!-- ===================================================================== -->
@@ -1270,6 +1307,7 @@
 
     function hasOpenModalOrDrawer() {
       const overlayIds = [
+        'breakdown-tasks-modal',
         'progress-scale-modal',
         'task-note-modal',
         'admin-pin-modal',
@@ -2811,7 +2849,7 @@
         const doneTasks = activeList.filter(t => t.progress >= 100).length;
 
         return `
-          <div onclick="openProjectInGantt('${proj.id}')"
+          <div onclick="openBreakdownModal('${proj.id}')"
             onmouseenter="highlightIsoLayer(${idx})" onmouseleave="highlightIsoLayer(-1)"
             class="flex items-center justify-between gap-2 py-1 px-2 -mx-2 rounded-xl hover:bg-white/60 cursor-pointer transition-colors group">
             <div class="flex items-center gap-2.5 min-w-0">
@@ -2922,7 +2960,7 @@
     }
 
     function handleIsoClick(projectId) {
-      openProjectInGantt(projectId);
+      openBreakdownModal(projectId);
     }
 
     function renderTrendChart() {
@@ -3000,9 +3038,111 @@
       `;
     }
 
-    function openProjectInGantt(projectId) {
+    function openProjectInGantt(projectId, showBreakdownPopup = false) {
       state.selectedProjectId = projectId;
       switchTab('gantt');
+      if (showBreakdownPopup && projectId && projectId !== 'ALL') {
+        openBreakdownModal(projectId);
+      }
+    }
+
+    function openBreakdownModal(projectId) {
+      const proj = state.projects.find(p => p.id === projectId);
+      if (!proj) return;
+
+      const pct = calcProjectProgress(proj);
+      const totalMd = proj.tasks.reduce((acc, item) => acc + (Number(item.manDays) || 0), 0);
+      const doneCnt = proj.tasks.filter(t => t.progress >= 100).length;
+      const runCnt = proj.tasks.filter(t => t.progress > 0 && t.progress < 100).length;
+      const notStartedCnt = proj.tasks.filter(t => t.progress === 0).length;
+
+      document.getElementById('bd-modal-subtitle').textContent =
+        `PECAHAN ALIRAN CR (10 DIS 2026) • ${proj.vendor || 'Laureate System Solutions Sdn Bhd'}`;
+      document.getElementById('bd-modal-title').textContent = proj.name;
+      document.getElementById('bd-modal-scope').textContent = proj.scope || '';
+
+      document.getElementById('bd-modal-stats').innerHTML = `
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="font-bold text-[#0b1829] bg-white px-3 py-1 rounded-full border border-slate-200/80">
+            Jumlah: ${proj.tasks.length} Tugasan
+          </span>
+          <span class="font-bold text-[#0b1829] bg-white px-3 py-1 rounded-full border border-slate-200/80">
+            ${totalMd} Man-days
+          </span>
+          <span class="font-bold text-white bg-[#0b1829] px-3 py-1 rounded-full">
+            Kemajuan: ${pct}%
+          </span>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 text-[11px] font-semibold">
+          <span class="text-emerald-700">${doneCnt} Selesai</span>
+          <span class="text-[#1e4b7a]">${runCnt} Berjalan</span>
+          <span class="text-slate-600">${notStartedCnt} Belum Mula / Dijadual</span>
+        </div>
+      `;
+
+      const bodyEl = document.getElementById('bd-modal-body');
+      if (!proj.tasks.length) {
+        bodyEl.innerHTML = `<p class="text-xs text-slate-500 text-center py-8">Tiada tugasan dalam pecahan ini.</p>`;
+      } else {
+        bodyEl.innerHTML = proj.tasks.map((t, idx) => {
+          const st = getTaskStatus(t);
+          const mdText = (typeof t.manDays === 'number' && t.manDays > 0) ? `${t.manDays} Man-days` : 'Post-Deploy (TBC)';
+          const noteClean = (t.note || '').trim();
+          return `
+            <div onclick="closeBreakdownModal(); openTaskDrawer('${t.id}', '${proj.id}');"
+              class="p-4 rounded-2xl bg-slate-50/90 hover:bg-white border border-slate-200/80 transition-all cursor-pointer space-y-2">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div class="min-w-0 flex-1">
+                  <div class="flex flex-wrap items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                    <span>#${idx + 1}</span>
+                    <span>&bull;</span>
+                    <span>${t.phase}</span>
+                    ${t.pic ? `<span>&bull;</span><span class="text-[#0b1829]">${t.pic}</span>` : ''}
+                  </div>
+                  <h4 class="text-xs sm:text-sm font-bold text-[#0b1829] mt-0.5">${t.name}</h4>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-slate-700">${mdText}</span>
+                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white border border-slate-200 ${st.text}">${st.label} (${t.progress}%)</span>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+                <span>Tempoh: <strong class="text-[#0b1829]">${formatShortDate(t.start)} – ${formatShortDate(t.end)}</strong></span>
+                <button type="button" onclick="openTaskNoteModal('${t.id}', '${proj.id}', event)"
+                  class="text-[11px] font-semibold text-[#1e4b7a] hover:underline inline-flex items-center gap-1">
+                  <i data-lucide="file-text" class="w-3 h-3"></i>
+                  <span>Lihat Langkah &amp; Hasil</span>
+                </button>
+              </div>
+
+              ${noteClean ? `
+                <p class="text-[11px] text-slate-600 bg-white/80 rounded-xl p-2.5 border border-slate-200/60 whitespace-pre-line leading-relaxed">${noteClean}</p>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+      }
+
+      const ganttBtn = document.getElementById('bd-modal-gantt-btn');
+      ganttBtn.onclick = () => {
+        closeBreakdownModal();
+        state.selectedProjectId = proj.id;
+        switchTab('gantt');
+      };
+
+      const modal = document.getElementById('breakdown-tasks-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeBreakdownModal() {
+      const modal = document.getElementById('breakdown-tasks-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      if (pendingAutoRefresh) executeAutoRefreshIfSafe();
     }
 
     function renderGanttWorkstreamPills() {
@@ -3017,7 +3157,7 @@
       container.innerHTML = pills.map(p => {
         const active = state.selectedProjectId === p.id;
         return `
-          <button onclick="selectGanttWorkstream('${p.id}')"
+          <button onclick="selectGanttWorkstream('${p.id}'); ${p.id !== 'ALL' ? `openBreakdownModal('${p.id}')` : ''}"
             class="px-3.5 py-1.5 rounded-full text-xs transition-all ${active
               ? 'bg-[#0b1829] text-white font-semibold shadow-xs'
               : 'glass-pill text-slate-700 hover:bg-white font-medium'}">
