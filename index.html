@@ -787,7 +787,7 @@
         </section>
 
         <footer class="py-2 px-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 font-medium">
-          <span>Papan Pemuka Bersepadu Portfolio EZPAY &bull; UMKB Jabatan Kewangan DBKL</span>
+          <span>Papan Pemuka Bersepadu Portfolio EZPAY &bull; UMKB Jabatan Kewangan DBKL &bull; &copy; 2026 Design by JnolAi</span>
           <span id="footer-sync-meta">Tarikh Rujukan Semasa: 11 Disember 2026 &bull; Auto-Sync 30s &bull; Auto-Refresh 3m</span>
         </footer>
       </div>
@@ -1104,9 +1104,7 @@
 
       const footerMeta = document.getElementById("footer-sync-meta");
       if (footerMeta) {
-        footerMeta.textContent = `Tarikh Rujukan: 11 Disember 2026 • ${
-          syncedFromCloud ? "Google Sheets Segerak Aktif" : "Gagal Sambung Google Sheets"
-        } • Auto-Sync 30s • Refresh 3m (${nowStr})`;
+        footerMeta.textContent = `Tarikh Rujukan: 11 Disember 2026 • Auto-Sync 30s • Refresh 3m (${nowStr})`;
       }
     }
 
@@ -1146,7 +1144,7 @@
     window.pushTaskOverrideToCloud = async function (taskId, payload) {
       isCurrentlySaving = true;
       try {
-        setSyncBadge("syncing", "Menyimpan ke Google Sheets...");
+        setSyncBadge("syncing", "Menyimpan...");
         const record = {
           taskId,
           phase: payload.phase,
@@ -1190,9 +1188,9 @@
         return true;
       } catch (err) {
         isCurrentlySaving = false;
-        console.error("Gagal menyegerakkan perubahan ke Google Sheets:", err);
-        setSyncBadge("offline", "Gagal Simpan ke Awan!");
-        alert("Amaran: Perubahan hanya disimpan di pelayar ini tetapi GAGAL dihantar ke Google Sheets.\n\nPunca: " + err.message);
+        console.error("Gagal menyegerakkan perubahan:", err);
+        setSyncBadge("offline", "Gagal Simpan!");
+        alert("Amaran: Perubahan hanya disimpan di pelayar ini tetapi GAGAL dihantar ke pelayan.\n\nPunca: " + err.message);
         return false;
       }
     };
@@ -1231,7 +1229,7 @@
       { id: "H-2", workstream: "HH_KCK", no: 2, team: "API", task: "Set Up Payment Options", steps: "1. Set up card and QR payment options.\n2. Save the bank connection settings for EZPAY.", expected: "Payment options and bank settings ready.", start: "2026-11-18", end: "2026-11-18", displayDate: "18 Nov 2026", manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 3, isKioskModule: false },
       { id: "H-3", workstream: "HH_KCK", no: 3, team: "API", task: "Receive Bank Payment Result", steps: "1. Receive the payment result from the bank.\n2. Update the payment status and save bank errors, if any.\n3. Start the related processing job and generate a receipt number after successful payment.", expected: "Payment result, status and receipt number updated correctly.", start: "2026-11-18", end: "2026-11-19", displayDate: "18 – 19 Nov 2026", manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 3, isKioskModule: false },
       { id: "H-4", workstream: "HH_KCK", no: 4, team: "API/APP", task: "Show Payment Errors in Handheld", steps: "1. Show clear payment status and error messages in the handheld app.\n2. Save errors so the support team can check them.", expected: "Clear payment messages and error records.", start: "2026-11-19", end: "2026-11-19", displayDate: "19 Nov 2026", manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 3, isKioskModule: false },
-      { id: "H-5", workstream: "HH_KCK", no: 5, team: "Backend", task: "Prevent Repeat Processing", steps: "1. Stop the same payment from being submitted more than once.\n2. Send the payment to DREAMS through a job.", expected: "No duplicate payment submissions.", start: "2026-11-20", end: "2026-11-20", displayDate: "20 Nov 2026", manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 2, isKioskModule: false },
+      { id: "H-5", workstream: "HH_KCK", no: 5, team: "Backend", task: "Prevent Repeat Processing", steps: "1. Stop the same payment from being submitted more than once.\n2. Send the payment to DREAMS through a job.", expected: "No duplicate payment submissions.", start: "2026-11-20", end: "2026-11-20", displayDate: "2026-11-20", manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 2, isKioskModule: false },
       { id: "H-6", workstream: "HH_KCK", no: 6, team: "Backend", task: "Save Bank and EZPAY Receipts", steps: "1. Save receipts from the bank and EZPAY.\n2. Keep the receipt details so they can be opened later.", expected: "Bank and EZPAY receipts saved.", start: "2026-11-20", end: "2026-11-23", displayDate: "20 – 23 Nov 2026", manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 2, isKioskModule: false },
       { id: "H-7", workstream: "HH_KCK", no: 7, team: "API/APP", task: "Print Receipt from Handheld", steps: "1. Add the print_e-receipt API for the handheld app.\n2. Return the receipt details needed for printing.", expected: "Handheld receipt printing ready.", start: "2026-11-23", end: "2026-11-24", displayDate: "23 – 24 Nov 2026", manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 2, isKioskModule: false },
       { id: "H-8", workstream: "HH_KCK", no: 8, team: "APP", task: "Show Payment Method in Transactions", steps: "1. Show the payment method in the transaction list.\n2. Show the same details when users open a transaction.", expected: "Payment method shown in transaction details.", start: "2026-11-24", end: "2026-11-24", displayDate: "24 Nov 2026", manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 2, isKioskModule: false },
