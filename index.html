@@ -149,7 +149,7 @@
             <span id="admin-mode-label">Mod Paparan</span>
           </button>
 
-          <button type="button" id="cloud-sync-badge" onclick="loadSavedOverrides(true)" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 shadow-pill transition cursor-pointer" title="Klik untuk segerak semula data dari Google Sheets">
+          <button type="button" id="cloud-sync-badge" onclick="loadSavedOverrides(true)" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 shadow-pill transition cursor-pointer" title="Klik untuk segerak semula data merentas semua peranti">
             <span id="cloud-sync-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
             <span id="cloud-sync-label">Menyambung Segerak...</span>
           </button>
@@ -979,14 +979,12 @@
         overlay.classList.add("flex");
       };
 
-      // Sekat klik kanan konteks (kecuali ruang input teks/kata laluan)
       document.addEventListener("contextmenu", (e) => {
         const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : "";
         if (tag === "input" || tag === "textarea") return;
         e.preventDefault();
       });
 
-      // Sekat pintasan papan kekunci lazim untuk Inspect / View Source / DevTools
       document.addEventListener("keydown", (e) => {
         const key = (e.key || "").toLowerCase();
         const isDevShortcut =
@@ -1002,7 +1000,6 @@
         }
       }, true);
 
-      // Pengesanan perubahan saiz tetingkap yang konsisten dengan pembukaan panel DevTools
       const threshold = 160;
       setInterval(() => {
         const widthDiff = window.outerWidth - window.innerWidth;
@@ -1014,13 +1011,17 @@
     })();
   </script>
 
-  <!-- GOOGLE SHEETS + APPS SCRIPT CROSS-DEVICE SYNC ENGINE -->
+  <!-- GOOGLE SHEETS + APPS SCRIPT UNIFIED CROSS-DEVICE SYNC ENGINE -->
   <script>
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwddFnAjpUmSlnNC1BQSIq7GzChgpKC7jzrwSkQ1Mdb94nKokc1UKTS6S-Rh8F09AH6/exec";
     const STORAGE_KEY = "ezpay_dbkl_portfolio_overrides_v1";
     const DEVICE_LABEL = navigator.userAgent.includes("Android")
-      ? "Nothing Phone / Android"
-      : (navigator.userAgent.includes("Mac") ? "macOS Browser" : "Windows PC Browser");
+      ? "Android Browser"
+      : (navigator.userAgent.includes("iPhone") || navigator.userAgent.includes("iPad"))
+      ? "iOS Browser"
+      : navigator.userAgent.includes("Mac")
+      ? "macOS Browser"
+      : "Windows PC Browser";
 
     function setSyncBadge(state, labelText) {
       const dot = document.getElementById("cloud-sync-dot");
@@ -1036,58 +1037,77 @@
       }
     }
 
-    async function loadSavedOverrides(forceFromCloud = false) {
+    async function fetchCloudOverridesMap() {
+      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.startsWith("TAMPAL_") || !APPS_SCRIPT_URL.startsWith("https://")) {
+        return null;
+      }
+      const res = await fetch(`${APPS_SCRIPT_URL}?action=getOverrides&_ts=${Date.now()}`, {
+        method: "GET",
+        cache: "no-store"
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const cloudPayload = await res.json();
+      const mapFromCloud = (cloudPayload && cloudPayload.overrides && typeof cloudPayload.overrides === "object")
+        ? cloudPayload.overrides
+        : cloudPayload;
+
+      if (!mapFromCloud || typeof mapFromCloud !== "object" || mapFromCloud.error) {
+        return null;
+      }
+      return mapFromCloud;
+    }
+
+    async function loadSavedOverrides(preferCloud = true) {
       let localMap = {};
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) localMap = JSON.parse(raw) || {};
       } catch (e) {}
 
-      let mergedMap = { ...localMap };
-      const hasValidUrl = APPS_SCRIPT_URL && !APPS_SCRIPT_URL.startsWith("TAMPAL_") && APPS_SCRIPT_URL.startsWith("https://");
+      let activeMap = { ...localMap };
+      let syncedFromCloud = false;
 
-      if (hasValidUrl) {
+      if (preferCloud) {
         try {
           setSyncBadge("syncing", "Menyemak Awan...");
-          const res = await fetch(`${APPS_SCRIPT_URL}?action=getOverrides&_ts=${Date.now()}`, {
-            method: "GET",
-            cache: "no-store"
-          });
-          if (res.ok) {
-            const cloudPayload = await res.json();
-            const mapFromCloud = (cloudPayload && cloudPayload.overrides && typeof cloudPayload.overrides === "object")
-              ? cloudPayload.overrides
-              : cloudPayload;
-
-            if (mapFromCloud && typeof mapFromCloud === "object" && !mapFromCloud.error) {
-              const combined = { ...mapFromCloud };
-              Object.keys(localMap).forEach((taskId) => {
-                const loc = localMap[taskId];
-                const rem = combined[taskId];
-                const locTime = loc && loc.updatedAt ? new Date(loc.updatedAt).getTime() : 0;
-                const remTime = rem && rem.updatedAt ? new Date(rem.updatedAt).getTime() : 0;
-                if (!rem || locTime >= remTime) {
-                  combined[taskId] = loc;
-                }
-              });
-              mergedMap = combined;
-              localStorage.setItem(STORAGE_KEY, JSON.stringify(mergedMap));
-            }
+          const cloudMap = await fetchCloudOverridesMap();
+          if (cloudMap) {
+            const resolved = { ...cloudMap };
+            Object.keys(localMap).forEach((taskId) => {
+              const loc = localMap[taskId];
+              const rem = resolved[taskId];
+              const locTime = loc && loc.updatedAt ? new Date(loc.updatedAt).getTime() : 0;
+              const remTime = rem && rem.updatedAt ? new Date(rem.updatedAt).getTime() : 0;
+              if (!rem && locTime > 0) {
+                resolved[taskId] = loc;
+              } else if (rem && locTime > remTime + 1500) {
+                resolved[taskId] = loc;
+              }
+            });
+            activeMap = resolved;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(activeMap));
+            syncedFromCloud = true;
           }
         } catch (err) {
-          console.warn("Menggunakan data tempatan sementara:", err);
+          console.warn("Gagal menarik data awan, guna sandaran tempatan:", err);
         }
       }
 
       if (typeof window.applySyncedOverrides === "function") {
-        window.applySyncedOverrides(mergedMap);
+        window.applySyncedOverrides(activeMap);
       }
 
       const nowStr = new Date().toLocaleTimeString("ms-MY", { hour: "2-digit", minute: "2-digit" });
-      setSyncBadge("connected", hasValidUrl ? `Segerak Sheets (${nowStr})` : `Segerak Tempatan (${nowStr})`);
+      setSyncBadge(
+        syncedFromCloud ? "connected" : "offline",
+        syncedFromCloud ? `Segerak Semua Peranti (${nowStr})` : `Sandaran Tempatan (${nowStr})`
+      );
+
       const footerMeta = document.getElementById("footer-sync-meta");
       if (footerMeta) {
-        footerMeta.textContent = `Tarikh Rujukan: 11 Disember 2026 • ${hasValidUrl ? "Google Sheets Aktif" : "Mod Tempatan"} (${nowStr})`;
+        footerMeta.textContent = `Tarikh Rujukan: 11 Disember 2026 • ${
+          syncedFromCloud ? "Google Sheets Segerak Aktif" : "Mod Sandaran Tempatan"
+        } (${nowStr})`;
       }
     }
 
@@ -1101,13 +1121,17 @@
       if (!document.hidden) loadSavedOverrides(true);
     });
 
+    window.addEventListener("focus", () => {
+      loadSavedOverrides(true);
+    });
+
     setInterval(() => {
       if (!document.hidden) loadSavedOverrides(true);
-    }, 60000);
+    }, 55000);
 
     window.pushTaskOverrideToCloud = async function (taskId, payload) {
       try {
-        setSyncBadge("syncing", "Menyimpan ke Sheets...");
+        setSyncBadge("syncing", "Menyimpan ke Awan...");
         const record = {
           taskId,
           phase: payload.phase,
@@ -1138,10 +1162,13 @@
               ...record
             })
           });
+          await new Promise((r) => setTimeout(r, 700));
+          await loadSavedOverrides(true);
+        } else {
+          const nowStr = new Date().toLocaleTimeString("ms-MY", { hour: "2-digit", minute: "2-digit" });
+          setSyncBadge("connected", `Disimpan (${nowStr})`);
         }
 
-        const nowStr = new Date().toLocaleTimeString("ms-MY", { hour: "2-digit", minute: "2-digit" });
-        setSyncBadge("connected", `Disimpan (${nowStr})`);
         return true;
       } catch (err) {
         console.error("Gagal menyegerakkan perubahan:", err);
