@@ -135,10 +135,10 @@
             <span id="admin-mode-label">Mod Paparan</span>
           </button>
 
-          <div id="cloud-sync-badge" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white text-xs font-semibold text-slate-700 shadow-pill" title="Status penyegerakan awan masa nyata merentasi peranti">
+          <button type="button" id="cloud-sync-badge" onclick="loadSavedOverrides(true)" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 shadow-pill transition cursor-pointer" title="Klik untuk segerak semula data dari Google Sheets">
             <span id="cloud-sync-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
             <span id="cloud-sync-label">Menyambung Segerak...</span>
-          </div>
+          </button>
 
           <div class="hidden md:inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white text-xs font-semibold text-slate-700 shadow-pill">
             <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -203,7 +203,7 @@
                       <span class="text-xs font-bold tracking-wide text-slate-700 group-hover:text-[#0F172A]">01 &bull; HH &amp; KCK + BANK COD</span>
                     </div>
                     <div class="flex items-center gap-2.5">
-                      <span class="text-lg sm:text-xl font-extrabold text-[#0F172A]">60%</span>
+                      <span id="hero-hh-pct" class="text-lg sm:text-xl font-extrabold text-[#0F172A]">60%</span>
                       <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#0F172A] text-white">29 / 43 md</span>
                     </div>
                   </button>
@@ -215,7 +215,7 @@
                       <span class="text-xs font-bold tracking-wide text-slate-700 group-hover:text-[#0F172A]">02 &bull; KIOSK (11 MODUL DBKL)</span>
                     </div>
                     <div class="flex items-center gap-2.5">
-                      <span class="text-lg sm:text-xl font-extrabold text-[#0F172A]">80%</span>
+                      <span id="hero-kiosk-pct" class="text-lg sm:text-xl font-extrabold text-[#0F172A]">80%</span>
                       <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#0F172A] text-white">21 / 40 md</span>
                     </div>
                   </button>
@@ -515,7 +515,7 @@
             </button>
           </section>
 
-            <!-- CARD 3: MILESTONE UTAMA & AUDIT RISIKO (3 MINI CARDS) -->
+          <!-- CARD 3: MILESTONE UTAMA & AUDIT RISIKO (3 MINI CARDS) -->
           <section class="bg-white rounded-3xl p-6 shadow-bento border border-white/80 flex flex-col justify-between">
             <div>
               <div class="flex items-start justify-between">
@@ -658,8 +658,13 @@
               <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">REKOD TERPERINCI DARI KEDUA-DUA FAIL EXCEL</div>
               <h2 class="text-2xl font-extrabold text-[#0F172A] mt-1">Peneroka Tugasan &amp; Langkah Pelaksanaan</h2>
             </div>
-            <div id="task-counter-pill" class="px-4 py-1.5 rounded-full bg-[#E8F0F7] text-[#0F172A] text-xs font-extrabold">
-              Menunjukkan 52 daripada 52 tugasan
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="tasks-admin-hint" class="hidden px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-extrabold">
+                Mod Admin Aktif: Klik FASA pada baris untuk ubah terus
+              </span>
+              <div id="task-counter-pill" class="px-4 py-1.5 rounded-full bg-[#E8F0F7] text-[#0F172A] text-xs font-extrabold">
+                Menunjukkan 52 daripada 52 tugasan
+              </div>
             </div>
           </div>
 
@@ -897,7 +902,17 @@
 
         <!-- ADMIN EDIT FORM (SHOWN ONLY AFTER PIN 4956 VERIFIED) -->
         <div id="modal-admin-edit-fields" class="hidden space-y-3">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="modal-edit-phase" class="block text-[11px] font-bold text-slate-600 mb-1">Fasa Tugasan</label>
+              <select id="modal-edit-phase" class="w-full px-3 py-2 rounded-xl bg-white text-xs font-bold text-[#0F172A] border border-slate-200 focus:outline-none">
+                <option value="Planning">Planning</option>
+                <option value="Development">Development</option>
+                <option value="Testing">Testing</option>
+                <option value="Deployment">Deployment</option>
+                <option value="Training">Training</option>
+              </select>
+            </div>
             <div>
               <label for="modal-edit-status" class="block text-[11px] font-bold text-slate-600 mb-1">Status Tugasan</label>
               <select id="modal-edit-status" class="w-full px-3 py-2 rounded-xl bg-white text-xs font-bold text-[#0F172A] border border-slate-200 focus:outline-none">
@@ -940,9 +955,14 @@
     </div>
   </div>
 
-  <!-- GITHUB-SAFE CROSS-TAB & LOCAL STORAGE SYNC ENGINE -->
+  <!-- GOOGLE SHEETS + APPS SCRIPT CROSS-DEVICE SYNC ENGINE -->
   <script>
+    // Tampal URL Web App Google Apps Script anda di bawah untuk penyegerakan rentas semua peranti
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwddFnAjpUmSlnNC1BQSIq7GzChgpKC7jzrwSkQ1Mdb94nKokc1UKTS6S-Rh8F09AH6/exec";
     const STORAGE_KEY = "ezpay_dbkl_portfolio_overrides_v1";
+    const DEVICE_LABEL = navigator.userAgent.includes("Android")
+      ? "Nothing Phone / Android"
+      : (navigator.userAgent.includes("Mac") ? "macOS Browser" : "Windows PC Browser");
 
     function setSyncBadge(state, labelText) {
       const dot = document.getElementById("cloud-sync-dot");
@@ -958,54 +978,109 @@
       }
     }
 
-    function loadSavedOverrides() {
+    async function loadSavedOverrides(forceFromCloud = false) {
+      let overridesMap = {};
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        const overridesMap = raw ? JSON.parse(raw) : {};
-        if (typeof window.applySyncedOverrides === "function") {
-          window.applySyncedOverrides(overridesMap);
+        if (raw) overridesMap = JSON.parse(raw);
+      } catch (e) {}
+
+      const hasValidUrl = APPS_SCRIPT_URL && !APPS_SCRIPT_URL.startsWith("TAMPAL_") && APPS_SCRIPT_URL.startsWith("https://");
+
+      if (hasValidUrl) {
+        try {
+          setSyncBadge("syncing", "Menyemak Awan...");
+          const res = await fetch(`${APPS_SCRIPT_URL}?action=getOverrides&t=${Date.now()}`, {
+            method: "GET",
+            cache: "no-store"
+          });
+          if (res.ok) {
+            const cloudPayload = await res.json();
+            // Menyokong format terus { "K-1": { ... } } atau { ok: true, overrides: { ... } }
+            const mapFromCloud = (cloudPayload && cloudPayload.overrides && typeof cloudPayload.overrides === "object")
+              ? cloudPayload.overrides
+              : cloudPayload;
+
+            if (mapFromCloud && typeof mapFromCloud === "object" && !mapFromCloud.error) {
+              overridesMap = mapFromCloud;
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(overridesMap));
+            }
+          }
+        } catch (err) {
+          console.warn("Menggunakan data tempatan sementara:", err);
         }
-        const nowStr = new Date().toLocaleTimeString("ms-MY", { hour: "2-digit", minute: "2-digit" });
-        setSyncBadge("connected", `Segerak Aktif (${nowStr})`);
-        const footerMeta = document.getElementById("footer-sync-meta");
-        if (footerMeta) {
-          footerMeta.textContent = `Tarikh Rujukan: 11 Disember 2026 • Segerak Pelayar Aktif (${nowStr})`;
-        }
-      } catch (err) {
-        console.warn("Storan tempatan tidak tersedia:", err);
-        setSyncBadge("connected", "Sedia (10 Dis)");
+      }
+
+      if (typeof window.applySyncedOverrides === "function") {
+        window.applySyncedOverrides(overridesMap);
+      }
+
+      const nowStr = new Date().toLocaleTimeString("ms-MY", { hour: "2-digit", minute: "2-digit" });
+      setSyncBadge("connected", hasValidUrl ? `Segerak Sheets (${nowStr})` : `Segerak Tempatan (${nowStr})`);
+      const footerMeta = document.getElementById("footer-sync-meta");
+      if (footerMeta) {
+        footerMeta.textContent = `Tarikh Rujukan: 11 Disember 2026 • ${hasValidUrl ? "Google Sheets Aktif" : "Mod Tempatan"} (${nowStr})`;
       }
     }
 
-    // Listen for live changes across other open tabs/windows on the same browser
     window.addEventListener("storage", (event) => {
       if (event.key === STORAGE_KEY) {
-        loadSavedOverrides();
+        loadSavedOverrides(false);
       }
     });
 
-    // Save task override cleanly without external secrets (100% GitHub Push-Safe)
+    // Segera tarik kemas kini awan apabila tab/peranti kembali aktif atau setiap 60 saat
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) loadSavedOverrides(true);
+    });
+
+    setInterval(() => {
+      if (!document.hidden) loadSavedOverrides(true);
+    }, 60000);
+
     window.pushTaskOverrideToCloud = async function (taskId, payload) {
       try {
-        setSyncBadge("syncing", "Menyimpan...");
-        const raw = localStorage.getItem(STORAGE_KEY);
-        const overridesMap = raw ? JSON.parse(raw) : {};
-        overridesMap[taskId] = {
-          ...payload,
+        setSyncBadge("syncing", "Menyimpan ke Sheets...");
+        const record = {
+          taskId,
+          phase: payload.phase,
+          status: payload.status,
+          progressPct: Number(payload.progressPct) || 0,
+          syncNote: payload.syncNote || "",
           updatedAt: new Date().toISOString()
         };
+
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const overridesMap = raw ? JSON.parse(raw) : {};
+        overridesMap[taskId] = record;
         localStorage.setItem(STORAGE_KEY, JSON.stringify(overridesMap));
-        loadSavedOverrides();
+
+        const hasValidUrl = APPS_SCRIPT_URL && !APPS_SCRIPT_URL.startsWith("TAMPAL_") && APPS_SCRIPT_URL.startsWith("https://");
+        if (hasValidUrl) {
+          await fetch(APPS_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              action: "upsertOverride",
+              device: DEVICE_LABEL,
+              ...record
+            })
+          });
+          await new Promise((r) => setTimeout(r, 700));
+        }
+
+        await loadSavedOverrides(true);
         return true;
       } catch (err) {
-        console.error("Gagal menyimpan perubahan:", err);
-        setSyncBadge("offline", "Ralat Simpanan");
+        console.error("Gagal menyegerakkan perubahan:", err);
+        setSyncBadge("offline", "Ralat Segerak");
         return false;
       }
     };
 
     window.addEventListener("DOMContentLoaded", () => {
-      loadSavedOverrides();
+      loadSavedOverrides(true);
     });
   </script>
 
@@ -1483,6 +1558,12 @@
         }
       }
 
+      const tasksHint = document.getElementById("tasks-admin-hint");
+      if (tasksHint) {
+        if (isAdminAuthenticated) tasksHint.classList.remove("hidden");
+        else tasksHint.classList.add("hidden");
+      }
+
       const lockBox = document.getElementById("modal-admin-lock-box");
       const editFields = document.getElementById("modal-admin-edit-fields");
       const logoutBtn = document.getElementById("modal-admin-logout-btn");
@@ -1496,6 +1577,10 @@
           editFields.classList.add("hidden");
           logoutBtn.classList.add("hidden");
         }
+      }
+
+      if (typeof renderTasksTable === "function") {
+        renderTasksTable();
       }
     }
 
@@ -1577,14 +1662,15 @@
       renderAIAudit(activeAuditSeverity);
     }
 
-    // Called automatically whenever Firestore pushes updates from any browser/device
+    // Called automatically whenever overrides are loaded from Google Sheets or local storage
     window.applySyncedOverrides = function (overridesMap) {
       BASELINE_TASKS.forEach((base, idx) => {
-        const ov = overridesMap[base.id];
+        const ov = overridesMap && overridesMap[base.id];
         ALL_TASKS[idx] = ov
           ? {
               ...base,
-              status: ov.status !== undefined ? ov.status : base.status,
+              phase: ov.phase !== undefined && ov.phase !== "" ? ov.phase : base.phase,
+              status: ov.status !== undefined && ov.status !== "" ? ov.status : base.status,
               progressPct: ov.progressPct !== undefined ? Number(ov.progressPct) : base.progressPct,
               syncNote: ov.syncNote || ""
             }
@@ -1834,6 +1920,29 @@
     }
 
     // =========================================================================
+    // ADMIN INLINE PHASE UPDATE IN TASKS TABLE
+    // =========================================================================
+    async function quickUpdateTaskPhase(event, taskId, newPhase) {
+      event.stopPropagation();
+      if (!isAdminAuthenticated) return;
+      const idx = ALL_TASKS.findIndex((x) => x.id === taskId);
+      if (idx === -1) return;
+
+      const t = ALL_TASKS[idx];
+      t.phase = newPhase;
+      refreshAllDashboardViews();
+
+      if (typeof window.pushTaskOverrideToCloud === "function") {
+        await window.pushTaskOverrideToCloud(taskId, {
+          phase: t.phase,
+          status: t.status,
+          progressPct: t.progressPct,
+          syncNote: t.syncNote || ""
+        });
+      }
+    }
+
+    // =========================================================================
     // TASKS TABLE, SEARCH, TREND CHART & 11 KIOSK MODULES
     // =========================================================================
     function handleGlobalSearch(query) {
@@ -1899,6 +2008,8 @@
         return;
       }
 
+      const phasesList = ["Planning", "Development", "Testing", "Deployment", "Training"];
+
       tbody.innerHTML = rows.map((t) => {
         const wsBadge = t.workstream === "KIOSK"
           ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-sky-50 text-sky-800 border border-sky-200/70">Kiosk (11 Modul)</span>`
@@ -1906,14 +2017,22 @@
 
         const phaseBadge =
           t.phase === "Planning"
-            ? "bg-amber-50 text-amber-700"
+            ? "bg-amber-50 text-amber-700 border-amber-200/80"
             : t.phase === "Development"
-            ? "bg-[#E8F0F7] text-[#0F172A]"
+            ? "bg-[#E8F0F7] text-[#0F172A] border-slate-200/80"
             : t.phase === "Testing"
-            ? "bg-purple-50 text-purple-700"
+            ? "bg-purple-50 text-purple-700 border-purple-200/80"
             : t.phase === "Deployment"
-            ? "bg-emerald-50 text-emerald-700"
-            : "bg-slate-100 text-slate-500";
+            ? "bg-emerald-50 text-emerald-700 border-emerald-200/80"
+            : "bg-slate-100 text-slate-500 border-slate-200/80";
+
+        const phaseCell = isAdminAuthenticated
+          ? `<div onclick="event.stopPropagation()">
+               <select aria-label="Ubah Fasa ${t.task}" onchange="quickUpdateTaskPhase(event, '${t.id}', this.value)" class="px-2.5 py-1 rounded-full text-[10px] font-extrabold border cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#0F172A]/20 ${phaseBadge}">
+                 ${phasesList.map((p) => `<option value="${p}" ${t.phase === p ? "selected" : ""}>${p}</option>`).join("")}
+               </select>
+             </div>`
+          : `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${phaseBadge}">${t.phase}</span>`;
 
         return `
           <tr onclick="openTaskModal('${t.id}')" class="hover:bg-[#F4F7FA] transition cursor-pointer group">
@@ -1926,9 +2045,7 @@
               <div class="font-bold text-[#0F172A] group-hover:underline">${t.task}</div>
               <div class="text-[11px] text-slate-400 mt-0.5 line-clamp-1">${t.expected}</div>
             </td>
-            <td class="py-3.5 px-3 whitespace-nowrap">
-              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${phaseBadge}">${t.phase}</span>
-            </td>
+            <td class="py-3.5 px-3 whitespace-nowrap">${phaseCell}</td>
             <td class="py-3.5 px-3 whitespace-nowrap text-slate-600 font-medium">${t.displayDate}</td>
             <td class="py-3.5 px-3 text-right font-bold text-[#0F172A] whitespace-nowrap">${t.manDays > 0 ? t.manDays.toFixed(1) : "TBC"}</td>
             <td class="py-3.5 px-3 text-right whitespace-nowrap">
@@ -2016,18 +2133,15 @@
       const deliveryTasks = ALL_TASKS.filter((t) => t.phase !== "Training");
       const trainingTasks = ALL_TASKS.filter((t) => t.phase === "Training");
 
-      // 1. Overdue tasks on or before 10 Dec with 0% progress
       const overdueZeroHH = deliveryTasks.filter(
         (t) => t.workstream === "HH_KCK" && t.end < todayRef && Number(t.progressPct) === 0
       );
       const overdueZeroMD = overdueZeroHH.reduce((sum, t) => sum + t.manDays, 0);
 
-      // 2. Status vs Progress (%) mismatch
       const statusMismatch = deliveryTasks.filter(
         (t) => Number(t.progressPct) > 0 && t.status === "Not Started"
       );
 
-      // 3. Team workload distribution
       const teamTotals = {};
       deliveryTasks.forEach((t) => {
         teamTotals[t.team] = (teamTotals[t.team] || 0) + t.manDays;
@@ -2036,7 +2150,6 @@
       const appOnlyMD = teamTotals["APP"] || 0;
       const appPct = ((appOnlyMD / totalDeliveryMD) * 100).toFixed(1);
 
-      // 4. Overlapping Kiosk APP module development pairs
       const kioskModules = deliveryTasks.filter((t) => t.isKioskModule);
       const overlapPairs = [];
       for (let i = 0; i < kioskModules.length; i++) {
@@ -2047,12 +2160,9 @@
         }
       }
 
-      // 5. Testing window & UAT buffer analysis
       const kioskUAT = ALL_TASKS.find((t) => t.id === "K-19");
       const kioskDeploy = ALL_TASKS.find((t) => t.id === "K-20");
       const hhTesting = ALL_TASKS.find((t) => t.id === "H-27");
-
-      // 6. Cross-stream dependency: Combined Kiosk & Handheld Report (H-20, H-21, H-22)
       const crossDeps = ALL_TASKS.filter((t) => ["H-20", "H-21", "H-22"].includes(t.id));
 
       const findings = [
@@ -2152,7 +2262,6 @@
       activeAuditSeverity = severityFilter;
       const audit = computeDataDrivenAudit();
 
-      // Update active filter pills
       document.querySelectorAll(".audit-sev-btn").forEach((btn) => {
         const active = btn.dataset.auditSev === severityFilter;
         if (active) {
@@ -2167,7 +2276,6 @@
         }
       });
 
-      // Render 4 Quantitative Telemetry KPIs
       const kpiStrip = document.getElementById("ai-audit-kpi-strip");
       if (kpiStrip) {
         kpiStrip.innerHTML = `
@@ -2194,12 +2302,10 @@
         `;
       }
 
-      // Filter findings
       const visibleFindings = severityFilter === "ALL"
         ? audit.findings
         : audit.findings.filter((f) => f.severity === severityFilter);
 
-      // Render detailed evidence & logic cards
       const cardsContainer = document.getElementById("ai-audit-cards-container");
       if (cardsContainer) {
         cardsContainer.innerHTML = visibleFindings.map((f) => {
@@ -2255,7 +2361,6 @@
         }).join("");
       }
 
-      // Render Action Matrix Table
       const matrixBody = document.getElementById("ai-action-matrix-body");
       if (matrixBody) {
         matrixBody.innerHTML = audit.findings.map((f) => {
@@ -2301,6 +2406,7 @@
       document.getElementById("modal-progress").textContent = `${t.progressPct}% (${t.phase})`;
       document.getElementById("modal-expected").textContent = t.expected;
 
+      document.getElementById("modal-edit-phase").value = t.phase;
       document.getElementById("modal-edit-status").value = t.status;
       document.getElementById("modal-edit-pct").value = t.progressPct;
       document.getElementById("modal-edit-note").value = t.syncNote || "";
@@ -2312,7 +2418,7 @@
       if (pinInput) pinInput.value = "";
       if (errEl) errEl.classList.add("hidden");
       if (readonlySummary) {
-        readonlySummary.textContent = `Status Semasa: ${t.status} (${t.progressPct}%)${t.syncNote ? " • Nota: " + t.syncNote : ""}`;
+        readonlySummary.textContent = `Fasa: ${t.phase} • Status Semasa: ${t.status} (${t.progressPct}%)${t.syncNote ? " • Nota: " + t.syncNote : ""}`;
       }
       updateAdminModeUI();
 
@@ -2326,6 +2432,7 @@
 
     async function saveTaskSyncUpdate() {
       if (!activeModalTaskId || !isAdminAuthenticated) return;
+      const newPhase = document.getElementById("modal-edit-phase").value;
       const newStatus = document.getElementById("modal-edit-status").value;
       const rawPct = Number(document.getElementById("modal-edit-pct").value);
       const newPct = Math.max(0, Math.min(100, isNaN(rawPct) ? 0 : rawPct));
@@ -2335,19 +2442,20 @@
       btn.disabled = true;
       btn.textContent = "Menyimpan...";
 
-      // Optimistic local update
       const idx = ALL_TASKS.findIndex((x) => x.id === activeModalTaskId);
       if (idx !== -1) {
+        ALL_TASKS[idx].phase = newPhase;
         ALL_TASKS[idx].status = newStatus;
         ALL_TASKS[idx].progressPct = newPct;
         ALL_TASKS[idx].syncNote = newNote;
-        document.getElementById("modal-progress").textContent = `${newPct}% (${ALL_TASKS[idx].phase})`;
+        document.getElementById("modal-progress").textContent = `${newPct}% (${newPhase})`;
         refreshAllDashboardViews();
       }
 
       try {
         if (typeof window.pushTaskOverrideToCloud === "function") {
           await window.pushTaskOverrideToCloud(activeModalTaskId, {
+            phase: newPhase,
             status: newStatus,
             progressPct: newPct,
             syncNote: newNote
