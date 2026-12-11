@@ -38,6 +38,20 @@
 </head>
 <body class="min-h-screen antialiased selection:bg-[#0F172A] selection:text-white">
 
+  <!-- CLIENT-SIDE CODE INSPECTION DETERRENT OVERLAY -->
+  <div id="devtools-guard-overlay" class="fixed inset-0 z-[9999] hidden items-center justify-center bg-[#0B132B]/95 backdrop-blur-md p-6 text-white">
+    <div class="max-w-md w-full rounded-3xl bg-[#0F172A] border border-white/15 p-7 text-center space-y-4 shadow-2xl">
+      <div class="w-12 h-12 rounded-2xl bg-rose-500/20 text-rose-400 flex items-center justify-center mx-auto text-xl font-extrabold">!</div>
+      <h2 class="text-lg font-extrabold">Akses Pemeriksaan Kod Dihadkan</h2>
+      <p class="text-xs text-slate-300 leading-relaxed">
+        Antara muka ini dilengkapi perlindungan pemeriksaan pelayar (*Inspect / DevTools*). Tutup panel pemeriksaan atau muat semula halaman untuk meneruskan paparan papan pemuka.
+      </p>
+      <button type="button" onclick="window.location.reload()" class="px-5 py-2.5 rounded-full bg-white text-[#0F172A] text-xs font-extrabold hover:bg-slate-100 transition cursor-pointer">
+        Muat Semula Halaman
+      </button>
+    </div>
+  </div>
+
   <!-- MAIN APP SHELL -->
   <div class="min-h-screen flex flex-col lg:flex-row max-w-[1600px] mx-auto p-3 sm:p-5 gap-4">
 
@@ -955,9 +969,53 @@
     </div>
   </div>
 
+  <!-- CLIENT-SIDE CODE INSPECTION DETERRENT -->
+  <script>
+    (function () {
+      const overlay = document.getElementById("devtools-guard-overlay");
+      const showGuard = () => {
+        if (!overlay) return;
+        overlay.classList.remove("hidden");
+        overlay.classList.add("flex");
+      };
+
+      // Sekat klik kanan konteks (kecuali ruang input teks/kata laluan)
+      document.addEventListener("contextmenu", (e) => {
+        const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : "";
+        if (tag === "input" || tag === "textarea") return;
+        e.preventDefault();
+      });
+
+      // Sekat pintasan papan kekunci lazim untuk Inspect / View Source / DevTools
+      document.addEventListener("keydown", (e) => {
+        const key = (e.key || "").toLowerCase();
+        const isDevShortcut =
+          e.key === "F12" ||
+          (e.ctrlKey && e.shiftKey && ["i", "j", "c", "k"].includes(key)) ||
+          (e.metaKey && e.altKey && ["i", "j", "c", "u"].includes(key)) ||
+          ((e.ctrlKey || e.metaKey) && ["u", "s"].includes(key));
+
+        if (isDevShortcut) {
+          e.preventDefault();
+          e.stopPropagation();
+          showGuard();
+        }
+      }, true);
+
+      // Pengesanan perubahan saiz tetingkap yang konsisten dengan pembukaan panel DevTools
+      const threshold = 160;
+      setInterval(() => {
+        const widthDiff = window.outerWidth - window.innerWidth;
+        const heightDiff = window.outerHeight - window.innerHeight;
+        if (widthDiff > threshold || heightDiff > threshold) {
+          showGuard();
+        }
+      }, 1200);
+    })();
+  </script>
+
   <!-- GOOGLE SHEETS + APPS SCRIPT CROSS-DEVICE SYNC ENGINE -->
   <script>
-    // Tampal URL Web App Google Apps Script anda di bawah untuk penyegerakan rentas semua peranti
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwddFnAjpUmSlnNC1BQSIq7GzChgpKC7jzrwSkQ1Mdb94nKokc1UKTS6S-Rh8F09AH6/exec";
     const STORAGE_KEY = "ezpay_dbkl_portfolio_overrides_v1";
     const DEVICE_LABEL = navigator.userAgent.includes("Android")
@@ -979,31 +1037,41 @@
     }
 
     async function loadSavedOverrides(forceFromCloud = false) {
-      let overridesMap = {};
+      let localMap = {};
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) overridesMap = JSON.parse(raw);
+        if (raw) localMap = JSON.parse(raw) || {};
       } catch (e) {}
 
+      let mergedMap = { ...localMap };
       const hasValidUrl = APPS_SCRIPT_URL && !APPS_SCRIPT_URL.startsWith("TAMPAL_") && APPS_SCRIPT_URL.startsWith("https://");
 
       if (hasValidUrl) {
         try {
           setSyncBadge("syncing", "Menyemak Awan...");
-          const res = await fetch(`${APPS_SCRIPT_URL}?action=getOverrides&t=${Date.now()}`, {
+          const res = await fetch(`${APPS_SCRIPT_URL}?action=getOverrides&_ts=${Date.now()}`, {
             method: "GET",
             cache: "no-store"
           });
           if (res.ok) {
             const cloudPayload = await res.json();
-            // Menyokong format terus { "K-1": { ... } } atau { ok: true, overrides: { ... } }
             const mapFromCloud = (cloudPayload && cloudPayload.overrides && typeof cloudPayload.overrides === "object")
               ? cloudPayload.overrides
               : cloudPayload;
 
             if (mapFromCloud && typeof mapFromCloud === "object" && !mapFromCloud.error) {
-              overridesMap = mapFromCloud;
-              localStorage.setItem(STORAGE_KEY, JSON.stringify(overridesMap));
+              const combined = { ...mapFromCloud };
+              Object.keys(localMap).forEach((taskId) => {
+                const loc = localMap[taskId];
+                const rem = combined[taskId];
+                const locTime = loc && loc.updatedAt ? new Date(loc.updatedAt).getTime() : 0;
+                const remTime = rem && rem.updatedAt ? new Date(rem.updatedAt).getTime() : 0;
+                if (!rem || locTime >= remTime) {
+                  combined[taskId] = loc;
+                }
+              });
+              mergedMap = combined;
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(mergedMap));
             }
           }
         } catch (err) {
@@ -1012,7 +1080,7 @@
       }
 
       if (typeof window.applySyncedOverrides === "function") {
-        window.applySyncedOverrides(overridesMap);
+        window.applySyncedOverrides(mergedMap);
       }
 
       const nowStr = new Date().toLocaleTimeString("ms-MY", { hour: "2-digit", minute: "2-digit" });
@@ -1029,7 +1097,6 @@
       }
     });
 
-    // Segera tarik kemas kini awan apabila tab/peranti kembali aktif atau setiap 60 saat
     document.addEventListener("visibilitychange", () => {
       if (!document.hidden) loadSavedOverrides(true);
     });
@@ -1051,9 +1118,13 @@
         };
 
         const raw = localStorage.getItem(STORAGE_KEY);
-        const overridesMap = raw ? JSON.parse(raw) : {};
+        const overridesMap = raw ? (JSON.parse(raw) || {}) : {};
         overridesMap[taskId] = record;
         localStorage.setItem(STORAGE_KEY, JSON.stringify(overridesMap));
+
+        if (typeof window.applySyncedOverrides === "function") {
+          window.applySyncedOverrides(overridesMap);
+        }
 
         const hasValidUrl = APPS_SCRIPT_URL && !APPS_SCRIPT_URL.startsWith("TAMPAL_") && APPS_SCRIPT_URL.startsWith("https://");
         if (hasValidUrl) {
@@ -1067,10 +1138,10 @@
               ...record
             })
           });
-          await new Promise((r) => setTimeout(r, 700));
         }
 
-        await loadSavedOverrides(true);
+        const nowStr = new Date().toLocaleTimeString("ms-MY", { hour: "2-digit", minute: "2-digit" });
+        setSyncBadge("connected", `Disimpan (${nowStr})`);
         return true;
       } catch (err) {
         console.error("Gagal menyegerakkan perubahan:", err);
@@ -1524,7 +1595,6 @@
     const ADMIN_PASSCODE = "4956";
     let isAdminAuthenticated = sessionStorage.getItem("ezpay_dbkl_admin_unlocked") === "true";
 
-    // Preserve baseline Excel values so cloud overrides can be merged cleanly anytime
     const BASELINE_TASKS = ALL_TASKS.map((t) => ({ ...t, syncNote: "" }));
 
     const WORKDAYS = [
@@ -1662,21 +1732,31 @@
       renderAIAudit(activeAuditSeverity);
     }
 
-    // Called automatically whenever overrides are loaded from Google Sheets or local storage
     window.applySyncedOverrides = function (overridesMap) {
+      const safeMap = (overridesMap && typeof overridesMap === "object") ? overridesMap : {};
       BASELINE_TASKS.forEach((base, idx) => {
-        const ov = overridesMap && overridesMap[base.id];
+        const ov = safeMap[base.id];
         ALL_TASKS[idx] = ov
           ? {
               ...base,
-              phase: ov.phase !== undefined && ov.phase !== "" ? ov.phase : base.phase,
-              status: ov.status !== undefined && ov.status !== "" ? ov.status : base.status,
-              progressPct: ov.progressPct !== undefined ? Number(ov.progressPct) : base.progressPct,
+              phase: (ov.phase !== undefined && ov.phase !== "") ? ov.phase : base.phase,
+              status: (ov.status !== undefined && ov.status !== "") ? ov.status : base.status,
+              progressPct: (ov.progressPct !== undefined && ov.progressPct !== "") ? Number(ov.progressPct) : base.progressPct,
               syncNote: ov.syncNote || ""
             }
           : { ...base };
       });
       refreshAllDashboardViews();
+
+      if (activeModalTaskId) {
+        const currentModalTask = ALL_TASKS.find((x) => x.id === activeModalTaskId);
+        if (currentModalTask) {
+          const progEl = document.getElementById("modal-progress");
+          if (progEl) progEl.textContent = `${currentModalTask.progressPct}% (${currentModalTask.phase} • ${currentModalTask.status})`;
+          const statusEl = document.getElementById("modal-edit-status");
+          if (statusEl) statusEl.value = currentModalTask.status;
+        }
+      }
     };
 
     function updateOverviewStreamSummary() {
@@ -2403,7 +2483,7 @@
       document.getElementById("modal-title").textContent = `#${t.no} — ${t.task}`;
       document.getElementById("modal-dates").textContent = t.displayDate;
       document.getElementById("modal-mandays").textContent = t.manDays > 0 ? `${t.manDays} Man-Days` : "TBC";
-      document.getElementById("modal-progress").textContent = `${t.progressPct}% (${t.phase})`;
+      document.getElementById("modal-progress").textContent = `${t.progressPct}% (${t.phase} • ${t.status})`;
       document.getElementById("modal-expected").textContent = t.expected;
 
       document.getElementById("modal-edit-phase").value = t.phase;
@@ -2448,7 +2528,7 @@
         ALL_TASKS[idx].status = newStatus;
         ALL_TASKS[idx].progressPct = newPct;
         ALL_TASKS[idx].syncNote = newNote;
-        document.getElementById("modal-progress").textContent = `${newPct}% (${newPhase})`;
+        document.getElementById("modal-progress").textContent = `${newPct}% (${newPhase} • ${newStatus})`;
         refreshAllDashboardViews();
       }
 
@@ -2462,7 +2542,7 @@
           });
         }
         const fb = document.getElementById("modal-save-feedback");
-        fb.classList.remove("hidden");
+        if (fb) fb.classList.remove("hidden");
       } catch (err) {
         console.error("Gagal menyegerakkan perubahan:", err);
       } finally {
