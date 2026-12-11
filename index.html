@@ -149,7 +149,7 @@
             <span id="admin-mode-label">Mod Paparan</span>
           </button>
 
-          <button type="button" id="cloud-sync-badge" onclick="loadSavedOverrides(true)" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 shadow-pill transition cursor-pointer" title="Klik untuk segerak semula data merentas semua peranti">
+          <button type="button" id="cloud-sync-badge" onclick="loadSavedOverrides(true)" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 shadow-pill transition cursor-pointer" title="Auto-sync setiap 30s • Auto-refresh setiap 3m • Klik untuk segerak sekarang">
             <span id="cloud-sync-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
             <span id="cloud-sync-label">Menyambung Segerak...</span>
           </button>
@@ -779,7 +779,7 @@
 
       <footer class="py-2 px-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 font-medium">
         <span>Papan Pemuka Bersepadu Portfolio EZPAY &bull; UMKB Jabatan Kewangan DBKL</span>
-        <span id="footer-sync-meta">Tarikh Rujukan Semasa: 11 Disember 2026 &bull; Sedia GitHub Pages</span>
+        <span id="footer-sync-meta">Tarikh Rujukan Semasa: 11 Disember 2026 &bull; Auto-Sync 30s &bull; Auto-Refresh 3m</span>
       </footer>
     </div>
   </div>
@@ -938,10 +938,13 @@
     })();
   </script>
 
-  <!-- GOOGLE SHEETS + APPS SCRIPT UNIFIED CROSS-DEVICE SYNC ENGINE (NO no-cors) -->
+  <!-- GOOGLE SHEETS + APPS SCRIPT UNIFIED CROSS-DEVICE SYNC ENGINE (30s AUTO-SYNC & 3m AUTO-REFRESH) -->
   <script>
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwddFnAjpUmSlnNC1BQSIq7GzChgpKC7jzrwSkQ1Mdb94nKokc1UKTS6S-Rh8F09AH6/exec";
     const STORAGE_KEY = "ezpay_dbkl_portfolio_overrides_v1";
+    const AUTO_SYNC_INTERVAL_MS = 30000;     // Auto-sync setiap 30 saat
+    const AUTO_REFRESH_INTERVAL_MS = 180000; // Refresh browser setiap 3 minit (180,000 ms)
+
     const DEVICE_LABEL = navigator.userAgent.includes("Android")
       ? "Android Browser"
       : (navigator.userAgent.includes("iPhone") || navigator.userAgent.includes("iPad"))
@@ -1014,7 +1017,7 @@
 
       if (preferCloud) {
         try {
-          setSyncBadge("syncing", "Menyemak Awan...");
+          setSyncBadge("syncing", "Menyemak Awan (30s)...");
           const cloudMap = await fetchCloudOverridesMap();
           if (cloudMap) {
             const resolved = { ...cloudMap };
@@ -1042,17 +1045,17 @@
         window.applySyncedOverrides(activeMap);
       }
 
-      const nowStr = new Date().toLocaleTimeString("ms-MY", { hour: "2-digit", minute: "2-digit" });
+      const nowStr = new Date().toLocaleTimeString("ms-MY", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
       setSyncBadge(
         syncedFromCloud ? "connected" : "offline",
-        syncedFromCloud ? `Segerak Semua Peranti (${nowStr})` : `Ralat / Mod Tempatan (${nowStr})`
+        syncedFromCloud ? `Segerak 30s (${nowStr})` : `Ralat / Mod Tempatan (${nowStr})`
       );
 
       const footerMeta = document.getElementById("footer-sync-meta");
       if (footerMeta) {
         footerMeta.textContent = `Tarikh Rujukan: 11 Disember 2026 • ${
           syncedFromCloud ? "Google Sheets Segerak Aktif" : "Gagal Sambung Google Sheets"
-        } (${nowStr})`;
+        } • Auto-Sync 30s • Refresh 3m (${nowStr})`;
       }
     }
 
@@ -1070,9 +1073,26 @@
       loadSavedOverrides(true);
     });
 
+    // AUTO-SYNC SETIAP 30 SAAT
     setInterval(() => {
-      if (!document.hidden) loadSavedOverrides(true);
-    }, 30000);
+      if (!document.hidden && !isCurrentlySaving) {
+        loadSavedOverrides(true);
+      }
+    }, AUTO_SYNC_INTERVAL_MS);
+
+    // AUTO-REFRESH BROWSER SETIAP 3 MINIT (ELAK KETIKA MODAL TERBUKA / FOKUS INPUT / SEDANG SIMPAN)
+    setInterval(() => {
+      const modal = document.getElementById("task-detail-modal");
+      const isModalOpen = modal && !modal.classList.contains("hidden");
+      const activeTag = document.activeElement && document.activeElement.tagName
+        ? document.activeElement.tagName.toLowerCase()
+        : "";
+      const isEditingInput = activeTag === "input" || activeTag === "textarea" || activeTag === "select";
+
+      if (!document.hidden && !isCurrentlySaving && !isModalOpen && !isEditingInput) {
+        window.location.reload();
+      }
+    }, AUTO_REFRESH_INTERVAL_MS);
 
     window.pushTaskOverrideToCloud = async function (taskId, payload) {
       isCurrentlySaving = true;
