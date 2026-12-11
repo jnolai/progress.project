@@ -52,735 +52,745 @@
     </div>
   </div>
 
-  <!-- MAIN APP SHELL -->
-  <div class="min-h-screen flex flex-col lg:flex-row max-w-[1600px] mx-auto p-3 sm:p-5 gap-4">
+  <!-- RESIZABLE PAGE WRAPPER -->
+  <div id="page-zoom-wrapper">
+    <!-- MAIN APP SHELL -->
+    <div class="min-h-screen flex flex-col lg:flex-row max-w-[1600px] mx-auto p-3 sm:p-5 gap-4">
 
-    <!-- LEFT ICON RAIL (DESKTOP) -->
-    <aside class="hidden lg:flex flex-col items-center justify-between w-16 bg-white/90 backdrop-blur rounded-[28px] py-6 shadow-bento shrink-0 border border-white">
-      <div class="w-10 h-10 rounded-2xl bg-[#F4F7FA] flex items-center justify-center text-[#0F172A] shadow-sm">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-          <circle cx="9" cy="7" r="2.2" />
-          <circle cx="15" cy="12" r="2.2" />
-          <circle cx="9" cy="17" r="2.2" />
-        </svg>
-      </div>
-
-      <nav class="flex flex-col items-center gap-3" aria-label="Navigasi Pantas">
-        <button type="button" onclick="switchTab('overview')" data-rail="overview" title="Overview" class="rail-btn w-11 h-11 rounded-2xl flex items-center justify-center bg-[#0F172A] text-white shadow-md transition-all cursor-pointer">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <rect x="3" y="3" width="7" height="7" rx="1.5" />
-            <rect x="14" y="3" width="7" height="7" rx="1.5" />
-            <rect x="3" y="14" width="7" height="7" rx="1.5" />
-            <rect x="14" y="14" width="7" height="7" rx="1.5" />
+      <!-- LEFT ICON RAIL (DESKTOP) -->
+      <aside class="hidden lg:flex flex-col items-center justify-between w-16 bg-white/90 backdrop-blur rounded-[28px] py-6 shadow-bento shrink-0 border border-white">
+        <div class="w-10 h-10 rounded-2xl bg-[#F4F7FA] flex items-center justify-center text-[#0F172A] shadow-sm">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="9" cy="7" r="2.2" />
+            <circle cx="15" cy="12" r="2.2" />
+            <circle cx="9" cy="17" r="2.2" />
           </svg>
-        </button>
-
-        <button type="button" onclick="switchTab('gantt')" data-rail="gantt" title="Jadual & Gantt" class="rail-btn w-11 h-11 rounded-2xl flex items-center justify-center text-slate-400 hover:text-[#0F172A] hover:bg-[#F4F7FA] transition-all cursor-pointer">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h10M4 12h16M8 18h12" />
-          </svg>
-        </button>
-
-        <button type="button" onclick="switchTab('tasks')" data-rail="tasks" title="Senarai Tugasan (52)" class="rail-btn w-11 h-11 rounded-2xl flex items-center justify-center text-slate-400 hover:text-[#0F172A] hover:bg-[#F4F7FA] transition-all cursor-pointer">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
-        </button>
-
-        <button type="button" onclick="switchTab('modules')" data-rail="modules" title="11 Modul Kiosk DBKL" class="rail-btn w-11 h-11 rounded-2xl flex items-center justify-center text-slate-400 hover:text-[#0F172A] hover:bg-[#F4F7FA] transition-all cursor-pointer">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
-          </svg>
-        </button>
-
-        <button type="button" onclick="switchTab('teams')" data-rail="teams" title="Kategori Pasukan" class="rail-btn w-11 h-11 rounded-2xl flex items-center justify-center text-slate-400 hover:text-[#0F172A] hover:bg-[#F4F7FA] transition-all cursor-pointer">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
-          </svg>
-        </button>
-
-        <button type="button" onclick="switchTab('risks')" data-rail="risks" title="Semakan Risiko & Audit" class="rail-btn w-11 h-11 rounded-2xl flex items-center justify-center text-slate-400 hover:text-[#0F172A] hover:bg-[#F4F7FA] transition-all cursor-pointer">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
-          </svg>
-        </button>
-      </nav>
-
-      <button type="button" onclick="switchTab('risks')" title="Audit Jadual" class="w-10 h-10 rounded-2xl flex items-center justify-center text-slate-400 hover:text-[#0F172A] hover:bg-[#F4F7FA] transition cursor-pointer">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-          <circle cx="12" cy="12" r="3" />
-        </svg>
-      </button>
-    </aside>
-
-    <!-- MAIN CONTENT WORKSPACE -->
-    <div class="flex-1 flex flex-col gap-5 min-w-0">
-
-      <!-- TOP NAVIGATION BAR -->
-      <header class="flex flex-wrap items-center justify-between gap-3">
-        <!-- Left Pill Navigation Tabs -->
-        <div class="inline-flex items-center bg-white/95 p-1.5 rounded-full shadow-pill border border-white overflow-x-auto max-w-full">
-          <button type="button" onclick="switchTab('overview')" data-tab="overview" class="top-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-[#0F172A] text-white flex items-center gap-2 transition cursor-pointer whitespace-nowrap">
-            <span>Overview</span>
-          </button>
-          <button type="button" onclick="switchTab('gantt')" data-tab="gantt" class="top-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#0F172A] transition cursor-pointer whitespace-nowrap">
-            Jadual &amp; Gantt
-          </button>
-          <button type="button" onclick="switchTab('tasks')" data-tab="tasks" class="top-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#0F172A] flex items-center gap-2 transition cursor-pointer whitespace-nowrap">
-            <span>Senarai Tugasan</span>
-            <span class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-[#E8F0F7] text-[#0F172A]">52</span>
-          </button>
-          <button type="button" onclick="switchTab('modules')" data-tab="modules" class="top-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#0F172A] transition cursor-pointer whitespace-nowrap">
-            11 Modul Kiosk
-          </button>
-          <button type="button" onclick="switchTab('teams')" data-tab="teams" class="top-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#0F172A] transition cursor-pointer whitespace-nowrap">
-            Pasukan
-          </button>
-          <button type="button" onclick="switchTab('risks')" data-tab="risks" class="top-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#0F172A] transition cursor-pointer whitespace-nowrap">
-            Risiko &amp; Audit
-          </button>
         </div>
 
-        <!-- Right Status Badges, Search & Export CSV -->
-        <div class="flex flex-wrap items-center gap-2.5">
-          <button type="button" id="admin-mode-pill" onclick="toggleAdminAuthBanner()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 shadow-pill border border-slate-200/70 transition cursor-pointer" title="Klik untuk log masuk / log keluar Mod Admin">
-            <span id="admin-mode-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
-            <span id="admin-mode-label">Mod Paparan</span>
-          </button>
-
-          <button type="button" id="cloud-sync-badge" onclick="loadSavedOverrides(true)" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 shadow-pill transition cursor-pointer" title="Auto-sync setiap 30s • Auto-refresh setiap 3m • Klik untuk segerak sekarang">
-            <span id="cloud-sync-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-            <span id="cloud-sync-label">Menyambung Segerak...</span>
-          </button>
-
-          <div class="hidden md:inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white text-xs font-semibold text-slate-700 shadow-pill">
-            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <rect x="3" y="4" width="18" height="18" rx="2" />
-              <line x1="16" y1="2" x2="16" y2="6" />
-              <line x1="8" y1="2" x2="8" y2="6" />
-              <line x1="3" y1="10" x2="21" y2="10" />
+        <nav class="flex flex-col items-center gap-3" aria-label="Navigasi Pantas">
+          <button type="button" onclick="switchTab('overview')" data-rail="overview" title="Overview" class="rail-btn w-11 h-11 rounded-2xl flex items-center justify-center bg-[#0F172A] text-white shadow-md transition-all cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="3" y="3" width="7" height="7" rx="1.5" />
+              <rect x="14" y="3" width="7" height="7" rx="1.5" />
+              <rect x="3" y="14" width="7" height="7" rx="1.5" />
+              <rect x="14" y="14" width="7" height="7" rx="1.5" />
             </svg>
-            <span>11 Dis 2026 &bull; Minggu 50</span>
+          </button>
+
+          <button type="button" onclick="switchTab('gantt')" data-rail="gantt" title="Jadual & Gantt" class="rail-btn w-11 h-11 rounded-2xl flex items-center justify-center text-slate-400 hover:text-[#0F172A] hover:bg-[#F4F7FA] transition-all cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h10M4 12h16M8 18h12" />
+            </svg>
+          </button>
+
+          <button type="button" onclick="switchTab('tasks')" data-rail="tasks" title="Senarai Tugasan (52)" class="rail-btn w-11 h-11 rounded-2xl flex items-center justify-center text-slate-400 hover:text-[#0F172A] hover:bg-[#F4F7FA] transition-all cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </button>
+
+          <button type="button" onclick="switchTab('modules')" data-rail="modules" title="11 Modul Kiosk DBKL" class="rail-btn w-11 h-11 rounded-2xl flex items-center justify-center text-slate-400 hover:text-[#0F172A] hover:bg-[#F4F7FA] transition-all cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
+            </svg>
+          </button>
+
+          <button type="button" onclick="switchTab('teams')" data-rail="teams" title="Kategori Pasukan" class="rail-btn w-11 h-11 rounded-2xl flex items-center justify-center text-slate-400 hover:text-[#0F172A] hover:bg-[#F4F7FA] transition-all cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </button>
+
+          <button type="button" onclick="switchTab('risks')" data-rail="risks" title="Semakan Risiko & Audit" class="rail-btn w-11 h-11 rounded-2xl flex items-center justify-center text-slate-400 hover:text-[#0F172A] hover:bg-[#F4F7FA] transition-all cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+            </svg>
+          </button>
+        </nav>
+
+        <button type="button" onclick="switchTab('risks')" title="Audit Jadual" class="w-10 h-10 rounded-2xl flex items-center justify-center text-slate-400 hover:text-[#0F172A] hover:bg-[#F4F7FA] transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+        </button>
+      </aside>
+
+      <!-- MAIN CONTENT WORKSPACE -->
+      <div class="flex-1 flex flex-col gap-5 min-w-0">
+
+        <!-- TOP NAVIGATION BAR -->
+        <header class="flex flex-wrap items-center justify-between gap-3">
+          <!-- Left Pill Navigation Tabs -->
+          <div class="inline-flex items-center bg-white/95 p-1.5 rounded-full shadow-pill border border-white overflow-x-auto max-w-full">
+            <button type="button" onclick="switchTab('overview')" data-tab="overview" class="top-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-[#0F172A] text-white flex items-center gap-2 transition cursor-pointer whitespace-nowrap">
+              <span>Overview</span>
+            </button>
+            <button type="button" onclick="switchTab('gantt')" data-tab="gantt" class="top-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#0F172A] transition cursor-pointer whitespace-nowrap">
+              Jadual &amp; Gantt
+            </button>
+            <button type="button" onclick="switchTab('tasks')" data-tab="tasks" class="top-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#0F172A] flex items-center gap-2 transition cursor-pointer whitespace-nowrap">
+              <span>Senarai Tugasan</span>
+              <span class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-[#E8F0F7] text-[#0F172A]">52</span>
+            </button>
+            <button type="button" onclick="switchTab('modules')" data-tab="modules" class="top-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#0F172A] transition cursor-pointer whitespace-nowrap">
+              11 Modul Kiosk
+            </button>
+            <button type="button" onclick="switchTab('teams')" data-tab="teams" class="top-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#0F172A] transition cursor-pointer whitespace-nowrap">
+              Pasukan
+            </button>
+            <button type="button" onclick="switchTab('risks')" data-tab="risks" class="top-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#0F172A] transition cursor-pointer whitespace-nowrap">
+              Risiko &amp; Audit
+            </button>
           </div>
 
-          <!-- Global Search Input -->
-          <div class="relative">
-            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <circle cx="11" cy="11" r="8" />
-              <line x1="21" y1="21" x2="16.65" y2="16.65" />
-            </svg>
-            <input id="global-search-input" type="text" placeholder="Cari tugasan / pasukan..." oninput="handleGlobalSearch(this.value)" class="w-44 sm:w-56 pl-9 pr-4 py-2 rounded-full bg-white text-xs font-medium text-slate-700 placeholder-slate-400 shadow-pill focus:outline-none focus:ring-2 focus:ring-[#0F172A]/20" />
+          <!-- Right Status Badges, Page Resize, Search & Export CSV -->
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- Page Resize / Zoom Control -->
+            <div class="inline-flex items-center bg-white rounded-full shadow-pill border border-slate-200/70 px-1.5 py-1 gap-1" title="Laraskan saiz paparan halaman">
+              <button type="button" onclick="stepPageZoom(-10)" title="Kecilkan Halaman (-10%)" class="w-6 h-6 rounded-full hover:bg-[#F4F7FA] text-[#0F172A] font-extrabold text-xs flex items-center justify-center transition cursor-pointer">&minus;</button>
+              <button type="button" id="page-zoom-label" onclick="setPageZoom(100)" title="Klik untuk set semula 100%" class="px-2 py-0.5 rounded-full text-[11px] font-extrabold text-[#0F172A] hover:bg-[#F4F7FA] transition cursor-pointer">100%</button>
+              <button type="button" onclick="stepPageZoom(10)" title="Besarkan Halaman (+10%)" class="w-6 h-6 rounded-full hover:bg-[#F4F7FA] text-[#0F172A] font-extrabold text-xs flex items-center justify-center transition cursor-pointer">+</button>
+            </div>
+
+            <button type="button" id="admin-mode-pill" onclick="toggleAdminAuthBanner()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 shadow-pill border border-slate-200/70 transition cursor-pointer" title="Klik untuk log masuk / log keluar Mod Admin">
+              <span id="admin-mode-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+              <span id="admin-mode-label">Mod Paparan</span>
+            </button>
+
+            <button type="button" id="cloud-sync-badge" onclick="loadSavedOverrides(true)" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 shadow-pill transition cursor-pointer" title="Auto-sync setiap 30s • Auto-refresh setiap 3m • Klik untuk segerak sekarang">
+              <span id="cloud-sync-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+              <span id="cloud-sync-label">Menyambung Segerak...</span>
+            </button>
+
+            <div class="hidden md:inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white text-xs font-semibold text-slate-700 shadow-pill">
+              <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
+              <span>11 Dis 2026 &bull; Minggu 50</span>
+            </div>
+
+            <!-- Global Search Input -->
+            <div class="relative">
+              <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input id="global-search-input" type="text" placeholder="Cari tugasan / pasukan..." oninput="handleGlobalSearch(this.value)" class="w-44 sm:w-52 pl-9 pr-4 py-2 rounded-full bg-white text-xs font-medium text-slate-700 placeholder-slate-400 shadow-pill focus:outline-none focus:ring-2 focus:ring-[#0F172A]/20" />
+            </div>
+
+            <!-- Export CSV Button -->
+            <button type="button" onclick="exportFilteredCSV()" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-bold shadow-pill transition cursor-pointer">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
+              </svg>
+              <span>Eksport CSV</span>
+            </button>
           </div>
+        </header>
 
-          <!-- Export CSV Button -->
-          <button type="button" onclick="exportFilteredCSV()" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-bold shadow-pill transition cursor-pointer">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
-            </svg>
-            <span>Eksport CSV</span>
-          </button>
-        </div>
-      </header>
-
-      <!-- VIEW 1: OVERVIEW -->
-      <main id="view-overview" class="space-y-5">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-          <section class="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-8 shadow-bento border border-white/80 flex flex-col justify-between relative overflow-hidden">
-            <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-center">
-              <div class="xl:col-span-7 space-y-5">
-                <div>
-                  <div class="text-[11px] font-bold uppercase tracking-widest text-slate-400">
-                    MINGGU 50 &bull; UMKB JABATAN KEWANGAN DBKL
+        <!-- VIEW 1: OVERVIEW -->
+        <main id="view-overview" class="space-y-5">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+            <section class="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-8 shadow-bento border border-white/80 flex flex-col justify-between relative overflow-hidden">
+              <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-center">
+                <div class="xl:col-span-7 space-y-5">
+                  <div>
+                    <div class="text-[11px] font-bold uppercase tracking-widest text-slate-400">
+                      MINGGU 50 &bull; UMKB JABATAN KEWANGAN DBKL
+                    </div>
+                    <h1 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A]">
+                      Selamat pagi, Zainol.
+                    </h1>
+                    <p class="mt-2.5 text-sm text-slate-500 leading-relaxed max-w-xl">
+                      Portfolio CR EZPAY berada pada kemajuan keseluruhan <strong class="text-[#0F172A] font-bold">69.6%</strong> (50 tugasan utama &bull; 83 <em>man-days</em>) menjelang <em>deployment</em> fasa 1 (<strong class="text-[#0F172A]">17 Dis</strong>) dan fasa 2 (<strong class="text-[#0F172A]">30 Dis 2026</strong>).
+                    </p>
                   </div>
-                  <h1 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A]">
-                    Selamat pagi, Zainol.
-                  </h1>
-                  <p class="mt-2.5 text-sm text-slate-500 leading-relaxed max-w-xl">
-                    Portfolio CR EZPAY berada pada kemajuan keseluruhan <strong class="text-[#0F172A] font-bold">69.6%</strong> (50 tugasan utama &bull; 83 <em>man-days</em>) menjelang <em>deployment</em> fasa 1 (<strong class="text-[#0F172A]">17 Dis</strong>) dan fasa 2 (<strong class="text-[#0F172A]">30 Dis 2026</strong>).
+
+                  <div class="space-y-2.5 pt-1">
+                    <button type="button" onclick="filterAndGoToTasks('HH_KCK')" class="w-full flex items-center justify-between py-2 px-2.5 -mx-2.5 rounded-2xl hover:bg-[#F4F7FA] transition group cursor-pointer text-left">
+                      <div class="flex items-center gap-3">
+                        <span class="w-3 h-1.5 rounded-full bg-[#9CC0E2]"></span>
+                        <span class="text-xs font-bold tracking-wide text-slate-700 group-hover:text-[#0F172A]">01 &bull; HH &amp; KCK + BANK COD</span>
+                      </div>
+                      <div class="flex items-center gap-2.5">
+                        <span id="hero-hh-pct" class="text-lg sm:text-xl font-extrabold text-[#0F172A]">60%</span>
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#0F172A] text-white">29 / 43 md</span>
+                      </div>
+                    </button>
+
+                    <button type="button" onclick="filterAndGoToTasks('KIOSK')" class="w-full flex items-center justify-between py-2 px-2.5 -mx-2.5 rounded-2xl hover:bg-[#F4F7FA] transition group cursor-pointer text-left">
+                      <div class="flex items-center gap-3">
+                        <span class="w-3 h-1.5 rounded-full bg-[#5E8BB5]"></span>
+                        <span class="text-xs font-bold tracking-wide text-slate-700 group-hover:text-[#0F172A]">02 &bull; KIOSK (11 MODUL DBKL)</span>
+                      </div>
+                      <div class="flex items-center gap-2.5">
+                        <span id="hero-kiosk-pct" class="text-lg sm:text-xl font-extrabold text-[#0F172A]">80%</span>
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#0F172A] text-white">21 / 40 md</span>
+                      </div>
+                    </button>
+
+                    <button type="button" onclick="filterAndGoToTasks('DREAMS_WEB')" class="w-full flex items-center justify-between py-2 px-2.5 -mx-2.5 rounded-2xl hover:bg-[#F4F7FA] transition group cursor-pointer text-left">
+                      <div class="flex items-center gap-3">
+                        <span class="w-3 h-1.5 rounded-full bg-[#335C81]"></span>
+                        <span class="text-xs font-bold tracking-wide text-slate-700 group-hover:text-[#0F172A]">03 &bull; INTEGRASI DREAMS &amp; WEB</span>
+                      </div>
+                      <div class="flex items-center gap-2.5">
+                        <span class="text-lg sm:text-xl font-extrabold text-[#0F172A]">58%</span>
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#0F172A] text-white">12 / 18 md</span>
+                      </div>
+                    </button>
+
+                    <button type="button" onclick="filterAndGoToTasks('TRAINING')" class="w-full flex items-center justify-between py-2 px-2.5 -mx-2.5 rounded-2xl hover:bg-[#F4F7FA] transition group cursor-pointer text-left">
+                      <div class="flex items-center gap-3">
+                        <span class="w-3 h-1.5 rounded-full bg-[#0F172A]"></span>
+                        <span class="text-xs font-bold tracking-wide text-slate-700 group-hover:text-[#0F172A]">04 &bull; LATIHAN PASCA-PELANCARAN</span>
+                      </div>
+                      <div class="flex items-center gap-2.5">
+                        <span class="text-lg sm:text-xl font-extrabold text-[#0F172A]">0%</span>
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#0F172A] text-white">2 sesi TBC</span>
+                      </div>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="xl:col-span-5 flex flex-col items-center justify-center">
+                  <svg viewBox="0 0 360 250" class="w-full max-w-[330px] h-auto select-none" aria-label="Senibina Lapisan Portfolio EZPAY">
+                    <g class="cursor-pointer transition-transform hover:-translate-y-1" onclick="filterAndGoToTasks('DREAMS_WEB')">
+                      <polygon points="105,185 165,155 225,185 165,215" fill="#0F172A" />
+                      <polygon points="105,185 165,215 165,223 105,193" fill="#060B18" />
+                      <polygon points="225,185 165,215 165,223 225,193" fill="#1E293B" />
+                      <line x1="225" y1="185" x2="245" y2="185" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="2,2" />
+                      <rect x="245" y="173" width="108" height="24" rx="12" fill="#F1F5F9" />
+                      <text x="299" y="189" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0F172A">04 Web &amp; Laporan</text>
+                    </g>
+                    <g class="cursor-pointer transition-transform hover:-translate-y-1" onclick="filterAndGoToTasks('DREAMS_WEB')">
+                      <polygon points="105,147 165,117 225,147 165,177" fill="#335C81" />
+                      <polygon points="105,147 165,177 165,185 105,155" fill="#24425E" />
+                      <polygon points="225,147 165,177 165,185 225,155" fill="#44739E" />
+                      <line x1="225" y1="147" x2="245" y2="147" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="2,2" />
+                      <rect x="245" y="135" width="108" height="24" rx="12" fill="#F1F5F9" />
+                      <text x="299" y="151" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0F172A">03 Integrasi DREAMS</text>
+                    </g>
+                    <g class="cursor-pointer transition-transform hover:-translate-y-1" onclick="filterAndGoToTasks('KIOSK')">
+                      <polygon points="105,109 165,79 225,109 165,139" fill="#6495C2" />
+                      <polygon points="105,109 165,139 165,147 105,117" fill="#4D7BA6" />
+                      <polygon points="225,109 165,139 165,147 225,117" fill="#7BA8D1" />
+                      <line x1="225" y1="109" x2="245" y2="109" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="2,2" />
+                      <rect x="245" y="97" width="108" height="24" rx="12" fill="#F1F5F9" />
+                      <text x="299" y="113" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0F172A">02 Kiosk 11 Modul</text>
+                    </g>
+                    <g class="cursor-pointer transition-transform hover:-translate-y-1" onclick="filterAndGoToTasks('HH_KCK')">
+                      <polygon points="105,71 165,41 225,71 165,101" fill="#D6E6F5" />
+                      <polygon points="105,71 165,101 165,109 105,79" fill="#B5D1EB" />
+                      <polygon points="225,71 165,101 165,109 225,79" fill="#E6F0FA" />
+                      <line x1="225" y1="71" x2="245" y2="71" stroke="#0F172A" stroke-width="1.4" stroke-dasharray="2,2" />
+                      <rect x="245" y="59" width="108" height="24" rx="12" fill="#0F172A" />
+                      <text x="299" y="75" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">01 Handheld &amp; KCK</text>
+                    </g>
+                  </svg>
+
+                  <button type="button" onclick="switchTab('gantt')" class="mt-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white hover:bg-[#F4F7FA] border border-slate-200/90 text-xs font-bold text-[#0F172A] shadow-pill transition cursor-pointer">
+                    <span>&#8599; Lihat Jadual Gantt</span>
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <div class="lg:col-span-4 flex flex-col gap-5">
+              <section class="bg-gradient-to-br from-[#0B132B] via-[#0F172A] to-[#172544] text-white rounded-3xl p-6 shadow-bento flex flex-col justify-between relative overflow-hidden">
+                <div class="flex items-center justify-between">
+                  <div class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-300">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span>SASARAN DEPLOYMENT UTAMA</span>
+                  </div>
+                  <button type="button" onclick="switchTab('gantt')" title="Buka Garis Masa" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white text-xs transition cursor-pointer">
+                    &#8599;
+                  </button>
+                </div>
+
+                <div class="my-4">
+                  <div class="flex items-baseline gap-2.5 flex-wrap">
+                    <span class="text-3xl sm:text-4xl font-extrabold tracking-tight">17 &amp; 30 Dis</span>
+                    <span class="text-xs font-medium text-slate-300">2026 &bull; 2 Fasa CR</span>
+                  </div>
+                  <p class="mt-1.5 text-xs text-slate-300">
+                    Handheld &amp; KCK: <strong class="text-white">17 Dis</strong> &nbsp;|&nbsp; Kiosk 11 Modul: <strong class="text-white">30 Dis 2026</strong>
                   </p>
                 </div>
 
-                <div class="space-y-2.5 pt-1">
-                  <button type="button" onclick="filterAndGoToTasks('HH_KCK')" class="w-full flex items-center justify-between py-2 px-2.5 -mx-2.5 rounded-2xl hover:bg-[#F4F7FA] transition group cursor-pointer text-left">
-                    <div class="flex items-center gap-3">
-                      <span class="w-3 h-1.5 rounded-full bg-[#9CC0E2]"></span>
-                      <span class="text-xs font-bold tracking-wide text-slate-700 group-hover:text-[#0F172A]">01 &bull; HH &amp; KCK + BANK COD</span>
-                    </div>
-                    <div class="flex items-center gap-2.5">
-                      <span id="hero-hh-pct" class="text-lg sm:text-xl font-extrabold text-[#0F172A]">60%</span>
-                      <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#0F172A] text-white">29 / 43 md</span>
-                    </div>
-                  </button>
-
-                  <button type="button" onclick="filterAndGoToTasks('KIOSK')" class="w-full flex items-center justify-between py-2 px-2.5 -mx-2.5 rounded-2xl hover:bg-[#F4F7FA] transition group cursor-pointer text-left">
-                    <div class="flex items-center gap-3">
-                      <span class="w-3 h-1.5 rounded-full bg-[#5E8BB5]"></span>
-                      <span class="text-xs font-bold tracking-wide text-slate-700 group-hover:text-[#0F172A]">02 &bull; KIOSK (11 MODUL DBKL)</span>
-                    </div>
-                    <div class="flex items-center gap-2.5">
-                      <span id="hero-kiosk-pct" class="text-lg sm:text-xl font-extrabold text-[#0F172A]">80%</span>
-                      <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#0F172A] text-white">21 / 40 md</span>
-                    </div>
-                  </button>
-
-                  <button type="button" onclick="filterAndGoToTasks('DREAMS_WEB')" class="w-full flex items-center justify-between py-2 px-2.5 -mx-2.5 rounded-2xl hover:bg-[#F4F7FA] transition group cursor-pointer text-left">
-                    <div class="flex items-center gap-3">
-                      <span class="w-3 h-1.5 rounded-full bg-[#335C81]"></span>
-                      <span class="text-xs font-bold tracking-wide text-slate-700 group-hover:text-[#0F172A]">03 &bull; INTEGRASI DREAMS &amp; WEB</span>
-                    </div>
-                    <div class="flex items-center gap-2.5">
-                      <span class="text-lg sm:text-xl font-extrabold text-[#0F172A]">58%</span>
-                      <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#0F172A] text-white">12 / 18 md</span>
-                    </div>
-                  </button>
-
-                  <button type="button" onclick="filterAndGoToTasks('TRAINING')" class="w-full flex items-center justify-between py-2 px-2.5 -mx-2.5 rounded-2xl hover:bg-[#F4F7FA] transition group cursor-pointer text-left">
-                    <div class="flex items-center gap-3">
-                      <span class="w-3 h-1.5 rounded-full bg-[#0F172A]"></span>
-                      <span class="text-xs font-bold tracking-wide text-slate-700 group-hover:text-[#0F172A]">04 &bull; LATIHAN PASCA-PELANCARAN</span>
-                    </div>
-                    <div class="flex items-center gap-2.5">
-                      <span class="text-lg sm:text-xl font-extrabold text-[#0F172A]">0%</span>
-                      <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#0F172A] text-white">2 sesi TBC</span>
-                    </div>
-                  </button>
+                <div class="grid grid-cols-10 gap-1.5 pt-1 items-center" title="Kemajuan Portfolio: 69.6%">
+                  <span class="h-3.5 rounded-full bg-slate-500/70"></span>
+                  <span class="h-4 rounded-full bg-slate-400/75"></span>
+                  <span class="h-4 rounded-full bg-slate-400/80"></span>
+                  <span class="h-4.5 rounded-full bg-slate-300/85"></span>
+                  <span class="h-4.5 rounded-full bg-slate-300/90"></span>
+                  <span class="h-5 rounded-full bg-slate-200/95"></span>
+                  <span class="h-6 rounded-full bg-white shadow-[0_0_12px_rgba(255,255,255,0.6)]"></span>
+                  <span class="h-4 rounded-full bg-white/15"></span>
+                  <span class="h-4 rounded-full bg-white/15"></span>
+                  <span class="h-3.5 rounded-full bg-white/10"></span>
                 </div>
-              </div>
+              </section>
 
-              <div class="xl:col-span-5 flex flex-col items-center justify-center">
-                <svg viewBox="0 0 360 250" class="w-full max-w-[330px] h-auto select-none" aria-label="Senibina Lapisan Portfolio EZPAY">
-                  <g class="cursor-pointer transition-transform hover:-translate-y-1" onclick="filterAndGoToTasks('DREAMS_WEB')">
-                    <polygon points="105,185 165,155 225,185 165,215" fill="#0F172A" />
-                    <polygon points="105,185 165,215 165,223 105,193" fill="#060B18" />
-                    <polygon points="225,185 165,215 165,223 225,193" fill="#1E293B" />
-                    <line x1="225" y1="185" x2="245" y2="185" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="2,2" />
-                    <rect x="245" y="173" width="108" height="24" rx="12" fill="#F1F5F9" />
-                    <text x="299" y="189" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0F172A">04 Web &amp; Laporan</text>
-                  </g>
-                  <g class="cursor-pointer transition-transform hover:-translate-y-1" onclick="filterAndGoToTasks('DREAMS_WEB')">
-                    <polygon points="105,147 165,117 225,147 165,177" fill="#335C81" />
-                    <polygon points="105,147 165,177 165,185 105,155" fill="#24425E" />
-                    <polygon points="225,147 165,177 165,185 225,155" fill="#44739E" />
-                    <line x1="225" y1="147" x2="245" y2="147" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="2,2" />
-                    <rect x="245" y="135" width="108" height="24" rx="12" fill="#F1F5F9" />
-                    <text x="299" y="151" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0F172A">03 Integrasi DREAMS</text>
-                  </g>
-                  <g class="cursor-pointer transition-transform hover:-translate-y-1" onclick="filterAndGoToTasks('KIOSK')">
-                    <polygon points="105,109 165,79 225,109 165,139" fill="#6495C2" />
-                    <polygon points="105,109 165,139 165,147 105,117" fill="#4D7BA6" />
-                    <polygon points="225,109 165,139 165,147 225,117" fill="#7BA8D1" />
-                    <line x1="225" y1="109" x2="245" y2="109" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="2,2" />
-                    <rect x="245" y="97" width="108" height="24" rx="12" fill="#F1F5F9" />
-                    <text x="299" y="113" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0F172A">02 Kiosk 11 Modul</text>
-                  </g>
-                  <g class="cursor-pointer transition-transform hover:-translate-y-1" onclick="filterAndGoToTasks('HH_KCK')">
-                    <polygon points="105,71 165,41 225,71 165,101" fill="#D6E6F5" />
-                    <polygon points="105,71 165,101 165,109 105,79" fill="#B5D1EB" />
-                    <polygon points="225,71 165,101 165,109 225,79" fill="#E6F0FA" />
-                    <line x1="225" y1="71" x2="245" y2="71" stroke="#0F172A" stroke-width="1.4" stroke-dasharray="2,2" />
-                    <rect x="245" y="59" width="108" height="24" rx="12" fill="#0F172A" />
-                    <text x="299" y="75" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">01 Handheld &amp; KCK</text>
-                  </g>
-                </svg>
+              <section class="bg-white rounded-3xl p-6 shadow-bento border border-white/80 flex-1 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">SASARAN TUGASAN DELIVERY</span>
+                  <button type="button" onclick="switchTab('tasks')" class="text-slate-400 hover:text-[#0F172A] text-sm font-bold cursor-pointer">&bull;&bull;&bull;</button>
+                </div>
 
-                <button type="button" onclick="switchTab('gantt')" class="mt-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white hover:bg-[#F4F7FA] border border-slate-200/90 text-xs font-bold text-[#0F172A] shadow-pill transition cursor-pointer">
-                  <span>&#8599; Lihat Jadual Gantt</span>
-                </button>
-              </div>
+                <div class="my-3">
+                  <div class="flex items-baseline gap-2">
+                    <span class="text-3xl sm:text-4xl font-extrabold text-[#0F172A]">50</span>
+                    <span class="text-sm font-semibold text-slate-400">/ 52 tugasan &bull; 83 md</span>
+                  </div>
+
+                  <div class="grid grid-cols-7 gap-2 mt-4">
+                    <div class="h-10 rounded-xl bg-[#0F172A]" title="Planning (100%)"></div>
+                    <div class="h-10 rounded-xl bg-[#0F172A]" title="API & Shared Screens (100%)"></div>
+                    <div class="h-10 rounded-xl bg-[#0F172A]" title="11 Modul Kiosk (100%)"></div>
+                    <div class="h-10 rounded-xl bg-[#0F172A]" title="Integrasi Web & Laporan (85%)"></div>
+                    <div class="h-10 rounded-xl bg-[#0F172A]" title="Handheld & Receipt Flow (78%)"></div>
+                    <div class="h-10 rounded-xl bg-[#5E8BB5]" title="Testing & UAT (Dalam Tindakan)"></div>
+                    <div class="h-10 rounded-xl bg-[#F4F7FA] border border-dashed border-slate-300" title="Deployment & Training (Belum Mula)"></div>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between pt-2 text-xs">
+                  <span class="text-slate-500 font-medium">69.6% berwajaran &bull; 2 latihan TBC</span>
+                  <span class="px-2.5 py-1 rounded-full bg-[#0F172A] text-white text-[11px] font-bold">CR 10 Dis 2026</span>
+                </div>
+              </section>
             </div>
-          </section>
+          </div>
 
-          <div class="lg:col-span-4 flex flex-col gap-5">
-            <section class="bg-gradient-to-br from-[#0B132B] via-[#0F172A] to-[#172544] text-white rounded-3xl p-6 shadow-bento flex flex-col justify-between relative overflow-hidden">
-              <div class="flex items-center justify-between">
-                <div class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-300">
-                  <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                  <span>SASARAN DEPLOYMENT UTAMA</span>
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <section class="bg-white rounded-3xl p-6 shadow-bento border border-white/80 flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <h2 class="text-lg font-extrabold text-[#0F172A]">Trend Kemajuan</h2>
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mt-0.5">PENCAPAIAN KUMULATIF &bull; NOV &ndash; DIS 2026</p>
+                  </div>
+                  <select id="trend-stream-select" onchange="updateTrendChart(this.value)" class="px-3 py-1.5 rounded-full bg-[#F4F7FA] border border-slate-200/80 text-xs font-bold text-[#0F172A] focus:outline-none cursor-pointer">
+                    <option value="ALL">Semua Aliran</option>
+                    <option value="KIOSK">Kiosk (11 Modul)</option>
+                    <option value="HH">Handheld &amp; KCK</option>
+                  </select>
                 </div>
-                <button type="button" onclick="switchTab('gantt')" title="Buka Garis Masa" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white text-xs transition cursor-pointer">
-                  &#8599;
-                </button>
+
+                <div class="mt-4 flex items-center gap-3">
+                  <span id="trend-big-pct" class="text-3xl sm:text-4xl font-extrabold text-[#0F172A]">69.6%</span>
+                  <span id="trend-delta-badge" class="px-2.5 py-1 rounded-full bg-[#0F172A] text-white text-[11px] font-bold">+18% minggu ini</span>
+                </div>
               </div>
 
-              <div class="my-4">
-                <div class="flex items-baseline gap-2.5 flex-wrap">
-                  <span class="text-3xl sm:text-4xl font-extrabold tracking-tight">17 &amp; 30 Dis</span>
-                  <span class="text-xs font-medium text-slate-300">2026 &bull; 2 Fasa CR</span>
-                </div>
-                <p class="mt-1.5 text-xs text-slate-300">
-                  Handheld &amp; KCK: <strong class="text-white">17 Dis</strong> &nbsp;|&nbsp; Kiosk 11 Modul: <strong class="text-white">30 Dis 2026</strong>
-                </p>
-              </div>
-
-              <div class="grid grid-cols-10 gap-1.5 pt-1 items-center" title="Kemajuan Portfolio: 69.6%">
-                <span class="h-3.5 rounded-full bg-slate-500/70"></span>
-                <span class="h-4 rounded-full bg-slate-400/75"></span>
-                <span class="h-4 rounded-full bg-slate-400/80"></span>
-                <span class="h-4.5 rounded-full bg-slate-300/85"></span>
-                <span class="h-4.5 rounded-full bg-slate-300/90"></span>
-                <span class="h-5 rounded-full bg-slate-200/95"></span>
-                <span class="h-6 rounded-full bg-white shadow-[0_0_12px_rgba(255,255,255,0.6)]"></span>
-                <span class="h-4 rounded-full bg-white/15"></span>
-                <span class="h-4 rounded-full bg-white/15"></span>
-                <span class="h-3.5 rounded-full bg-white/10"></span>
+              <div class="mt-4 pt-2">
+                <svg id="trend-svg-chart" viewBox="0 0 360 175" class="w-full h-auto overflow-visible">
+                  <defs>
+                    <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#94A3B8" stop-opacity="0.32" />
+                      <stop offset="100%" stop-color="#94A3B8" stop-opacity="0.02" />
+                    </linearGradient>
+                  </defs>
+                  <line x1="25" y1="20" x2="25" y2="142" stroke="#F1F5F9" stroke-width="1.2" />
+                  <line x1="87" y1="20" x2="87" y2="142" stroke="#F1F5F9" stroke-width="1.2" />
+                  <line x1="149" y1="20" x2="149" y2="142" stroke="#F1F5F9" stroke-width="1.2" />
+                  <rect x="197" y="16" width="28" height="126" rx="10" fill="#F4F7FA" />
+                  <line x1="273" y1="20" x2="273" y2="142" stroke="#F1F5F9" stroke-width="1.2" />
+                  <line x1="335" y1="20" x2="335" y2="142" stroke="#F1F5F9" stroke-width="1.2" />
+                  <path id="trend-area-path" d="M 25,135 L 87,118 L 149,88 L 211,64 L 273,42 L 335,24 L 335,142 L 25,142 Z" fill="url(#areaGrad)" />
+                  <path id="trend-line-path" d="M 25,135 L 87,118 L 149,88 L 211,64 L 273,42 L 335,24" fill="none" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle id="node-0" cx="25" cy="135" r="3.5" fill="#0F172A" />
+                  <circle id="node-1" cx="87" cy="118" r="3.5" fill="#0F172A" />
+                  <circle id="node-2" cx="149" cy="88" r="3.5" fill="#0F172A" />
+                  <circle id="node-3" cx="211" cy="64" r="6" fill="#FFFFFF" stroke="#0F172A" stroke-width="3" />
+                  <circle id="node-4" cx="273" cy="42" r="3.5" fill="#0F172A" />
+                  <circle id="node-5" cx="335" cy="24" r="3.5" fill="#0F172A" />
+                  <g id="trend-callout" transform="translate(222, 68)">
+                    <rect x="0" y="0" width="124" height="44" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" />
+                    <text id="callout-title" x="10" y="18" font-size="11.5" font-weight="800" fill="#0F172A">69.6% siap</text>
+                    <text x="10" y="33" font-size="9.5" font-weight="600" fill="#64748B">Semasa &bull; 11 Dis 2026</text>
+                  </g>
+                  <text x="25" y="162" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94A3B8">16 NOV</text>
+                  <text x="87" y="162" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94A3B8">23 NOV</text>
+                  <text x="149" y="162" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94A3B8">30 NOV</text>
+                  <text x="211" y="162" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0F172A">11 DIS</text>
+                  <text x="273" y="162" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94A3B8">17 DIS</text>
+                  <text x="335" y="162" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94A3B8">30 DIS</text>
+                </svg>
               </div>
             </section>
 
-            <section class="bg-white rounded-3xl p-6 shadow-bento border border-white/80 flex-1 flex flex-col justify-between">
-              <div class="flex items-center justify-between">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">SASARAN TUGASAN DELIVERY</span>
-                <button type="button" onclick="switchTab('tasks')" class="text-slate-400 hover:text-[#0F172A] text-sm font-bold cursor-pointer">&bull;&bull;&bull;</button>
-              </div>
-
-              <div class="my-3">
-                <div class="flex items-baseline gap-2">
-                  <span class="text-3xl sm:text-4xl font-extrabold text-[#0F172A]">50</span>
-                  <span class="text-sm font-semibold text-slate-400">/ 52 tugasan &bull; 83 md</span>
+            <section class="bg-white rounded-3xl p-6 shadow-bento border border-white/80 flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between">
+                  <div>
+                    <h2 class="text-lg font-extrabold text-[#0F172A]">Tindakan &amp; Modul Utama</h2>
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mt-0.5">PECAHAN SKOP &bull; CR 10 DIS 2026</p>
+                  </div>
+                  <button type="button" onclick="switchTab('tasks')" title="Lihat Semua Tugasan" class="w-8 h-8 rounded-full bg-[#F4F7FA] hover:bg-slate-200 flex items-center justify-center text-[#0F172A] text-xs font-bold transition cursor-pointer">
+                    &#8599;
+                  </button>
                 </div>
 
-                <div class="grid grid-cols-7 gap-2 mt-4">
-                  <div class="h-10 rounded-xl bg-[#0F172A]" title="Planning (100%)"></div>
-                  <div class="h-10 rounded-xl bg-[#0F172A]" title="API & Shared Screens (100%)"></div>
-                  <div class="h-10 rounded-xl bg-[#0F172A]" title="11 Modul Kiosk (100%)"></div>
-                  <div class="h-10 rounded-xl bg-[#0F172A]" title="Integrasi Web & Laporan (85%)"></div>
-                  <div class="h-10 rounded-xl bg-[#0F172A]" title="Handheld & Receipt Flow (78%)"></div>
-                  <div class="h-10 rounded-xl bg-[#5E8BB5]" title="Testing & UAT (Dalam Tindakan)"></div>
-                  <div class="h-10 rounded-xl bg-[#F4F7FA] border border-dashed border-slate-300" title="Deployment & Training (Belum Mula)"></div>
+                <div class="mt-5 space-y-4">
+                  <div onclick="filterAndGoToTasks('KIOSK_11')" class="cursor-pointer group">
+                    <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+                      <span class="text-slate-700 group-hover:text-[#0F172A] truncate pr-2">11 Modul Kiosk DBKL (Cagaran, Cukai Taksiran, dll.)</span>
+                      <span class="text-[#0F172A] shrink-0">100%</span>
+                    </div>
+                    <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                      <div class="h-full bg-[#0F172A] rounded-full" style="width: 100%"></div>
+                    </div>
+                  </div>
+
+                  <div onclick="filterAndGoToTasks('DREAMS_WEB')" class="cursor-pointer group">
+                    <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+                      <span class="text-slate-700 group-hover:text-[#0F172A] truncate pr-2">Laporan Gabungan Kiosk &amp; Handheld + Penapis Web</span>
+                      <span class="text-[#0F172A] shrink-0">85%</span>
+                    </div>
+                    <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                      <div class="h-full bg-[#0F172A] rounded-full" style="width: 85%"></div>
+                    </div>
+                  </div>
+
+                  <div onclick="filterAndGoToTasks('BANK_QR')" class="cursor-pointer group">
+                    <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+                      <span class="text-slate-700 group-hover:text-[#0F172A] truncate pr-2">Pembayaran QR Bank, Resit &amp; Kod Kelulusan Bank</span>
+                      <span class="text-[#0F172A] shrink-0">68%</span>
+                    </div>
+                    <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                      <div class="h-full bg-[#5E8BB5] rounded-full" style="width: 68%"></div>
+                    </div>
+                  </div>
+
+                  <div onclick="filterAndGoToTasks('DREAMS_WEB')" class="cursor-pointer group">
+                    <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+                      <span class="text-slate-700 group-hover:text-[#0F172A] truncate pr-2">Integrasi KCK ke DREAMS &amp; Auto-Reconcile Tanpa Bil</span>
+                      <span class="text-[#0F172A] shrink-0">50%</span>
+                    </div>
+                    <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                      <div class="h-full bg-[#5E8BB5] rounded-full" style="width: 50%"></div>
+                    </div>
+                  </div>
+
+                  <div onclick="switchTab('gantt')" class="cursor-pointer group">
+                    <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+                      <span class="text-slate-700 group-hover:text-[#0F172A] truncate pr-2">Fasa Ujian (Testing/UAT) &amp; Deployment Production</span>
+                      <span class="text-[#0F172A] shrink-0">0%</span>
+                    </div>
+                    <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                      <div class="h-full bg-slate-300 rounded-full" style="width: 4%"></div>
+                    </div>
+                  </div>
                 </div>
               </div>
 
-              <div class="flex items-center justify-between pt-2 text-xs">
-                <span class="text-slate-500 font-medium">69.6% berwajaran &bull; 2 latihan TBC</span>
-                <span class="px-2.5 py-1 rounded-full bg-[#0F172A] text-white text-[11px] font-bold">CR 10 Dis 2026</span>
+              <button type="button" onclick="switchTab('tasks')" class="mt-6 w-full py-3 px-4 rounded-full bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-bold flex items-center justify-center gap-2 transition cursor-pointer">
+                <span>Lihat semua 52 tugasan</span>
+                <span>&rarr;</span>
+              </button>
+            </section>
+
+            <section class="bg-white rounded-3xl p-6 shadow-bento border border-white/80 flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between">
+                  <div>
+                    <h2 class="text-lg font-extrabold text-[#0F172A]">Milestone &amp; Taksiran AI</h2>
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mt-0.5">ANALISIS DATA SEBENAR &bull; 11 DIS 2026</p>
+                  </div>
+                  <button type="button" onclick="switchTab('risks')" title="Lihat Semakan Risiko Penuh" class="w-8 h-8 rounded-full bg-[#F4F7FA] hover:bg-slate-200 flex items-center justify-center text-[#0F172A] text-xs font-bold transition cursor-pointer">
+                    &#8599;
+                  </button>
+                </div>
+
+                <div class="mt-4 space-y-3">
+                  <div onclick="switchTab('gantt')" class="p-3.5 rounded-2xl bg-[#F4F7FA] hover:bg-[#E8F0F7]/70 transition cursor-pointer">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#5E8BB5]">HANDHELD + KCK + BANK CODE</span>
+                      <span class="px-2.5 py-0.5 rounded-full bg-[#0F172A] text-white text-[10px] font-bold shrink-0">17 Dis</span>
+                    </div>
+                    <div class="mt-1 text-xs font-bold text-[#0F172A]">Deployment Handheld, KCK &amp; Laporan Web</div>
+                    <div class="mt-2 flex items-center justify-between text-[11px]">
+                      <span class="inline-flex items-center gap-1.5 font-semibold text-slate-600">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#5E8BB5]"></span> Ujian Sistem: 11&ndash;15 Dis 2026
+                      </span>
+                      <span class="font-extrabold text-[#0F172A]">60%</span>
+                    </div>
+                  </div>
+
+                  <div onclick="switchTab('modules')" class="p-3.5 rounded-2xl bg-[#F4F7FA] hover:bg-[#E8F0F7]/70 transition cursor-pointer">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#5E8BB5]">KIOSK (11 MODUL DBKL)</span>
+                      <span class="px-2.5 py-0.5 rounded-full bg-[#0F172A] text-white text-[10px] font-bold shrink-0">30 Dis</span>
+                    </div>
+                    <div class="mt-1 text-xs font-bold text-[#0F172A]">Pelancaran 11 Modul Kiosk &amp; Semakan Pasca-Rilis</div>
+                    <div class="mt-2 flex items-center justify-between text-[11px]">
+                      <span class="inline-flex items-center gap-1.5 font-semibold text-slate-600">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#5E8BB5]"></span> Ujian BA: 22&ndash;24 Dis &bull; UAT: 28 Dis
+                      </span>
+                      <span class="font-extrabold text-[#0F172A]">80%</span>
+                    </div>
+                  </div>
+
+                  <div onclick="switchTab('risks')" class="p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200/70 hover:bg-amber-50 transition cursor-pointer">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-700">ENJIN TAKSIRAN DATA (11 DIS)</span>
+                      <span id="overview-audit-count-badge" class="px-2.5 py-0.5 rounded-full bg-amber-600 text-white text-[10px] font-bold shrink-0">6 Penemuan</span>
+                    </div>
+                    <div id="overview-audit-headline" class="mt-1 text-xs font-bold text-[#0F172A]">6 tugasan HH/KCK tamat &le;10 Dis masih 0% rekod &amp; 36 percanggahan status</div>
+                    <div class="mt-2 flex items-center justify-between text-[11px]">
+                      <span class="inline-flex items-center gap-1.5 font-semibold text-amber-800">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span> Dijana terus daripada 52 rekod Excel
+                      </span>
+                      <span class="font-extrabold text-amber-900">Buka Taksiran &rarr;</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="overview-audit-footer-dots" class="mt-4 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] font-semibold text-slate-500">
+                <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> 36 Rekod Kemajuan</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#5E8BB5]"></span> 14 Fasa Ujian/Rilis</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-slate-300"></span> 2 Latihan TBC</span>
               </div>
             </section>
           </div>
-        </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-          <section class="bg-white rounded-3xl p-6 shadow-bento border border-white/80 flex flex-col justify-between">
-            <div>
-              <div class="flex items-start justify-between gap-2">
-                <div>
-                  <h2 class="text-lg font-extrabold text-[#0F172A]">Trend Kemajuan</h2>
-                  <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mt-0.5">PENCAPAIAN KUMULATIF &bull; NOV &ndash; DIS 2026</p>
-                </div>
-                <select id="trend-stream-select" onchange="updateTrendChart(this.value)" class="px-3 py-1.5 rounded-full bg-[#F4F7FA] border border-slate-200/80 text-xs font-bold text-[#0F172A] focus:outline-none cursor-pointer">
-                  <option value="ALL">Semua Aliran</option>
-                  <option value="KIOSK">Kiosk (11 Modul)</option>
-                  <option value="HH">Handheld &amp; KCK</option>
+          <section class="bg-white rounded-3xl p-6 shadow-bento border border-white/80">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div>
+                <h2 class="text-base font-extrabold text-[#0F172A]">Agihan Tugasan &amp; Usaha Kerja Mengikut Pasukan</h2>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mt-0.5">KLIK MANA-MANA PASUKAN UNTUK MELIHAT SENARAI TUGASAN BERKAITAN</p>
+              </div>
+              <button type="button" onclick="switchTab('teams')" class="px-3.5 py-1.5 rounded-full bg-[#F4F7FA] hover:bg-[#0F172A] hover:text-white text-[#0F172A] text-xs font-bold transition cursor-pointer">
+                Lihat Pecahan Pasukan Penuh &rarr;
+              </button>
+            </div>
+            <div id="overview-team-pills-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></div>
+          </section>
+        </main>
+
+        <!-- VIEW 2: JADUAL & GANTT TIMELINE -->
+        <section id="view-gantt" class="hidden space-y-5">
+          <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-bento border border-white/80">
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-slate-100">
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">GARIS MASA HARI BEKERJA (ISNIN &ndash; JUMAAT)</div>
+                <h2 class="text-2xl font-extrabold text-[#0F172A] mt-1">Carta Gantt Bersepadu (16 Nov &ndash; 30 Dis 2026)</h2>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="renderGantt('ALL')" data-gantt-filter="ALL" class="gantt-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#0F172A] text-white cursor-pointer">Semua Aliran (50)</button>
+                <button type="button" onclick="renderGantt('HH_KCK')" data-gantt-filter="HH_KCK" class="gantt-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F4F7FA] text-slate-600 hover:text-[#0F172A] cursor-pointer">Handheld &amp; KCK (29)</button>
+                <button type="button" onclick="renderGantt('KIOSK')" data-gantt-filter="KIOSK" class="gantt-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F4F7FA] text-slate-600 hover:text-[#0F172A] cursor-pointer">Kiosk 11 Modul (21)</button>
+                <select id="gantt-team-select" onchange="renderGantt(activeGanttFilter, this.value)" class="px-3.5 py-1.5 rounded-full bg-[#F4F7FA] border border-slate-200/80 text-xs font-bold text-[#0F172A] focus:outline-none cursor-pointer">
+                  <option value="ALL">Pasukan: Semua</option>
+                  <option value="APP">Pasukan: APP</option>
+                  <option value="BA">Pasukan: BA</option>
+                  <option value="Web">Pasukan: Web</option>
+                  <option value="API">Pasukan: API</option>
+                  <option value="Backend">Pasukan: Backend</option>
+                  <option value="Mobile">Pasukan: Mobile</option>
+                  <option value="Deployment & Support">Pasukan: Deployment &amp; Support</option>
                 </select>
               </div>
+            </div>
 
-              <div class="mt-4 flex items-center gap-3">
-                <span id="trend-big-pct" class="text-3xl sm:text-4xl font-extrabold text-[#0F172A]">69.6%</span>
-                <span id="trend-delta-badge" class="px-2.5 py-1 rounded-full bg-[#0F172A] text-white text-[11px] font-bold">+18% minggu ini</span>
+            <div class="flex flex-wrap items-center justify-between gap-3 py-3 text-xs">
+              <div class="flex flex-wrap items-center gap-4 font-semibold text-slate-600">
+                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400"></span> Planning</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#0F172A]"></span> Development (HH/KCK)</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#5E8BB5]"></span> Development (Kiosk)</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-purple-500"></span> Testing / UAT</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500"></span> Deployment</span>
               </div>
-            </div>
-
-            <div class="mt-4 pt-2">
-              <svg id="trend-svg-chart" viewBox="0 0 360 175" class="w-full h-auto overflow-visible">
-                <defs>
-                  <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#94A3B8" stop-opacity="0.32" />
-                    <stop offset="100%" stop-color="#94A3B8" stop-opacity="0.02" />
-                  </linearGradient>
-                </defs>
-                <line x1="25" y1="20" x2="25" y2="142" stroke="#F1F5F9" stroke-width="1.2" />
-                <line x1="87" y1="20" x2="87" y2="142" stroke="#F1F5F9" stroke-width="1.2" />
-                <line x1="149" y1="20" x2="149" y2="142" stroke="#F1F5F9" stroke-width="1.2" />
-                <rect x="197" y="16" width="28" height="126" rx="10" fill="#F4F7FA" />
-                <line x1="273" y1="20" x2="273" y2="142" stroke="#F1F5F9" stroke-width="1.2" />
-                <line x1="335" y1="20" x2="335" y2="142" stroke="#F1F5F9" stroke-width="1.2" />
-                <path id="trend-area-path" d="M 25,135 L 87,118 L 149,88 L 211,64 L 273,42 L 335,24 L 335,142 L 25,142 Z" fill="url(#areaGrad)" />
-                <path id="trend-line-path" d="M 25,135 L 87,118 L 149,88 L 211,64 L 273,42 L 335,24" fill="none" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-                <circle id="node-0" cx="25" cy="135" r="3.5" fill="#0F172A" />
-                <circle id="node-1" cx="87" cy="118" r="3.5" fill="#0F172A" />
-                <circle id="node-2" cx="149" cy="88" r="3.5" fill="#0F172A" />
-                <circle id="node-3" cx="211" cy="64" r="6" fill="#FFFFFF" stroke="#0F172A" stroke-width="3" />
-                <circle id="node-4" cx="273" cy="42" r="3.5" fill="#0F172A" />
-                <circle id="node-5" cx="335" cy="24" r="3.5" fill="#0F172A" />
-                <g id="trend-callout" transform="translate(222, 68)">
-                  <rect x="0" y="0" width="124" height="44" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" />
-                  <text id="callout-title" x="10" y="18" font-size="11.5" font-weight="800" fill="#0F172A">69.6% siap</text>
-                  <text x="10" y="33" font-size="9.5" font-weight="600" fill="#64748B">Semasa &bull; 11 Dis 2026</text>
-                </g>
-                <text x="25" y="162" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94A3B8">16 NOV</text>
-                <text x="87" y="162" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94A3B8">23 NOV</text>
-                <text x="149" y="162" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94A3B8">30 NOV</text>
-                <text x="211" y="162" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0F172A">11 DIS</text>
-                <text x="273" y="162" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94A3B8">17 DIS</text>
-                <text x="335" y="162" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94A3B8">30 DIS</text>
-              </svg>
-            </div>
-          </section>
-
-          <section class="bg-white rounded-3xl p-6 shadow-bento border border-white/80 flex flex-col justify-between">
-            <div>
-              <div class="flex items-start justify-between">
-                <div>
-                  <h2 class="text-lg font-extrabold text-[#0F172A]">Tindakan &amp; Modul Utama</h2>
-                  <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mt-0.5">PECAHAN SKOP &bull; CR 10 DIS 2026</p>
-                </div>
-                <button type="button" onclick="switchTab('tasks')" title="Lihat Semua Tugasan" class="w-8 h-8 rounded-full bg-[#F4F7FA] hover:bg-slate-200 flex items-center justify-center text-[#0F172A] text-xs font-bold transition cursor-pointer">
-                  &#8599;
-                </button>
-              </div>
-
-              <div class="mt-5 space-y-4">
-                <div onclick="filterAndGoToTasks('KIOSK_11')" class="cursor-pointer group">
-                  <div class="flex items-center justify-between text-xs font-bold mb-1.5">
-                    <span class="text-slate-700 group-hover:text-[#0F172A] truncate pr-2">11 Modul Kiosk DBKL (Cagaran, Cukai Taksiran, dll.)</span>
-                    <span class="text-[#0F172A] shrink-0">100%</span>
-                  </div>
-                  <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                    <div class="h-full bg-[#0F172A] rounded-full" style="width: 100%"></div>
-                  </div>
-                </div>
-
-                <div onclick="filterAndGoToTasks('DREAMS_WEB')" class="cursor-pointer group">
-                  <div class="flex items-center justify-between text-xs font-bold mb-1.5">
-                    <span class="text-slate-700 group-hover:text-[#0F172A] truncate pr-2">Laporan Gabungan Kiosk &amp; Handheld + Penapis Web</span>
-                    <span class="text-[#0F172A] shrink-0">85%</span>
-                  </div>
-                  <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                    <div class="h-full bg-[#0F172A] rounded-full" style="width: 85%"></div>
-                  </div>
-                </div>
-
-                <div onclick="filterAndGoToTasks('BANK_QR')" class="cursor-pointer group">
-                  <div class="flex items-center justify-between text-xs font-bold mb-1.5">
-                    <span class="text-slate-700 group-hover:text-[#0F172A] truncate pr-2">Pembayaran QR Bank, Resit &amp; Kod Kelulusan Bank</span>
-                    <span class="text-[#0F172A] shrink-0">68%</span>
-                  </div>
-                  <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                    <div class="h-full bg-[#5E8BB5] rounded-full" style="width: 68%"></div>
-                  </div>
-                </div>
-
-                <div onclick="filterAndGoToTasks('DREAMS_WEB')" class="cursor-pointer group">
-                  <div class="flex items-center justify-between text-xs font-bold mb-1.5">
-                    <span class="text-slate-700 group-hover:text-[#0F172A] truncate pr-2">Integrasi KCK ke DREAMS &amp; Auto-Reconcile Tanpa Bil</span>
-                    <span class="text-[#0F172A] shrink-0">50%</span>
-                  </div>
-                  <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                    <div class="h-full bg-[#5E8BB5] rounded-full" style="width: 50%"></div>
-                  </div>
-                </div>
-
-                <div onclick="switchTab('gantt')" class="cursor-pointer group">
-                  <div class="flex items-center justify-between text-xs font-bold mb-1.5">
-                    <span class="text-slate-700 group-hover:text-[#0F172A] truncate pr-2">Fasa Ujian (Testing/UAT) &amp; Deployment Production</span>
-                    <span class="text-[#0F172A] shrink-0">0%</span>
-                  </div>
-                  <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                    <div class="h-full bg-slate-300 rounded-full" style="width: 4%"></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <button type="button" onclick="switchTab('tasks')" class="mt-6 w-full py-3 px-4 rounded-full bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-bold flex items-center justify-center gap-2 transition cursor-pointer">
-              <span>Lihat semua 52 tugasan</span>
-              <span>&rarr;</span>
-            </button>
-          </section>
-
-          <section class="bg-white rounded-3xl p-6 shadow-bento border border-white/80 flex flex-col justify-between">
-            <div>
-              <div class="flex items-start justify-between">
-                <div>
-                  <h2 class="text-lg font-extrabold text-[#0F172A]">Milestone &amp; Taksiran AI</h2>
-                  <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mt-0.5">ANALISIS DATA SEBENAR &bull; 11 DIS 2026</p>
-                </div>
-                <button type="button" onclick="switchTab('risks')" title="Lihat Semakan Risiko Penuh" class="w-8 h-8 rounded-full bg-[#F4F7FA] hover:bg-slate-200 flex items-center justify-center text-[#0F172A] text-xs font-bold transition cursor-pointer">
-                  &#8599;
-                </button>
-              </div>
-
-              <div class="mt-4 space-y-3">
-                <div onclick="switchTab('gantt')" class="p-3.5 rounded-2xl bg-[#F4F7FA] hover:bg-[#E8F0F7]/70 transition cursor-pointer">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#5E8BB5]">HANDHELD + KCK + BANK CODE</span>
-                    <span class="px-2.5 py-0.5 rounded-full bg-[#0F172A] text-white text-[10px] font-bold shrink-0">17 Dis</span>
-                  </div>
-                  <div class="mt-1 text-xs font-bold text-[#0F172A]">Deployment Handheld, KCK &amp; Laporan Web</div>
-                  <div class="mt-2 flex items-center justify-between text-[11px]">
-                    <span class="inline-flex items-center gap-1.5 font-semibold text-slate-600">
-                      <span class="w-1.5 h-1.5 rounded-full bg-[#5E8BB5]"></span> Ujian Sistem: 11&ndash;15 Dis 2026
-                    </span>
-                    <span class="font-extrabold text-[#0F172A]">60%</span>
-                  </div>
-                </div>
-
-                <div onclick="switchTab('modules')" class="p-3.5 rounded-2xl bg-[#F4F7FA] hover:bg-[#E8F0F7]/70 transition cursor-pointer">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#5E8BB5]">KIOSK (11 MODUL DBKL)</span>
-                    <span class="px-2.5 py-0.5 rounded-full bg-[#0F172A] text-white text-[10px] font-bold shrink-0">30 Dis</span>
-                  </div>
-                  <div class="mt-1 text-xs font-bold text-[#0F172A]">Pelancaran 11 Modul Kiosk &amp; Semakan Pasca-Rilis</div>
-                  <div class="mt-2 flex items-center justify-between text-[11px]">
-                    <span class="inline-flex items-center gap-1.5 font-semibold text-slate-600">
-                      <span class="w-1.5 h-1.5 rounded-full bg-[#5E8BB5]"></span> Ujian BA: 22&ndash;24 Dis &bull; UAT: 28 Dis
-                    </span>
-                    <span class="font-extrabold text-[#0F172A]">80%</span>
-                  </div>
-                </div>
-
-                <div onclick="switchTab('risks')" class="p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200/70 hover:bg-amber-50 transition cursor-pointer">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-700">ENJIN TAKSIRAN DATA (11 DIS)</span>
-                    <span id="overview-audit-count-badge" class="px-2.5 py-0.5 rounded-full bg-amber-600 text-white text-[10px] font-bold shrink-0">6 Penemuan</span>
-                  </div>
-                  <div id="overview-audit-headline" class="mt-1 text-xs font-bold text-[#0F172A]">6 tugasan HH/KCK tamat &le;10 Dis masih 0% rekod &amp; 36 percanggahan status</div>
-                  <div class="mt-2 flex items-center justify-between text-[11px]">
-                    <span class="inline-flex items-center gap-1.5 font-semibold text-amber-800">
-                      <span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span> Dijana terus daripada 52 rekod Excel
-                    </span>
-                    <span class="font-extrabold text-amber-900">Buka Taksiran &rarr;</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div id="overview-audit-footer-dots" class="mt-4 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] font-semibold text-slate-500">
-              <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> 36 Rekod Kemajuan</span>
-              <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#5E8BB5]"></span> 14 Fasa Ujian/Rilis</span>
-              <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-slate-300"></span> 2 Latihan TBC</span>
-            </div>
-          </section>
-        </div>
-
-        <section class="bg-white rounded-3xl p-6 shadow-bento border border-white/80">
-          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-            <div>
-              <h2 class="text-base font-extrabold text-[#0F172A]">Agihan Tugasan &amp; Usaha Kerja Mengikut Pasukan</h2>
-              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mt-0.5">KLIK MANA-MANA PASUKAN UNTUK MELIHAT SENARAI TUGASAN BERKAITAN</p>
-            </div>
-            <button type="button" onclick="switchTab('teams')" class="px-3.5 py-1.5 rounded-full bg-[#F4F7FA] hover:bg-[#0F172A] hover:text-white text-[#0F172A] text-xs font-bold transition cursor-pointer">
-              Lihat Pecahan Pasukan Penuh &rarr;
-            </button>
-          </div>
-          <div id="overview-team-pills-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></div>
-        </section>
-      </main>
-
-      <!-- VIEW 2: JADUAL & GANTT TIMELINE -->
-      <section id="view-gantt" class="hidden space-y-5">
-        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-bento border border-white/80">
-          <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-slate-100">
-            <div>
-              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">GARIS MASA HARI BEKERJA (ISNIN &ndash; JUMAAT)</div>
-              <h2 class="text-2xl font-extrabold text-[#0F172A] mt-1">Carta Gantt Bersepadu (16 Nov &ndash; 30 Dis 2026)</h2>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-2">
-              <button type="button" onclick="renderGantt('ALL')" data-gantt-filter="ALL" class="gantt-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#0F172A] text-white cursor-pointer">Semua Aliran (50)</button>
-              <button type="button" onclick="renderGantt('HH_KCK')" data-gantt-filter="HH_KCK" class="gantt-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F4F7FA] text-slate-600 hover:text-[#0F172A] cursor-pointer">Handheld &amp; KCK (29)</button>
-              <button type="button" onclick="renderGantt('KIOSK')" data-gantt-filter="KIOSK" class="gantt-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F4F7FA] text-slate-600 hover:text-[#0F172A] cursor-pointer">Kiosk 11 Modul (21)</button>
-              <select id="gantt-team-select" onchange="renderGantt(activeGanttFilter, this.value)" class="px-3.5 py-1.5 rounded-full bg-[#F4F7FA] border border-slate-200/80 text-xs font-bold text-[#0F172A] focus:outline-none cursor-pointer">
-                <option value="ALL">Pasukan: Semua</option>
-                <option value="APP">Pasukan: APP</option>
-                <option value="BA">Pasukan: BA</option>
-                <option value="Web">Pasukan: Web</option>
-                <option value="API">Pasukan: API</option>
-                <option value="Backend">Pasukan: Backend</option>
-                <option value="Mobile">Pasukan: Mobile</option>
-                <option value="Deployment & Support">Pasukan: Deployment &amp; Support</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="flex flex-wrap items-center justify-between gap-3 py-3 text-xs">
-            <div class="flex flex-wrap items-center gap-4 font-semibold text-slate-600">
-              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400"></span> Planning</span>
-              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#0F172A]"></span> Development (HH/KCK)</span>
-              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#5E8BB5]"></span> Development (Kiosk)</span>
-              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-purple-500"></span> Testing / UAT</span>
-              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500"></span> Deployment</span>
-            </div>
-            <span class="px-3 py-1 rounded-full bg-rose-50 text-rose-600 font-bold border border-rose-200">
-              Garis Merah: Hari Ini (11 Dis 2026)
-            </span>
-          </div>
-
-          <div id="gantt-matrix-container" class="overflow-x-auto border border-slate-200/80 rounded-2xl mt-2"></div>
-        </div>
-      </section>
-
-      <!-- VIEW 3: SENARAI LENGKAP 52 TUGASAN -->
-      <section id="view-tasks" class="hidden space-y-5">
-        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-bento border border-white/80">
-          <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-slate-100">
-            <div>
-              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">REKOD TERPERINCI DARI KEDUA-DUA FAIL EXCEL</div>
-              <h2 class="text-2xl font-extrabold text-[#0F172A] mt-1">Peneroka Tugasan &amp; Langkah Pelaksanaan</h2>
-            </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <span id="tasks-admin-hint" class="hidden px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-extrabold">
-                Mod Admin Aktif: Klik FASA pada baris untuk ubah terus
+              <span class="px-3 py-1 rounded-full bg-rose-50 text-rose-600 font-bold border border-rose-200">
+                Garis Merah: Hari Ini (11 Dis 2026)
               </span>
-              <div id="task-counter-pill" class="px-4 py-1.5 rounded-full bg-[#E8F0F7] text-[#0F172A] text-xs font-extrabold">
-                Menunjukkan 52 daripada 52 tugasan
-              </div>
             </div>
+
+            <div id="gantt-matrix-container" class="overflow-x-auto border border-slate-200/80 rounded-2xl mt-2"></div>
           </div>
+        </section>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 my-5">
-            <select id="filter-workstream" onchange="renderTasksTable()" class="px-4 py-2.5 rounded-2xl bg-[#F4F7FA] text-xs font-bold text-[#0F172A] border border-slate-200/70 focus:outline-none">
-              <option value="ALL">Aliran: Semua (52 Tugasan)</option>
-              <option value="HH_KCK">Aliran: Handheld + KCK + Bank Code (30)</option>
-              <option value="KIOSK">Aliran: Kiosk 11 Modul DBKL (22)</option>
-              <option value="KIOSK_11">Skop Khas: Hanya 11 Modul Kiosk (11)</option>
-              <option value="DREAMS_WEB">Skop Khas: DREAMS, Web &amp; Laporan</option>
-              <option value="BANK_QR">Skop Khas: QR Bank, Resit &amp; Approval Code</option>
-              <option value="TRAINING">Skop Khas: Latihan Pasca-Pelancaran (TBC)</option>
-            </select>
-
-            <select id="filter-phase" onchange="renderTasksTable()" class="px-4 py-2.5 rounded-2xl bg-[#F4F7FA] text-xs font-bold text-[#0F172A] border border-slate-200/70 focus:outline-none">
-              <option value="ALL">Fasa: Semua Fasa</option>
-              <option value="Planning">Planning</option>
-              <option value="Development">Development</option>
-              <option value="Testing">Testing</option>
-              <option value="Deployment">Deployment</option>
-              <option value="Training">Training (TBC)</option>
-            </select>
-
-            <select id="filter-team" onchange="renderTasksTable()" class="px-4 py-2.5 rounded-2xl bg-[#F4F7FA] text-xs font-bold text-[#0F172A] border border-slate-200/70 focus:outline-none">
-              <option value="ALL">Pasukan: Semua Pasukan</option>
-              <option value="APP">APP</option>
-              <option value="BA">BA</option>
-              <option value="Web">Web</option>
-              <option value="API">API</option>
-              <option value="Backend">Backend</option>
-              <option value="API/APP">API/APP</option>
-              <option value="Backend/API">Backend/API</option>
-              <option value="Web/API">Web/API</option>
-              <option value="Web/Backend">Web/Backend</option>
-              <option value="Mobile">Mobile</option>
-              <option value="Deployment & Support">Deployment &amp; Support</option>
-              <option value="Project Manager">Project Manager</option>
-              <option value="BA / Support">BA / Support</option>
-            </select>
-
-            <button type="button" onclick="resetAllFilters()" class="px-4 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 transition cursor-pointer">
-              Set Semula Penapis
-            </button>
-          </div>
-
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse">
-              <thead>
-                <tr class="border-b border-slate-200 text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
-                  <th class="py-3 px-3">No.</th>
-                  <th class="py-3 px-3">Aliran Kerja</th>
-                  <th class="py-3 px-3">Pasukan</th>
-                  <th class="py-3 px-3">Tugasan &amp; Hasil Dijangka</th>
-                  <th class="py-3 px-3">Fasa</th>
-                  <th class="py-3 px-3">Tarikh</th>
-                  <th class="py-3 px-3 text-right">Man-Days</th>
-                  <th class="py-3 px-3 text-right">Kemajuan</th>
-                </tr>
-              </thead>
-              <tbody id="tasks-table-body" class="divide-y divide-slate-100 text-xs"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- VIEW 4: 11 MODUL PEMBAYARAN KIOSK DBKL -->
-      <section id="view-modules" class="hidden space-y-5">
-        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-bento border border-white/80">
-          <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-slate-100">
-            <div>
-              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">ALIRAN SERAGAM: PILIHAN MODUL &rarr; TERMA &amp; SYARAT &rarr; QR BANK &rarr; RESIT</div>
-              <h2 class="text-2xl font-extrabold text-[#0F172A] mt-1">11 Modul Kutipan Kiosk EZPAY DBKL</h2>
-            </div>
-            <div class="px-4 py-2 rounded-full bg-[#0F172A] text-white text-xs font-bold">
-              Jumlah Usaha: 21 Man-Days (30 Nov &ndash; 21 Dis 2026)
-            </div>
-          </div>
-
-          <div id="kiosk-modules-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 mt-6"></div>
-        </div>
-      </section>
-
-      <!-- VIEW 4B: KATEGORI PASUKAN -->
-      <section id="view-teams" class="hidden space-y-5">
-        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-bento border border-white/80">
-          <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-slate-100">
-            <div>
-              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">PECAHAN SUMBER &amp; TANGGUNGJAWAB PELAKSANAAN (83.0 MAN-DAYS)</div>
-              <h2 class="text-2xl font-extrabold text-[#0F172A] mt-1">Kategori Pasukan Projek EZPAY DBKL</h2>
-            </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <button type="button" onclick="renderTeamsView('ALL')" data-team-group="ALL" class="team-group-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#0F172A] text-white cursor-pointer">Semua Pasukan (13 Label)</button>
-              <button type="button" onclick="renderTeamsView('CORE')" data-team-group="CORE" class="team-group-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F4F7FA] text-slate-600 hover:text-[#0F172A] cursor-pointer">Kumpulan Utama (6)</button>
-            </div>
-          </div>
-
-          <div id="teams-category-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 mt-6"></div>
-        </div>
-      </section>
-
-      <!-- VIEW 5: RISIKO & AUDIT JADUAL -->
-      <section id="view-risks" class="hidden space-y-5">
-        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-bento border border-white/80">
-          <div class="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-slate-100">
-            <div>
-              <div class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                <span>ENJIN ANALISIS LOGIK BERASASKAN DATA &bull; TARIKH RUJUKAN: 11 DIS 2026</span>
-              </div>
-              <h2 class="text-2xl font-extrabold text-[#0F172A] mt-1">Taksiran AI &amp; Pelan Penambahbaikan Projek</h2>
-              <p class="text-xs sm:text-sm text-slate-500 mt-1 max-w-3xl">
-                Setiap penemuan dan cadangan di bawah dikira secara deterministik daripada <strong class="text-[#0F172A]">52 baris tugasan (83 man-days)</strong> dalam dua fail CR DBKL (10-12-2026).
-              </p>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-2">
-              <button type="button" onclick="renderAIAudit('ALL')" data-audit-sev="ALL" class="audit-sev-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#0F172A] text-white cursor-pointer">Semua (6)</button>
-              <button type="button" onclick="renderAIAudit('KRITIKAL')" data-audit-sev="KRITIKAL" class="audit-sev-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 hover:bg-rose-100 cursor-pointer">Kritikal</button>
-              <button type="button" onclick="renderAIAudit('TINGGI')" data-audit-sev="TINGGI" class="audit-sev-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 hover:bg-amber-100 cursor-pointer">Tinggi</button>
-              <button type="button" onclick="renderAIAudit('SEDERHANA')" data-audit-sev="SEDERHANA" class="audit-sev-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F4F7FA] text-slate-700 hover:bg-slate-200 cursor-pointer">Tadbir Urus</button>
-            </div>
-          </div>
-
-          <div id="ai-audit-kpi-strip" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mt-5"></div>
-          <div id="ai-audit-cards-container" class="grid grid-cols-1 lg:grid-cols-2 gap-5 mt-6"></div>
-
-          <div class="mt-7 pt-6 border-t border-slate-100">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <!-- VIEW 3: SENARAI LENGKAP 52 TUGASAN -->
+        <section id="view-tasks" class="hidden space-y-5">
+          <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-bento border border-white/80">
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-slate-100">
               <div>
-                <h3 class="text-base font-extrabold text-[#0F172A]">Pelan Tindakan Pembetulan Mengikut Keutamaan Tarikh</h3>
-                <p class="text-xs text-slate-500">Susunan pelaksanaan berdasarkan tarikh akhir terdekat (11 Dis &rarr; 17 Dis &rarr; 30 Dis 2026) dan pasukan bertanggungjawab dalam jadual.</p>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">REKOD TERPERINCI DARI KEDUA-DUA FAIL EXCEL</div>
+                <h2 class="text-2xl font-extrabold text-[#0F172A] mt-1">Peneroka Tugasan &amp; Langkah Pelaksanaan</h2>
               </div>
-              <span class="px-3 py-1 rounded-full bg-[#E8F0F7] text-[#0F172A] text-[11px] font-bold">Berasaskan Bukti Rekod Excel</span>
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="tasks-admin-hint" class="hidden px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-extrabold">
+                  Mod Admin Aktif: Klik FASA pada baris untuk ubah terus
+                </span>
+                <div id="task-counter-pill" class="px-4 py-1.5 rounded-full bg-[#E8F0F7] text-[#0F172A] text-xs font-extrabold">
+                  Menunjukkan 52 daripada 52 tugasan
+                </div>
+              </div>
             </div>
 
-            <div class="overflow-x-auto border border-slate-200/80 rounded-2xl">
-              <table class="w-full text-left border-collapse text-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 my-5">
+              <select id="filter-workstream" onchange="renderTasksTable()" class="px-4 py-2.5 rounded-2xl bg-[#F4F7FA] text-xs font-bold text-[#0F172A] border border-slate-200/70 focus:outline-none">
+                <option value="ALL">Aliran: Semua (52 Tugasan)</option>
+                <option value="HH_KCK">Aliran: Handheld + KCK + Bank Code (30)</option>
+                <option value="KIOSK">Aliran: Kiosk 11 Modul DBKL (22)</option>
+                <option value="KIOSK_11">Skop Khas: Hanya 11 Modul Kiosk (11)</option>
+                <option value="DREAMS_WEB">Skop Khas: DREAMS, Web &amp; Laporan</option>
+                <option value="BANK_QR">Skop Khas: QR Bank, Resit &amp; Approval Code</option>
+                <option value="TRAINING">Skop Khas: Latihan Pasca-Pelancaran (TBC)</option>
+              </select>
+
+              <select id="filter-phase" onchange="renderTasksTable()" class="px-4 py-2.5 rounded-2xl bg-[#F4F7FA] text-xs font-bold text-[#0F172A] border border-slate-200/70 focus:outline-none">
+                <option value="ALL">Fasa: Semua Fasa</option>
+                <option value="Planning">Planning</option>
+                <option value="Development">Development</option>
+                <option value="Testing">Testing</option>
+                <option value="Deployment">Deployment</option>
+                <option value="Training">Training (TBC)</option>
+              </select>
+
+              <select id="filter-team" onchange="renderTasksTable()" class="px-4 py-2.5 rounded-2xl bg-[#F4F7FA] text-xs font-bold text-[#0F172A] border border-slate-200/70 focus:outline-none">
+                <option value="ALL">Pasukan: Semua Pasukan</option>
+                <option value="APP">APP</option>
+                <option value="BA">BA</option>
+                <option value="Web">Web</option>
+                <option value="API">API</option>
+                <option value="Backend">Backend</option>
+                <option value="API/APP">API/APP</option>
+                <option value="Backend/API">Backend/API</option>
+                <option value="Web/API">Web/API</option>
+                <option value="Web/Backend">Web/Backend</option>
+                <option value="Mobile">Mobile</option>
+                <option value="Deployment & Support">Deployment &amp; Support</option>
+                <option value="Project Manager">Project Manager</option>
+                <option value="BA / Support">BA / Support</option>
+              </select>
+
+              <button type="button" onclick="resetAllFilters()" class="px-4 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 transition cursor-pointer">
+                Set Semula Penapis
+              </button>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
                 <thead>
-                  <tr class="bg-[#F4F7FA] border-b border-slate-200 text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
-                    <th class="py-3 px-3.5">Keutamaan</th>
-                    <th class="py-3 px-3.5">Bukti Data Daripada Excel</th>
-                    <th class="py-3 px-3.5">Tindakan Pembetulan Logik</th>
-                    <th class="py-3 px-3.5">Pasukan &amp; Sasaran Tarikh</th>
-                    <th class="py-3 px-3.5 text-right">Semak Tugasan</th>
+                  <tr class="border-b border-slate-200 text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
+                    <th class="py-3 px-3">No.</th>
+                    <th class="py-3 px-3">Aliran Kerja</th>
+                    <th class="py-3 px-3">Pasukan</th>
+                    <th class="py-3 px-3">Tugasan &amp; Hasil Dijangka</th>
+                    <th class="py-3 px-3">Fasa</th>
+                    <th class="py-3 px-3">Tarikh</th>
+                    <th class="py-3 px-3 text-right">Man-Days</th>
+                    <th class="py-3 px-3 text-right">Kemajuan</th>
                   </tr>
                 </thead>
-                <tbody id="ai-action-matrix-body" class="divide-y divide-slate-100"></tbody>
+                <tbody id="tasks-table-body" class="divide-y divide-slate-100 text-xs"></tbody>
               </table>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <footer class="py-2 px-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 font-medium">
-        <span>Papan Pemuka Bersepadu Portfolio EZPAY &bull; UMKB Jabatan Kewangan DBKL</span>
-        <span id="footer-sync-meta">Tarikh Rujukan Semasa: 11 Disember 2026 &bull; Auto-Sync 30s &bull; Auto-Refresh 3m</span>
-      </footer>
+        <!-- VIEW 4: 11 MODUL PEMBAYARAN KIOSK DBKL -->
+        <section id="view-modules" class="hidden space-y-5">
+          <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-bento border border-white/80">
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-slate-100">
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">ALIRAN SERAGAM: PILIHAN MODUL &rarr; TERMA &amp; SYARAT &rarr; QR BANK &rarr; RESIT</div>
+                <h2 class="text-2xl font-extrabold text-[#0F172A] mt-1">11 Modul Kutipan Kiosk EZPAY DBKL</h2>
+              </div>
+              <div class="px-4 py-2 rounded-full bg-[#0F172A] text-white text-xs font-bold">
+                Jumlah Usaha: 21 Man-Days (30 Nov &ndash; 21 Dis 2026)
+              </div>
+            </div>
+
+            <div id="kiosk-modules-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 mt-6"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 4B: KATEGORI PASUKAN -->
+        <section id="view-teams" class="hidden space-y-5">
+          <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-bento border border-white/80">
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-slate-100">
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">PECAHAN SUMBER &amp; TANGGUNGJAWAB PELAKSANAAN (83.0 MAN-DAYS)</div>
+                <h2 class="text-2xl font-extrabold text-[#0F172A] mt-1">Kategori Pasukan Projek EZPAY DBKL</h2>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="renderTeamsView('ALL')" data-team-group="ALL" class="team-group-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#0F172A] text-white cursor-pointer">Semua Pasukan (13 Label)</button>
+                <button type="button" onclick="renderTeamsView('CORE')" data-team-group="CORE" class="team-group-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F4F7FA] text-slate-600 hover:text-[#0F172A] cursor-pointer">Kumpulan Utama (6)</button>
+              </div>
+            </div>
+
+            <div id="teams-category-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 mt-6"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: RISIKO & AUDIT JADUAL -->
+        <section id="view-risks" class="hidden space-y-5">
+          <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-bento border border-white/80">
+            <div class="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-slate-100">
+              <div>
+                <div class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                  <span>ENJIN ANALISIS LOGIK BERASASKAN DATA &bull; TARIKH RUJUKAN: 11 DIS 2026</span>
+                </div>
+                <h2 class="text-2xl font-extrabold text-[#0F172A] mt-1">Taksiran AI &amp; Pelan Penambahbaikan Projek</h2>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1 max-w-3xl">
+                  Setiap penemuan dan cadangan di bawah dikira secara deterministik daripada <strong class="text-[#0F172A]">52 baris tugasan (83 man-days)</strong> dalam dua fail CR DBKL (10-12-2026).
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="renderAIAudit('ALL')" data-audit-sev="ALL" class="audit-sev-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#0F172A] text-white cursor-pointer">Semua (6)</button>
+                <button type="button" onclick="renderAIAudit('KRITIKAL')" data-audit-sev="KRITIKAL" class="audit-sev-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 hover:bg-rose-100 cursor-pointer">Kritikal</button>
+                <button type="button" onclick="renderAIAudit('TINGGI')" data-audit-sev="TINGGI" class="audit-sev-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 hover:bg-amber-100 cursor-pointer">Tinggi</button>
+                <button type="button" onclick="renderAIAudit('SEDERHANA')" data-audit-sev="SEDERHANA" class="audit-sev-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F4F7FA] text-slate-700 hover:bg-slate-200 cursor-pointer">Tadbir Urus</button>
+              </div>
+            </div>
+
+            <div id="ai-audit-kpi-strip" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mt-5"></div>
+            <div id="ai-audit-cards-container" class="grid grid-cols-1 lg:grid-cols-2 gap-5 mt-6"></div>
+
+            <div class="mt-7 pt-6 border-t border-slate-100">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div>
+                  <h3 class="text-base font-extrabold text-[#0F172A]">Pelan Tindakan Pembetulan Mengikut Keutamaan Tarikh</h3>
+                  <p class="text-xs text-slate-500">Susunan pelaksanaan berdasarkan tarikh akhir terdekat (11 Dis &rarr; 17 Dis &rarr; 30 Dis 2026) dan pasukan bertanggungjawab dalam jadual.</p>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-[#E8F0F7] text-[#0F172A] text-[11px] font-bold">Berasaskan Bukti Rekod Excel</span>
+              </div>
+
+              <div class="overflow-x-auto border border-slate-200/80 rounded-2xl">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr class="bg-[#F4F7FA] border-b border-slate-200 text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
+                      <th class="py-3 px-3.5">Keutamaan</th>
+                      <th class="py-3 px-3.5">Bukti Data Daripada Excel</th>
+                      <th class="py-3 px-3.5">Tindakan Pembetulan Logik</th>
+                      <th class="py-3 px-3.5">Pasukan &amp; Sasaran Tarikh</th>
+                      <th class="py-3 px-3.5 text-right">Semak Tugasan</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ai-action-matrix-body" class="divide-y divide-slate-100"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <footer class="py-2 px-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 font-medium">
+          <span>Papan Pemuka Bersepadu Portfolio EZPAY &bull; UMKB Jabatan Kewangan DBKL</span>
+          <span id="footer-sync-meta">Tarikh Rujukan Semasa: 11 Disember 2026 &bull; Auto-Sync 30s &bull; Auto-Refresh 3m</span>
+        </footer>
+      </div>
     </div>
   </div>
 
@@ -896,6 +906,47 @@
     </div>
   </div>
 
+  <!-- PAGE RESIZE / ZOOM CONTROLLER -->
+  <script>
+    const ZOOM_STORAGE_KEY = "ezpay_dbkl_page_zoom_pct";
+    let currentPageZoom = Number(localStorage.getItem(ZOOM_STORAGE_KEY)) || 100;
+
+    function setPageZoom(pct) {
+      const clamped = Math.max(75, Math.min(125, Number(pct) || 100));
+      currentPageZoom = clamped;
+      localStorage.setItem(ZOOM_STORAGE_KEY, String(clamped));
+
+      const wrapper = document.getElementById("page-zoom-wrapper");
+      const label = document.getElementById("page-zoom-label");
+      if (label) label.textContent = `${clamped}%`;
+
+      if (wrapper) {
+        if (clamped === 100) {
+          wrapper.style.zoom = "";
+          wrapper.style.transform = "";
+          wrapper.style.transformOrigin = "";
+          wrapper.style.width = "";
+        } else {
+          const scale = clamped / 100;
+          wrapper.style.zoom = String(scale);
+          if (getComputedStyle(wrapper).zoom === "1" || !("zoom" in wrapper.style)) {
+            wrapper.style.transformOrigin = "top center";
+            wrapper.style.transform = `scale(${scale})`;
+            wrapper.style.width = `${(100 / scale).toFixed(2)}%`;
+          }
+        }
+      }
+    }
+
+    function stepPageZoom(delta) {
+      setPageZoom(currentPageZoom + delta);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      setPageZoom(currentPageZoom);
+    });
+  </script>
+
   <!-- CLIENT-SIDE CODE INSPECTION DETERRENT -->
   <script>
     (function () {
@@ -927,7 +978,7 @@
         }
       }, true);
 
-      const threshold = 160;
+      const threshold = 220;
       setInterval(() => {
         const widthDiff = window.outerWidth - window.innerWidth;
         const heightDiff = window.outerHeight - window.innerHeight;
@@ -942,8 +993,8 @@
   <script>
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwddFnAjpUmSlnNC1BQSIq7GzChgpKC7jzrwSkQ1Mdb94nKokc1UKTS6S-Rh8F09AH6/exec";
     const STORAGE_KEY = "ezpay_dbkl_portfolio_overrides_v1";
-    const AUTO_SYNC_INTERVAL_MS = 30000;     // Auto-sync setiap 30 saat
-    const AUTO_REFRESH_INTERVAL_MS = 180000; // Refresh browser setiap 3 minit (180,000 ms)
+    const AUTO_SYNC_INTERVAL_MS = 30000;
+    const AUTO_REFRESH_INTERVAL_MS = 180000;
 
     const DEVICE_LABEL = navigator.userAgent.includes("Android")
       ? "Android Browser"
@@ -1073,14 +1124,12 @@
       loadSavedOverrides(true);
     });
 
-    // AUTO-SYNC SETIAP 30 SAAT
     setInterval(() => {
       if (!document.hidden && !isCurrentlySaving) {
         loadSavedOverrides(true);
       }
     }, AUTO_SYNC_INTERVAL_MS);
 
-    // AUTO-REFRESH BROWSER SETIAP 3 MINIT (ELAK KETIKA MODAL TERBUKA / FOKUS INPUT / SEDANG SIMPAN)
     setInterval(() => {
       const modal = document.getElementById("task-detail-modal");
       const isModalOpen = modal && !modal.classList.contains("hidden");
