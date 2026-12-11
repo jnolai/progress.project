@@ -183,18 +183,11 @@
         </div>
       </header>
 
-      <!-- ===================================================================== -->
-      <!-- VIEW 1: OVERVIEW (BENTO GRID MATCHING REFERENCE SCREENSHOT)           -->
-      <!-- ===================================================================== -->
+      <!-- VIEW 1: OVERVIEW -->
       <main id="view-overview" class="space-y-5">
-
-        <!-- TOP ROW: LEFT HERO CARD (8 COLS) + RIGHT STACKED CARDS (4 COLS) -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-
-          <!-- LEFT HERO CARD (8 COLUMNS) -->
           <section class="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-8 shadow-bento border border-white/80 flex flex-col justify-between relative overflow-hidden">
             <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-center">
-              <!-- Greeting & 4 Workstream Rows -->
               <div class="xl:col-span-7 space-y-5">
                 <div>
                   <div class="text-[11px] font-bold uppercase tracking-widest text-slate-400">
@@ -208,9 +201,7 @@
                   </p>
                 </div>
 
-                <!-- 4 Clickable Portfolio Stream Rows -->
                 <div class="space-y-2.5 pt-1">
-                  <!-- Row 01 -->
                   <button type="button" onclick="filterAndGoToTasks('HH_KCK')" class="w-full flex items-center justify-between py-2 px-2.5 -mx-2.5 rounded-2xl hover:bg-[#F4F7FA] transition group cursor-pointer text-left">
                     <div class="flex items-center gap-3">
                       <span class="w-3 h-1.5 rounded-full bg-[#9CC0E2]"></span>
@@ -222,7 +213,6 @@
                     </div>
                   </button>
 
-                  <!-- Row 02 -->
                   <button type="button" onclick="filterAndGoToTasks('KIOSK')" class="w-full flex items-center justify-between py-2 px-2.5 -mx-2.5 rounded-2xl hover:bg-[#F4F7FA] transition group cursor-pointer text-left">
                     <div class="flex items-center gap-3">
                       <span class="w-3 h-1.5 rounded-full bg-[#5E8BB5]"></span>
@@ -234,7 +224,6 @@
                     </div>
                   </button>
 
-                  <!-- Row 03 -->
                   <button type="button" onclick="filterAndGoToTasks('DREAMS_WEB')" class="w-full flex items-center justify-between py-2 px-2.5 -mx-2.5 rounded-2xl hover:bg-[#F4F7FA] transition group cursor-pointer text-left">
                     <div class="flex items-center gap-3">
                       <span class="w-3 h-1.5 rounded-full bg-[#335C81]"></span>
@@ -246,7 +235,6 @@
                     </div>
                   </button>
 
-                  <!-- Row 04 -->
                   <button type="button" onclick="filterAndGoToTasks('TRAINING')" class="w-full flex items-center justify-between py-2 px-2.5 -mx-2.5 rounded-2xl hover:bg-[#F4F7FA] transition group cursor-pointer text-left">
                     <div class="flex items-center gap-3">
                       <span class="w-3 h-1.5 rounded-full bg-[#0F172A]"></span>
@@ -260,10 +248,8 @@
                 </div>
               </div>
 
-              <!-- Isometric 4-Layer Architecture SVG Illustration -->
               <div class="xl:col-span-5 flex flex-col items-center justify-center">
                 <svg viewBox="0 0 360 250" class="w-full max-w-[330px] h-auto select-none" aria-label="Senibina Lapisan Portfolio EZPAY">
-                  <!-- Layer 4 (Bottom - Web & Laporan) -->
                   <g class="cursor-pointer transition-transform hover:-translate-y-1" onclick="filterAndGoToTasks('DREAMS_WEB')">
                     <polygon points="105,185 165,155 225,185 165,215" fill="#0F172A" />
                     <polygon points="105,185 165,215 165,223 105,193" fill="#060B18" />
@@ -272,8 +258,6 @@
                     <rect x="245" y="173" width="108" height="24" rx="12" fill="#F1F5F9" />
                     <text x="299" y="189" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0F172A">04 Web &amp; Laporan</text>
                   </g>
-
-                  <!-- Layer 3 (Integrasi DREAMS & KCK) -->
                   <g class="cursor-pointer transition-transform hover:-translate-y-1" onclick="filterAndGoToTasks('DREAMS_WEB')">
                     <polygon points="105,147 165,117 225,147 165,177" fill="#335C81" />
                     <polygon points="105,147 165,177 165,185 105,155" fill="#24425E" />
@@ -282,8 +266,6 @@
                     <rect x="245" y="135" width="108" height="24" rx="12" fill="#F1F5F9" />
                     <text x="299" y="151" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0F172A">03 Integrasi DREAMS</text>
                   </g>
-
-                  <!-- Layer 2 (Kiosk 11 Modul) -->
                   <g class="cursor-pointer transition-transform hover:-translate-y-1" onclick="filterAndGoToTasks('KIOSK')">
                     <polygon points="105,109 165,79 225,109 165,139" fill="#6495C2" />
                     <polygon points="105,109 165,139 165,147 105,117" fill="#4D7BA6" />
@@ -292,8 +274,6 @@
                     <rect x="245" y="97" width="108" height="24" rx="12" fill="#F1F5F9" />
                     <text x="299" y="113" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0F172A">02 Kiosk 11 Modul</text>
                   </g>
-
-                  <!-- Layer 1 (Top - Handheld & KCK) -->
                   <g class="cursor-pointer transition-transform hover:-translate-y-1" onclick="filterAndGoToTasks('HH_KCK')">
                     <polygon points="105,71 165,41 225,71 165,101" fill="#D6E6F5" />
                     <polygon points="105,71 165,101 165,109 105,79" fill="#B5D1EB" />
@@ -311,10 +291,7 @@
             </div>
           </section>
 
-          <!-- RIGHT STACKED CARDS (4 COLUMNS) -->
           <div class="lg:col-span-4 flex flex-col gap-5">
-
-            <!-- TOP DARK HERO CARD (SASARAN GO-LIVE) -->
             <section class="bg-gradient-to-br from-[#0B132B] via-[#0F172A] to-[#172544] text-white rounded-3xl p-6 shadow-bento flex flex-col justify-between relative overflow-hidden">
               <div class="flex items-center justify-between">
                 <div class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-300">
@@ -336,7 +313,6 @@
                 </p>
               </div>
 
-              <!-- 10-Segment Capsule Progress Bar -->
               <div class="grid grid-cols-10 gap-1.5 pt-1 items-center" title="Kemajuan Portfolio: 69.6%">
                 <span class="h-3.5 rounded-full bg-slate-500/70"></span>
                 <span class="h-4 rounded-full bg-slate-400/75"></span>
@@ -351,7 +327,6 @@
               </div>
             </section>
 
-            <!-- MIDDLE WHITE CARD (SASARAN TUGASAN DELIVERY) -->
             <section class="bg-white rounded-3xl p-6 shadow-bento border border-white/80 flex-1 flex flex-col justify-between">
               <div class="flex items-center justify-between">
                 <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">SASARAN TUGASAN DELIVERY</span>
@@ -364,7 +339,6 @@
                   <span class="text-sm font-semibold text-slate-400">/ 52 tugasan &bull; 83 md</span>
                 </div>
 
-                <!-- 7 Rounded Block Progress Indicators (matching reference) -->
                 <div class="grid grid-cols-7 gap-2 mt-4">
                   <div class="h-10 rounded-xl bg-[#0F172A]" title="Planning (100%)"></div>
                   <div class="h-10 rounded-xl bg-[#0F172A]" title="API & Shared Screens (100%)"></div>
@@ -384,10 +358,7 @@
           </div>
         </div>
 
-        <!-- BOTTOM ROW: 3 EQUAL COLUMNS -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-
-          <!-- CARD 1: TREND KEMAJUAN (LINE AREA CHART) -->
           <section class="bg-white rounded-3xl p-6 shadow-bento border border-white/80 flex flex-col justify-between">
             <div>
               <div class="flex items-start justify-between gap-2">
@@ -408,7 +379,6 @@
               </div>
             </div>
 
-            <!-- Custom Minimalist SVG Area Trend Chart (matching screenshot aesthetic) -->
             <div class="mt-4 pt-2">
               <svg id="trend-svg-chart" viewBox="0 0 360 175" class="w-full h-auto overflow-visible">
                 <defs>
@@ -417,35 +387,25 @@
                     <stop offset="100%" stop-color="#94A3B8" stop-opacity="0.02" />
                   </linearGradient>
                 </defs>
-
-                <!-- Vertical subtle guide lines -->
                 <line x1="25" y1="20" x2="25" y2="142" stroke="#F1F5F9" stroke-width="1.2" />
                 <line x1="87" y1="20" x2="87" y2="142" stroke="#F1F5F9" stroke-width="1.2" />
                 <line x1="149" y1="20" x2="149" y2="142" stroke="#F1F5F9" stroke-width="1.2" />
                 <rect x="197" y="16" width="28" height="126" rx="10" fill="#F4F7FA" />
                 <line x1="273" y1="20" x2="273" y2="142" stroke="#F1F5F9" stroke-width="1.2" />
                 <line x1="335" y1="20" x2="335" y2="142" stroke="#F1F5F9" stroke-width="1.2" />
-
-                <!-- Dynamic Area & Line -->
                 <path id="trend-area-path" d="M 25,135 L 87,118 L 149,88 L 211,64 L 273,42 L 335,24 L 335,142 L 25,142 Z" fill="url(#areaGrad)" />
                 <path id="trend-line-path" d="M 25,135 L 87,118 L 149,88 L 211,64 L 273,42 L 335,24" fill="none" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-
-                <!-- Data Nodes -->
                 <circle id="node-0" cx="25" cy="135" r="3.5" fill="#0F172A" />
                 <circle id="node-1" cx="87" cy="118" r="3.5" fill="#0F172A" />
                 <circle id="node-2" cx="149" cy="88" r="3.5" fill="#0F172A" />
                 <circle id="node-3" cx="211" cy="64" r="6" fill="#FFFFFF" stroke="#0F172A" stroke-width="3" />
                 <circle id="node-4" cx="273" cy="42" r="3.5" fill="#0F172A" />
                 <circle id="node-5" cx="335" cy="24" r="3.5" fill="#0F172A" />
-
-                <!-- Callout Card at Current Date (11 Dis) -->
                 <g id="trend-callout" transform="translate(222, 68)">
                   <rect x="0" y="0" width="124" height="44" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" />
                   <text id="callout-title" x="10" y="18" font-size="11.5" font-weight="800" fill="#0F172A">69.6% siap</text>
                   <text x="10" y="33" font-size="9.5" font-weight="600" fill="#64748B">Semasa &bull; 11 Dis 2026</text>
                 </g>
-
-                <!-- X-Axis Date Labels -->
                 <text x="25" y="162" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94A3B8">16 NOV</text>
                 <text x="87" y="162" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94A3B8">23 NOV</text>
                 <text x="149" y="162" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94A3B8">30 NOV</text>
@@ -456,7 +416,6 @@
             </div>
           </section>
 
-          <!-- CARD 2: TINDAKAN & MODUL UTAMA (HORIZONTAL PROGRESS LIST) -->
           <section class="bg-white rounded-3xl p-6 shadow-bento border border-white/80 flex flex-col justify-between">
             <div>
               <div class="flex items-start justify-between">
@@ -469,7 +428,6 @@
                 </button>
               </div>
 
-              <!-- 5 Progress Items -->
               <div class="mt-5 space-y-4">
                 <div onclick="filterAndGoToTasks('KIOSK_11')" class="cursor-pointer group">
                   <div class="flex items-center justify-between text-xs font-bold mb-1.5">
@@ -529,7 +487,6 @@
             </button>
           </section>
 
-          <!-- CARD 3: MILESTONE UTAMA & AUDIT RISIKO (3 MINI CARDS) -->
           <section class="bg-white rounded-3xl p-6 shadow-bento border border-white/80 flex flex-col justify-between">
             <div>
               <div class="flex items-start justify-between">
@@ -542,9 +499,7 @@
                 </button>
               </div>
 
-              <!-- 3 Mini Cards -->
               <div class="mt-4 space-y-3">
-                <!-- Mini Card 1 -->
                 <div onclick="switchTab('gantt')" class="p-3.5 rounded-2xl bg-[#F4F7FA] hover:bg-[#E8F0F7]/70 transition cursor-pointer">
                   <div class="flex items-center justify-between gap-2">
                     <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#5E8BB5]">HANDHELD + KCK + BANK CODE</span>
@@ -559,7 +514,6 @@
                   </div>
                 </div>
 
-                <!-- Mini Card 2 -->
                 <div onclick="switchTab('modules')" class="p-3.5 rounded-2xl bg-[#F4F7FA] hover:bg-[#E8F0F7]/70 transition cursor-pointer">
                   <div class="flex items-center justify-between gap-2">
                     <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#5E8BB5]">KIOSK (11 MODUL DBKL)</span>
@@ -574,7 +528,6 @@
                   </div>
                 </div>
 
-                <!-- Mini Card 3 (Dynamic AI Data Audit Summary) -->
                 <div onclick="switchTab('risks')" class="p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200/70 hover:bg-amber-50 transition cursor-pointer">
                   <div class="flex items-center justify-between gap-2">
                     <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-700">ENJIN TAKSIRAN DATA (11 DIS)</span>
@@ -591,7 +544,6 @@
               </div>
             </div>
 
-            <!-- Footer Summary Dots -->
             <div id="overview-audit-footer-dots" class="mt-4 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] font-semibold text-slate-500">
               <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> 36 Rekod Kemajuan</span>
               <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#5E8BB5]"></span> 14 Fasa Ujian/Rilis</span>
@@ -600,7 +552,6 @@
           </section>
         </div>
 
-        <!-- TEAM CATEGORY QUICK STRIP ON OVERVIEW -->
         <section class="bg-white rounded-3xl p-6 shadow-bento border border-white/80">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div>
@@ -615,9 +566,7 @@
         </section>
       </main>
 
-      <!-- ===================================================================== -->
-      <!-- VIEW 2: JADUAL & GANTT TIMELINE (16 NOV - 30 DIS 2026)                -->
-      <!-- ===================================================================== -->
+      <!-- VIEW 2: JADUAL & GANTT TIMELINE -->
       <section id="view-gantt" class="hidden space-y-5">
         <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-bento border border-white/80">
           <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-slate-100">
@@ -643,7 +592,6 @@
             </div>
           </div>
 
-          <!-- Phase Legend & Current Date Indicator -->
           <div class="flex flex-wrap items-center justify-between gap-3 py-3 text-xs">
             <div class="flex flex-wrap items-center gap-4 font-semibold text-slate-600">
               <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400"></span> Planning</span>
@@ -657,14 +605,11 @@
             </span>
           </div>
 
-          <!-- Gantt Scrollable Matrix -->
           <div id="gantt-matrix-container" class="overflow-x-auto border border-slate-200/80 rounded-2xl mt-2"></div>
         </div>
       </section>
 
-      <!-- ===================================================================== -->
-      <!-- VIEW 3: SENARAI LENGKAP 52 TUGASAN & MODAL BUTIRAN                    -->
-      <!-- ===================================================================== -->
+      <!-- VIEW 3: SENARAI LENGKAP 52 TUGASAN -->
       <section id="view-tasks" class="hidden space-y-5">
         <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-bento border border-white/80">
           <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-slate-100">
@@ -682,7 +627,6 @@
             </div>
           </div>
 
-          <!-- Filter Bar -->
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 my-5">
             <select id="filter-workstream" onchange="renderTasksTable()" class="px-4 py-2.5 rounded-2xl bg-[#F4F7FA] text-xs font-bold text-[#0F172A] border border-slate-200/70 focus:outline-none">
               <option value="ALL">Aliran: Semua (52 Tugasan)</option>
@@ -725,7 +669,6 @@
             </button>
           </div>
 
-          <!-- Table -->
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
               <thead>
@@ -746,9 +689,7 @@
         </div>
       </section>
 
-      <!-- ===================================================================== -->
-      <!-- VIEW 4: 11 MODUL PEMBAYARAN KIOSK DBKL                                -->
-      <!-- ===================================================================== -->
+      <!-- VIEW 4: 11 MODUL PEMBAYARAN KIOSK DBKL -->
       <section id="view-modules" class="hidden space-y-5">
         <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-bento border border-white/80">
           <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-slate-100">
@@ -765,9 +706,7 @@
         </div>
       </section>
 
-      <!-- ===================================================================== -->
-      <!-- VIEW 4B: KATEGORI PASUKAN & BEBAN KERJA (TEAM WORKLOAD EXPLORER)      -->
-      <!-- ===================================================================== -->
+      <!-- VIEW 4B: KATEGORI PASUKAN -->
       <section id="view-teams" class="hidden space-y-5">
         <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-bento border border-white/80">
           <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-slate-100">
@@ -785,12 +724,9 @@
         </div>
       </section>
 
-      <!-- ===================================================================== -->
-      <!-- VIEW 5: RISIKO & AUDIT JADUAL (DATA-DRIVEN AI ASSESSMENT ENGINE)      -->
-      <!-- ===================================================================== -->
+      <!-- VIEW 5: RISIKO & AUDIT JADUAL -->
       <section id="view-risks" class="hidden space-y-5">
         <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-bento border border-white/80">
-          <!-- Header & Metadata -->
           <div class="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-slate-100">
             <div>
               <div class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
@@ -799,11 +735,10 @@
               </div>
               <h2 class="text-2xl font-extrabold text-[#0F172A] mt-1">Taksiran AI &amp; Pelan Penambahbaikan Projek</h2>
               <p class="text-xs sm:text-sm text-slate-500 mt-1 max-w-3xl">
-                Setiap penemuan dan cadangan di bawah dikira secara deterministik daripada <strong class="text-[#0F172A]">52 baris tugasan (83 man-days)</strong> dalam dua fail CR DBKL (10-12-2026) tanpa sebarang andaian luar.
+                Setiap penemuan dan cadangan di bawah dikira secara deterministik daripada <strong class="text-[#0F172A]">52 baris tugasan (83 man-days)</strong> dalam dua fail CR DBKL (10-12-2026).
               </p>
             </div>
 
-            <!-- Severity Filter Pills -->
             <div class="flex flex-wrap items-center gap-2">
               <button type="button" onclick="renderAIAudit('ALL')" data-audit-sev="ALL" class="audit-sev-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#0F172A] text-white cursor-pointer">Semua (6)</button>
               <button type="button" onclick="renderAIAudit('KRITIKAL')" data-audit-sev="KRITIKAL" class="audit-sev-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 hover:bg-rose-100 cursor-pointer">Kritikal</button>
@@ -812,13 +747,9 @@
             </div>
           </div>
 
-          <!-- Computed Quantitative Telemetry Strip (100% Derived from ALL_TASKS) -->
           <div id="ai-audit-kpi-strip" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mt-5"></div>
-
-          <!-- Dynamic Evidence-Based Findings & Action Plan Cards -->
           <div id="ai-audit-cards-container" class="grid grid-cols-1 lg:grid-cols-2 gap-5 mt-6"></div>
 
-          <!-- Sequenced Prioritized Action Matrix Table -->
           <div class="mt-7 pt-6 border-t border-slate-100">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
               <div>
@@ -846,7 +777,6 @@
         </div>
       </section>
 
-      <!-- SUBTLE FOOTER -->
       <footer class="py-2 px-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 font-medium">
         <span>Papan Pemuka Bersepadu Portfolio EZPAY &bull; UMKB Jabatan Kewangan DBKL</span>
         <span id="footer-sync-meta">Tarikh Rujukan Semasa: 11 Disember 2026 &bull; Sedia GitHub Pages</span>
@@ -883,7 +813,6 @@
         </div>
       </div>
 
-      <!-- LIVE CROSS-DEVICE SYNC EDITOR (ADMIN PROTECTED: PIN 4956) -->
       <div class="p-4 rounded-2xl bg-[#E8F0F7]/70 border border-[#5E8BB5]/30 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#0F172A]">Kemas Kini Langsung (Khas Admin Sahaja)</span>
@@ -895,7 +824,6 @@
           </div>
         </div>
 
-        <!-- ADMIN LOCK GATE (SHOWN WHEN NOT AUTHENTICATED) -->
         <div id="modal-admin-lock-box" class="p-3.5 rounded-xl bg-white/95 border border-slate-200/90 space-y-2.5">
           <div class="flex items-center gap-2 text-xs font-bold text-[#0F172A]">
             <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -914,7 +842,6 @@
           <div id="modal-readonly-summary" class="pt-1 border-t border-slate-100 text-[11px] text-slate-500 font-medium"></div>
         </div>
 
-        <!-- ADMIN EDIT FORM (SHOWN ONLY AFTER PIN 4956 VERIFIED) -->
         <div id="modal-admin-edit-fields" class="hidden space-y-3">
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
@@ -1011,7 +938,7 @@
     })();
   </script>
 
-  <!-- GOOGLE SHEETS + APPS SCRIPT UNIFIED CROSS-DEVICE SYNC ENGINE -->
+  <!-- GOOGLE SHEETS + APPS SCRIPT UNIFIED CROSS-DEVICE SYNC ENGINE (NO no-cors) -->
   <script>
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwddFnAjpUmSlnNC1BQSIq7GzChgpKC7jzrwSkQ1Mdb94nKokc1UKTS6S-Rh8F09AH6/exec";
     const STORAGE_KEY = "ezpay_dbkl_portfolio_overrides_v1";
@@ -1023,6 +950,8 @@
       ? "macOS Browser"
       : "Windows PC Browser";
 
+    let isCurrentlySaving = false;
+
     function setSyncBadge(state, labelText) {
       const dot = document.getElementById("cloud-sync-dot");
       const label = document.getElementById("cloud-sync-label");
@@ -1033,31 +962,47 @@
       } else if (state === "syncing") {
         dot.className = "w-2 h-2 rounded-full bg-amber-400 animate-pulse";
       } else {
-        dot.className = "w-2 h-2 rounded-full bg-slate-400";
+        dot.className = "w-2 h-2 rounded-full bg-rose-500";
       }
     }
 
+    function normalizeOverridesPayload(rawPayload) {
+      if (!rawPayload || typeof rawPayload !== "object") return null;
+      const source = (rawPayload.overrides && typeof rawPayload.overrides === "object")
+        ? rawPayload.overrides
+        : rawPayload;
+
+      if (Array.isArray(source)) {
+        const mapped = {};
+        source.forEach((item) => {
+          const id = item.taskId || item.id;
+          if (id) mapped[String(id).trim()] = item;
+        });
+        return mapped;
+      }
+      return source;
+    }
+
     async function fetchCloudOverridesMap() {
-      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.startsWith("TAMPAL_") || !APPS_SCRIPT_URL.startsWith("https://")) {
+      if (!APPS_SCRIPT_URL || !APPS_SCRIPT_URL.startsWith("https://")) {
         return null;
       }
       const res = await fetch(`${APPS_SCRIPT_URL}?action=getOverrides&_ts=${Date.now()}`, {
         method: "GET",
+        redirect: "follow",
         cache: "no-store"
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const cloudPayload = await res.json();
-      const mapFromCloud = (cloudPayload && cloudPayload.overrides && typeof cloudPayload.overrides === "object")
-        ? cloudPayload.overrides
-        : cloudPayload;
-
-      if (!mapFromCloud || typeof mapFromCloud !== "object" || mapFromCloud.error) {
-        return null;
+      if (cloudPayload && cloudPayload.error) {
+        throw new Error(cloudPayload.error);
       }
-      return mapFromCloud;
+      return normalizeOverridesPayload(cloudPayload);
     }
 
     async function loadSavedOverrides(preferCloud = true) {
+      if (isCurrentlySaving) return;
+
       let localMap = {};
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -1078,9 +1023,9 @@
               const rem = resolved[taskId];
               const locTime = loc && loc.updatedAt ? new Date(loc.updatedAt).getTime() : 0;
               const remTime = rem && rem.updatedAt ? new Date(rem.updatedAt).getTime() : 0;
-              if (!rem && locTime > 0) {
+              if (!rem && (Date.now() - locTime < 15000)) {
                 resolved[taskId] = loc;
-              } else if (rem && locTime > remTime + 1500) {
+              } else if (rem && locTime > remTime + 2000 && (Date.now() - locTime < 15000)) {
                 resolved[taskId] = loc;
               }
             });
@@ -1089,7 +1034,7 @@
             syncedFromCloud = true;
           }
         } catch (err) {
-          console.warn("Gagal menarik data awan, guna sandaran tempatan:", err);
+          console.warn("Gagal menarik data awan:", err);
         }
       }
 
@@ -1100,13 +1045,13 @@
       const nowStr = new Date().toLocaleTimeString("ms-MY", { hour: "2-digit", minute: "2-digit" });
       setSyncBadge(
         syncedFromCloud ? "connected" : "offline",
-        syncedFromCloud ? `Segerak Semua Peranti (${nowStr})` : `Sandaran Tempatan (${nowStr})`
+        syncedFromCloud ? `Segerak Semua Peranti (${nowStr})` : `Ralat / Mod Tempatan (${nowStr})`
       );
 
       const footerMeta = document.getElementById("footer-sync-meta");
       if (footerMeta) {
         footerMeta.textContent = `Tarikh Rujukan: 11 Disember 2026 • ${
-          syncedFromCloud ? "Google Sheets Segerak Aktif" : "Mod Sandaran Tempatan"
+          syncedFromCloud ? "Google Sheets Segerak Aktif" : "Gagal Sambung Google Sheets"
         } (${nowStr})`;
       }
     }
@@ -1127,11 +1072,12 @@
 
     setInterval(() => {
       if (!document.hidden) loadSavedOverrides(true);
-    }, 55000);
+    }, 30000);
 
     window.pushTaskOverrideToCloud = async function (taskId, payload) {
+      isCurrentlySaving = true;
       try {
-        setSyncBadge("syncing", "Menyimpan ke Awan...");
+        setSyncBadge("syncing", "Menyimpan ke Google Sheets...");
         const record = {
           taskId,
           phase: payload.phase,
@@ -1150,29 +1096,34 @@
           window.applySyncedOverrides(overridesMap);
         }
 
-        const hasValidUrl = APPS_SCRIPT_URL && !APPS_SCRIPT_URL.startsWith("TAMPAL_") && APPS_SCRIPT_URL.startsWith("https://");
-        if (hasValidUrl) {
-          await fetch(APPS_SCRIPT_URL, {
-            method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify({
-              action: "upsertOverride",
-              device: DEVICE_LABEL,
-              ...record
-            })
-          });
-          await new Promise((r) => setTimeout(r, 700));
-          await loadSavedOverrides(true);
-        } else {
-          const nowStr = new Date().toLocaleTimeString("ms-MY", { hour: "2-digit", minute: "2-digit" });
-          setSyncBadge("connected", `Disimpan (${nowStr})`);
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "upsertOverride",
+            device: DEVICE_LABEL,
+            ...record
+          })
+        });
+
+        if (!res.ok) {
+          throw new Error(`Server memulangkan kod HTTP ${res.status}`);
         }
 
+        const resultJson = await res.json();
+        if (resultJson && resultJson.error) {
+          throw new Error(resultJson.error);
+        }
+
+        isCurrentlySaving = false;
+        await loadSavedOverrides(true);
         return true;
       } catch (err) {
-        console.error("Gagal menyegerakkan perubahan:", err);
-        setSyncBadge("offline", "Ralat Segerak");
+        isCurrentlySaving = false;
+        console.error("Gagal menyegerakkan perubahan ke Google Sheets:", err);
+        setSyncBadge("offline", "Gagal Simpan ke Awan!");
+        alert("Amaran: Perubahan hanya disimpan di pelayar ini tetapi GAGAL dihantar ke Google Sheets.\n\nPunca: " + err.message);
         return false;
       }
     };
@@ -1183,434 +1134,62 @@
   </script>
 
   <script>
-    // =========================================================================
-    // COMPLETE VERIFIED DATASET FROM BOTH DBKL EXCEL FILES (10-12-2026)
-    // =========================================================================
     const ALL_TASKS = [
-      // WORKSTREAM 1: KIOSK (21 Delivery Tasks + 1 Post-Deployment Training = 22)
-      {
-        id: "K-1", workstream: "KIOSK", no: 1, team: "BA",
-        task: "Confirm Kiosk Module Requirements",
-        steps: "1. Review the 11 Kiosk modules and the existing Handheld payment steps.\n2. Confirm the details, payment steps and receipts needed for each module.",
-        expected: "Confirmed scope and payment steps for all 11 modules.",
-        start: "2026-11-23", end: "2026-11-23", displayDate: "23 Nov 2026",
-        manDays: 2.0, status: "Not Started", phase: "Planning", progressPct: 5, isKioskModule: false
-      },
-      {
-        id: "K-2", workstream: "KIOSK", no: 2, team: "API",
-        task: "Create Kiosk Terms & Conditions API",
-        steps: "1. Create one API to return the Terms & Conditions for the selected Kiosk module.\n2. Return the information needed to show and confirm the terms before payment.",
-        expected: "Terms & Conditions API ready for all modules.",
-        start: "2026-11-24", end: "2026-11-24", displayDate: "24 Nov 2026",
-        manDays: 2.0, status: "Not Started", phase: "Development", progressPct: 5, isKioskModule: false
-      },
-      {
-        id: "K-3", workstream: "KIOSK", no: 3, team: "APP",
-        task: "Implement Terms & Conditions on Kiosk",
-        steps: "1. Show Terms & Conditions before payment.\n2. Add the Agree button and allow payment only after agreement.\n3. Use the same screen for all 11 modules.",
-        expected: "Terms & Conditions implemented in Kiosk.",
-        start: "2026-11-25", end: "2026-11-25", displayDate: "25 Nov 2026",
-        manDays: 2.0, status: "Not Started", phase: "Development", progressPct: 5, isKioskModule: false
-      },
-      {
-        id: "K-4", workstream: "KIOSK", no: 4, team: "API",
-        task: "Connect Kiosk to EZPAY Payment API",
-        steps: "1. Connect Kiosk payment requests to existing EZPAY payment services.\n2. Return the bank QR code, payment status and receipt details for Kiosk.",
-        expected: "Kiosk can use the existing payment services.",
-        start: "2026-11-25", end: "2026-11-26", displayDate: "25 – 26 Nov 2026",
-        manDays: 3.0, status: "Not Started", phase: "Development", progressPct: 8, isKioskModule: false
-      },
-      {
-        id: "K-5", workstream: "KIOSK", no: 5, team: "APP",
-        task: "Build Kiosk Payment and Receipt Screens",
-        steps: "1. Show payment options and the bank QR code on Kiosk.\n2. Display the payment result and receipt after payment.\n3. Use the shared payment screens for every module.",
-        expected: "Common Kiosk payment and receipt flow ready.",
-        start: "2026-11-26", end: "2026-11-27", displayDate: "26 – 27 Nov 2026",
-        manDays: 2.0, status: "Not Started", phase: "Development", progressPct: 5, isKioskModule: false
-      },
-      {
-        id: "K-6", workstream: "KIOSK", no: 6, team: "APP",
-        task: "Develop Kiosk Module: Cagaran",
-        steps: "1. Build the Cagaran screen on Kiosk.\n2. Connect it to the existing EZPAY/Handheld services to get the required collection details.\n3. Connect the module to Terms & Conditions, payment status and receipt screens.",
-        expected: "Cagaran payment flow works on Kiosk.",
-        start: "2026-11-30", end: "2026-12-01", displayDate: "30 Nov – 1 Dis 2026",
-        manDays: 2.0, status: "Not Started", phase: "Development", progressPct: 5, isKioskModule: true
-      },
-      {
-        id: "K-7", workstream: "KIOSK", no: 7, team: "APP",
-        task: "Develop Kiosk Module: Cukai Taksiran",
-        steps: "1. Build the Cukai Taksiran screen on Kiosk.\n2. Connect it to the existing EZPAY/Handheld services to get the required collection details.\n3. Connect the module to Terms & Conditions, payment status and receipt screens.",
-        expected: "Cukai Taksiran payment flow works on Kiosk.",
-        start: "2026-12-01", end: "2026-12-02", displayDate: "1 – 2 Dis 2026",
-        manDays: 2.0, status: "Not Started", phase: "Development", progressPct: 5, isKioskModule: true
-      },
-      {
-        id: "K-8", workstream: "KIOSK", no: 8, team: "APP",
-        task: "Develop Kiosk Module: Sewa Rumah",
-        steps: "1. Build the Sewa Rumah screen on Kiosk.\n2. Connect it to the existing EZPAY/Handheld services to get the required collection details.\n3. Connect the module to Terms & Conditions, payment status and receipt screens.",
-        expected: "Sewa Rumah payment flow works on Kiosk.",
-        start: "2026-12-03", end: "2026-12-04", displayDate: "3 – 4 Dis 2026",
-        manDays: 2.0, status: "Not Started", phase: "Development", progressPct: 5, isKioskModule: true
-      },
-      {
-        id: "K-9", workstream: "KIOSK", no: 9, team: "APP",
-        task: "Develop Kiosk Module: Sewaan/Caj Perkhidmatan Gerai Pasar",
-        steps: "1. Build the Sewaan/Caj Perkhidmatan Gerai Pasar screen on Kiosk.\n2. Connect it to the existing EZPAY/Handheld services to get the required collection details.\n3. Connect the module to Terms & Conditions, payment status and receipt screens.",
-        expected: "Sewaan/Caj Perkhidmatan Gerai Pasar payment flow works on Kiosk.",
-        start: "2026-12-04", end: "2026-12-08", displayDate: "4 – 8 Dis 2026",
-        manDays: 3.0, status: "Not Started", phase: "Development", progressPct: 8, isKioskModule: true
-      },
-      {
-        id: "K-10", workstream: "KIOSK", no: 10, team: "APP",
-        task: "Develop Kiosk Module: Sewaan Hartanah",
-        steps: "1. Build the Sewaan Hartanah screen on Kiosk.\n2. Connect it to the existing EZPAY/Handheld services to get the required collection details.\n3. Connect the module to Terms & Conditions, payment status and receipt screens.",
-        expected: "Sewaan Hartanah payment flow works on Kiosk.",
-        start: "2026-12-08", end: "2026-12-09", displayDate: "8 – 9 Dis 2026",
-        manDays: 2.0, status: "Not Started", phase: "Development", progressPct: 5, isKioskModule: true
-      },
-      {
-        id: "K-11", workstream: "KIOSK", no: 11, team: "APP",
-        task: "Develop Kiosk Module: Sewaan Parkir Awam",
-        steps: "1. Build the Sewaan Parkir Awam screen on Kiosk.\n2. Connect it to the existing EZPAY/Handheld services to get the required collection details.\n3. Connect the module to Terms & Conditions, payment status and receipt screens.",
-        expected: "Sewaan Parkir Awam payment flow works on Kiosk.",
-        start: "2026-12-10", end: "2026-12-10", displayDate: "10 Dis 2026",
-        manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 2, isKioskModule: true
-      },
-      {
-        id: "K-12", workstream: "KIOSK", no: 12, team: "APP",
-        task: "Develop Kiosk Module: Sewaan Pelbagai",
-        steps: "1. Build the Sewaan Pelbagai screen on Kiosk.\n2. Connect it to the existing EZPAY/Handheld services to get the required collection details.\n3. Connect the module to Terms & Conditions, payment status and receipt screens.",
-        expected: "Sewaan Pelbagai payment flow works on Kiosk.",
-        start: "2026-12-11", end: "2026-12-14", displayDate: "11 – 14 Dis 2026",
-        manDays: 2.0, status: "Not Started", phase: "Development", progressPct: 5, isKioskModule: true
-      },
-      {
-        id: "K-13", workstream: "KIOSK", no: 13, team: "APP",
-        task: "Develop Kiosk Module: Bil Air Rumah",
-        steps: "1. Build the Bil Air Rumah screen on Kiosk.\n2. Connect it to the existing EZPAY/Handheld services to get the required collection details.\n3. Connect the module to Terms & Conditions, payment status and receipt screens.",
-        expected: "Bil Air Rumah payment flow works on Kiosk.",
-        start: "2026-12-14", end: "2026-12-15", displayDate: "14 – 15 Dis 2026",
-        manDays: 2.0, status: "Not Started", phase: "Development", progressPct: 5, isKioskModule: true
-      },
-      {
-        id: "K-14", workstream: "KIOSK", no: 14, team: "APP",
-        task: "Develop Kiosk Module: Yuran Perkhidmatan Perumahan",
-        steps: "1. Build the Yuran Perkhidmatan Perumahan screen on Kiosk.\n2. Connect it to the existing EZPAY/Handheld services to get the required collection details.\n3. Connect the module to Terms & Conditions, payment status and receipt screens.",
-        expected: "Yuran Perkhidmatan Perumahan payment flow works on Kiosk.",
-        start: "2026-12-16", end: "2026-12-16", displayDate: "16 Dis 2026",
-        manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 2, isKioskModule: true
-      },
-      {
-        id: "K-15", workstream: "KIOSK", no: 15, team: "APP",
-        task: "Develop Kiosk Module: Terimaan Pelbagai",
-        steps: "1. Build the Terimaan Pelbagai screen on Kiosk.\n2. Connect it to the existing EZPAY/Handheld services to get the required collection details.\n3. Connect the module to Terms & Conditions, payment status and receipt screens.",
-        expected: "Terimaan Pelbagai payment flow works on Kiosk.",
-        start: "2026-12-17", end: "2026-12-18", displayDate: "17 – 18 Dis 2026",
-        manDays: 2.0, status: "Not Started", phase: "Development", progressPct: 5, isKioskModule: true
-      },
-      {
-        id: "K-16", workstream: "KIOSK", no: 16, team: "APP",
-        task: "Develop Kiosk Module: Kompaun Trafik",
-        steps: "1. Build the Kompaun Trafik screen on Kiosk.\n2. Connect it to the existing EZPAY/Handheld services to get the required collection details.\n3. Connect the module to Terms & Conditions, payment status and receipt screens.",
-        expected: "Kompaun Trafik payment flow works on Kiosk.",
-        start: "2026-12-18", end: "2026-12-21", displayDate: "18 – 21 Dis 2026",
-        manDays: 2.0, status: "Not Started", phase: "Development", progressPct: 5, isKioskModule: true
-      },
-      {
-        id: "K-17", workstream: "KIOSK", no: 17, team: "BA",
-        task: "Prepare Kiosk Test Cases",
-        steps: "1. Prepare test steps for all 11 modules.\n2. Include Terms & Conditions, QR payment, payment status and receipt checks.",
-        expected: "Kiosk test checklist ready.",
-        start: "2026-12-18", end: "2026-12-18", displayDate: "18 Dis 2026",
-        manDays: 1.0, status: "Not Started", phase: "Testing", progressPct: 0, isKioskModule: false
-      },
-      {
-        id: "K-18", workstream: "KIOSK", no: 18, team: "BA",
-        task: "Test All 11 Kiosk Modules",
-        steps: "1. Test each Kiosk module from selection to payment and receipt.\n2. Check correct collection details, Terms & Conditions and failed payments.\n3. Record issues and retest fixes.",
-        expected: "All 11 module test results recorded.",
-        start: "2026-12-22", end: "2026-12-24", displayDate: "22 – 24 Dis 2026",
-        manDays: 4.0, status: "Not Started", phase: "Testing", progressPct: 0, isKioskModule: false
-      },
-      {
-        id: "K-19", workstream: "KIOSK", no: 19, team: "BA",
-        task: "Final Kiosk User Testing",
-        steps: "1. Let users test the 11 Kiosk modules.\n2. Confirm the modules and payment receipts are ready for release.",
-        expected: "Final user testing completed.",
-        start: "2026-12-28", end: "2026-12-28", displayDate: "28 Dis 2026",
-        manDays: 1.0, status: "Not Started", phase: "Testing", progressPct: 0, isKioskModule: false
-      },
-      {
-        id: "K-20", workstream: "KIOSK", no: 20, team: "Deployment & Support",
-        task: "Deploy Kiosk Modules",
-        steps: "1. Release all 11 modules and the shared payment screens.\n2. Set up Kiosk API access and confirm the production version.",
-        expected: "Kiosk changes released.",
-        start: "2026-12-29", end: "2026-12-29", displayDate: "29 Dis 2026",
-        manDays: 1.0, status: "Not Started", phase: "Deployment", progressPct: 0, isKioskModule: false
-      },
-      {
-        id: "K-21", workstream: "KIOSK", no: 21, team: "APP",
-        task: "Check Kiosk After Deployment",
-        steps: "1. Open each Kiosk module after deployment.\n2. Check Terms & Conditions, payment screens and receipt display.",
-        expected: "Kiosk release checked after deployment.",
-        start: "2026-12-30", end: "2026-12-30", displayDate: "30 Dis 2026",
-        manDays: 1.0, status: "Not Started", phase: "Deployment", progressPct: 0, isKioskModule: false
-      },
-      {
-        id: "K-22", workstream: "KIOSK", no: 22, team: "Project Manager",
-        task: "Conduct Post-Deployment User Training (Kiosk)",
-        steps: "1. Prepare training materials for all 11 Kiosk modules.\n2. Demonstrate module selection, Terms & Conditions, QR payment and receipt flow.\n3. Record attendance, questions and notes.",
-        expected: "Users trained on all 11 Kiosk modules completed.",
-        start: "TBC", end: "TBC", displayDate: "Selepas 30 Dis (TBC)",
-        manDays: 0, status: "Not Scheduled", phase: "Training", progressPct: 0, isKioskModule: false
-      },
+      { id: "K-1", workstream: "KIOSK", no: 1, team: "BA", task: "Confirm Kiosk Module Requirements", steps: "1. Review the 11 Kiosk modules and the existing Handheld payment steps.\n2. Confirm the details, payment steps and receipts needed for each module.", expected: "Confirmed scope and payment steps for all 11 modules.", start: "2026-11-23", end: "2026-11-23", displayDate: "23 Nov 2026", manDays: 2.0, status: "Not Started", phase: "Planning", progressPct: 5, isKioskModule: false },
+      { id: "K-2", workstream: "KIOSK", no: 2, team: "API", task: "Create Kiosk Terms & Conditions API", steps: "1. Create one API to return the Terms & Conditions for the selected Kiosk module.\n2. Return the information needed to show and confirm the terms before payment.", expected: "Terms & Conditions API ready for all modules.", start: "2026-11-24", end: "2026-11-24", displayDate: "24 Nov 2026", manDays: 2.0, status: "Not Started", phase: "Development", progressPct: 5, isKioskModule: false },
+      { id: "K-3", workstream: "KIOSK", no: 3, team: "APP", task: "Implement Terms & Conditions on Kiosk", steps: "1. Show Terms & Conditions before payment.\n2. Add the Agree button and allow payment only after agreement.\n3. Use the same screen for all 11 modules.", expected: "Terms & Conditions implemented in Kiosk.", start: "2026-11-25", end: "2026-11-25", displayDate: "25 Nov 2026", manDays: 2.0, status: "Not Started", phase: "Development", progressPct: 5, isKioskModule: false },
+      { id: "K-4", workstream: "KIOSK", no: 4, team: "API", task: "Connect Kiosk to EZPAY Payment API", steps: "1. Connect Kiosk payment requests to existing EZPAY payment services.\n2. Return the bank QR code, payment status and receipt details for Kiosk.", expected: "Kiosk can use the existing payment services.", start: "2026-11-25", end: "2026-11-26", displayDate: "25 – 26 Nov 2026", manDays: 3.0, status: "Not Started", phase: "Development", progressPct: 8, isKioskModule: false },
+      { id: "K-5", workstream: "KIOSK", no: 5, team: "APP", task: "Build Kiosk Payment and Receipt Screens", steps: "1. Show payment options and the bank QR code on Kiosk.\n2. Display the payment result and receipt after payment.\n3. Use the shared payment screens for every module.", expected: "Common Kiosk payment and receipt flow ready.", start: "2026-11-26", end: "2026-11-27", displayDate: "26 – 27 Nov 2026", manDays: 2.0, status: "Not Started", phase: "Development", progressPct: 5, isKioskModule: false },
+      { id: "K-6", workstream: "KIOSK", no: 6, team: "APP", task: "Develop Kiosk Module: Cagaran", steps: "1. Build the Cagaran screen on Kiosk.\n2. Connect it to the existing EZPAY/Handheld services to get the required collection details.\n3. Connect the module to Terms & Conditions, payment status and receipt screens.", expected: "Cagaran payment flow works on Kiosk.", start: "2026-11-30", end: "2026-12-01", displayDate: "30 Nov – 1 Dis 2026", manDays: 2.0, status: "Not Started", phase: "Development", progressPct: 5, isKioskModule: true },
+      { id: "K-7", workstream: "KIOSK", no: 7, team: "APP", task: "Develop Kiosk Module: Cukai Taksiran", steps: "1. Build the Cukai Taksiran screen on Kiosk.\n2. Connect it to the existing EZPAY/Handheld services to get the required collection details.\n3. Connect the module to Terms & Conditions, payment status and receipt screens.", expected: "Cukai Taksiran payment flow works on Kiosk.", start: "2026-12-01", end: "2026-12-02", displayDate: "1 – 2 Dis 2026", manDays: 2.0, status: "Not Started", phase: "Development", progressPct: 5, isKioskModule: true },
+      { id: "K-8", workstream: "KIOSK", no: 8, team: "APP", task: "Develop Kiosk Module: Sewa Rumah", steps: "1. Build the Sewa Rumah screen on Kiosk.\n2. Connect it to the existing EZPAY/Handheld services to get the required collection details.\n3. Connect the module to Terms & Conditions, payment status and receipt screens.", expected: "Sewa Rumah payment flow works on Kiosk.", start: "2026-12-03", end: "2026-12-04", displayDate: "3 – 4 Dis 2026", manDays: 2.0, status: "Not Started", phase: "Development", progressPct: 5, isKioskModule: true },
+      { id: "K-9", workstream: "KIOSK", no: 9, team: "APP", task: "Develop Kiosk Module: Sewaan/Caj Perkhidmatan Gerai Pasar", steps: "1. Build the Sewaan/Caj Perkhidmatan Gerai Pasar screen on Kiosk.\n2. Connect it to the existing EZPAY/Handheld services to get the required collection details.\n3. Connect the module to Terms & Conditions, payment status and receipt screens.", expected: "Sewaan/Caj Perkhidmatan Gerai Pasar payment flow works on Kiosk.", start: "2026-12-04", end: "2026-12-08", displayDate: "4 – 8 Dis 2026", manDays: 3.0, status: "Not Started", phase: "Development", progressPct: 8, isKioskModule: true },
+      { id: "K-10", workstream: "KIOSK", no: 10, team: "APP", task: "Develop Kiosk Module: Sewaan Hartanah", steps: "1. Build the Sewaan Hartanah screen on Kiosk.\n2. Connect it to the existing EZPAY/Handheld services to get the required collection details.\n3. Connect the module to Terms & Conditions, payment status and receipt screens.", expected: "Sewaan Hartanah payment flow works on Kiosk.", start: "2026-12-08", end: "2026-12-09", displayDate: "8 – 9 Dis 2026", manDays: 2.0, status: "Not Started", phase: "Development", progressPct: 5, isKioskModule: true },
+      { id: "K-11", workstream: "KIOSK", no: 11, team: "APP", task: "Develop Kiosk Module: Sewaan Parkir Awam", steps: "1. Build the Sewaan Parkir Awam screen on Kiosk.\n2. Connect it to the existing EZPAY/Handheld services to get the required collection details.\n3. Connect the module to Terms & Conditions, payment status and receipt screens.", expected: "Sewaan Parkir Awam payment flow works on Kiosk.", start: "2026-12-10", end: "2026-12-10", displayDate: "10 Dis 2026", manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 2, isKioskModule: true },
+      { id: "K-12", workstream: "KIOSK", no: 12, team: "APP", task: "Develop Kiosk Module: Sewaan Pelbagai", steps: "1. Build the Sewaan Pelbagai screen on Kiosk.\n2. Connect it to the existing EZPAY/Handheld services to get the required collection details.\n3. Connect the module to Terms & Conditions, payment status and receipt screens.", expected: "Sewaan Pelbagai payment flow works on Kiosk.", start: "2026-12-11", end: "2026-12-14", displayDate: "11 – 14 Dis 2026", manDays: 2.0, status: "Not Started", phase: "Development", progressPct: 5, isKioskModule: true },
+      { id: "K-13", workstream: "KIOSK", no: 13, team: "APP", task: "Develop Kiosk Module: Bil Air Rumah", steps: "1. Build the Bil Air Rumah screen on Kiosk.\n2. Connect it to the existing EZPAY/Handheld services to get the required collection details.\n3. Connect the module to Terms & Conditions, payment status and receipt screens.", expected: "Bil Air Rumah payment flow works on Kiosk.", start: "2026-12-14", end: "2026-12-15", displayDate: "14 – 15 Dis 2026", manDays: 2.0, status: "Not Started", phase: "Development", progressPct: 5, isKioskModule: true },
+      { id: "K-14", workstream: "KIOSK", no: 14, team: "APP", task: "Develop Kiosk Module: Yuran Perkhidmatan Perumahan", steps: "1. Build the Yuran Perkhidmatan Perumahan screen on Kiosk.\n2. Connect it to the existing EZPAY/Handheld services to get the required collection details.\n3. Connect the module to Terms & Conditions, payment status and receipt screens.", expected: "Yuran Perkhidmatan Perumahan payment flow works on Kiosk.", start: "2026-12-16", end: "2026-12-16", displayDate: "16 Dis 2026", manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 2, isKioskModule: true },
+      { id: "K-15", workstream: "KIOSK", no: 15, team: "APP", task: "Develop Kiosk Module: Terimaan Pelbagai", steps: "1. Build the Terimaan Pelbagai screen on Kiosk.\n2. Connect it to the existing EZPAY/Handheld services to get the required collection details.\n3. Connect the module to Terms & Conditions, payment status and receipt screens.", expected: "Terimaan Pelbagai payment flow works on Kiosk.", start: "2026-12-17", end: "2026-12-18", displayDate: "17 – 18 Dis 2026", manDays: 2.0, status: "Not Started", phase: "Development", progressPct: 5, isKioskModule: true },
+      { id: "K-16", workstream: "KIOSK", no: 16, team: "APP", task: "Develop Kiosk Module: Kompaun Trafik", steps: "1. Build the Kompaun Trafik screen on Kiosk.\n2. Connect it to the existing EZPAY/Handheld services to get the required collection details.\n3. Connect the module to Terms & Conditions, payment status and receipt screens.", expected: "Kompaun Trafik payment flow works on Kiosk.", start: "2026-12-18", end: "2026-12-21", displayDate: "18 – 21 Dis 2026", manDays: 2.0, status: "Not Started", phase: "Development", progressPct: 5, isKioskModule: true },
+      { id: "K-17", workstream: "KIOSK", no: 17, team: "BA", task: "Prepare Kiosk Test Cases", steps: "1. Prepare test steps for all 11 modules.\n2. Include Terms & Conditions, QR payment, payment status and receipt checks.", expected: "Kiosk test checklist ready.", start: "2026-12-18", end: "2026-12-18", displayDate: "18 Dis 2026", manDays: 1.0, status: "Not Started", phase: "Testing", progressPct: 0, isKioskModule: false },
+      { id: "K-18", workstream: "KIOSK", no: 18, team: "BA", task: "Test All 11 Kiosk Modules", steps: "1. Test each Kiosk module from selection to payment and receipt.\n2. Check correct collection details, Terms & Conditions and failed payments.\n3. Record issues and retest fixes.", expected: "All 11 module test results recorded.", start: "2026-12-22", end: "2026-12-24", displayDate: "22 – 24 Dis 2026", manDays: 4.0, status: "Not Started", phase: "Testing", progressPct: 0, isKioskModule: false },
+      { id: "K-19", workstream: "KIOSK", no: 19, team: "BA", task: "Final Kiosk User Testing", steps: "1. Let users test the 11 Kiosk modules.\n2. Confirm the modules and payment receipts are ready for release.", expected: "Final user testing completed.", start: "2026-12-28", end: "2026-12-28", displayDate: "28 Dis 2026", manDays: 1.0, status: "Not Started", phase: "Testing", progressPct: 0, isKioskModule: false },
+      { id: "K-20", workstream: "KIOSK", no: 20, team: "Deployment & Support", task: "Deploy Kiosk Modules", steps: "1. Release all 11 modules and the shared payment screens.\n2. Set up Kiosk API access and confirm the production version.", expected: "Kiosk changes released.", start: "2026-12-29", end: "2026-12-29", displayDate: "29 Dis 2026", manDays: 1.0, status: "Not Started", phase: "Deployment", progressPct: 0, isKioskModule: false },
+      { id: "K-21", workstream: "KIOSK", no: 21, team: "APP", task: "Check Kiosk After Deployment", steps: "1. Open each Kiosk module after deployment.\n2. Check Terms & Conditions, payment screens and receipt display.", expected: "Kiosk release checked after deployment.", start: "2026-12-30", end: "2026-12-30", displayDate: "30 Dis 2026", manDays: 1.0, status: "Not Started", phase: "Deployment", progressPct: 0, isKioskModule: false },
+      { id: "K-22", workstream: "KIOSK", no: 22, team: "Project Manager", task: "Conduct Post-Deployment User Training (Kiosk)", steps: "1. Prepare training materials for all 11 Kiosk modules.\n2. Demonstrate module selection, Terms & Conditions, QR payment and receipt flow.\n3. Record attendance, questions and notes.", expected: "Users trained on all 11 Kiosk modules completed.", start: "TBC", end: "TBC", displayDate: "Selepas 30 Dis (TBC)", manDays: 0, status: "Not Scheduled", phase: "Training", progressPct: 0, isKioskModule: false },
 
-      // WORKSTREAM 2: HANDHELD + KCK + BANK CODE + OTHERS (29 Delivery Tasks + 1 Training = 30)
-      {
-        id: "H-1", workstream: "HH_KCK", no: 1, team: "BA",
-        task: "Confirm Project Requirements",
-        steps: "1. Confirm the work needed for EZPAY, KCK and handheld.\n2. Review how payment, QR codes, bank responses and receipts currently work.\n3. Prepare and get approval for the requirements document.",
-        expected: "Approved requirements and list of work.",
-        start: "2026-11-16", end: "2026-11-17", displayDate: "16 – 17 Nov 2026",
-        manDays: 3.0, status: "Not Started", phase: "Planning", progressPct: 5, isKioskModule: false
-      },
-      {
-        id: "H-2", workstream: "HH_KCK", no: 2, team: "API",
-        task: "Set Up Payment Options",
-        steps: "1. Set up card and QR payment options.\n2. Save the bank connection settings for EZPAY.",
-        expected: "Payment options and bank settings ready.",
-        start: "2026-11-18", end: "2026-11-18", displayDate: "18 Nov 2026",
-        manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 3, isKioskModule: false
-      },
-      {
-        id: "H-3", workstream: "HH_KCK", no: 3, team: "API",
-        task: "Receive Bank Payment Result",
-        steps: "1. Receive the payment result from the bank.\n2. Update the payment status and save bank errors, if any.\n3. Start the related processing job and generate a receipt number after successful payment.",
-        expected: "Payment result, status and receipt number updated correctly.",
-        start: "2026-11-18", end: "2026-11-19", displayDate: "18 – 19 Nov 2026",
-        manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 3, isKioskModule: false
-      },
-      {
-        id: "H-4", workstream: "HH_KCK", no: 4, team: "API/APP",
-        task: "Show Payment Errors in Handheld",
-        steps: "1. Show clear payment status and error messages in the handheld app.\n2. Save errors so the support team can check them.",
-        expected: "Clear payment messages and error records.",
-        start: "2026-11-19", end: "2026-11-19", displayDate: "19 Nov 2026",
-        manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 3, isKioskModule: false
-      },
-      {
-        id: "H-5", workstream: "HH_KCK", no: 5, team: "Backend",
-        task: "Prevent Repeat Processing",
-        steps: "1. Stop the same payment from being submitted more than once.\n2. Send the payment to DREAMS through a job.",
-        expected: "No duplicate payment submissions.",
-        start: "2026-11-20", end: "2026-11-20", displayDate: "20 Nov 2026",
-        manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 2, isKioskModule: false
-      },
-      {
-        id: "H-6", workstream: "HH_KCK", no: 6, team: "Backend",
-        task: "Save Bank and EZPAY Receipts",
-        steps: "1. Save receipts from the bank and EZPAY.\n2. Keep the receipt details so they can be opened later.",
-        expected: "Bank and EZPAY receipts saved.",
-        start: "2026-11-20", end: "2026-11-23", displayDate: "20 – 23 Nov 2026",
-        manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 2, isKioskModule: false
-      },
-      {
-        id: "H-7", workstream: "HH_KCK", no: 7, team: "API/APP",
-        task: "Print Receipt from Handheld",
-        steps: "1. Add the print_e-receipt API for the handheld app.\n2. Return the receipt details needed for printing.",
-        expected: "Handheld receipt printing ready.",
-        start: "2026-11-23", end: "2026-11-24", displayDate: "23 – 24 Nov 2026",
-        manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 2, isKioskModule: false
-      },
-      {
-        id: "H-8", workstream: "HH_KCK", no: 8, team: "APP",
-        task: "Show Payment Method in Transactions",
-        steps: "1. Show the payment method in the transaction list.\n2. Show the same details when users open a transaction.",
-        expected: "Payment method shown in transaction details.",
-        start: "2026-11-24", end: "2026-11-24", displayDate: "24 Nov 2026",
-        manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 2, isKioskModule: false
-      },
-      {
-        id: "H-9", workstream: "HH_KCK", no: 9, team: "APP",
-        task: "Update Kutipan Kompaun",
-        steps: "1. Rename the menu to 'Kutipan Kompaun'.\n2. After a compound number is selected, remove the mandatory vehicle plate number.",
-        expected: "Updated Kutipan Kompaun screen and fields.",
-        start: "2026-11-24", end: "2026-11-24", displayDate: "24 Nov 2026",
-        manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 2, isKioskModule: false
-      },
-      {
-        id: "H-10", workstream: "HH_KCK", no: 10, team: "APP",
-        task: "View and Print Bank Receipts",
-        steps: "1. Get the receipt format from the bank.\n2. Let users view EZPAY and bank receipts and print bank receipts.\n3. Keep the existing display for older receipts.",
-        expected: "Users can view and print the correct receipt.",
-        start: "2026-11-25", end: "2026-11-25", displayDate: "25 Nov 2026",
-        manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 2, isKioskModule: false
-      },
-      {
-        id: "H-11", workstream: "HH_KCK", no: 11, team: "APP",
-        task: "Add Bank QR Payment to Handheld",
-        steps: "1. Add Bank QR as a payment choice in the handheld app.\n2. Connect to the bank to create the payment and show its QR code.\n3. Update Cukai Taksiran, Cagaran, Kompaun/Caj Kapit, Sewaan, Gerai Pasar, Perumahan and Terimaan Pelbagai collections.\n4. Show the payment result and receipt.",
-        expected: "Bank QR payments work across affected handheld collection modules.",
-        start: "2026-11-25", end: "2026-11-26", displayDate: "25 – 26 Nov 2026",
-        manDays: 3.0, status: "Not Started", phase: "Development", progressPct: 0, isKioskModule: false
-      },
-      {
-        id: "H-12", workstream: "HH_KCK", no: 12, team: "Web",
-        task: "Update Payment Reports",
-        steps: "1. Add the new payment method to transaction and summary reports.\n2. Update filters, Excel downloads and PDF reports.",
-        expected: "Reports support the new payment method.",
-        start: "2026-11-26", end: "2026-11-26", displayDate: "26 Nov 2026",
-        manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 2, isKioskModule: false
-      },
-      {
-        id: "H-13", workstream: "HH_KCK", no: 13, team: "Backend/API",
-        task: "Connect KCK to DREAMS",
-        steps: "1. Connect KCK (Kutipan Caj Kapit) to DREAMS.\n2. Send and receive the correct payment details with DREAMS.\n3. Check transaction status, errors and payment flow.",
-        expected: "KCK payment connection tested and ready.",
-        start: "2026-11-27", end: "2026-11-30", displayDate: "27 – 30 Nov 2026",
-        manDays: 3.0, status: "Not Started", phase: "Development", progressPct: 0, isKioskModule: false
-      },
-      {
-        id: "H-14", workstream: "HH_KCK", no: 14, team: "Mobile",
-        task: "Show EZPAY and Bank Receipt QR",
-        steps: "1. Show the EZPAY receipt QR code after payment.\n2. Show the bank receipt QR code using the bank receipt details.",
-        expected: "EZPAY and bank receipt QR codes working.",
-        start: "2026-11-27", end: "2026-11-30", displayDate: "27 – 30 Nov 2026",
-        manDays: 3.0, status: "Not Started", phase: "Development", progressPct: 7, isKioskModule: false
-      },
-      {
-        id: "H-15", workstream: "HH_KCK", no: 15, team: "Backend",
-        task: "Search Using Mobile",
-        steps: "1. Allow users to search by mobile number only.\n2. Do not require Modul, Jabatan or Kakitangan before searching.\n3. Keep existing user access checks.",
-        expected: "Mobile number search works on its own.",
-        start: "2026-11-27", end: "2026-11-27", displayDate: "27 Nov 2026",
-        manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 0, isKioskModule: false
-      },
-      {
-        id: "H-16", workstream: "HH_KCK", no: 16, team: "Web",
-        task: "Update Filter on Web",
-        steps: "1. Remove the fixed Modul > Jabatan > Kakitangan selection order.\n2. Let users enter a mobile and search directly.",
-        expected: "Users can search by mobile number without other filters.",
-        start: "2026-11-30", end: "2026-11-30", displayDate: "30 Nov 2026",
-        manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 2, isKioskModule: false
-      },
-      {
-        id: "H-17", workstream: "HH_KCK", no: 17, team: "Backend",
-        task: "Auto-Reconcile Payments Without a Bill",
-        steps: "1. When a payment tanpa bil is successful, start an auto-rekon job.\n2. Use the job to match and update the payment record.\n3. Prevent duplicate records and save any errors.",
-        expected: "Payments without a bill are reconciled automatically.",
-        start: "2026-12-01", end: "2026-12-02", displayDate: "1 – 2 Dis 2026",
-        manDays: 2.0, status: "Not Started", phase: "Development", progressPct: 5, isKioskModule: false
-      },
-      {
-        id: "H-18", workstream: "HH_KCK", no: 18, team: "Web/Backend",
-        task: "Add Jabatan ALL",
-        steps: "1. Create an 'ALL' option in Senarai Jabatan.\n2. Link the ALL option to all involved modules.",
-        expected: "Jabatan ALL option and module links ready.",
-        start: "2026-12-02", end: "2026-12-02", displayDate: "2 Dis 2026",
-        manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 0, isKioskModule: false
-      },
-      {
-        id: "H-19", workstream: "HH_KCK", no: 19, team: "Web",
-        task: "Show Jabatan ALL in EZPAY Web",
-        steps: "1. Show the ALL option in Senarai Jabatan.\n2. Let users assign the involved modules using ALL.",
-        expected: "Users can select ALL for module assignment.",
-        start: "2026-12-03", end: "2026-12-03", displayDate: "3 Dis 2026",
-        manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 2, isKioskModule: false
-      },
-      {
-        id: "H-20", workstream: "HH_KCK", no: 20, team: "API",
-        task: "Prepare Transaction and Report Data",
-        steps: "1. Remove Kiosk payments from the normal Transaksi list.\n2. Include Kiosk and handheld payments in one collection report.\n3. Allow the report to filter by All, Kiosk or Handheld.",
-        expected: "Correct transaction lists and combined report data.",
-        start: "2026-12-03", end: "2026-12-07", displayDate: "3 – 7 Dis 2026",
-        manDays: 2.0, status: "Not Started", phase: "Development", progressPct: 5, isKioskModule: false
-      },
-      {
-        id: "H-21", workstream: "HH_KCK", no: 21, team: "Web",
-        task: "Hide Kiosk Payments submodule from Transaksi",
-        steps: "1. Remove Kiosk payments from the normal Transaksi screen.\n2. Keep Kiosk payments visible in Transaksi Laporan.",
-        expected: "Transaksi screen shows non-Kiosk payments only.",
-        start: "2026-12-04", end: "2026-12-04", displayDate: "4 Dis 2026",
-        manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 2, isKioskModule: false
-      },
-      {
-        id: "H-22", workstream: "HH_KCK", no: 22, team: "Web",
-        task: "Combine Kiosk and Handheld Collection Report",
-        steps: "1. Show Kiosk and handheld collections in one Transaksi Laporan.\n2. Add filters for All, Kiosk and Handheld.\n3. Apply the selected filter to the screen, Excel and PDF reports.",
-        expected: "One combined report with collection source filters.",
-        start: "2026-12-07", end: "2026-12-08", displayDate: "7 – 8 Dis 2026",
-        manDays: 2.0, status: "Not Started", phase: "Development", progressPct: 5, isKioskModule: false
-      },
-      {
-        id: "H-23", workstream: "HH_KCK", no: 23, team: "Web",
-        task: "Search by Jabatan or Modul",
-        steps: "1. Allow transaction search by Jabatan without selecting Modul first.\n2. Allow the other filters to be used separately.",
-        expected: "Transaction search works without a fixed filter order.",
-        start: "2026-12-07", end: "2026-12-07", displayDate: "7 Dis 2026",
-        manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 2, isKioskModule: false
-      },
-      {
-        id: "H-24", workstream: "HH_KCK", no: 24, team: "Web",
-        task: "Update Transaction Filters on Web",
-        steps: "1. Remove the fixed Modul > Jabatan selection order.\n2. Let users filter by Modul or Jabatan separately.",
-        expected: "Modul and Jabatan filters work independently.",
-        start: "2026-12-08", end: "2026-12-08", displayDate: "8 Dis 2026",
-        manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 2, isKioskModule: false
-      },
-      {
-        id: "H-25", workstream: "HH_KCK", no: 25, team: "Web/API",
-        task: "Use Bank Approval Code",
-        steps: "1. Receive the new approval code field from the bank.\n2. Save the approval code from the payment response.\n3. If the approval code has a value, change the bank status to Berjaya.\n4. Test payments with and without an approval code.",
-        expected: "Approval code saved and bank status updated correctly.",
-        start: "2026-12-08", end: "2026-12-08", displayDate: "8 Dis 2026",
-        manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 0, isKioskModule: false
-      },
-      {
-        id: "H-26", workstream: "HH_KCK", no: 26, team: "BA",
-        task: "Prepare Handheld, KCK and Web Test Cases",
-        steps: "1. Prepare payment test cases for Handheld and KCK.\n2. Include Web filters, Jabatan ALL, auto-rekon and collection reports.\n3. Prepare user instructions and a checklist.",
-        expected: "Test cases and user checklist ready.",
-        start: "2026-12-09", end: "2026-12-10", displayDate: "9 – 10 Dis 2026",
-        manDays: 2.0, status: "Not Started", phase: "Testing", progressPct: 0, isKioskModule: false
-      },
-      {
-        id: "H-27", workstream: "HH_KCK", no: 27, team: "BA",
-        task: "Test Handheld, KCK and Web Changes",
-        steps: "1. Test Handheld, KCK, EZPAY Web and related APIs.\n2. Check the new filters, report, auto-rekon and bank approval code.\n3. Record results and get user confirmation.",
-        expected: "Handheld, KCK and Web tests passed.",
-        start: "2026-12-11", end: "2026-12-15", displayDate: "11 – 15 Dis 2026",
-        manDays: 2.0, status: "Not Started", phase: "Testing", progressPct: 0, isKioskModule: false
-      },
-      {
-        id: "H-28", workstream: "HH_KCK", no: 28, team: "BA",
-        task: "Final Check for Web Enhancements",
-        steps: "1. Check the combined Kiosk and Handheld report.\n2. Check the payment matching job and department/module filters.\n3. Fix any issues found and record the final result.",
-        expected: "Web enhancements confirmed before release.",
-        start: "2026-12-11", end: "2026-12-14", displayDate: "11 – 14 Dis 2026",
-        manDays: 1.0, status: "Not Started", phase: "Testing", progressPct: 0, isKioskModule: false
-      },
-      {
-        id: "H-29", workstream: "HH_KCK", no: 29, team: "Deployment & Support",
-        task: "Deploy Handheld, KCK and Web",
-        steps: "1. Prepare the Web, API and Handheld release files.\n2. Deploy the updates and confirm the system settings.\n3. Check payments, receipts, reports and bank approval code after release.",
-        expected: "Handheld, KCK and Web updates live.",
-        start: "2026-12-16", end: "2026-12-17", displayDate: "16 – 17 Dis 2026",
-        manDays: 2.0, status: "Not Started", phase: "Deployment", progressPct: 0, isKioskModule: false
-      },
-      {
-        id: "H-30", workstream: "HH_KCK", no: 30, team: "BA / Support",
-        task: "Conduct Post-Deployment User Training (Handheld & KCK)",
-        steps: "1. Prepare training materials for Handheld, KCK and EZPAY Web changes.\n2. Walk users through the updated payment, receipt, report and bank approval code flows.\n3. Record attendance, questions and notes.",
-        expected: "Users trained and post-deployment completed.",
-        start: "TBC", end: "TBC", displayDate: "Selepas 17 Dis (TBC)",
-        manDays: 0, status: "Not Scheduled", phase: "Training", progressPct: 0, isKioskModule: false
-      }
+      { id: "H-1", workstream: "HH_KCK", no: 1, team: "BA", task: "Confirm Project Requirements", steps: "1. Confirm the work needed for EZPAY, KCK and handheld.\n2. Review how payment, QR codes, bank responses and receipts currently work.\n3. Prepare and get approval for the requirements document.", expected: "Approved requirements and list of work.", start: "2026-11-16", end: "2026-11-17", displayDate: "16 – 17 Nov 2026", manDays: 3.0, status: "Not Started", phase: "Planning", progressPct: 5, isKioskModule: false },
+      { id: "H-2", workstream: "HH_KCK", no: 2, team: "API", task: "Set Up Payment Options", steps: "1. Set up card and QR payment options.\n2. Save the bank connection settings for EZPAY.", expected: "Payment options and bank settings ready.", start: "2026-11-18", end: "2026-11-18", displayDate: "18 Nov 2026", manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 3, isKioskModule: false },
+      { id: "H-3", workstream: "HH_KCK", no: 3, team: "API", task: "Receive Bank Payment Result", steps: "1. Receive the payment result from the bank.\n2. Update the payment status and save bank errors, if any.\n3. Start the related processing job and generate a receipt number after successful payment.", expected: "Payment result, status and receipt number updated correctly.", start: "2026-11-18", end: "2026-11-19", displayDate: "18 – 19 Nov 2026", manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 3, isKioskModule: false },
+      { id: "H-4", workstream: "HH_KCK", no: 4, team: "API/APP", task: "Show Payment Errors in Handheld", steps: "1. Show clear payment status and error messages in the handheld app.\n2. Save errors so the support team can check them.", expected: "Clear payment messages and error records.", start: "2026-11-19", end: "2026-11-19", displayDate: "19 Nov 2026", manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 3, isKioskModule: false },
+      { id: "H-5", workstream: "HH_KCK", no: 5, team: "Backend", task: "Prevent Repeat Processing", steps: "1. Stop the same payment from being submitted more than once.\n2. Send the payment to DREAMS through a job.", expected: "No duplicate payment submissions.", start: "2026-11-20", end: "2026-11-20", displayDate: "20 Nov 2026", manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 2, isKioskModule: false },
+      { id: "H-6", workstream: "HH_KCK", no: 6, team: "Backend", task: "Save Bank and EZPAY Receipts", steps: "1. Save receipts from the bank and EZPAY.\n2. Keep the receipt details so they can be opened later.", expected: "Bank and EZPAY receipts saved.", start: "2026-11-20", end: "2026-11-23", displayDate: "20 – 23 Nov 2026", manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 2, isKioskModule: false },
+      { id: "H-7", workstream: "HH_KCK", no: 7, team: "API/APP", task: "Print Receipt from Handheld", steps: "1. Add the print_e-receipt API for the handheld app.\n2. Return the receipt details needed for printing.", expected: "Handheld receipt printing ready.", start: "2026-11-23", end: "2026-11-24", displayDate: "23 – 24 Nov 2026", manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 2, isKioskModule: false },
+      { id: "H-8", workstream: "HH_KCK", no: 8, team: "APP", task: "Show Payment Method in Transactions", steps: "1. Show the payment method in the transaction list.\n2. Show the same details when users open a transaction.", expected: "Payment method shown in transaction details.", start: "2026-11-24", end: "2026-11-24", displayDate: "24 Nov 2026", manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 2, isKioskModule: false },
+      { id: "H-9", workstream: "HH_KCK", no: 9, team: "APP", task: "Update Kutipan Kompaun", steps: "1. Rename the menu to 'Kutipan Kompaun'.\n2. After a compound number is selected, remove the mandatory vehicle plate number.", expected: "Updated Kutipan Kompaun screen and fields.", start: "2026-11-24", end: "2026-11-24", displayDate: "24 Nov 2026", manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 2, isKioskModule: false },
+      { id: "H-10", workstream: "HH_KCK", no: 10, team: "APP", task: "View and Print Bank Receipts", steps: "1. Get the receipt format from the bank.\n2. Let users view EZPAY and bank receipts and print bank receipts.\n3. Keep the existing display for older receipts.", expected: "Users can view and print the correct receipt.", start: "2026-11-25", end: "2026-11-25", displayDate: "25 Nov 2026", manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 2, isKioskModule: false },
+      { id: "H-11", workstream: "HH_KCK", no: 11, team: "APP", task: "Add Bank QR Payment to Handheld", steps: "1. Add Bank QR as a payment choice in the handheld app.\n2. Connect to the bank to create the payment and show its QR code.\n3. Update Cukai Taksiran, Cagaran, Kompaun/Caj Kapit, Sewaan, Gerai Pasar, Perumahan and Terimaan Pelbagai collections.\n4. Show the payment result and receipt.", expected: "Bank QR payments work across affected handheld collection modules.", start: "2026-11-25", end: "2026-11-26", displayDate: "25 – 26 Nov 2026", manDays: 3.0, status: "Not Started", phase: "Development", progressPct: 0, isKioskModule: false },
+      { id: "H-12", workstream: "HH_KCK", no: 12, team: "Web", task: "Update Payment Reports", steps: "1. Add the new payment method to transaction and summary reports.\n2. Update filters, Excel downloads and PDF reports.", expected: "Reports support the new payment method.", start: "2026-11-26", end: "2026-11-26", displayDate: "26 Nov 2026", manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 2, isKioskModule: false },
+      { id: "H-13", workstream: "HH_KCK", no: 13, team: "Backend/API", task: "Connect KCK to DREAMS", steps: "1. Connect KCK (Kutipan Caj Kapit) to DREAMS.\n2. Send and receive the correct payment details with DREAMS.\n3. Check transaction status, errors and payment flow.", expected: "KCK payment connection tested and ready.", start: "2026-11-27", end: "2026-11-30", displayDate: "27 – 30 Nov 2026", manDays: 3.0, status: "Not Started", phase: "Development", progressPct: 0, isKioskModule: false },
+      { id: "H-14", workstream: "HH_KCK", no: 14, team: "Mobile", task: "Show EZPAY and Bank Receipt QR", steps: "1. Show the EZPAY receipt QR code after payment.\n2. Show the bank receipt QR code using the bank receipt details.", expected: "EZPAY and bank receipt QR codes working.", start: "2026-11-27", end: "2026-11-30", displayDate: "27 – 30 Nov 2026", manDays: 3.0, status: "Not Started", phase: "Development", progressPct: 7, isKioskModule: false },
+      { id: "H-15", workstream: "HH_KCK", no: 15, team: "Backend", task: "Search Using Mobile", steps: "1. Allow users to search by mobile number only.\n2. Do not require Modul, Jabatan or Kakitangan before searching.\n3. Keep existing user access checks.", expected: "Mobile number search works on its own.", start: "2026-11-27", end: "2026-11-27", displayDate: "27 Nov 2026", manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 0, isKioskModule: false },
+      { id: "H-16", workstream: "HH_KCK", no: 16, team: "Web", task: "Update Filter on Web", steps: "1. Remove the fixed Modul > Jabatan > Kakitangan selection order.\n2. Let users enter a mobile and search directly.", expected: "Users can search by mobile number without other filters.", start: "2026-11-30", end: "2026-11-30", displayDate: "30 Nov 2026", manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 2, isKioskModule: false },
+      { id: "H-17", workstream: "HH_KCK", no: 17, team: "Backend", task: "Auto-Reconcile Payments Without a Bill", steps: "1. When a payment tanpa bil is successful, start an auto-rekon job.\n2. Use the job to match and update the payment record.\n3. Prevent duplicate records and save any errors.", expected: "Payments without a bill are reconciled automatically.", start: "2026-12-01", end: "2026-12-02", displayDate: "1 – 2 Dis 2026", manDays: 2.0, status: "Not Started", phase: "Development", progressPct: 5, isKioskModule: false },
+      { id: "H-18", workstream: "HH_KCK", no: 18, team: "Web/Backend", task: "Add Jabatan ALL", steps: "1. Create an 'ALL' option in Senarai Jabatan.\n2. Link the ALL option to all involved modules.", expected: "Jabatan ALL option and module links ready.", start: "2026-12-02", end: "2026-12-02", displayDate: "2 Dis 2026", manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 0, isKioskModule: false },
+      { id: "H-19", workstream: "HH_KCK", no: 19, team: "Web", task: "Show Jabatan ALL in EZPAY Web", steps: "1. Show the ALL option in Senarai Jabatan.\n2. Let users assign the involved modules using ALL.", expected: "Users can select ALL for module assignment.", start: "2026-12-03", end: "2026-12-03", displayDate: "3 Dis 2026", manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 2, isKioskModule: false },
+      { id: "H-20", workstream: "HH_KCK", no: 20, team: "API", task: "Prepare Transaction and Report Data", steps: "1. Remove Kiosk payments from the normal Transaksi list.\n2. Include Kiosk and handheld payments in one collection report.\n3. Allow the report to filter by All, Kiosk or Handheld.", expected: "Correct transaction lists and combined report data.", start: "2026-12-03", end: "2026-12-07", displayDate: "3 – 7 Dis 2026", manDays: 2.0, status: "Not Started", phase: "Development", progressPct: 5, isKioskModule: false },
+      { id: "H-21", workstream: "HH_KCK", no: 21, team: "Web", task: "Hide Kiosk Payments submodule from Transaksi", steps: "1. Remove Kiosk payments from the normal Transaksi screen.\n2. Keep Kiosk payments visible in Transaksi Laporan.", expected: "Transaksi screen shows non-Kiosk payments only.", start: "2026-12-04", end: "2026-12-04", displayDate: "4 Dis 2026", manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 2, isKioskModule: false },
+      { id: "H-22", workstream: "HH_KCK", no: 22, team: "Web", task: "Combine Kiosk and Handheld Collection Report", steps: "1. Show Kiosk and handheld collections in one Transaksi Laporan.\n2. Add filters for All, Kiosk and Handheld.\n3. Apply the selected filter to the screen, Excel and PDF reports.", expected: "One combined report with collection source filters.", start: "2026-12-07", end: "2026-12-08", displayDate: "7 – 8 Dis 2026", manDays: 2.0, status: "Not Started", phase: "Development", progressPct: 5, isKioskModule: false },
+      { id: "H-23", workstream: "HH_KCK", no: 23, team: "Web", task: "Search by Jabatan or Modul", steps: "1. Allow transaction search by Jabatan without selecting Modul first.\n2. Allow the other filters to be used separately.", expected: "Transaction search works without a fixed filter order.", start: "2026-12-07", end: "2026-12-07", displayDate: "7 Dis 2026", manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 2, isKioskModule: false },
+      { id: "H-24", workstream: "HH_KCK", no: 24, team: "Web", task: "Update Transaction Filters on Web", steps: "1. Remove the fixed Modul > Jabatan selection order.\n2. Let users filter by Modul or Jabatan separately.", expected: "Modul and Jabatan filters work independently.", start: "2026-12-08", end: "2026-12-08", displayDate: "8 Dis 2026", manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 2, isKioskModule: false },
+      { id: "H-25", workstream: "HH_KCK", no: 25, team: "Web/API", task: "Use Bank Approval Code", steps: "1. Receive the new approval code field from the bank.\n2. Save the approval code from the payment response.\n3. If the approval code has a value, change the bank status to Berjaya.\n4. Test payments with and without an approval code.", expected: "Approval code saved and bank status updated correctly.", start: "2026-12-08", end: "2026-12-08", displayDate: "8 Dis 2026", manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 0, isKioskModule: false },
+      { id: "H-26", workstream: "HH_KCK", no: 26, team: "BA", task: "Prepare Handheld, KCK and Web Test Cases", steps: "1. Prepare payment test cases for Handheld and KCK.\n2. Include Web filters, Jabatan ALL, auto-rekon and collection reports.\n3. Prepare user instructions and a checklist.", expected: "Test cases and user checklist ready.", start: "2026-12-09", end: "2026-12-10", displayDate: "9 – 10 Dis 2026", manDays: 2.0, status: "Not Started", phase: "Testing", progressPct: 0, isKioskModule: false },
+      { id: "H-27", workstream: "HH_KCK", no: 27, team: "BA", task: "Test Handheld, KCK and Web Changes", steps: "1. Test Handheld, KCK, EZPAY Web and related APIs.\n2. Check the new filters, report, auto-rekon and bank approval code.\n3. Record results and get user confirmation.", expected: "Handheld, KCK and Web tests passed.", start: "2026-12-11", end: "2026-12-15", displayDate: "11 – 15 Dis 2026", manDays: 2.0, status: "Not Started", phase: "Testing", progressPct: 0, isKioskModule: false },
+      { id: "H-28", workstream: "HH_KCK", no: 28, team: "BA", task: "Final Check for Web Enhancements", steps: "1. Check the combined Kiosk and Handheld report.\n2. Check the payment matching job and department/module filters.\n3. Fix any issues found and record the final result.", expected: "Web enhancements confirmed before release.", start: "2026-12-11", end: "2026-12-14", displayDate: "11 – 14 Dis 2026", manDays: 1.0, status: "Not Started", phase: "Testing", progressPct: 0, isKioskModule: false },
+      { id: "H-29", workstream: "HH_KCK", no: 29, team: "Deployment & Support", task: "Deploy Handheld, KCK and Web", steps: "1. Prepare the Web, API and Handheld release files.\n2. Deploy the updates and confirm the system settings.\n3. Check payments, receipts, reports and bank approval code after release.", expected: "Handheld, KCK and Web updates live.", start: "2026-12-16", end: "2026-12-17", displayDate: "16 – 17 Dis 2026", manDays: 2.0, status: "Not Started", phase: "Deployment", progressPct: 0, isKioskModule: false },
+      { id: "H-30", workstream: "HH_KCK", no: 30, team: "BA / Support", task: "Conduct Post-Deployment User Training (Handheld & KCK)", steps: "1. Prepare training materials for Handheld, KCK and EZPAY Web changes.\n2. Walk users through the updated payment, receipt, report and bank approval code flows.\n3. Record attendance, questions and notes.", expected: "Users trained and post-deployment completed.", start: "TBC", end: "TBC", displayDate: "Selepas 17 Dis (TBC)", manDays: 0, status: "Not Scheduled", phase: "Training", progressPct: 0, isKioskModule: false }
     ];
 
-    // =========================================================================
-    // STATE & INITIALIZATION
-    // =========================================================================
     let currentTab = "overview";
     let taskFilterWS = "ALL";
     let globalSearchQuery = "";
@@ -1922,19 +1501,16 @@
                 <span class="text-sm font-extrabold text-[#335C81]">${md > 0 ? md.toFixed(1) + " Man-Days" : "TBC"}</span>
               </div>
               <p class="text-xs text-slate-500 mt-2.5 leading-relaxed">${g.subtitle}</p>
-
               <div class="flex items-center gap-2 mt-3 text-[11px] font-bold">
                 <span class="px-2.5 py-0.5 rounded-full bg-white text-[#0F172A] border border-slate-200/70">Jumlah: ${g.tasks.length} Tugasan</span>
                 ${hhCount > 0 ? `<span class="px-2.5 py-0.5 rounded-full bg-slate-200/70 text-slate-700">HH/KCK: ${hhCount}</span>` : ""}
                 ${kioskCount > 0 ? `<span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800">Kiosk: ${kioskCount}</span>` : ""}
               </div>
-
               <div class="mt-3 pt-2.5 border-t border-slate-200/70">
                 <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">Contoh Tugasan Utama:</div>
                 <ul class="space-y-0.5">${sampleTasks}</ul>
               </div>
             </div>
-
             <div class="pt-2 flex items-center justify-between text-xs font-extrabold text-[#0F172A]">
               <span>Lihat semua ${g.tasks.length} tugasan pasukan</span>
               <span>&rarr;</span>
@@ -1944,9 +1520,6 @@
       }).join("");
     }
 
-    // =========================================================================
-    // GANTT MATRIX RENDERER (16 NOV - 30 DIS 2026)
-    // =========================================================================
     function renderGantt(wsFilter, teamFilter) {
       activeGanttFilter = wsFilter || activeGanttFilter;
       if (teamFilter !== undefined) {
@@ -2026,9 +1599,6 @@
       `;
     }
 
-    // =========================================================================
-    // ADMIN INLINE PHASE UPDATE IN TASKS TABLE
-    // =========================================================================
     async function quickUpdateTaskPhase(event, taskId, newPhase) {
       event.stopPropagation();
       if (!isAdminAuthenticated) return;
@@ -2049,9 +1619,6 @@
       }
     }
 
-    // =========================================================================
-    // TASKS TABLE, SEARCH, TREND CHART & 11 KIOSK MODULES
-    // =========================================================================
     function handleGlobalSearch(query) {
       globalSearchQuery = (query || "").trim().toLowerCase();
       if (globalSearchQuery && currentTab !== "tasks") {
@@ -2194,30 +1761,9 @@
 
     function updateTrendChart(stream) {
       const configs = {
-        ALL: {
-          pct: "69.6%",
-          delta: "+18% minggu ini",
-          callout: "69.6% siap",
-          path: "M 25,135 L 87,118 L 149,88 L 211,64 L 273,42 L 335,24",
-          area: "M 25,135 L 87,118 L 149,88 L 211,64 L 273,42 L 335,24 L 335,142 L 25,142 Z",
-          ys: [135, 118, 88, 64, 42, 24]
-        },
-        KIOSK: {
-          pct: "80.0%",
-          delta: "+22% minggu ini",
-          callout: "80.0% siap",
-          path: "M 25,140 L 87,125 L 149,80 L 211,48 L 273,32 L 335,20",
-          area: "M 25,140 L 87,125 L 149,80 L 211,48 L 273,32 L 335,20 L 335,142 L 25,142 Z",
-          ys: [140, 125, 80, 48, 32, 20]
-        },
-        HH: {
-          pct: "60.0%",
-          delta: "+14% minggu ini",
-          callout: "60.0% siap",
-          path: "M 25,130 L 87,110 L 149,92 L 211,76 L 273,36 L 335,26",
-          area: "M 25,130 L 87,110 L 149,92 L 211,76 L 273,36 L 335,26 L 335,142 L 25,142 Z",
-          ys: [130, 110, 92, 76, 36, 26]
-        }
+        ALL: { pct: "69.6%", delta: "+18% minggu ini", callout: "69.6% siap", path: "M 25,135 L 87,118 L 149,88 L 211,64 L 273,42 L 335,24", area: "M 25,135 L 87,118 L 149,88 L 211,64 L 273,42 L 335,24 L 335,142 L 25,142 Z", ys: [135, 118, 88, 64, 42, 24] },
+        KIOSK: { pct: "80.0%", delta: "+22% minggu ini", callout: "80.0% siap", path: "M 25,140 L 87,125 L 149,80 L 211,48 L 273,32 L 335,20", area: "M 25,140 L 87,125 L 149,80 L 211,48 L 273,32 L 335,20 L 335,142 L 25,142 Z", ys: [140, 125, 80, 48, 32, 20] },
+        HH: { pct: "60.0%", delta: "+14% minggu ini", callout: "60.0% siap", path: "M 25,130 L 87,110 L 149,92 L 211,76 L 273,36 L 335,26", area: "M 25,130 L 87,110 L 149,92 L 211,76 L 273,36 L 335,26 L 335,142 L 25,142 Z", ys: [130, 110, 92, 76, 36, 26] }
       };
 
       const c = configs[stream] || configs.ALL;
@@ -2232,9 +1778,6 @@
       });
     }
 
-    // =========================================================================
-    // DATA-DRIVEN AI AUDIT & ASSESSMENT ENGINE (100% DERIVED FROM ALL_TASKS)
-    // =========================================================================
     function computeDataDrivenAudit() {
       const todayRef = "2026-12-11";
       const deliveryTasks = ALL_TASKS.filter((t) => t.phase !== "Training");
@@ -2274,82 +1817,52 @@
 
       const findings = [
         {
-          id: "AUD-01",
-          severity: "KRITIKAL",
-          priority: "P1 • Segera (Hari Ini)",
-          streamLabel: "Handheld + KCK + Bank Code",
+          id: "AUD-01", severity: "KRITIKAL", priority: "P1 • Segera (Hari Ini)", streamLabel: "Handheld + KCK + Bank Code",
           title: `${overdueZeroHH.length} Tugasan Tamat Sebelum 11 Dis Masih Merekodkan 0% Kemajuan (${overdueZeroMD.toFixed(1)} Man-Days)`,
           evidence: `Rekod Excel menunjukkan tugasan ${overdueZeroHH.map((t) => `#${t.no} (${t.task}, tamat ${t.displayDate})`).join("; ")} mempunyai tarikh tamat sebelum 11 Dis 2026 tetapi lajur Progress (%) masih 0%.`,
           logicAnalysis: `Fasa ujian menyeluruh (#27: Test Handheld, KCK and Web Changes) bermula hari ini (11 Dis) hingga 15 Dis. Jika fungsi Bank QR (#11), sambungan KCK ke DREAMS (#13), dan Bank Approval Code (#25) belum siap, skrip ujian BA tidak dapat dijalankan sepenuhnya sebelum deployment 16–17 Dis.`,
           recommendation: `Sahkan status sebenar 6 tugasan ini bersama pasukan APP, Backend/API dan Web hari ini; dahulukan pengujian modul yang telah siap dahulu sambil menutup baki pembangunan kritikal sebelum 13 Dis.`,
-          owner: "Backend/API, APP & Web",
-          targetDate: "11 – 13 Dis 2026",
-          relatedIds: overdueZeroHH.map((t) => t.id)
+          owner: "Backend/API, APP & Web", targetDate: "11 – 13 Dis 2026", relatedIds: overdueZeroHH.map((t) => t.id)
         },
         {
-          id: "AUD-02",
-          severity: "KRITIKAL",
-          priority: "P2 • Sebelum 15 Dis",
-          streamLabel: "Handheld + KCK + Bank Code",
+          id: "AUD-02", severity: "KRITIKAL", priority: "P2 • Sebelum 15 Dis", streamLabel: "Handheld + KCK + Bank Code",
           title: `Percanggahan Tarikh UAT: Milestone Timeline (8 Dis) vs Pelan Tugasan #27 (11–15 Dis)`,
           evidence: `Helaian Milestone Timeline menyenaraikan "Final User Testing" pada 8 Dis 2026, sedangkan helaian tugasan menjadualkan ujian sistem #27 (${hhTesting.displayDate}) dan semakan akhir Web #28 (11–14 Dis) selepas tarikh tersebut.`,
           logicAnalysis: `Secara logik, ujian penerimaan pengguna (UAT) tidak boleh dimuktamadkan pada 8 Dis apabila pembangunan Web & Bank Approval Code (#22, #24, #25) baru tamat pada 8 Dis dan ujian dalaman BA hanya bermula pada 11 Dis.`,
           recommendation: `Selaraskan tarikh rasmi UAT bersama pengguna DBKL kepada 14–15 Dis 2026 (selari dengan penghujung Tugasan #27 dan #28) supaya tandatangan pengesahan berlaku selepas ujian sistem lulus sebelum deployment 16–17 Dis.`,
-          owner: "BA & Pengguna DBKL",
-          targetDate: "14 – 15 Dis 2026",
-          relatedIds: ["H-27", "H-28", "H-29"]
+          owner: "BA & Pengguna DBKL", targetDate: "14 – 15 Dis 2026", relatedIds: ["H-27", "H-28", "H-29"]
         },
         {
-          id: "AUD-03",
-          severity: "TINGGI",
-          priority: "P3 • 18 – 28 Dis",
-          streamLabel: "Kiosk (11 Modul DBKL)",
+          id: "AUD-03", severity: "TINGGI", priority: "P3 • 18 – 28 Dis", streamLabel: "Kiosk (11 Modul DBKL)",
           title: `Penampan UAT Kiosk Hanya 1 Hari (28 Dis) Sebelum Deployment Rasmi (29 Dis)`,
           evidence: `Tugasan #19 (Final Kiosk User Testing) diperuntukkan 1.0 man-day pada 28 Dis 2026 (${kioskUAT.displayDate}), diikuti terus oleh #20 (Deploy Kiosk Modules) pada 29 Dis 2026 (${kioskDeploy.displayDate}) untuk kesemua 11 modul kutipan.`,
           logicAnalysis: `Jika sebarang kecacatan ditemui semasa pengguna DBKL menguji 11 modul pada 28 Dis, pasukan APP dan API mempunyai kurang daripada 24 jam untuk pembetulan dan ujian semula sebelum tarikh rilis 29 Dis.`,
           recommendation: `Gunakan tarikh penyediaan kes ujian (#17 pada 18 Dis) dan ujian dalaman BA (#18 pada 22–24 Dis) untuk menjalankan semakan awal secara berperingkat bersama wakil DBKL supaya 28 Dis hanya untuk pengesahan akhir.`,
-          owner: "BA & APP",
-          targetDate: "22 – 28 Dis 2026",
-          relatedIds: ["K-19", "K-18", "K-20"]
+          owner: "BA & APP", targetDate: "22 – 28 Dis 2026", relatedIds: ["K-19", "K-18", "K-20"]
         },
         {
-          id: "AUD-04",
-          severity: "TINGGI",
-          priority: "P4 • 11 – 21 Dis",
-          streamLabel: "Kapasiti Sumber (Gabungan)",
+          id: "AUD-04", severity: "TINGGI", priority: "P4 • 11 – 21 Dis", streamLabel: "Kapasiti Sumber (Gabungan)",
           title: `Tumpuan Beban Pasukan APP (${appOnlyMD.toFixed(1)} md / ${appPct}%) & ${overlapPairs.length} Pertindihan Modul Kiosk`,
           evidence: `Pasukan APP memikul ${appOnlyMD.toFixed(1)} daripada ${totalDeliveryMD.toFixed(1)} man-days keseluruhan (${appPct}%), dengan ${overlapPairs.length} pasangan modul Kiosk bertindih tarikh (${overlapPairs.join(", ")}) termasuk #12 & #13 (14 Dis) dan #15 & #16 (18 Dis).`,
           logicAnalysis: `Kelewatan pada satu modul Kiosk berpotensi memberi kesan domino kepada modul berikutnya serta semakan pasca-pelancaran (#21 pada 30 Dis) kerana kesemuanya bergantung kepada pasukan APP yang sama.`,
           recommendation: `Kekalkan penggunaan komponen kongsi Terma & Syarat (#3) dan skrin pembayaran/resit (#5) tanpa ubah suai khusus bagi setiap modul supaya pembangunan baki modul (#12 hingga #16) kekal dalam tempoh 1–2 hari setiap satu.`,
-          owner: "APP Lead",
-          targetDate: "11 – 21 Dis 2026",
-          relatedIds: ["K-12", "K-13", "K-15", "K-16"]
+          owner: "APP Lead", targetDate: "11 – 21 Dis 2026", relatedIds: ["K-12", "K-13", "K-15", "K-16"]
         },
         {
-          id: "AUD-05",
-          severity: "TINGGI",
-          priority: "P5 • 11 – 17 Dis",
-          streamLabel: "Kebergantungan Silang Aliran",
+          id: "AUD-05", severity: "TINGGI", priority: "P5 • 11 – 17 Dis", streamLabel: "Kebergantungan Silang Aliran",
           title: `Laporan Gabungan Kiosk & Handheld (#20–#22) Dilancarkan 13 Hari Lebih Awal Daripada Kiosk`,
           evidence: `Tugasan #20 (API), #21 (Web) dan #22 (Combine Kiosk and Handheld Collection Report) dijadualkan selesai 8 Dis dan dilancarkan 17 Dis, manakala modul Kiosk hanya dilancarkan pada 29–30 Dis 2026.`,
           logicAnalysis: `Apabila laporan gabungan dilancarkan pada 17 Dis, penapis sumber kutipan "Kiosk" belum menerima transaksi produksi sebenar sehingga 29 Dis, memerlukan pengesahan format kod modul dan saluran Kiosk dari awal.`,
           recommendation: `Pastikan struktur medan sumber transaksi Kiosk dalam API #20 disahkan bersama pasukan API Kiosk (#4) semasa ujian Web #28 (11–14 Dis) menggunakan data simulasi sebelum deployment 17 Dis.`,
-          owner: "API & Web",
-          targetDate: "11 – 14 Dis 2026",
-          relatedIds: crossDeps.map((t) => t.id)
+          owner: "API & Web", targetDate: "11 – 14 Dis 2026", relatedIds: crossDeps.map((t) => t.id)
         },
         {
-          id: "AUD-06",
-          severity: "SEDERHANA",
-          priority: "P6 • Tadbir Urus",
-          streamLabel: "Tadbir Urus & Latihan",
+          id: "AUD-06", severity: "SEDERHANA", priority: "P6 • Tadbir Urus", streamLabel: "Tadbir Urus & Latihan",
           title: `${statusMismatch.length} daripada ${deliveryTasks.length} Tugasan Berstatus "Not Started" Walaupun Ada Rekod Kemajuan & ${trainingTasks.length} Latihan TBC`,
           evidence: `Sebanyak ${statusMismatch.length} tugasan (16 Kiosk + 20 HH/KCK) mempunyai nilai Progress (%) antara 2% hingga 8% tetapi lajur Status masih "Not Started". Selain itu, 2 sesi latihan (#22 Kiosk & #30 HH/KCK) masih berstatus "Not Scheduled" (TBC).`,
           logicAnalysis: `Ketidakselarasan label status menyukarkan pemantauan eksekutif DBKL untuk membezakan tugasan yang benar-benar belum bermula berbanding tugasan yang telah siap atau sedang berjalan.`,
           recommendation: `Kemas kini lajur Status dalam kedua-dua fail Excel kepada "Completed" atau "In Progress" bagi 36 tugasan yang telah mempunyai kemajuan, dan tetapkan tarikh tentatif latihan selepas 17 Dis (HH/KCK) serta selepas 30 Dis (Kiosk).`,
-          owner: "Project Manager & BA",
-          targetDate: "Minggu 50 (11 Dis 2026)",
-          relatedIds: ["K-22", "H-30"]
+          owner: "Project Manager & BA", targetDate: "Minggu 50 (11 Dis 2026)", relatedIds: ["K-22", "H-30"]
         }
       ];
 
@@ -2497,9 +2010,6 @@
       }
     }
 
-    // =========================================================================
-    // MODAL & REAL CSV EXPORT
-    // =========================================================================
     function openTaskModal(taskId) {
       const t = ALL_TASKS.find((x) => x.id === taskId);
       if (!t) return;
@@ -2561,15 +2071,17 @@
 
       try {
         if (typeof window.pushTaskOverrideToCloud === "function") {
-          await window.pushTaskOverrideToCloud(activeModalTaskId, {
+          const ok = await window.pushTaskOverrideToCloud(activeModalTaskId, {
             phase: newPhase,
             status: newStatus,
             progressPct: newPct,
             syncNote: newNote
           });
+          if (ok) {
+            const fb = document.getElementById("modal-save-feedback");
+            if (fb) fb.classList.remove("hidden");
+          }
         }
-        const fb = document.getElementById("modal-save-feedback");
-        if (fb) fb.classList.remove("hidden");
       } catch (err) {
         console.error("Gagal menyegerakkan perubahan:", err);
       } finally {
