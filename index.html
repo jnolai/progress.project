@@ -501,13 +501,26 @@
                   </select>
                 </div>
 
-                <div class="mt-4 flex items-center gap-3">
-                  <span id="trend-big-pct" class="text-3xl sm:text-4xl font-extrabold text-[#0F172A]">0.0%</span>
-                  <span id="trend-delta-badge" class="px-2.5 py-1 rounded-full bg-[#0F172A] text-white text-[11px] font-bold transition-all duration-300">0.0 md siap</span>
+                <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2.5">
+                    <span id="trend-big-pct" class="text-3xl sm:text-4xl font-extrabold text-[#0F172A]">0.0%</span>
+                    <span id="trend-delta-badge" class="px-2.5 py-1 rounded-full bg-[#0F172A] text-white text-[11px] font-bold transition-all duration-300">0.0 md siap</span>
+                  </div>
+                  <div class="flex items-center gap-3 text-[11px] font-bold text-slate-600">
+                    <span class="inline-flex items-center gap-1.5">
+                      <span class="w-3.5 h-0.5 rounded bg-[#0F172A] inline-block"></span> Actual
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                      <span class="w-3.5 border-t-2 border-dashed border-[#5E8BB5] inline-block"></span> Planned
+                    </span>
+                  </div>
+                </div>
+                <div id="trend-pva-summary-line" class="mt-1.5 text-[11px] font-semibold text-slate-500">
+                  Planned 11 Dis: <strong class="text-[#5E8BB5]">0.0%</strong> &bull; Jurang: <strong id="trend-pva-gap-label" class="text-[#0F172A]">0.0%</strong>
                 </div>
               </div>
 
-              <div class="mt-4 pt-2">
+              <div class="mt-3 pt-1">
                 <svg id="trend-svg-chart" viewBox="0 0 360 175" class="w-full h-auto overflow-visible">
                   <defs>
                     <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
@@ -521,7 +534,19 @@
                   <rect x="197" y="16" width="28" height="126" rx="10" fill="#F4F7FA" />
                   <line x1="273" y1="20" x2="273" y2="142" stroke="#F1F5F9" stroke-width="1.2" />
                   <line x1="335" y1="20" x2="335" y2="142" stroke="#F1F5F9" stroke-width="1.2" />
+
                   <path id="trend-area-path" class="transition-all duration-500" d="M 25,140 L 87,140 L 149,140 L 211,140 L 273,140 L 335,140 L 335,142 L 25,142 Z" fill="url(#areaGrad)" />
+
+                  <!-- PLANNED DOTTED / DASHED LINE & NODES -->
+                  <path id="trend-planned-path" class="transition-all duration-500" d="M 25,140 L 87,140 L 149,140 L 211,140 L 273,140 L 335,140" fill="none" stroke="#5E8BB5" stroke-width="2" stroke-dasharray="4.5,4.5" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle id="pnode-0" class="transition-all duration-500" cx="25" cy="140" r="2.8" fill="#FFFFFF" stroke="#5E8BB5" stroke-width="2" />
+                  <circle id="pnode-1" class="transition-all duration-500" cx="87" cy="140" r="2.8" fill="#FFFFFF" stroke="#5E8BB5" stroke-width="2" />
+                  <circle id="pnode-2" class="transition-all duration-500" cx="149" cy="140" r="2.8" fill="#FFFFFF" stroke="#5E8BB5" stroke-width="2" />
+                  <circle id="pnode-3" class="transition-all duration-500" cx="211" cy="140" r="4.2" fill="#FFFFFF" stroke="#5E8BB5" stroke-width="2.5" />
+                  <circle id="pnode-4" class="transition-all duration-500" cx="273" cy="140" r="2.8" fill="#FFFFFF" stroke="#5E8BB5" stroke-width="2" />
+                  <circle id="pnode-5" class="transition-all duration-500" cx="335" cy="140" r="2.8" fill="#FFFFFF" stroke="#5E8BB5" stroke-width="2" />
+
+                  <!-- ACTUAL SOLID LINE & NODES -->
                   <path id="trend-line-path" class="svg-line-draw transition-all duration-500" d="M 25,140 L 87,140 L 149,140 L 211,140 L 273,140 L 335,140" fill="none" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
                   <circle id="node-0" class="transition-all duration-500" cx="25" cy="140" r="3.5" fill="#0F172A" />
                   <circle id="node-1" class="transition-all duration-500" cx="87" cy="140" r="3.5" fill="#0F172A" />
@@ -529,10 +554,11 @@
                   <circle id="node-3" class="transition-all duration-500" cx="211" cy="140" r="6" fill="#FFFFFF" stroke="#0F172A" stroke-width="3" />
                   <circle id="node-4" class="transition-all duration-500" cx="273" cy="140" r="3.5" fill="#0F172A" />
                   <circle id="node-5" class="transition-all duration-500" cx="335" cy="140" r="3.5" fill="#0F172A" />
+
                   <g id="trend-callout" class="transition-transform duration-500" transform="translate(222, 68)">
-                    <rect x="0" y="0" width="128" height="44" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" />
+                    <rect x="0" y="0" width="132" height="46" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" />
                     <text id="callout-title" x="10" y="18" font-size="11.5" font-weight="800" fill="#0F172A">0.0% siap</text>
-                    <text id="callout-sub" x="10" y="33" font-size="9.5" font-weight="600" fill="#64748B">Semasa &bull; 11 Dis 2026</text>
+                    <text id="callout-sub" x="10" y="34" font-size="9.2" font-weight="600" fill="#64748B">Plan 0.0% • 11 Dis</text>
                   </g>
                   <text x="25" y="162" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94A3B8">16 NOV</text>
                   <text x="87" y="162" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94A3B8">23 NOV</text>
@@ -1916,6 +1942,7 @@
 
       const currentMetrics = computeWeightedMetrics(pool);
       const currentPct = currentMetrics.weightedPct;
+      const pvaStream = computePlannedVsActual(pool, "2026-12-11");
 
       const calcCumulativeUpTo = (cutoffDate) => {
         const subset = pool.filter((t) => t.start !== "TBC" && t.end <= cutoffDate);
@@ -1925,12 +1952,21 @@
         return subMD > 0 ? (subDoneMD / subMD) * 100 : 0;
       };
 
+      const calcPlannedUpTo = (cutoffDate) => computePlannedVsActual(pool, cutoffDate).plannedPct;
+
       const p16Nov = calcCumulativeUpTo("2026-11-17");
       const p23Nov = calcCumulativeUpTo("2026-11-23");
       const p30Nov = calcCumulativeUpTo("2026-11-30");
       const p11Dis = currentPct;
       const p17Dis = Math.min(100, Number((currentPct + ((100 - currentPct) * 0.45)).toFixed(1)));
       const p30Dis = 100;
+
+      const plan16Nov = calcPlannedUpTo("2026-11-17");
+      const plan23Nov = calcPlannedUpTo("2026-11-23");
+      const plan30Nov = calcPlannedUpTo("2026-11-30");
+      const plan11Dis = pvaStream.plannedPct;
+      const plan17Dis = calcPlannedUpTo("2026-12-17");
+      const plan30Dis = 100;
 
       const pctToY = (pct) => {
         const clamped = Math.max(0, Math.min(100, pct));
@@ -1945,9 +1981,21 @@
         pctToY(p17Dis),
         pctToY(p30Dis)
       ];
+
+      const pys = [
+        pctToY(plan16Nov),
+        pctToY(plan23Nov),
+        pctToY(plan30Nov),
+        pctToY(plan11Dis),
+        pctToY(plan17Dis),
+        pctToY(plan30Dis)
+      ];
+
       const xs = [25, 87, 149, 211, 273, 335];
       const coords = xs.map((x, i) => `${x},${ys[i]}`);
+      const pcoords = xs.map((x, i) => `${x},${pys[i]}`);
       const linePathStr = `M ${coords.join(" L ")}`;
+      const plannedPathStr = `M ${pcoords.join(" L ")}`;
       const areaPathStr = `${linePathStr} L 335,142 L 25,142 Z`;
 
       animateValue(document.getElementById("trend-big-pct"), currentPct, 1, "%");
@@ -1955,16 +2003,31 @@
       if (deltaBadge) {
         deltaBadge.textContent = `${currentMetrics.completedMD.toFixed(1)} / ${currentMetrics.totalMD.toFixed(1)} md siap`;
       }
+
+      const pvaSummaryLine = document.getElementById("trend-pva-summary-line");
+      if (pvaSummaryLine) {
+        const sign = pvaStream.variancePct > 0 ? "+" : "";
+        pvaSummaryLine.innerHTML = `Planned 11 Dis: <strong class="text-[#5E8BB5]">${plan11Dis.toFixed(1)}%</strong> (${pvaStream.plannedMD.toFixed(1)} md) &bull; Jurang: <strong class="${pvaStream.variancePct < -1 ? "text-rose-600" : "text-emerald-700"}">${sign}${pvaStream.variancePct.toFixed(1)}%</strong>`;
+      }
+
       const calloutTitle = document.getElementById("callout-title");
       const calloutSub = document.getElementById("callout-sub");
-      if (calloutTitle) calloutTitle.textContent = `${currentPct.toFixed(1)}% siap`;
-      if (calloutSub) calloutSub.textContent = `${currentMetrics.completedMD.toFixed(1)} md • 11 Dis 2026`;
+      if (calloutTitle) calloutTitle.textContent = `${currentPct.toFixed(1)}% actual`;
+      if (calloutSub) calloutSub.textContent = `Plan ${plan11Dis.toFixed(1)}% • 11 Dis`;
 
       const calloutGroup = document.getElementById("trend-callout");
       if (calloutGroup) {
-        const calloutY = Math.max(12, Math.min(92, ys[3] - 22));
-        calloutGroup.setAttribute("transform", `translate(222, ${calloutY})`);
+        const calloutY = Math.max(12, Math.min(92, ys[3] - 24));
+        calloutGroup.setAttribute("transform", `translate(220, ${calloutY})`);
       }
+
+      const plannedPath = document.getElementById("trend-planned-path");
+      if (plannedPath) plannedPath.setAttribute("d", plannedPathStr);
+
+      pys.forEach((py, i) => {
+        const pnode = document.getElementById(`pnode-${i}`);
+        if (pnode) pnode.setAttribute("cy", py);
+      });
 
       const linePath = document.getElementById("trend-line-path");
       if (linePath) {
