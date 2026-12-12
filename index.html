@@ -166,10 +166,10 @@
       <div class="w-12 h-12 rounded-2xl bg-rose-500/20 text-rose-400 flex items-center justify-center mx-auto text-xl font-extrabold">!</div>
       <h2 class="text-lg font-extrabold">Akses Pemeriksaan Kod Dihadkan</h2>
       <p class="text-xs text-slate-300 leading-relaxed">
-        Antara muka ini dilengkapi perlindungan pemeriksaan pelayar (*Inspect / DevTools*). Tutup panel pemeriksaan atau muat semula halaman untuk meneruskan paparan papan pemuka.
+        Antara muka ini dilengkapi perlindungan pintasan pemeriksaan pelayar. Tutup dialog ini atau muat semula halaman untuk meneruskan paparan papan pemuka.
       </p>
-      <button type="button" onclick="window.location.reload()" class="px-5 py-2.5 rounded-full bg-white text-[#0F172A] text-xs font-extrabold hover:bg-slate-100 transition cursor-pointer">
-        Muat Semula Halaman
+      <button type="button" onclick="dismissDevtoolsGuard()" class="px-5 py-2.5 rounded-full bg-white text-[#0F172A] text-xs font-extrabold hover:bg-slate-100 transition cursor-pointer">
+        Kembali ke Papan Pemuka
       </button>
     </div>
   </div>
@@ -243,7 +243,6 @@
 
         <!-- TOP NAVIGATION BAR -->
         <header class="flex flex-wrap items-center justify-between gap-3">
-          <!-- Left Pill Navigation Tabs -->
           <div class="inline-flex items-center bg-white/95 p-1.5 rounded-full shadow-pill border border-white overflow-x-auto max-w-full">
             <button type="button" onclick="switchTab('overview')" data-tab="overview" class="top-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-[#0F172A] text-white flex items-center gap-2 transition-all duration-300 cursor-pointer whitespace-nowrap">
               <span>Overview</span>
@@ -253,7 +252,7 @@
             </button>
             <button type="button" onclick="switchTab('tasks')" data-tab="tasks" class="top-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#0F172A] flex items-center gap-2 transition-all duration-300 cursor-pointer whitespace-nowrap">
               <span>Senarai Tugasan</span>
-              <span class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-[#E8F0F7] text-[#0F172A]">52</span>
+              <span id="nav-task-count-badge" class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-[#E8F0F7] text-[#0F172A]">52</span>
             </button>
             <button type="button" onclick="switchTab('modules')" data-tab="modules" class="top-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#0F172A] transition-all duration-300 cursor-pointer whitespace-nowrap">
               11 Modul Kiosk
@@ -266,9 +265,7 @@
             </button>
           </div>
 
-          <!-- Right Status Badges, Auto-Cycle, Page Resize, Search & Export CSV -->
           <div class="flex flex-wrap items-center gap-2">
-            <!-- Presentation Mode (Auto-Cycle) Control -->
             <div class="inline-flex items-center bg-white rounded-full shadow-pill border border-slate-200/70 p-1 gap-1" title="Mod Pembentangan: Tukar tab automatik untuk monitor mesyuarat">
               <button type="button" id="autocycle-toggle-btn" onclick="toggleAutoCycle()" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold text-[#0F172A] hover:bg-[#F4F7FA] transition cursor-pointer">
                 <span id="autocycle-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
@@ -282,7 +279,6 @@
               </select>
             </div>
 
-            <!-- Page Resize / Zoom Control -->
             <div class="inline-flex items-center bg-white rounded-full shadow-pill border border-slate-200/70 px-1.5 py-1 gap-1" title="Laraskan saiz paparan halaman">
               <button type="button" onclick="stepPageZoom(-10)" title="Kecilkan Halaman (-10%)" class="w-6 h-6 rounded-full hover:bg-[#F4F7FA] text-[#0F172A] font-extrabold text-xs flex items-center justify-center transition cursor-pointer">&minus;</button>
               <button type="button" id="page-zoom-label" onclick="setPageZoom(100)" title="Klik untuk set semula 100%" class="px-2 py-0.5 rounded-full text-[11px] font-extrabold text-[#0F172A] hover:bg-[#F4F7FA] transition cursor-pointer">100%</button>
@@ -309,7 +305,6 @@
               <span>11 Dis 2026 &bull; Minggu 50</span>
             </div>
 
-            <!-- Global Search Input -->
             <div class="relative">
               <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <circle cx="11" cy="11" r="8" />
@@ -318,7 +313,6 @@
               <input id="global-search-input" type="text" placeholder="Cari tugasan / pasukan..." oninput="handleGlobalSearch(this.value)" class="w-44 sm:w-52 focus:sm:w-64 pl-9 pr-4 py-2 rounded-full bg-white text-xs font-medium text-slate-700 placeholder-slate-400 shadow-pill transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#0F172A]/20" />
             </div>
 
-            <!-- Export CSV Button -->
             <button type="button" onclick="exportFilteredCSV()" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-bold shadow-pill transition cursor-pointer group">
               <svg class="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-y-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
@@ -342,7 +336,7 @@
                       Selamat pagi, Zainol.
                     </h1>
                     <p class="mt-2.5 text-sm text-slate-500 leading-relaxed max-w-xl">
-                      Prestasi EZPAY berada pada kemajuan keseluruhan <strong id="hero-overall-pct" class="text-[#0F172A] font-bold" data-count-target="69.6" data-count-decimals="1" data-count-suffix="%">69.6%</strong> (50 tugasan utama &bull; 83 <em>man-days</em>) menjelang <em>deployment</em> fasa 1 (<strong class="text-[#0F172A]">17 Dis</strong>) dan fasa 2 (<strong class="text-[#0F172A]">30 Dis 2026</strong>).
+                      Prestasi berwajaran EZPAY berada pada <strong id="hero-overall-pct" class="text-[#0F172A] font-bold">0.0%</strong> (<span id="hero-completed-md" class="font-bold text-[#0F172A]">0.0</span> / <span id="hero-total-md" class="font-bold text-[#0F172A]">83.0</span> <em>man-days</em> &bull; 50 tugasan teknikal + 2 latihan TBC) menjelang <em>deployment</em> fasa 1 (<strong class="text-[#0F172A]">17 Dis</strong>) dan fasa 2 (<strong class="text-[#0F172A]">30 Dis 2026</strong>).
                     </p>
                   </div>
 
@@ -350,11 +344,11 @@
                     <button type="button" onclick="filterAndGoToTasks('HH_KCK')" class="w-full flex items-center justify-between py-2 px-3 -mx-3 rounded-2xl hover:bg-[#F4F7FA] hover:translate-x-1 transition-all duration-300 group cursor-pointer text-left">
                       <div class="flex items-center gap-3">
                         <span class="w-3 h-1.5 rounded-full bg-[#9CC0E2] transition-all duration-300 group-hover:w-5"></span>
-                        <span class="text-xs font-bold tracking-wide text-slate-700 group-hover:text-[#0F172A]">01 &bull; HH &amp; KCK + BANK COD</span>
+                        <span class="text-xs font-bold tracking-wide text-slate-700 group-hover:text-[#0F172A]">01 &bull; HH &amp; KCK + BANK CODE</span>
                       </div>
                       <div class="flex items-center gap-2.5">
-                        <span id="hero-hh-pct" class="text-lg sm:text-xl font-extrabold text-[#0F172A]">60%</span>
-                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#0F172A] text-white transition-transform group-hover:scale-105">29 / 43 md</span>
+                        <span id="hero-hh-pct" class="text-lg sm:text-xl font-extrabold text-[#0F172A]">0%</span>
+                        <span id="hero-hh-md-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#0F172A] text-white transition-transform group-hover:scale-105">0.0 / 43.0 md</span>
                       </div>
                     </button>
 
@@ -364,8 +358,8 @@
                         <span class="text-xs font-bold tracking-wide text-slate-700 group-hover:text-[#0F172A]">02 &bull; KIOSK (11 MODUL DBKL)</span>
                       </div>
                       <div class="flex items-center gap-2.5">
-                        <span id="hero-kiosk-pct" class="text-lg sm:text-xl font-extrabold text-[#0F172A]">80%</span>
-                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#0F172A] text-white transition-transform group-hover:scale-105">21 / 40 md</span>
+                        <span id="hero-kiosk-pct" class="text-lg sm:text-xl font-extrabold text-[#0F172A]">0%</span>
+                        <span id="hero-kiosk-md-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#0F172A] text-white transition-transform group-hover:scale-105">0.0 / 40.0 md</span>
                       </div>
                     </button>
 
@@ -375,8 +369,8 @@
                         <span class="text-xs font-bold tracking-wide text-slate-700 group-hover:text-[#0F172A]">03 &bull; INTEGRASI DREAMS &amp; WEB</span>
                       </div>
                       <div class="flex items-center gap-2.5">
-                        <span class="text-lg sm:text-xl font-extrabold text-[#0F172A]" data-count-target="58" data-count-decimals="0" data-count-suffix="%">58%</span>
-                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#0F172A] text-white transition-transform group-hover:scale-105">12 / 18 md</span>
+                        <span id="hero-dreams-pct" class="text-lg sm:text-xl font-extrabold text-[#0F172A]">0%</span>
+                        <span id="hero-dreams-md-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#0F172A] text-white transition-transform group-hover:scale-105">0.0 / 18.0 md</span>
                       </div>
                     </button>
 
@@ -386,8 +380,8 @@
                         <span class="text-xs font-bold tracking-wide text-slate-700 group-hover:text-[#0F172A]">04 &bull; LATIHAN PASCA-PELANCARAN</span>
                       </div>
                       <div class="flex items-center gap-2.5">
-                        <span class="text-lg sm:text-xl font-extrabold text-[#0F172A]">0%</span>
-                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#0F172A] text-white transition-transform group-hover:scale-105">2 sesi TBC</span>
+                        <span id="hero-training-pct" class="text-lg sm:text-xl font-extrabold text-[#0F172A]">0%</span>
+                        <span id="hero-training-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#0F172A] text-white transition-transform group-hover:scale-105">0 / 2 sesi TBC</span>
                       </div>
                     </button>
                   </div>
@@ -458,18 +452,7 @@
                   </p>
                 </div>
 
-                <div class="grid grid-cols-10 gap-1.5 pt-1 items-end h-7" title="Kemajuan Prestasi: 69.6%">
-                  <span class="h-3.5 rounded-full bg-slate-500/70 eq-bar" style="animation-delay: 0.0s"></span>
-                  <span class="h-4 rounded-full bg-slate-400/75 eq-bar" style="animation-delay: 0.15s"></span>
-                  <span class="h-4 rounded-full bg-slate-400/80 eq-bar" style="animation-delay: 0.3s"></span>
-                  <span class="h-4.5 rounded-full bg-slate-300/85 eq-bar" style="animation-delay: 0.45s"></span>
-                  <span class="h-4.5 rounded-full bg-slate-300/90 eq-bar" style="animation-delay: 0.6s"></span>
-                  <span class="h-5 rounded-full bg-slate-200/95 eq-bar" style="animation-delay: 0.75s"></span>
-                  <span class="h-6 rounded-full bg-white shadow-[0_0_12px_rgba(255,255,255,0.6)] eq-bar" style="animation-delay: 0.9s"></span>
-                  <span class="h-4 rounded-full bg-white/15"></span>
-                  <span class="h-4 rounded-full bg-white/15"></span>
-                  <span class="h-3.5 rounded-full bg-white/10"></span>
-                </div>
+                <div id="deployment-eq-bars" class="grid grid-cols-10 gap-1.5 pt-1 items-end h-7" title="Kemajuan Berwajaran Semasa"></div>
               </section>
 
               <section class="bg-white rounded-3xl p-6 shadow-bento bento-card border border-white/80 flex-1 flex flex-col justify-between">
@@ -480,23 +463,15 @@
 
                 <div class="my-3">
                   <div class="flex items-baseline gap-2">
-                    <span class="text-3xl sm:text-4xl font-extrabold text-[#0F172A]" data-count-target="50" data-count-decimals="0">50</span>
-                    <span class="text-sm font-semibold text-slate-400">/ 52 tugasan &bull; 83 md</span>
+                    <span id="delivery-active-count" class="text-3xl sm:text-4xl font-extrabold text-[#0F172A]">0</span>
+                    <span id="delivery-total-meta" class="text-sm font-semibold text-slate-400">/ 50 teknikal &bull; 83.0 md</span>
                   </div>
 
-                  <div class="grid grid-cols-7 gap-2 mt-4">
-                    <div class="h-10 rounded-xl bg-[#0F172A] transition-transform duration-300 hover:scale-y-110" title="Planning (100%)"></div>
-                    <div class="h-10 rounded-xl bg-[#0F172A] transition-transform duration-300 hover:scale-y-110" title="API & Shared Screens (100%)"></div>
-                    <div class="h-10 rounded-xl bg-[#0F172A] transition-transform duration-300 hover:scale-y-110" title="11 Modul Kiosk (100%)"></div>
-                    <div class="h-10 rounded-xl bg-[#0F172A] transition-transform duration-300 hover:scale-y-110" title="Integrasi Web & Laporan (85%)"></div>
-                    <div class="h-10 rounded-xl bg-[#0F172A] transition-transform duration-300 hover:scale-y-110" title="Handheld & Receipt Flow (78%)"></div>
-                    <div class="h-10 rounded-xl bg-[#5E8BB5] transition-transform duration-300 hover:scale-y-110 animate-pulse" title="Testing & UAT (Dalam Tindakan)"></div>
-                    <div class="h-10 rounded-xl bg-[#F4F7FA] border border-dashed border-slate-300 transition-transform duration-300 hover:scale-y-110" title="Deployment & Training (Belum Mula)"></div>
-                  </div>
+                  <div id="delivery-segment-bars" class="grid grid-cols-7 gap-2 mt-4"></div>
                 </div>
 
                 <div class="flex items-center justify-between pt-2 text-xs">
-                  <span class="text-slate-500 font-medium">69.6% berwajaran &bull; 2 latihan TBC</span>
+                  <span id="delivery-weighted-caption" class="text-slate-500 font-medium">0.0% berwajaran &bull; 2 latihan TBC</span>
                   <span class="px-2.5 py-1 rounded-full bg-[#0F172A] text-white text-[11px] font-bold">CR 10 Dis 2026</span>
                 </div>
               </section>
@@ -509,7 +484,7 @@
                 <div class="flex items-start justify-between gap-2">
                   <div>
                     <h2 class="text-lg font-extrabold text-[#0F172A]">Trend Kemajuan</h2>
-                    <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mt-0.5">PENCAPAIAN KUMULATIF &bull; NOV &ndash; DIS 2026</p>
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mt-0.5">BERWAJARAN MAN-DAYS &bull; NOV &ndash; DIS 2026</p>
                   </div>
                   <select id="trend-stream-select" onchange="updateTrendChart(this.value)" class="px-3 py-1.5 rounded-full bg-[#F4F7FA] hover:bg-slate-200/70 border border-slate-200/80 text-xs font-bold text-[#0F172A] transition focus:outline-none cursor-pointer">
                     <option value="ALL">Semua Aliran</option>
@@ -519,8 +494,8 @@
                 </div>
 
                 <div class="mt-4 flex items-center gap-3">
-                  <span id="trend-big-pct" class="text-3xl sm:text-4xl font-extrabold text-[#0F172A]">69.6%</span>
-                  <span id="trend-delta-badge" class="px-2.5 py-1 rounded-full bg-[#0F172A] text-white text-[11px] font-bold transition-all duration-300">+18% minggu ini</span>
+                  <span id="trend-big-pct" class="text-3xl sm:text-4xl font-extrabold text-[#0F172A]">0.0%</span>
+                  <span id="trend-delta-badge" class="px-2.5 py-1 rounded-full bg-[#0F172A] text-white text-[11px] font-bold transition-all duration-300">0.0 md siap</span>
                 </div>
               </div>
 
@@ -538,18 +513,18 @@
                   <rect x="197" y="16" width="28" height="126" rx="10" fill="#F4F7FA" />
                   <line x1="273" y1="20" x2="273" y2="142" stroke="#F1F5F9" stroke-width="1.2" />
                   <line x1="335" y1="20" x2="335" y2="142" stroke="#F1F5F9" stroke-width="1.2" />
-                  <path id="trend-area-path" class="transition-all duration-500" d="M 25,135 L 87,118 L 149,88 L 211,64 L 273,42 L 335,24 L 335,142 L 25,142 Z" fill="url(#areaGrad)" />
-                  <path id="trend-line-path" class="svg-line-draw transition-all duration-500" d="M 25,135 L 87,118 L 149,88 L 211,64 L 273,42 L 335,24" fill="none" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-                  <circle id="node-0" class="transition-all duration-500" cx="25" cy="135" r="3.5" fill="#0F172A" />
-                  <circle id="node-1" class="transition-all duration-500" cx="87" cy="118" r="3.5" fill="#0F172A" />
-                  <circle id="node-2" class="transition-all duration-500" cx="149" cy="88" r="3.5" fill="#0F172A" />
-                  <circle id="node-3" class="transition-all duration-500" cx="211" cy="64" r="6" fill="#FFFFFF" stroke="#0F172A" stroke-width="3" />
-                  <circle id="node-4" class="transition-all duration-500" cx="273" cy="42" r="3.5" fill="#0F172A" />
-                  <circle id="node-5" class="transition-all duration-500" cx="335" cy="24" r="3.5" fill="#0F172A" />
+                  <path id="trend-area-path" class="transition-all duration-500" d="M 25,140 L 87,140 L 149,140 L 211,140 L 273,140 L 335,140 L 335,142 L 25,142 Z" fill="url(#areaGrad)" />
+                  <path id="trend-line-path" class="svg-line-draw transition-all duration-500" d="M 25,140 L 87,140 L 149,140 L 211,140 L 273,140 L 335,140" fill="none" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle id="node-0" class="transition-all duration-500" cx="25" cy="140" r="3.5" fill="#0F172A" />
+                  <circle id="node-1" class="transition-all duration-500" cx="87" cy="140" r="3.5" fill="#0F172A" />
+                  <circle id="node-2" class="transition-all duration-500" cx="149" cy="140" r="3.5" fill="#0F172A" />
+                  <circle id="node-3" class="transition-all duration-500" cx="211" cy="140" r="6" fill="#FFFFFF" stroke="#0F172A" stroke-width="3" />
+                  <circle id="node-4" class="transition-all duration-500" cx="273" cy="140" r="3.5" fill="#0F172A" />
+                  <circle id="node-5" class="transition-all duration-500" cx="335" cy="140" r="3.5" fill="#0F172A" />
                   <g id="trend-callout" class="transition-transform duration-500" transform="translate(222, 68)">
-                    <rect x="0" y="0" width="124" height="44" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" />
-                    <text id="callout-title" x="10" y="18" font-size="11.5" font-weight="800" fill="#0F172A">69.6% siap</text>
-                    <text x="10" y="33" font-size="9.5" font-weight="600" fill="#64748B">Semasa &bull; 11 Dis 2026</text>
+                    <rect x="0" y="0" width="128" height="44" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" />
+                    <text id="callout-title" x="10" y="18" font-size="11.5" font-weight="800" fill="#0F172A">0.0% siap</text>
+                    <text id="callout-sub" x="10" y="33" font-size="9.5" font-weight="600" fill="#64748B">Semasa &bull; 11 Dis 2026</text>
                   </g>
                   <text x="25" y="162" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94A3B8">16 NOV</text>
                   <text x="87" y="162" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94A3B8">23 NOV</text>
@@ -566,64 +541,14 @@
                 <div class="flex items-start justify-between">
                   <div>
                     <h2 class="text-lg font-extrabold text-[#0F172A]">Tindakan &amp; Modul Utama</h2>
-                    <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mt-0.5">PECAHAN SKOP &bull; CR 10 DIS 2026</p>
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mt-0.5">BERWAJARAN MAN-DAYS &bull; CR 10 DIS 2026</p>
                   </div>
                   <button type="button" onclick="switchTab('tasks')" title="Lihat Semua Tugasan" class="w-8 h-8 rounded-full bg-[#F4F7FA] hover:bg-[#0F172A] hover:text-white flex items-center justify-center text-[#0F172A] text-xs font-bold transition-all duration-300 cursor-pointer">
                     &#8599;
                   </button>
                 </div>
 
-                <div class="mt-5 space-y-4">
-                  <div onclick="filterAndGoToTasks('KIOSK_11')" class="cursor-pointer group transition-transform duration-200 hover:translate-x-1">
-                    <div class="flex items-center justify-between text-xs font-bold mb-1.5">
-                      <span class="text-slate-700 group-hover:text-[#0F172A] truncate pr-2">11 Modul Kiosk DBKL (Cagaran, Cukai Taksiran, dll.)</span>
-                      <span class="text-[#0F172A] shrink-0">100%</span>
-                    </div>
-                    <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                      <div class="h-full bg-[#0F172A] rounded-full progress-fill-anim" style="width: 100%"></div>
-                    </div>
-                  </div>
-
-                  <div onclick="filterAndGoToTasks('DREAMS_WEB')" class="cursor-pointer group transition-transform duration-200 hover:translate-x-1">
-                    <div class="flex items-center justify-between text-xs font-bold mb-1.5">
-                      <span class="text-slate-700 group-hover:text-[#0F172A] truncate pr-2">Laporan Gabungan Kiosk &amp; Handheld + Penapis Web</span>
-                      <span class="text-[#0F172A] shrink-0">85%</span>
-                    </div>
-                    <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                      <div class="h-full bg-[#0F172A] rounded-full progress-fill-anim" style="width: 85%"></div>
-                    </div>
-                  </div>
-
-                  <div onclick="filterAndGoToTasks('BANK_QR')" class="cursor-pointer group transition-transform duration-200 hover:translate-x-1">
-                    <div class="flex items-center justify-between text-xs font-bold mb-1.5">
-                      <span class="text-slate-700 group-hover:text-[#0F172A] truncate pr-2">Pembayaran QR Bank, Resit &amp; Kod Kelulusan Bank</span>
-                      <span class="text-[#0F172A] shrink-0">68%</span>
-                    </div>
-                    <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                      <div class="h-full bg-[#5E8BB5] rounded-full progress-fill-anim" style="width: 68%"></div>
-                    </div>
-                  </div>
-
-                  <div onclick="filterAndGoToTasks('DREAMS_WEB')" class="cursor-pointer group transition-transform duration-200 hover:translate-x-1">
-                    <div class="flex items-center justify-between text-xs font-bold mb-1.5">
-                      <span class="text-slate-700 group-hover:text-[#0F172A] truncate pr-2">Integrasi KCK ke DREAMS &amp; Auto-Reconcile Tanpa Bil</span>
-                      <span class="text-[#0F172A] shrink-0">50%</span>
-                    </div>
-                    <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                      <div class="h-full bg-[#5E8BB5] rounded-full progress-fill-anim" style="width: 50%"></div>
-                    </div>
-                  </div>
-
-                  <div onclick="switchTab('gantt')" class="cursor-pointer group transition-transform duration-200 hover:translate-x-1">
-                    <div class="flex items-center justify-between text-xs font-bold mb-1.5">
-                      <span class="text-slate-700 group-hover:text-[#0F172A] truncate pr-2">Fasa Ujian (Testing/UAT) &amp; Deployment Production</span>
-                      <span class="text-[#0F172A] shrink-0">0%</span>
-                    </div>
-                    <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                      <div class="h-full bg-slate-300 rounded-full progress-fill-anim" style="width: 4%"></div>
-                    </div>
-                  </div>
-                </div>
+                <div id="key-scope-bars-container" class="mt-5 space-y-4"></div>
               </div>
 
               <button type="button" onclick="switchTab('tasks')" class="mt-6 w-full py-3 px-4 rounded-full bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-bold flex items-center justify-center gap-2 transition-all duration-300 group cursor-pointer">
@@ -655,7 +580,7 @@
                       <span class="inline-flex items-center gap-1.5 font-semibold text-slate-600">
                         <span class="w-1.5 h-1.5 rounded-full bg-[#5E8BB5]"></span> Ujian Sistem: 11&ndash;15 Dis 2026
                       </span>
-                      <span class="font-extrabold text-[#0F172A]">60%</span>
+                      <span id="milestone-hh-weighted-pct" class="font-extrabold text-[#0F172A]">0.0%</span>
                     </div>
                   </div>
 
@@ -669,7 +594,7 @@
                       <span class="inline-flex items-center gap-1.5 font-semibold text-slate-600">
                         <span class="w-1.5 h-1.5 rounded-full bg-[#5E8BB5]"></span> Ujian BA: 22&ndash;24 Dis &bull; UAT: 28 Dis
                       </span>
-                      <span class="font-extrabold text-[#0F172A]">80%</span>
+                      <span id="milestone-kiosk-weighted-pct" class="font-extrabold text-[#0F172A]">0.0%</span>
                     </div>
                   </div>
 
@@ -678,7 +603,7 @@
                       <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-700">ENJIN TAKSIRAN DATA (11 DIS)</span>
                       <span id="overview-audit-count-badge" class="px-2.5 py-0.5 rounded-full bg-amber-600 text-white text-[10px] font-bold shrink-0">6 Penemuan</span>
                     </div>
-                    <div id="overview-audit-headline" class="mt-1 text-xs font-bold text-[#0F172A]">6 tugasan HH/KCK tamat &le;10 Dis masih 0% rekod &amp; 36 percanggahan status</div>
+                    <div id="overview-audit-headline" class="mt-1 text-xs font-bold text-[#0F172A]">Menyemak rekod prestasi...</div>
                     <div class="mt-2 flex items-center justify-between text-[11px]">
                       <span class="inline-flex items-center gap-1.5 font-semibold text-amber-800">
                         <span class="w-1.5 h-1.5 rounded-full bg-amber-600 animate-ping"></span> Dijana terus daripada 52 rekod sumber data prestasi
@@ -689,11 +614,7 @@
                 </div>
               </div>
 
-              <div id="overview-audit-footer-dots" class="mt-4 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] font-semibold text-slate-500">
-                <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> 36 Rekod Kemajuan</span>
-                <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#5E8BB5]"></span> 14 Fasa Ujian/Rilis</span>
-                <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-slate-300"></span> 2 Latihan TBC</span>
-              </div>
+              <div id="overview-audit-footer-dots" class="mt-4 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] font-semibold text-slate-500"></div>
             </section>
           </div>
 
@@ -843,7 +764,7 @@
                 <h2 class="text-2xl font-extrabold text-[#0F172A] mt-1">11 Modul Kutipan Kiosk EZPAY DBKL</h2>
               </div>
               <div class="px-4 py-2 rounded-full bg-[#0F172A] text-white text-xs font-bold">
-                Jumlah Usaha: 21 Man-Days (30 Nov &ndash; 21 Dis 2026)
+                Jumlah Usaha: 21.0 Man-Days (30 Nov &ndash; 21 Dis 2026)
               </div>
             </div>
 
@@ -880,7 +801,7 @@
                 </div>
                 <h2 class="text-2xl font-extrabold text-[#0F172A] mt-1">Taksiran AI &amp; Pelan Penambahbaikan Projek</h2>
                 <p class="text-xs sm:text-sm text-slate-500 mt-1 max-w-3xl">
-                  Setiap penemuan dan cadangan di bawah dikira secara dinamik daripada <strong class="text-[#0F172A]">52 rekod tugasan (83 man-days)</strong> serta sebarang kemas kini terkini yang telah diselaraskan.
+                  Setiap penemuan dan cadangan di bawah dikira secara dinamik daripada <strong class="text-[#0F172A]">52 rekod tugasan (83.0 man-days)</strong> serta sebarang kemas kini terkini yang telah diselaraskan.
                 </p>
               </div>
 
@@ -1042,7 +963,7 @@
     </div>
   </div>
 
-  <!-- PAGE RESIZE / ZOOM CONTROLLER -->
+  <!-- PAGE RESIZE / ZOOM CONTROLLER (CROSS-BROWSER SAFE) -->
   <script>
     const ZOOM_STORAGE_KEY = "ezpay_dbkl_page_zoom_pct";
     let currentPageZoom = Number(localStorage.getItem(ZOOM_STORAGE_KEY)) || 100;
@@ -1058,18 +979,17 @@
 
       if (wrapper) {
         if (clamped === 100) {
-          wrapper.style.zoom = "";
           wrapper.style.transform = "";
           wrapper.style.transformOrigin = "";
           wrapper.style.width = "";
+          wrapper.style.marginBottom = "";
         } else {
           const scale = clamped / 100;
-          wrapper.style.zoom = String(scale);
-          if (getComputedStyle(wrapper).zoom === "1" || !("zoom" in wrapper.style)) {
-            wrapper.style.transformOrigin = "top center";
-            wrapper.style.transform = `scale(${scale})`;
-            wrapper.style.width = `${(100 / scale).toFixed(2)}%`;
-          }
+          wrapper.style.transformOrigin = "top center";
+          wrapper.style.transform = `scale(${scale})`;
+          wrapper.style.width = `${(100 / scale).toFixed(2)}%`;
+          const deltaHeight = wrapper.offsetHeight * (scale - 1);
+          wrapper.style.marginBottom = `${Math.round(deltaHeight)}px`;
         }
       }
     }
@@ -1083,8 +1003,15 @@
     });
   </script>
 
-  <!-- CLIENT-SIDE CODE INSPECTION DETERRENT -->
+  <!-- CLIENT-SIDE SHORTCUT DETERRENT (NO FALSE-POSITIVE WINDOW DIFF) -->
   <script>
+    function dismissDevtoolsGuard() {
+      const overlay = document.getElementById("devtools-guard-overlay");
+      if (!overlay) return;
+      overlay.classList.add("hidden");
+      overlay.classList.remove("flex");
+    }
+
     (function () {
       const overlay = document.getElementById("devtools-guard-overlay");
       const showGuard = () => {
@@ -1095,11 +1022,16 @@
 
       document.addEventListener("contextmenu", (e) => {
         const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : "";
-        if (tag === "input" || tag === "textarea") return;
+        if (tag === "input" || tag === "textarea" || tag === "select") return;
         e.preventDefault();
       });
 
       document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          dismissDevtoolsGuard();
+          if (typeof closeModal === "function") closeModal();
+          return;
+        }
         const key = (e.key || "").toLowerCase();
         const isDevShortcut =
           e.key === "F12" ||
@@ -1113,19 +1045,10 @@
           showGuard();
         }
       }, true);
-
-      const threshold = 220;
-      setInterval(() => {
-        const widthDiff = window.outerWidth - window.innerWidth;
-        const heightDiff = window.outerHeight - window.innerHeight;
-        if (widthDiff > threshold || heightDiff > threshold) {
-          showGuard();
-        }
-      }, 1200);
     })();
   </script>
 
-  <!-- GOOGLE SHEETS + APPS SCRIPT UNIFIED CROSS-DEVICE SYNC ENGINE (30s AUTO-SYNC & 3m AUTO-REFRESH) -->
+  <!-- GOOGLE SHEETS + APPS SCRIPT UNIFIED CROSS-DEVICE SYNC ENGINE -->
   <script>
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwddFnAjpUmSlnNC1BQSIq7GzChgpKC7jzrwSkQ1Mdb94nKokc1UKTS6S-Rh8F09AH6/exec";
     const STORAGE_KEY = "ezpay_dbkl_prestasi_overrides_v1";
@@ -1336,6 +1259,7 @@
     });
   </script>
 
+  <!-- CORE DATA & WEIGHTED MAN-DAYS ANALYTICS ENGINE -->
   <script>
     const ALL_TASKS = [
       { id: "K-1", workstream: "KIOSK", no: 1, team: "BA", task: "Confirm Kiosk Module Requirements", steps: "1. Review the 11 Kiosk modules and the existing Handheld payment steps.\n2. Confirm the details, payment steps and receipts needed for each module.", expected: "Confirmed scope and payment steps for all 11 modules.", start: "2026-11-23", end: "2026-11-23", displayDate: "23 Nov 2026", manDays: 2.0, status: "Not Started", phase: "Planning", progressPct: 5, isKioskModule: false },
@@ -1483,7 +1407,6 @@
     }
 
     let currentTab = "overview";
-    let taskFilterWS = "ALL";
     let globalSearchQuery = "";
     let activeModalTaskId = null;
     let activeAuditSeverity = "ALL";
@@ -1505,10 +1428,31 @@
       "2026-12-28", "2026-12-29", "2026-12-30"
     ];
 
+    /* ========================================================================
+       WEIGHTED MAN-DAYS CALCULATION ENGINE
+       Formula: Weighted % = (Sum of (manDays * progressPct / 100)) / Total manDays * 100
+       ======================================================================== */
+    function computeWeightedMetrics(tasks) {
+      const validTasks = (tasks || []).filter((t) => Number(t.manDays) > 0);
+      const totalMD = validTasks.reduce((sum, t) => sum + Number(t.manDays), 0);
+      const completedMD = validTasks.reduce((sum, t) => {
+        const md = Number(t.manDays);
+        const pct = Math.max(0, Math.min(100, Number(t.progressPct) || 0));
+        return sum + (md * pct) / 100;
+      }, 0);
+      const weightedPct = totalMD > 0 ? (completedMD / totalMD) * 100 : 0;
+      return {
+        totalMD: Number(totalMD.toFixed(1)),
+        completedMD: Number(completedMD.toFixed(2)),
+        weightedPct: Number(weightedPct.toFixed(1)),
+        taskCount: tasks.length
+      };
+    }
+
     function animateValue(el, targetVal, decimals = 0, suffix = "") {
       if (!el) return;
       const startVal = parseFloat(el.dataset.currentAnimated || "0") || 0;
-      const duration = 680;
+      const duration = 620;
       const startTime = performance.now();
 
       function tick(now) {
@@ -1527,22 +1471,10 @@
       requestAnimationFrame(tick);
     }
 
-    function runInitialCounters() {
-      document.querySelectorAll("[data-count-target]").forEach((el) => {
-        const target = parseFloat(el.dataset.countTarget);
-        const decimals = parseInt(el.dataset.countDecimals || "0", 10);
-        const suffix = el.dataset.countSuffix || "";
-        if (!isNaN(target)) {
-          animateValue(el, target, decimals, suffix);
-        }
-      });
-    }
-
     window.addEventListener("DOMContentLoaded", () => {
       updateAdminModeUI();
       updateAutoCycleBadgeUI();
       refreshAllDashboardViews();
-      runInitialCounters();
     });
 
     function updateAdminModeUI() {
@@ -1666,12 +1598,15 @@
 
     function refreshAllDashboardViews() {
       updateOverviewStreamSummary();
+      renderKeyScopeProgressBars();
       renderOverviewTeamStrip();
       renderGantt(activeGanttFilter, activeGanttTeam);
       renderTasksTable();
       renderKioskModulesGrid();
       renderTeamsView(activeTeamGroupMode);
       renderAIAudit(activeAuditSeverity);
+      const selectedStream = document.getElementById("trend-stream-select")?.value || "ALL";
+      updateTrendChart(selectedStream);
     }
 
     window.applySyncedOverrides = function (overridesMap) {
@@ -1701,16 +1636,233 @@
       }
     };
 
-    function updateOverviewStreamSummary() {
-      const hhTasks = ALL_TASKS.filter((t) => t.workstream === "HH_KCK" && t.phase !== "Training");
-      const kioskTasks = ALL_TASKS.filter((t) => t.workstream === "KIOSK" && t.phase !== "Training");
-      const hhSum = Math.min(100, hhTasks.reduce((a, b) => a + (Number(b.progressPct) || 0), 0));
-      const kioskSum = Math.min(100, kioskTasks.reduce((a, b) => a + (Number(b.progressPct) || 0), 0));
+    function isDreamsOrWebTask(t) {
+      return ["Web", "Web/API", "Web/Backend", "Backend", "Backend/API"].includes(t.team) || t.task.toLowerCase().includes("report");
+    }
 
-      const hhEl = document.getElementById("hero-hh-pct");
-      const kioskEl = document.getElementById("hero-kiosk-pct");
-      if (hhEl) animateValue(hhEl, Math.round(hhSum), 0, "%");
-      if (kioskEl) animateValue(kioskEl, Math.round(kioskSum), 0, "%");
+    function isBankQrTask(t) {
+      const kw = `${t.task} ${t.steps}`.toLowerCase();
+      return kw.includes("qr") || kw.includes("bank") || kw.includes("approval");
+    }
+
+    function updateOverviewStreamSummary() {
+      const deliveryTasks = ALL_TASKS.filter((t) => t.phase !== "Training");
+      const hhTasks = deliveryTasks.filter((t) => t.workstream === "HH_KCK");
+      const kioskTasks = deliveryTasks.filter((t) => t.workstream === "KIOSK");
+      const dreamsWebTasks = deliveryTasks.filter(isDreamsOrWebTask);
+      const trainingTasks = ALL_TASKS.filter((t) => t.phase === "Training");
+
+      const overall = computeWeightedMetrics(deliveryTasks);
+      const hh = computeWeightedMetrics(hhTasks);
+      const kiosk = computeWeightedMetrics(kioskTasks);
+      const dreamsWeb = computeWeightedMetrics(dreamsWebTasks);
+
+      animateValue(document.getElementById("hero-overall-pct"), overall.weightedPct, 1, "%");
+      const compMdEl = document.getElementById("hero-completed-md");
+      const totMdEl = document.getElementById("hero-total-md");
+      if (compMdEl) compMdEl.textContent = overall.completedMD.toFixed(1);
+      if (totMdEl) totMdEl.textContent = overall.totalMD.toFixed(1);
+
+      animateValue(document.getElementById("hero-hh-pct"), Math.round(hh.weightedPct), 0, "%");
+      const hhBadge = document.getElementById("hero-hh-md-badge");
+      if (hhBadge) hhBadge.textContent = `${hh.completedMD.toFixed(1)} / ${hh.totalMD.toFixed(1)} md`;
+
+      animateValue(document.getElementById("hero-kiosk-pct"), Math.round(kiosk.weightedPct), 0, "%");
+      const kioskBadge = document.getElementById("hero-kiosk-md-badge");
+      if (kioskBadge) kioskBadge.textContent = `${kiosk.completedMD.toFixed(1)} / ${kiosk.totalMD.toFixed(1)} md`;
+
+      animateValue(document.getElementById("hero-dreams-pct"), Math.round(dreamsWeb.weightedPct), 0, "%");
+      const dreamsBadge = document.getElementById("hero-dreams-md-badge");
+      if (dreamsBadge) dreamsBadge.textContent = `${dreamsWeb.completedMD.toFixed(1)} / ${dreamsWeb.totalMD.toFixed(1)} md`;
+
+      const trainedCount = trainingTasks.filter((t) => t.status === "Completed" || Number(t.progressPct) >= 100).length;
+      const trainingPct = trainingTasks.length > 0 ? Math.round((trainedCount / trainingTasks.length) * 100) : 0;
+      const trainPctEl = document.getElementById("hero-training-pct");
+      const trainBadgeEl = document.getElementById("hero-training-badge");
+      if (trainPctEl) trainPctEl.textContent = `${trainingPct}%`;
+      if (trainBadgeEl) trainBadgeEl.textContent = `${trainedCount} / ${trainingTasks.length} sesi TBC`;
+
+      const msHhPct = document.getElementById("milestone-hh-weighted-pct");
+      const msKioskPct = document.getElementById("milestone-kiosk-weighted-pct");
+      if (msHhPct) msHhPct.textContent = `${hh.weightedPct.toFixed(1)}%`;
+      if (msKioskPct) msKioskPct.textContent = `${kiosk.weightedPct.toFixed(1)}%`;
+
+      const activeDeliveryCount = deliveryTasks.filter((t) => Number(t.progressPct) > 0 || t.status === "In Progress" || t.status === "Completed").length;
+      const completedDeliveryCount = deliveryTasks.filter((t) => t.status === "Completed" || Number(t.progressPct) >= 100).length;
+      const activeCountEl = document.getElementById("delivery-active-count");
+      const totalMetaEl = document.getElementById("delivery-total-meta");
+      const captionEl = document.getElementById("delivery-weighted-caption");
+      if (activeCountEl) activeCountEl.textContent = String(completedDeliveryCount > 0 ? completedDeliveryCount : activeDeliveryCount);
+      if (totalMetaEl) totalMetaEl.textContent = `/ ${deliveryTasks.length} teknikal • ${overall.totalMD.toFixed(1)} md`;
+      if (captionEl) captionEl.textContent = `${overall.weightedPct.toFixed(1)}% berwajaran (${overall.completedMD.toFixed(1)}/${overall.totalMD.toFixed(1)} md) • ${trainingTasks.length} latihan TBC`;
+
+      const eqContainer = document.getElementById("deployment-eq-bars");
+      if (eqContainer) {
+        const litBars = Math.max(1, Math.min(10, Math.round(overall.weightedPct / 10)));
+        const heights = ["h-3", "h-3.5", "h-4", "h-4", "h-4.5", "h-5", "h-5.5", "h-6", "h-6", "h-7"];
+        eqContainer.innerHTML = heights.map((h, i) => {
+          const isLit = i < litBars;
+          const isPeak = i === litBars - 1;
+          return `<span class="${h} rounded-full eq-bar ${
+            isPeak
+              ? "bg-white shadow-[0_0_12px_rgba(255,255,255,0.65)]"
+              : isLit
+              ? "bg-slate-300/90"
+              : "bg-white/15"
+          }" style="animation-delay: ${(i * 0.12).toFixed(2)}s"></span>`;
+        }).join("");
+      }
+
+      const segContainer = document.getElementById("delivery-segment-bars");
+      if (segContainer) {
+        const totalSegments = 7;
+        const fullBlocks = Math.floor((overall.weightedPct / 100) * totalSegments);
+        const remainderFrac = ((overall.weightedPct / 100) * totalSegments) - fullBlocks;
+        segContainer.innerHTML = Array.from({ length: totalSegments }, (_, i) => {
+          if (i < fullBlocks) {
+            return `<div class="h-10 rounded-xl bg-[#0F172A] transition-transform duration-300 hover:scale-y-110" title="Selesai berwajaran"></div>`;
+          }
+          if (i === fullBlocks && remainderFrac > 0.05) {
+            return `<div class="h-10 rounded-xl bg-[#5E8BB5] transition-transform duration-300 hover:scale-y-110 animate-pulse" title="Sedang berjalan (${overall.weightedPct.toFixed(1)}%)"></div>`;
+          }
+          return `<div class="h-10 rounded-xl bg-[#F4F7FA] border border-dashed border-slate-300 transition-transform duration-300 hover:scale-y-110" title="Belum tercapai"></div>`;
+        }).join("");
+      }
+    }
+
+    function renderKeyScopeProgressBars() {
+      const container = document.getElementById("key-scope-bars-container");
+      if (!container) return;
+
+      const deliveryTasks = ALL_TASKS.filter((t) => t.phase !== "Training");
+      const kiosk11Metrics = computeWeightedMetrics(deliveryTasks.filter((t) => t.isKioskModule));
+      const reportFilterMetrics = computeWeightedMetrics(deliveryTasks.filter((t) => ["H-12", "H-20", "H-21", "H-22", "H-23", "H-24"].includes(t.id)));
+      const bankQrMetrics = computeWeightedMetrics(deliveryTasks.filter(isBankQrTask));
+      const kckDreamsMetrics = computeWeightedMetrics(deliveryTasks.filter((t) => ["H-5", "H-13", "H-17"].includes(t.id)));
+      const testingDeployMetrics = computeWeightedMetrics(deliveryTasks.filter((t) => ["Testing", "Deployment"].includes(t.phase)));
+
+      const scopes = [
+        {
+          preset: "KIOSK_11",
+          label: `11 Modul Kiosk DBKL (${kiosk11Metrics.completedMD.toFixed(1)}/${kiosk11Metrics.totalMD.toFixed(1)} md)`,
+          pct: kiosk11Metrics.weightedPct,
+          barClass: "bg-[#0F172A]"
+        },
+        {
+          preset: "DREAMS_WEB",
+          label: `Laporan Gabungan & Penapis Web (${reportFilterMetrics.completedMD.toFixed(1)}/${reportFilterMetrics.totalMD.toFixed(1)} md)`,
+          pct: reportFilterMetrics.weightedPct,
+          barClass: "bg-[#0F172A]"
+        },
+        {
+          preset: "BANK_QR",
+          label: `QR Bank, Resit & Approval Code (${bankQrMetrics.completedMD.toFixed(1)}/${bankQrMetrics.totalMD.toFixed(1)} md)`,
+          pct: bankQrMetrics.weightedPct,
+          barClass: "bg-[#5E8BB5]"
+        },
+        {
+          preset: "DREAMS_WEB",
+          label: `KCK ke DREAMS & Auto-Reconcile (${kckDreamsMetrics.completedMD.toFixed(1)}/${kckDreamsMetrics.totalMD.toFixed(1)} md)`,
+          pct: kckDreamsMetrics.weightedPct,
+          barClass: "bg-[#5E8BB5]"
+        },
+        {
+          preset: "ALL",
+          label: `Fasa Testing/UAT & Deployment (${testingDeployMetrics.completedMD.toFixed(1)}/${testingDeployMetrics.totalMD.toFixed(1)} md)`,
+          pct: testingDeployMetrics.weightedPct,
+          barClass: testingDeployMetrics.weightedPct > 0 ? "bg-purple-500" : "bg-slate-300"
+        }
+      ];
+
+      container.innerHTML = scopes.map((s) => `
+        <div onclick="filterAndGoToTasks('${s.preset}')" class="cursor-pointer group transition-transform duration-200 hover:translate-x-1">
+          <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+            <span class="text-slate-700 group-hover:text-[#0F172A] truncate pr-2">${s.label}</span>
+            <span class="text-[#0F172A] shrink-0">${s.pct.toFixed(1)}%</span>
+          </div>
+          <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+            <div class="h-full ${s.barClass} rounded-full progress-fill-anim" style="width: ${Math.min(100, Math.max(0, s.pct)).toFixed(1)}%"></div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function updateTrendChart(stream) {
+      const deliveryTasks = ALL_TASKS.filter((t) => t.phase !== "Training");
+      const pool = stream === "KIOSK"
+        ? deliveryTasks.filter((t) => t.workstream === "KIOSK")
+        : stream === "HH"
+        ? deliveryTasks.filter((t) => t.workstream === "HH_KCK")
+        : deliveryTasks;
+
+      const currentMetrics = computeWeightedMetrics(pool);
+      const currentPct = currentMetrics.weightedPct;
+
+      const calcCumulativeUpTo = (cutoffDate) => {
+        const subset = pool.filter((t) => t.start !== "TBC" && t.end <= cutoffDate);
+        if (subset.length === 0) return 0;
+        const subMD = subset.reduce((s, t) => s + Number(t.manDays), 0);
+        const subDoneMD = subset.reduce((s, t) => s + (Number(t.manDays) * (Number(t.progressPct) || 0)) / 100, 0);
+        return subMD > 0 ? (subDoneMD / subMD) * 100 : 0;
+      };
+
+      const p16Nov = calcCumulativeUpTo("2026-11-17");
+      const p23Nov = calcCumulativeUpTo("2026-11-23");
+      const p30Nov = calcCumulativeUpTo("2026-11-30");
+      const p11Dis = currentPct;
+      const p17Dis = Math.min(100, Number((currentPct + ((100 - currentPct) * 0.45)).toFixed(1)));
+      const p30Dis = 100;
+
+      const pctToY = (pct) => {
+        const clamped = Math.max(0, Math.min(100, pct));
+        return Math.round(140 - (clamped / 100) * 116);
+      };
+
+      const ys = [
+        pctToY(p16Nov),
+        pctToY(p23Nov),
+        pctToY(p30Nov),
+        pctToY(p11Dis),
+        pctToY(p17Dis),
+        pctToY(p30Dis)
+      ];
+      const xs = [25, 87, 149, 211, 273, 335];
+      const coords = xs.map((x, i) => `${x},${ys[i]}`);
+      const linePathStr = `M ${coords.join(" L ")}`;
+      const areaPathStr = `${linePathStr} L 335,142 L 25,142 Z`;
+
+      animateValue(document.getElementById("trend-big-pct"), currentPct, 1, "%");
+      const deltaBadge = document.getElementById("trend-delta-badge");
+      if (deltaBadge) {
+        deltaBadge.textContent = `${currentMetrics.completedMD.toFixed(1)} / ${currentMetrics.totalMD.toFixed(1)} md siap`;
+      }
+      const calloutTitle = document.getElementById("callout-title");
+      const calloutSub = document.getElementById("callout-sub");
+      if (calloutTitle) calloutTitle.textContent = `${currentPct.toFixed(1)}% siap`;
+      if (calloutSub) calloutSub.textContent = `${currentMetrics.completedMD.toFixed(1)} md • 11 Dis 2026`;
+
+      const calloutGroup = document.getElementById("trend-callout");
+      if (calloutGroup) {
+        const calloutY = Math.max(12, Math.min(92, ys[3] - 22));
+        calloutGroup.setAttribute("transform", `translate(222, ${calloutY})`);
+      }
+
+      const linePath = document.getElementById("trend-line-path");
+      if (linePath) {
+        linePath.style.strokeDashoffset = "600";
+        linePath.setAttribute("d", linePathStr);
+        requestAnimationFrame(() => {
+          linePath.style.strokeDashoffset = "0";
+        });
+      }
+
+      const areaPath = document.getElementById("trend-area-path");
+      if (areaPath) areaPath.setAttribute("d", areaPathStr);
+
+      ys.forEach((y, i) => {
+        const node = document.getElementById(`node-${i}`);
+        if (node) node.setAttribute("cy", y);
+      });
     }
 
     function filterAndGoToTasks(wsPreset) {
@@ -1754,8 +1906,7 @@
 
       container.innerHTML = coreBuckets.map((b, idx) => {
         const items = ALL_TASKS.filter(b.match);
-        const md = items.reduce((sum, x) => sum + (Number(x.manDays) || 0), 0);
-        const pctShare = ((md / 83.0) * 100).toFixed(0);
+        const m = computeWeightedMetrics(items);
         const filterTarget = ["APP", "BA", "Web", "API", "Backend", "Deployment & Support"].includes(b.key) ? b.key : "ALL";
         return `
           <button type="button" onclick="filterByTeamAndGoToTasks('${filterTarget}')" style="animation-delay: ${idx * 45}ms" class="stagger-item p-3.5 rounded-2xl bg-[#F4F7FA] hover:bg-[#0F172A] hover:-translate-y-1 group text-left transition-all duration-300 cursor-pointer border border-slate-200/60">
@@ -1764,8 +1915,8 @@
               <span class="px-2 py-0.5 rounded-full bg-white group-hover:bg-white/15 text-[#0F172A] group-hover:text-white text-[10px] font-extrabold transition-colors">${items.length}</span>
             </div>
             <div class="mt-2 flex items-baseline justify-between">
-              <span class="text-lg font-extrabold text-[#0F172A] group-hover:text-white transition-colors">${md.toFixed(1)} md</span>
-              <span class="text-[11px] font-bold text-[#5E8BB5] group-hover:text-emerald-300 transition-colors">${pctShare}%</span>
+              <span class="text-lg font-extrabold text-[#0F172A] group-hover:text-white transition-colors">${m.totalMD.toFixed(1)} md</span>
+              <span class="text-[11px] font-bold text-[#5E8BB5] group-hover:text-emerald-300 transition-colors">${m.weightedPct.toFixed(1)}% siap</span>
             </div>
           </button>
         `;
@@ -1819,7 +1970,7 @@
       }
 
       grid.innerHTML = groups.map((g, idx) => {
-        const md = g.tasks.reduce((sum, x) => sum + (Number(x.manDays) || 0), 0);
+        const m = computeWeightedMetrics(g.tasks);
         const kioskCount = g.tasks.filter((x) => x.workstream === "KIOSK").length;
         const hhCount = g.tasks.filter((x) => x.workstream === "HH_KCK").length;
         const sampleTasks = g.tasks.slice(0, 3).map((t) =>
@@ -1834,7 +1985,7 @@
             <div>
               <div class="flex items-center justify-between gap-2">
                 <span class="px-3 py-1 rounded-full bg-[#0F172A] text-white text-xs font-extrabold">${g.title}</span>
-                <span class="text-sm font-extrabold text-[#335C81]">${md > 0 ? md.toFixed(1) + " Man-Days" : "TBC"}</span>
+                <span class="text-sm font-extrabold text-[#335C81]">${m.totalMD > 0 ? m.totalMD.toFixed(1) + " Man-Days (" + m.weightedPct.toFixed(0) + "%)" : "TBC"}</span>
               </div>
               <p class="text-xs text-slate-500 mt-2.5 leading-relaxed">${g.subtitle}</p>
               <div class="flex items-center gap-2 mt-3 text-[11px] font-bold">
@@ -1983,14 +2134,8 @@
         if (ws === "KIOSK" && t.workstream !== "KIOSK") return false;
         if (ws === "KIOSK_11" && !t.isKioskModule) return false;
         if (ws === "TRAINING" && t.phase !== "Training") return false;
-        if (ws === "DREAMS_WEB") {
-          const isDreamsWeb = ["Web", "Web/API", "Web/Backend", "Backend", "Backend/API"].includes(t.team) || t.task.toLowerCase().includes("report");
-          if (!isDreamsWeb) return false;
-        }
-        if (ws === "BANK_QR") {
-          const kw = `${t.task} ${t.steps}`.toLowerCase();
-          if (!kw.includes("qr") && !kw.includes("bank") && !kw.includes("approval")) return false;
-        }
+        if (ws === "DREAMS_WEB" && !isDreamsOrWebTask(t)) return false;
+        if (ws === "BANK_QR" && !isBankQrTask(t)) return false;
 
         if (phase !== "ALL" && t.phase !== phase) return false;
         if (team !== "ALL" && t.team !== team) return false;
@@ -2010,7 +2155,8 @@
 
       const rows = getFilteredTasks();
       if (counter) {
-        counter.textContent = `Menunjukkan ${rows.length} daripada ${ALL_TASKS.length} tugasan`;
+        const m = computeWeightedMetrics(rows);
+        counter.textContent = `Menunjukkan ${rows.length} / ${ALL_TASKS.length} tugasan • Berwajaran ${m.weightedPct.toFixed(1)}%`;
       }
 
       if (rows.length === 0) {
@@ -2076,12 +2222,13 @@
       const modules = ALL_TASKS.filter((t) => t.isKioskModule);
       grid.innerHTML = modules.map((m, idx) => {
         const cleanName = m.task.replace("Develop Kiosk Module: ", "");
+        const earnedMD = ((Number(m.manDays) * (Number(m.progressPct) || 0)) / 100).toFixed(2);
         return `
           <div onclick="openTaskModal('${m.id}')" style="animation-delay: ${idx * 45}ms" class="stagger-item p-5 rounded-3xl bg-[#F4F7FA] hover:bg-[#E8F0F7]/90 hover:-translate-y-1 hover:shadow-lg border border-slate-200/70 transition-all duration-300 cursor-pointer flex flex-col justify-between space-y-4">
             <div>
               <div class="flex items-center justify-between gap-2">
                 <span class="px-2.5 py-0.5 rounded-full bg-[#0F172A] text-white text-[10px] font-extrabold">MODUL ${String(idx + 1).padStart(2, "0")}</span>
-                <span class="text-xs font-extrabold text-[#335C81]">${m.manDays} Man-Days</span>
+                <span class="text-xs font-extrabold text-[#335C81]">${m.manDays} Man-Days (${earnedMD} md)</span>
               </div>
               <h3 class="text-base font-extrabold text-[#0F172A] mt-3">${cleanName}</h3>
               <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">${m.expected}</p>
@@ -2093,33 +2240,6 @@
           </div>
         `;
       }).join("");
-    }
-
-    function updateTrendChart(stream) {
-      const configs = {
-        ALL: { pct: 69.6, decimals: 1, delta: "+18% minggu ini", callout: "69.6% siap", path: "M 25,135 L 87,118 L 149,88 L 211,64 L 273,42 L 335,24", area: "M 25,135 L 87,118 L 149,88 L 211,64 L 273,42 L 335,24 L 335,142 L 25,142 Z", ys: [135, 118, 88, 64, 42, 24] },
-        KIOSK: { pct: 80.0, decimals: 1, delta: "+22% minggu ini", callout: "80.0% siap", path: "M 25,140 L 87,125 L 149,80 L 211,48 L 273,32 L 335,20", area: "M 25,140 L 87,125 L 149,80 L 211,48 L 273,32 L 335,20 L 335,142 L 25,142 Z", ys: [140, 125, 80, 48, 32, 20] },
-        HH: { pct: 60.0, decimals: 1, delta: "+14% minggu ini", callout: "60.0% siap", path: "M 25,130 L 87,110 L 149,92 L 211,76 L 273,36 L 335,26", area: "M 25,130 L 87,110 L 149,92 L 211,76 L 273,36 L 335,26 L 335,142 L 25,142 Z", ys: [130, 110, 92, 76, 36, 26] }
-      };
-
-      const c = configs[stream] || configs.ALL;
-      const bigPctEl = document.getElementById("trend-big-pct");
-      animateValue(bigPctEl, c.pct, c.decimals, "%");
-      document.getElementById("trend-delta-badge").textContent = c.delta;
-      document.getElementById("callout-title").textContent = c.callout;
-
-      const linePath = document.getElementById("trend-line-path");
-      linePath.style.strokeDashoffset = "600";
-      linePath.setAttribute("d", c.path);
-      requestAnimationFrame(() => {
-        linePath.style.strokeDashoffset = "0";
-      });
-
-      document.getElementById("trend-area-path").setAttribute("d", c.area);
-      c.ys.forEach((y, i) => {
-        const node = document.getElementById(`node-${i}`);
-        if (node) node.setAttribute("cy", y);
-      });
     }
 
     function computeDataDrivenAudit() {
@@ -2205,7 +2325,6 @@
       const aud05Sev = pendingCrossDeps.length === 0 ? "SEDERHANA" : "TINGGI";
       const aud05Evidence = `Tugasan pelaporan/transaksi #20–#22 (${crossDeps.map((t) => `#${t.no}: ${t.progressPct}%/${t.status}`).join(", ")}) dijadualkan rilis 17 Dis, manakala modul Kiosk dilancarkan 29–30 Dis 2026.${updateSummaryNote}`;
 
-      const aud06Sev = statusMismatch.length === 0 ? "SEDERHANA" : "SEDERHANA";
       const aud06Evidence = `Semakan semasa mengesan ${statusMismatch.length} daripada ${deliveryTasks.length} tugasan yang mempunyai ketidakselarasan antara Kemajuan (%) dan Status${statusMismatch.length > 0 ? ` (${statusMismatch.slice(0, 4).map((t) => `#${t.no} ${t.progressPct}%="${t.status}"`).join(", ")})` : ""}, serta ${trainingTasks.length} sesi latihan berstatus "Not Scheduled" (TBC).${updateSummaryNote}`;
 
       const findings = [
@@ -2251,7 +2370,7 @@
           owner: "API & Web", targetDate: "11 – 14 Dis 2026", relatedIds: crossDeps.map((t) => t.id)
         },
         {
-          id: "AUD-06", severity: aud06Sev, priority: "P6 • Tadbir Urus", streamLabel: "Tadbir Urus & Latihan",
+          id: "AUD-06", severity: "SEDERHANA", priority: "P6 • Tadbir Urus", streamLabel: "Tadbir Urus & Latihan",
           title: `${statusMismatch.length} daripada ${deliveryTasks.length} Tugasan Berstatus Tidak Selaras & ${trainingTasks.length} Latihan TBC`,
           evidence: aud06Evidence,
           logicAnalysis: `Ketidakselarasan antara peratusan kemajuan dan status tugasan menyukarkan pemantauan eksekutif DBKL untuk membezakan tugasan yang sedang berjalan, telah siap, atau masih belum bermula.`,
@@ -2277,6 +2396,18 @@
     function renderAIAudit(severityFilter) {
       activeAuditSeverity = severityFilter || activeAuditSeverity;
       const audit = computeDataDrivenAudit();
+
+      const deliveryTasks = ALL_TASKS.filter((t) => t.phase !== "Training");
+      const inProgCount = deliveryTasks.filter((t) => t.status === "In Progress" || (Number(t.progressPct) > 0 && Number(t.progressPct) < 100 && t.status !== "Completed")).length;
+      const compCount = deliveryTasks.filter((t) => t.status === "Completed" || Number(t.progressPct) >= 100).length;
+      const footerDots = document.getElementById("overview-audit-footer-dots");
+      if (footerDots) {
+        footerDots.innerHTML = `
+          <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> ${compCount} Selesai</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#5E8BB5]"></span> ${inProgCount} Berjalan</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-slate-300"></span> ${audit.trainingCount} Latihan TBC</span>
+        `;
+      }
 
       const ovBadge = document.getElementById("overview-audit-count-badge");
       const ovHeadline = document.getElementById("overview-audit-headline");
@@ -2502,6 +2633,7 @@
     function closeModal() {
       activeModalTaskId = null;
       const modal = document.getElementById("task-detail-modal");
+      if (!modal) return;
       modal.classList.add("hidden");
       modal.classList.remove("flex");
     }
