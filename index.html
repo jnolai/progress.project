@@ -2156,7 +2156,10 @@
 
       const kioskUAT = ALL_TASKS.find((t) => t.id === "K-19");
       const kioskDeploy = ALL_TASKS.find((t) => t.id === "K-20");
+      const hhPrepTest = ALL_TASKS.find((t) => t.id === "H-26");
       const hhTesting = ALL_TASKS.find((t) => t.id === "H-27");
+      const hhWebCheck = ALL_TASKS.find((t) => t.id === "H-28");
+      const hhDeploy = ALL_TASKS.find((t) => t.id === "H-29");
       const crossDeps = ALL_TASKS.filter((t) => ["H-20", "H-21", "H-22"].includes(t.id));
 
       const findings = [
@@ -2169,12 +2172,12 @@
           owner: "Backend/API, APP & Web", targetDate: "11 – 13 Dis 2026", relatedIds: overdueZeroHH.map((t) => t.id)
         },
         {
-          id: "AUD-02", severity: "KRITIKAL", priority: "P2 • Sebelum 15 Dis", streamLabel: "Handheld + KCK + Bank Code",
-          title: `Percanggahan Tarikh UAT: Milestone Timeline (8 Dis) vs Pelan Tugasan #27 (11–15 Dis)`,
-          evidence: `Bahagian Milestone Timeline menyenaraikan "Final User Testing" pada 8 Dis 2026, sedangkan jadual tugasan menjadualkan ujian sistem #27 (${hhTesting.displayDate}) dan semakan akhir Web #28 (11–14 Dis) selepas tarikh tersebut.`,
-          logicAnalysis: `Secara logik, ujian penerimaan pengguna (UAT) tidak boleh dimuktamadkan pada 8 Dis apabila pembangunan Web & Bank Approval Code (#22, #24, #25) baru tamat pada 8 Dis dan ujian dalaman BA hanya bermula pada 11 Dis.`,
-          recommendation: `Selaraskan tarikh rasmi UAT bersama pengguna DBKL kepada 14–15 Dis 2026 (selari dengan penghujung Tugasan #27 dan #28) supaya tandatangan pengesahan berlaku selepas ujian sistem lulus sebelum deployment 16–17 Dis.`,
-          owner: "BA & Pengguna DBKL", targetDate: "14 – 15 Dis 2026", relatedIds: ["H-27", "H-28", "H-29"]
+          id: "AUD-02", severity: "KRITIKAL", priority: "P2 • 11 – 15 Dis", streamLabel: "Handheld + KCK + Bank Code",
+          title: `Jarak Masa Ujian & Semakan Akhir (#27 & #28) Berbanding Deployment (#29 pada 16–17 Dis)`,
+          evidence: `Dalam jadual tugasan HH & KCK, penyediaan kes ujian (#26) dijadualkan pada ${hhPrepTest.displayDate}, diikuti ujian perubahan (#27) pada ${hhTesting.displayDate} dan semakan akhir Web (#28) pada ${hhWebCheck.displayDate}, manakala deployment (#29) dijadualkan pada ${hhDeploy.displayDate}.`,
+          logicAnalysis: `Tempoh ujian (#27: 11–15 Dis) dan semakan akhir Web (#28: 11–14 Dis) berjalan serentak tanpa penampan berasingan sebelum deployment bermula pada 16 Dis. Sebarang isu yang ditemui pada penghujung 14–15 Dis perlu diselesaikan segera agar tidak menjejaskan pelepasan 16–17 Dis.`,
+          recommendation: `Catat dan sahkan hasil ujian serta pengesahan pengguna mengikut modul secara berperingkat dari 11 hingga 14 Dis (selari dengan #28), supaya hari terakhir (#27 pada 15 Dis) hanya memfokuskan penutupan isu minor sebelum deployment 16–17 Dis.`,
+          owner: "BA & Pasukan Projek HH/KCK", targetDate: "11 – 15 Dis 2026", relatedIds: ["H-27", "H-28", "H-29"]
         },
         {
           id: "AUD-03", severity: "TINGGI", priority: "P3 • 18 – 28 Dis", streamLabel: "Kiosk (11 Modul DBKL)",
