@@ -537,7 +537,6 @@
 
                   <path id="trend-area-path" class="transition-all duration-500" d="M 25,140 L 87,140 L 149,140 L 211,140 L 273,140 L 335,140 L 335,142 L 25,142 Z" fill="url(#areaGrad)" />
 
-                  <!-- PLANNED DOTTED / DASHED LINE & NODES -->
                   <path id="trend-planned-path" class="transition-all duration-500" d="M 25,140 L 87,140 L 149,140 L 211,140 L 273,140 L 335,140" fill="none" stroke="#5E8BB5" stroke-width="2" stroke-dasharray="4.5,4.5" stroke-linecap="round" stroke-linejoin="round" />
                   <circle id="pnode-0" class="transition-all duration-500" cx="25" cy="140" r="2.8" fill="#FFFFFF" stroke="#5E8BB5" stroke-width="2" />
                   <circle id="pnode-1" class="transition-all duration-500" cx="87" cy="140" r="2.8" fill="#FFFFFF" stroke="#5E8BB5" stroke-width="2" />
@@ -546,7 +545,6 @@
                   <circle id="pnode-4" class="transition-all duration-500" cx="273" cy="140" r="2.8" fill="#FFFFFF" stroke="#5E8BB5" stroke-width="2" />
                   <circle id="pnode-5" class="transition-all duration-500" cx="335" cy="140" r="2.8" fill="#FFFFFF" stroke="#5E8BB5" stroke-width="2" />
 
-                  <!-- ACTUAL SOLID LINE & NODES -->
                   <path id="trend-line-path" class="svg-line-draw transition-all duration-500" d="M 25,140 L 87,140 L 149,140 L 211,140 L 273,140 L 335,140" fill="none" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
                   <circle id="node-0" class="transition-all duration-500" cx="25" cy="140" r="3.5" fill="#0F172A" />
                   <circle id="node-1" class="transition-all duration-500" cx="87" cy="140" r="3.5" fill="#0F172A" />
@@ -749,6 +747,14 @@
                 <button type="button" onclick="setQuickTaskFilter('DEPLOYMENT_PHASE')" data-quick-filter="DEPLOYMENT_PHASE" class="quick-filter-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200/80 transition-all duration-200 cursor-pointer">
                   <span>Fasa Deployment (Rilis)</span>
                   <span id="quick-count-deployment" class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold">0</span>
+                </button>
+                <button type="button" onclick="setQuickTaskFilter('RELEASE_P1')" data-quick-filter="RELEASE_P1" class="quick-filter-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-sky-50 text-sky-900 hover:bg-sky-100 border border-sky-200/80 transition-all duration-200 cursor-pointer">
+                  <span>Fasa 1 (17 Dis)</span>
+                  <span id="quick-count-release-p1" class="px-2 py-0.5 rounded-full bg-[#0F172A] text-white text-[10px] font-extrabold">0</span>
+                </button>
+                <button type="button" onclick="setQuickTaskFilter('RELEASE_P2')" data-quick-filter="RELEASE_P2" class="quick-filter-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-indigo-50 text-indigo-900 hover:bg-indigo-100 border border-indigo-200/80 transition-all duration-200 cursor-pointer">
+                  <span>Fasa 2 (30 Dis)</span>
+                  <span id="quick-count-release-p2" class="px-2 py-0.5 rounded-full bg-[#335C81] text-white text-[10px] font-extrabold">0</span>
                 </button>
               </div>
               <span class="text-[11px] font-semibold text-slate-400">Rujukan: Lewat &lt; 11 Dis &bull; Rilis 17 &amp; 30 Dis 2026</span>
@@ -1575,6 +1581,14 @@
       return t.phase === "Deployment" && t.start !== "TBC" && t.end <= "2026-12-30";
     }
 
+    function isReleasePhase1Task(t) {
+      return t.workstream === "HH_KCK" && t.start !== "TBC" && t.end <= "2026-12-17";
+    }
+
+    function isReleasePhase2Task(t) {
+      return t.workstream === "KIOSK" && t.start !== "TBC" && t.end <= "2026-12-30";
+    }
+
     function animateValue(el, targetVal, decimals = 0, suffix = "") {
       if (!el) return;
       const startVal = parseFloat(el.dataset.currentAnimated || "0") || 0;
@@ -2300,15 +2314,21 @@
       const mismatchCount = ALL_TASKS.filter(isStatusMismatchTask).length;
       const testingCount = ALL_TASKS.filter(isTestingReleaseTask).length;
       const deploymentCount = ALL_TASKS.filter(isDeploymentReleaseTask).length;
+      const p1Count = ALL_TASKS.filter(isReleasePhase1Task).length;
+      const p2Count = ALL_TASKS.filter(isReleasePhase2Task).length;
 
       const ovBadge = document.getElementById("quick-count-overdue");
       const mmBadge = document.getElementById("quick-count-mismatch");
       const tsBadge = document.getElementById("quick-count-testing");
       const dpBadge = document.getElementById("quick-count-deployment");
+      const p1Badge = document.getElementById("quick-count-release-p1");
+      const p2Badge = document.getElementById("quick-count-release-p2");
       if (ovBadge) ovBadge.textContent = String(overdueCount);
       if (mmBadge) mmBadge.textContent = String(mismatchCount);
       if (tsBadge) tsBadge.textContent = String(testingCount);
       if (dpBadge) dpBadge.textContent = String(deploymentCount);
+      if (p1Badge) p1Badge.textContent = String(p1Count);
+      if (p2Badge) p2Badge.textContent = String(p2Count);
 
       document.querySelectorAll(".quick-filter-btn").forEach((btn) => {
         const key = btn.dataset.quickFilter;
@@ -2333,6 +2353,14 @@
           btn.className = isActive
             ? "quick-filter-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-emerald-600 text-white border border-emerald-700 shadow-xs transition-all duration-200 cursor-pointer"
             : "quick-filter-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200/80 transition-all duration-200 cursor-pointer";
+        } else if (key === "RELEASE_P1") {
+          btn.className = isActive
+            ? "quick-filter-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-[#0F172A] text-white border border-[#0F172A] shadow-xs transition-all duration-200 cursor-pointer"
+            : "quick-filter-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-sky-50 text-sky-900 hover:bg-sky-100 border border-sky-200/80 transition-all duration-200 cursor-pointer";
+        } else if (key === "RELEASE_P2") {
+          btn.className = isActive
+            ? "quick-filter-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-[#335C81] text-white border border-[#335C81] shadow-xs transition-all duration-200 cursor-pointer"
+            : "quick-filter-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-indigo-50 text-indigo-900 hover:bg-indigo-100 border border-indigo-200/80 transition-all duration-200 cursor-pointer";
         }
       });
     }
@@ -2366,6 +2394,8 @@
         if (activeQuickTaskFilter === "STATUS_MISMATCH" && !isStatusMismatchTask(t)) return false;
         if (activeQuickTaskFilter === "TESTING_PHASE" && !isTestingReleaseTask(t)) return false;
         if (activeQuickTaskFilter === "DEPLOYMENT_PHASE" && !isDeploymentReleaseTask(t)) return false;
+        if (activeQuickTaskFilter === "RELEASE_P1" && !isReleasePhase1Task(t)) return false;
+        if (activeQuickTaskFilter === "RELEASE_P2" && !isReleasePhase2Task(t)) return false;
 
         if (ws === "HH_KCK" && t.workstream !== "HH_KCK") return false;
         if (ws === "KIOSK" && t.workstream !== "KIOSK") return false;
