@@ -535,7 +535,7 @@
                   <line x1="273" y1="20" x2="273" y2="142" stroke="#F1F5F9" stroke-width="1.2" />
                   <line x1="335" y1="20" x2="335" y2="142" stroke="#F1F5F9" stroke-width="1.2" />
 
-                  <path id="trend-area-path" class="transition-all duration-500" d="M 25,140 L 87,140 L 149,140 L 211,140 L 273,140 L 335,140 L 335,142 L 25,142 Z" fill="url(#areaGrad)" />
+                  <path id="trend-area-path" class="transition-all duration-500" d="M 25,140 L 87,140 L 149,140 L 211,140 L 211,142 L 25,142 Z" fill="url(#areaGrad)" />
 
                   <path id="trend-planned-path" class="transition-all duration-500" d="M 25,140 L 87,140 L 149,140 L 211,140 L 273,140 L 335,140" fill="none" stroke="#5E8BB5" stroke-width="2" stroke-dasharray="4.5,4.5" stroke-linecap="round" stroke-linejoin="round" />
                   <circle id="pnode-0" class="transition-all duration-500" cx="25" cy="140" r="2.8" fill="#FFFFFF" stroke="#5E8BB5" stroke-width="2" />
@@ -545,17 +545,17 @@
                   <circle id="pnode-4" class="transition-all duration-500" cx="273" cy="140" r="2.8" fill="#FFFFFF" stroke="#5E8BB5" stroke-width="2" />
                   <circle id="pnode-5" class="transition-all duration-500" cx="335" cy="140" r="2.8" fill="#FFFFFF" stroke="#5E8BB5" stroke-width="2" />
 
-                  <path id="trend-line-path" class="svg-line-draw transition-all duration-500" d="M 25,140 L 87,140 L 149,140 L 211,140 L 273,140 L 335,140" fill="none" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                  <path id="trend-line-path" class="svg-line-draw transition-all duration-500" d="M 25,140 L 87,140 L 149,140 L 211,140" fill="none" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
                   <circle id="node-0" class="transition-all duration-500" cx="25" cy="140" r="3.5" fill="#0F172A" />
                   <circle id="node-1" class="transition-all duration-500" cx="87" cy="140" r="3.5" fill="#0F172A" />
                   <circle id="node-2" class="transition-all duration-500" cx="149" cy="140" r="3.5" fill="#0F172A" />
                   <circle id="node-3" class="transition-all duration-500" cx="211" cy="140" r="6" fill="#FFFFFF" stroke="#0F172A" stroke-width="3" />
-                  <circle id="node-4" class="transition-all duration-500" cx="273" cy="140" r="3.5" fill="#0F172A" />
-                  <circle id="node-5" class="transition-all duration-500" cx="335" cy="140" r="3.5" fill="#0F172A" />
+                  <circle id="node-4" class="transition-all duration-500" cx="273" cy="140" r="3.5" fill="#0F172A" style="display:none" />
+                  <circle id="node-5" class="transition-all duration-500" cx="335" cy="140" r="3.5" fill="#0F172A" style="display:none" />
 
-                  <g id="trend-callout" class="transition-transform duration-500" transform="translate(222, 68)">
+                  <g id="trend-callout" class="transition-transform duration-500" transform="translate(220, 68)">
                     <rect x="0" y="0" width="132" height="46" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" />
-                    <text id="callout-title" x="10" y="18" font-size="11.5" font-weight="800" fill="#0F172A">0.0% siap</text>
+                    <text id="callout-title" x="10" y="18" font-size="11.5" font-weight="800" fill="#0F172A">0.0% actual</text>
                     <text id="callout-sub" x="10" y="34" font-size="9.2" font-weight="600" fill="#64748B">Plan 0.0% • 11 Dis</text>
                   </g>
                   <text x="25" y="162" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94A3B8">16 NOV</text>
@@ -990,7 +990,7 @@
             </div>
             <div>
               <label for="modal-edit-status" class="block text-[11px] font-bold text-slate-600 mb-1">Status Tugasan</label>
-              <select id="modal-edit-status" class="w-full px-3 py-2 rounded-xl bg-white text-xs font-bold text-[#0F172A] border border-slate-200 focus:outline-none">
+              <select id="modal-edit-status" onchange="handleModalStatusChange(this.value)" class="w-full px-3 py-2 rounded-xl bg-white text-xs font-bold text-[#0F172A] border border-slate-200 focus:outline-none">
                 <option value="Not Started">Not Started</option>
                 <option value="In Progress">In Progress</option>
                 <option value="Completed">Completed</option>
@@ -1496,12 +1496,18 @@
       "2026-12-28", "2026-12-29", "2026-12-30"
     ];
 
+    function getEffectiveProgressPct(t) {
+      if (!t || t.phase === "Training") return 0;
+      if (t.status === "Completed") return 100;
+      return Math.max(0, Math.min(100, Number(t.progressPct) || 0));
+    }
+
     function computeWeightedMetrics(tasks) {
       const validTasks = (tasks || []).filter((t) => Number(t.manDays) > 0);
       const totalMD = validTasks.reduce((sum, t) => sum + Number(t.manDays), 0);
       const completedMD = validTasks.reduce((sum, t) => {
         const md = Number(t.manDays);
-        const pct = Math.max(0, Math.min(100, Number(t.progressPct) || 0));
+        const pct = getEffectiveProgressPct(t);
         return sum + (md * pct) / 100;
       }, 0);
       const weightedPct = totalMD > 0 ? (completedMD / totalMD) * 100 : 0;
@@ -1516,27 +1522,26 @@
     function computePlannedVsActual(tasks, refDateStr = "2026-12-11") {
       const validTasks = (tasks || []).filter((t) => t.phase !== "Training" && t.start !== "TBC" && Number(t.manDays) > 0);
       const totalMD = validTasks.reduce((sum, t) => sum + Number(t.manDays), 0);
-      const refMs = new Date(`${refDateStr}T23:59:59`).getTime();
 
       let actualMD = 0;
       let plannedMD = 0;
 
       validTasks.forEach((t) => {
         const md = Number(t.manDays);
-        const pct = Math.max(0, Math.min(100, Number(t.progressPct) || 0));
+        const pct = getEffectiveProgressPct(t);
         actualMD += (md * pct) / 100;
 
-        const startMs = new Date(`${t.start}T00:00:00`).getTime();
-        const endMs = new Date(`${t.end}T23:59:59`).getTime();
-
+        const taskWorkdays = WORKDAYS.filter((d) => d >= t.start && d <= t.end);
         let plannedFrac = 0;
-        if (refMs >= endMs) {
-          plannedFrac = 1;
-        } else if (refMs >= startMs) {
-          const spanDays = Math.max(1, (endMs - startMs) / 86400000);
-          const elapsedDays = Math.max(0, (refMs - startMs) / 86400000);
-          plannedFrac = Math.min(1, elapsedDays / spanDays);
+
+        if (taskWorkdays.length > 0) {
+          const completedWorkdays = taskWorkdays.filter((d) => d <= refDateStr).length;
+          plannedFrac = completedWorkdays / taskWorkdays.length;
+        } else {
+          if (refDateStr >= t.end) plannedFrac = 1;
+          else if (refDateStr >= t.start) plannedFrac = 0.5;
         }
+
         plannedMD += md * plannedFrac;
       });
 
@@ -1561,15 +1566,15 @@
         t.workstream === "HH_KCK" &&
         t.start !== "TBC" &&
         t.end < todayRef &&
-        Number(t.progressPct) === 0 &&
+        getEffectiveProgressPct(t) === 0 &&
         t.status !== "Completed";
     }
 
     function isStatusMismatchTask(t) {
       if (t.phase === "Training") return false;
-      const pct = Number(t.progressPct) || 0;
-      const hasProgressButNotStarted = pct > 0 && t.status === "Not Started";
-      const completedButIncomplete = t.status === "Completed" && pct < 100;
+      const rawPct = Math.max(0, Math.min(100, Number(t.progressPct) || 0));
+      const hasProgressButNotStarted = rawPct > 0 && t.status === "Not Started";
+      const completedButIncomplete = t.status === "Completed" && rawPct < 100;
       return hasProgressButNotStarted || completedButIncomplete;
     }
 
@@ -1753,15 +1758,20 @@
       const safeMap = (overridesMap && typeof overridesMap === "object") ? overridesMap : {};
       BASELINE_TASKS.forEach((base, idx) => {
         const ov = safeMap[base.id];
-        ALL_TASKS[idx] = ov
-          ? {
-              ...base,
-              phase: (ov.phase !== undefined && ov.phase !== "") ? ov.phase : base.phase,
-              status: (ov.status !== undefined && ov.status !== "") ? ov.status : base.status,
-              progressPct: (ov.progressPct !== undefined && ov.progressPct !== "") ? Number(ov.progressPct) : base.progressPct,
-              syncNote: ov.syncNote || ""
-            }
-          : { ...base };
+        if (ov) {
+          const mergedStatus = (ov.status !== undefined && ov.status !== "") ? ov.status : base.status;
+          let mergedPct = (ov.progressPct !== undefined && ov.progressPct !== "") ? Number(ov.progressPct) : base.progressPct;
+          if (mergedStatus === "Completed" && mergedPct < 100) mergedPct = 100;
+          ALL_TASKS[idx] = {
+            ...base,
+            phase: (ov.phase !== undefined && ov.phase !== "") ? ov.phase : base.phase,
+            status: mergedStatus,
+            progressPct: mergedPct,
+            syncNote: ov.syncNote || ""
+          };
+        } else {
+          ALL_TASKS[idx] = { ...base };
+        }
       });
       refreshAllDashboardViews();
 
@@ -1846,8 +1856,8 @@
       if (msHhPct) msHhPct.textContent = `${hh.weightedPct.toFixed(1)}%`;
       if (msKioskPct) msKioskPct.textContent = `${kiosk.weightedPct.toFixed(1)}%`;
 
-      const activeDeliveryCount = deliveryTasks.filter((t) => Number(t.progressPct) > 0 || t.status === "In Progress" || t.status === "Completed").length;
-      const completedDeliveryCount = deliveryTasks.filter((t) => t.status === "Completed" || Number(t.progressPct) >= 100).length;
+      const activeDeliveryCount = deliveryTasks.filter((t) => getEffectiveProgressPct(t) > 0 || t.status === "In Progress" || t.status === "Completed").length;
+      const completedDeliveryCount = deliveryTasks.filter((t) => t.status === "Completed" || getEffectiveProgressPct(t) >= 100).length;
       const activeCountEl = document.getElementById("delivery-active-count");
       const totalMetaEl = document.getElementById("delivery-total-meta");
       const captionEl = document.getElementById("delivery-weighted-caption");
@@ -1955,25 +1965,35 @@
         : deliveryTasks;
 
       const currentMetrics = computeWeightedMetrics(pool);
+      const totalPoolMD = currentMetrics.totalMD;
       const currentPct = currentMetrics.weightedPct;
       const pvaStream = computePlannedVsActual(pool, "2026-12-11");
 
-      const calcCumulativeUpTo = (cutoffDate) => {
-        const subset = pool.filter((t) => t.start !== "TBC" && t.end <= cutoffDate);
-        if (subset.length === 0) return 0;
-        const subMD = subset.reduce((s, t) => s + Number(t.manDays), 0);
-        const subDoneMD = subset.reduce((s, t) => s + (Number(t.manDays) * (Number(t.progressPct) || 0)) / 100, 0);
-        return subMD > 0 ? (subDoneMD / subMD) * 100 : 0;
+      const calcActualCumulativePct = (cutoffDate) => {
+        if (totalPoolMD <= 0) return 0;
+        let earnedMD = 0;
+        pool.forEach((t) => {
+          if (t.start === "TBC") return;
+          const md = Number(t.manDays) || 0;
+          const pct = getEffectiveProgressPct(t);
+          if (t.end <= cutoffDate) {
+            earnedMD += (md * pct) / 100;
+          } else if (t.start <= cutoffDate) {
+            const taskDays = WORKDAYS.filter((d) => d >= t.start && d <= t.end);
+            const passedDays = taskDays.filter((d) => d <= cutoffDate).length;
+            const ratio = taskDays.length > 0 ? Math.min(1, passedDays / taskDays.length) : 0.5;
+            earnedMD += ((md * pct) / 100) * ratio;
+          }
+        });
+        return Number(((earnedMD / totalPoolMD) * 100).toFixed(1));
       };
 
       const calcPlannedUpTo = (cutoffDate) => computePlannedVsActual(pool, cutoffDate).plannedPct;
 
-      const p16Nov = calcCumulativeUpTo("2026-11-17");
-      const p23Nov = calcCumulativeUpTo("2026-11-23");
-      const p30Nov = calcCumulativeUpTo("2026-11-30");
+      const p16Nov = calcActualCumulativePct("2026-11-17");
+      const p23Nov = calcActualCumulativePct("2026-11-23");
+      const p30Nov = calcActualCumulativePct("2026-11-30");
       const p11Dis = currentPct;
-      const p17Dis = Math.min(100, Number((currentPct + ((100 - currentPct) * 0.45)).toFixed(1)));
-      const p30Dis = 100;
 
       const plan16Nov = calcPlannedUpTo("2026-11-17");
       const plan23Nov = calcPlannedUpTo("2026-11-23");
@@ -1987,15 +2007,10 @@
         return Math.round(140 - (clamped / 100) * 116);
       };
 
-      const ys = [
-        pctToY(p16Nov),
-        pctToY(p23Nov),
-        pctToY(p30Nov),
-        pctToY(p11Dis),
-        pctToY(p17Dis),
-        pctToY(p30Dis)
-      ];
+      const actualXs = [25, 87, 149, 211];
+      const actualYs = [pctToY(p16Nov), pctToY(p23Nov), pctToY(p30Nov), pctToY(p11Dis)];
 
+      const planXs = [25, 87, 149, 211, 273, 335];
       const pys = [
         pctToY(plan16Nov),
         pctToY(plan23Nov),
@@ -2005,12 +2020,11 @@
         pctToY(plan30Dis)
       ];
 
-      const xs = [25, 87, 149, 211, 273, 335];
-      const coords = xs.map((x, i) => `${x},${ys[i]}`);
-      const pcoords = xs.map((x, i) => `${x},${pys[i]}`);
-      const linePathStr = `M ${coords.join(" L ")}`;
+      const actualCoords = actualXs.map((x, i) => `${x},${actualYs[i]}`);
+      const pcoords = planXs.map((x, i) => `${x},${pys[i]}`);
+      const linePathStr = `M ${actualCoords.join(" L ")}`;
       const plannedPathStr = `M ${pcoords.join(" L ")}`;
-      const areaPathStr = `${linePathStr} L 335,142 L 25,142 Z`;
+      const areaPathStr = `${linePathStr} L 211,142 L 25,142 Z`;
 
       animateValue(document.getElementById("trend-big-pct"), currentPct, 1, "%");
       const deltaBadge = document.getElementById("trend-delta-badge");
@@ -2031,7 +2045,7 @@
 
       const calloutGroup = document.getElementById("trend-callout");
       if (calloutGroup) {
-        const calloutY = Math.max(12, Math.min(92, ys[3] - 24));
+        const calloutY = Math.max(14, Math.min(88, actualYs[3] - 22));
         calloutGroup.setAttribute("transform", `translate(220, ${calloutY})`);
       }
 
@@ -2055,9 +2069,17 @@
       const areaPath = document.getElementById("trend-area-path");
       if (areaPath) areaPath.setAttribute("d", areaPathStr);
 
-      ys.forEach((y, i) => {
+      actualYs.forEach((y, i) => {
         const node = document.getElementById(`node-${i}`);
-        if (node) node.setAttribute("cy", y);
+        if (node) {
+          node.style.display = "";
+          node.setAttribute("cy", y);
+        }
+      });
+
+      ["node-4", "node-5"].forEach((id) => {
+        const futureNode = document.getElementById(id);
+        if (futureNode) futureNode.style.display = "none";
       });
     }
 
@@ -2436,6 +2458,7 @@
       const phasesList = ["Planning", "Development", "Testing", "Deployment", "Training"];
 
       tbody.innerHTML = rows.map((t, idx) => {
+        const effectivePct = getEffectiveProgressPct(t);
         const wsBadge = t.workstream === "KIOSK"
           ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-sky-50 text-sky-800 border border-sky-200/70">Kiosk (11 Modul)</span>`
           : `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700">Handheld &amp; KCK</span>`;
@@ -2492,7 +2515,7 @@
             <td class="py-3.5 px-3 text-right font-bold text-[#0F172A] whitespace-nowrap">${t.manDays > 0 ? t.manDays.toFixed(1) : "TBC"}</td>
             <td class="py-3.5 px-3 text-right whitespace-nowrap">
               <div class="inline-flex items-center gap-2">
-                <span class="font-extrabold text-[#0F172A]">${t.progressPct}%</span>
+                <span class="font-extrabold text-[#0F172A]">${effectivePct}%</span>
                 <span class="text-[10px] font-semibold text-slate-400">(${t.status})</span>
               </div>
             </td>
@@ -2508,7 +2531,8 @@
       const modules = ALL_TASKS.filter((t) => t.isKioskModule);
       grid.innerHTML = modules.map((m, idx) => {
         const cleanName = m.task.replace("Develop Kiosk Module: ", "");
-        const earnedMD = ((Number(m.manDays) * (Number(m.progressPct) || 0)) / 100).toFixed(2);
+        const pct = getEffectiveProgressPct(m);
+        const earnedMD = ((Number(m.manDays) * pct) / 100).toFixed(2);
         return `
           <div onclick="openTaskModal('${m.id}')" style="animation-delay: ${idx * 45}ms" class="stagger-item p-5 rounded-3xl bg-[#F4F7FA] hover:bg-[#E8F0F7]/90 hover:-translate-y-1 hover:shadow-lg border border-slate-200/70 transition-all duration-300 cursor-pointer flex flex-col justify-between space-y-4">
             <div>
@@ -2521,7 +2545,7 @@
             </div>
             <div class="pt-3 border-t border-slate-200/70 flex items-center justify-between text-[11px] font-bold">
               <span class="text-slate-600">${m.displayDate}</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-white text-[#0F172A] border border-slate-200/80">Rekod: ${m.progressPct}%</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-white text-[#0F172A] border border-slate-200/80">Rekod: ${pct}%</span>
             </div>
           </div>
         `;
@@ -2577,7 +2601,7 @@
       const pendingCrossDeps = crossDeps.filter((t) => t.status !== "Completed");
 
       const updateSummaryNote = modifiedTasks.length > 0
-        ? ` [${modifiedTasks.length} kemas kini aktif disemak: ${modifiedTasks.slice(0, 3).map((m) => `${m.id} ${m.progressPct}%/${m.status}`).join(", ")}]`
+        ? ` [${modifiedTasks.length} kemas kini aktif disemak: ${modifiedTasks.slice(0, 3).map((m) => `${m.id} ${getEffectiveProgressPct(m)}%/${m.status}`).join(", ")}]`
         : "";
 
       const aud01Sev = overdueZeroHH.length > 0 ? "KRITIKAL" : "SEDERHANA";
@@ -2585,7 +2609,7 @@
         ? `${overdueZeroHH.length} Tugasan Tamat Sebelum 11 Dis Masih Merekodkan 0% Kemajuan (${overdueZeroMD.toFixed(1)} Man-Days)`
         : `Semua Tugasan HH/KCK Sebelum 11 Dis Telah Mempunyai Kemajuan / Kemas Kini (>0% atau Completed)`;
       const aud01Evidence = overdueZeroHH.length > 0
-        ? `Semakan semasa mendapati ${overdueZeroHH.map((t) => `#${t.no} (${t.task}, tamat ${t.displayDate}, ${t.progressPct}%, ${t.status})`).join("; ")} masih 0% dan belum selesai.${updateSummaryNote}`
+        ? `Semakan semasa mendapati ${overdueZeroHH.map((t) => `#${t.no} (${t.task}, tamat ${t.displayDate}, ${getEffectiveProgressPct(t)}%, ${t.status})`).join("; ")} masih 0% dan belum selesai.${updateSummaryNote}`
         : `Tiada lagi tugasan HH/KCK tamat sebelum 11 Dis yang kekal pada 0% tanpa status Completed.${updateSummaryNote}`;
       const aud01Logic = overdueZeroHH.length > 0
         ? `Fasa ujian menyeluruh (#27: Test Handheld, KCK and Web Changes) berjalan 11–15 Dis. Jika tugasan 0% ini belum siap atau belum disahkan, pengujian menyeluruh sebelum deployment 16–17 Dis boleh terjejas.`
@@ -2595,16 +2619,16 @@
         : `Teruskan pemantauan rapi terhadap fasa ujian (#27 & #28) dan pastikan setiap kemas kini baharu direkodkan bersama nota penyelarasan.`;
 
       const aud02Sev = (hhTesting.status === "Completed" && hhWebCheck.status === "Completed") ? "SEDERHANA" : "KRITIKAL";
-      const aud02Evidence = `Jadual semasa merekodkan #26 (${hhPrepTest.displayDate} • ${hhPrepTest.progressPct}% • ${hhPrepTest.status}), #27 (${hhTesting.displayDate} • ${hhTesting.progressPct}% • ${hhTesting.status}), #28 (${hhWebCheck.displayDate} • ${hhWebCheck.progressPct}% • ${hhWebCheck.status}), dan deployment #29 (${hhDeploy.displayDate} • ${hhDeploy.progressPct}% • ${hhDeploy.status}).${updateSummaryNote}`;
+      const aud02Evidence = `Jadual semasa merekodkan #26 (${hhPrepTest.displayDate} • ${getEffectiveProgressPct(hhPrepTest)}% • ${hhPrepTest.status}), #27 (${hhTesting.displayDate} • ${getEffectiveProgressPct(hhTesting)}% • ${hhTesting.status}), #28 (${hhWebCheck.displayDate} • ${getEffectiveProgressPct(hhWebCheck)}% • ${hhWebCheck.status}), dan deployment #29 (${hhDeploy.displayDate} • ${getEffectiveProgressPct(hhDeploy)}% • ${hhDeploy.status}).${updateSummaryNote}`;
 
-      const aud03Sev = (kioskUAT.status === "Completed" || Number(kioskUAT.progressPct) >= 80) ? "SEDERHANA" : "TINGGI";
-      const aud03Evidence = `Tugasan #19 (${kioskUAT.displayDate} • ${kioskUAT.progressPct}% • ${kioskUAT.status}) diikuti oleh #20 (${kioskDeploy.displayDate} • ${kioskDeploy.progressPct}% • ${kioskDeploy.status}) untuk 11 modul kutipan.${updateSummaryNote}`;
+      const aud03Sev = (kioskUAT.status === "Completed" || getEffectiveProgressPct(kioskUAT) >= 80) ? "SEDERHANA" : "TINGGI";
+      const aud03Evidence = `Tugasan #19 (${kioskUAT.displayDate} • ${getEffectiveProgressPct(kioskUAT)}% • ${kioskUAT.status}) diikuti oleh #20 (${kioskDeploy.displayDate} • ${getEffectiveProgressPct(kioskDeploy)}% • ${kioskDeploy.status}) untuk 11 modul kutipan.${updateSummaryNote}`;
 
       const pendingOverlaps = kioskModules.filter((m) => ["K-12", "K-13", "K-15", "K-16"].includes(m.id) && m.status !== "Completed");
       const aud04Evidence = `Pasukan APP memikul ${appOnlyMD.toFixed(1)} daripada ${totalDeliveryMD.toFixed(1)} man-days keseluruhan (${appPct}%), dengan ${overlapPairs.length} pasangan modul Kiosk bertindih tarikh (${overlapPairs.join(", ")}). Baki modul sasaran (#12–#16) belum selesai: ${pendingOverlaps.length} modul.${updateSummaryNote}`;
 
       const aud05Sev = pendingCrossDeps.length === 0 ? "SEDERHANA" : "TINGGI";
-      const aud05Evidence = `Tugasan pelaporan/transaksi #20–#22 (${crossDeps.map((t) => `#${t.no}: ${t.progressPct}%/${t.status}`).join(", ")}) dijadualkan rilis 17 Dis, manakala modul Kiosk dilancarkan 29–30 Dis 2026.${updateSummaryNote}`;
+      const aud05Evidence = `Tugasan pelaporan/transaksi #20–#22 (${crossDeps.map((t) => `#${t.no}: ${getEffectiveProgressPct(t)}%/${t.status}`).join(", ")}) dijadualkan rilis 17 Dis, manakala modul Kiosk dilancarkan 29–30 Dis 2026.${updateSummaryNote}`;
 
       const aud06Evidence = `Semakan semasa mengesan ${statusMismatch.length} daripada ${deliveryTasks.length} tugasan yang mempunyai ketidakselarasan antara Kemajuan (%) dan Status${statusMismatch.length > 0 ? ` (${statusMismatch.slice(0, 4).map((t) => `#${t.no} ${t.progressPct}%="${t.status}"`).join(", ")})` : ""}, serta ${trainingTasks.length} sesi latihan berstatus "Not Scheduled" (TBC).${updateSummaryNote}`;
 
@@ -2680,8 +2704,8 @@
       const audit = computeDataDrivenAudit();
 
       const deliveryTasks = ALL_TASKS.filter((t) => t.phase !== "Training");
-      const inProgCount = deliveryTasks.filter((t) => t.status === "In Progress" || (Number(t.progressPct) > 0 && Number(t.progressPct) < 100 && t.status !== "Completed")).length;
-      const compCount = deliveryTasks.filter((t) => t.status === "Completed" || Number(t.progressPct) >= 100).length;
+      const inProgCount = deliveryTasks.filter((t) => t.status === "In Progress" || (getEffectiveProgressPct(t) > 0 && getEffectiveProgressPct(t) < 100 && t.status !== "Completed")).length;
+      const compCount = deliveryTasks.filter((t) => t.status === "Completed" || getEffectiveProgressPct(t) >= 100).length;
       const footerDots = document.getElementById("overview-audit-footer-dots");
       if (footerDots) {
         footerDots.innerHTML = `
@@ -2827,6 +2851,14 @@
       }
     }
 
+    function handleModalStatusChange(newStatus) {
+      const pctInput = document.getElementById("modal-edit-pct");
+      if (!pctInput) return;
+      if (newStatus === "Completed" && Number(pctInput.value) < 100) {
+        pctInput.value = "100";
+      }
+    }
+
     function openTaskModal(taskId) {
       const t = ALL_TASKS.find((x) => x.id === taskId);
       if (!t) return;
@@ -2837,12 +2869,12 @@
       document.getElementById("modal-title").textContent = `#${t.no} — ${t.task}`;
       document.getElementById("modal-dates").textContent = t.displayDate;
       document.getElementById("modal-mandays").textContent = t.manDays > 0 ? `${t.manDays} Man-Days` : "TBC";
-      document.getElementById("modal-progress").textContent = `${t.progressPct}% (${t.phase} • ${t.status})`;
+      document.getElementById("modal-progress").textContent = `${getEffectiveProgressPct(t)}% (${t.phase} • ${t.status})`;
       document.getElementById("modal-expected").textContent = t.expected;
 
       document.getElementById("modal-edit-phase").value = t.phase;
       document.getElementById("modal-edit-status").value = t.status;
-      document.getElementById("modal-edit-pct").value = t.progressPct;
+      document.getElementById("modal-edit-pct").value = getEffectiveProgressPct(t);
       document.getElementById("modal-edit-note").value = t.syncNote || "";
       document.getElementById("modal-save-feedback").classList.add("hidden");
 
@@ -2852,7 +2884,7 @@
       if (pinInput) pinInput.value = "";
       if (errEl) errEl.classList.add("hidden");
       if (readonlySummary) {
-        readonlySummary.textContent = `Fasa: ${t.phase} • Status Semasa: ${t.status} (${t.progressPct}%)${t.syncNote ? " • Nota: " + t.syncNote : ""}`;
+        readonlySummary.textContent = `Fasa: ${t.phase} • Status Semasa: ${t.status} (${getEffectiveProgressPct(t)}%)${t.syncNote ? " • Nota: " + t.syncNote : ""}`;
       }
       updateAdminModeUI();
 
@@ -2875,7 +2907,11 @@
       const newPhase = document.getElementById("modal-edit-phase").value;
       const newStatus = document.getElementById("modal-edit-status").value;
       const rawPct = Number(document.getElementById("modal-edit-pct").value);
-      const newPct = Math.max(0, Math.min(100, isNaN(rawPct) ? 0 : rawPct));
+      let newPct = Math.max(0, Math.min(100, isNaN(rawPct) ? 0 : rawPct));
+      if (newStatus === "Completed" && newPct < 100) {
+        newPct = 100;
+        document.getElementById("modal-edit-pct").value = "100";
+      }
       const newNote = document.getElementById("modal-edit-note").value.trim();
 
       const btn = document.getElementById("modal-save-sync-btn");
@@ -2939,7 +2975,7 @@
           r.end,
           r.manDays,
           r.status,
-          r.progressPct,
+          getEffectiveProgressPct(r),
           r.expected
         ].map(escapeCSV).join(","))
       ].join("\n");
