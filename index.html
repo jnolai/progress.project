@@ -693,7 +693,7 @@
               </div>
             </div>
 
-            <!-- QUICK EXCEPTION FILTER BUTTONS -->
+            <!-- QUICK EXCEPTION & RELEASE PHASE FILTER BUTTONS -->
             <div id="quick-task-filter-bar" class="flex flex-wrap items-center justify-between gap-3 pt-4">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mr-1">Penapis Pantas:</span>
@@ -708,8 +708,16 @@
                   <span>Status Tidak Selaras</span>
                   <span id="quick-count-mismatch" class="px-2 py-0.5 rounded-full bg-amber-600 text-white text-[10px] font-extrabold">0</span>
                 </button>
+                <button type="button" onclick="setQuickTaskFilter('TESTING_PHASE')" data-quick-filter="TESTING_PHASE" class="quick-filter-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-purple-50 text-purple-700 hover:bg-purple-100 border border-purple-200/80 transition-all duration-200 cursor-pointer">
+                  <span>Fasa Testing (Ujian)</span>
+                  <span id="quick-count-testing" class="px-2 py-0.5 rounded-full bg-purple-600 text-white text-[10px] font-extrabold">0</span>
+                </button>
+                <button type="button" onclick="setQuickTaskFilter('DEPLOYMENT_PHASE')" data-quick-filter="DEPLOYMENT_PHASE" class="quick-filter-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200/80 transition-all duration-200 cursor-pointer">
+                  <span>Fasa Deployment (Rilis)</span>
+                  <span id="quick-count-deployment" class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold">0</span>
+                </button>
               </div>
-              <span class="text-[11px] font-semibold text-slate-400">Rujukan tarikh tamat: &lt; 11 Dis 2026</span>
+              <span class="text-[11px] font-semibold text-slate-400">Rujukan: Lewat &lt; 11 Dis &bull; Rilis 17 &amp; 30 Dis 2026</span>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 my-4">
@@ -1482,6 +1490,14 @@
       return hasProgressButNotStarted || completedButIncomplete;
     }
 
+    function isTestingReleaseTask(t) {
+      return t.phase === "Testing" && t.start !== "TBC" && t.end <= "2026-12-30";
+    }
+
+    function isDeploymentReleaseTask(t) {
+      return t.phase === "Deployment" && t.start !== "TBC" && t.end <= "2026-12-30";
+    }
+
     function animateValue(el, targetVal, decimals = 0, suffix = "") {
       if (!el) return;
       const startVal = parseFloat(el.dataset.currentAnimated || "0") || 0;
@@ -2149,11 +2165,17 @@
     function updateQuickFilterButtonsUI() {
       const overdueCount = ALL_TASKS.filter((t) => isOverdueZeroTask(t, "2026-12-11")).length;
       const mismatchCount = ALL_TASKS.filter(isStatusMismatchTask).length;
+      const testingCount = ALL_TASKS.filter(isTestingReleaseTask).length;
+      const deploymentCount = ALL_TASKS.filter(isDeploymentReleaseTask).length;
 
       const ovBadge = document.getElementById("quick-count-overdue");
       const mmBadge = document.getElementById("quick-count-mismatch");
+      const tsBadge = document.getElementById("quick-count-testing");
+      const dpBadge = document.getElementById("quick-count-deployment");
       if (ovBadge) ovBadge.textContent = String(overdueCount);
       if (mmBadge) mmBadge.textContent = String(mismatchCount);
+      if (tsBadge) tsBadge.textContent = String(testingCount);
+      if (dpBadge) dpBadge.textContent = String(deploymentCount);
 
       document.querySelectorAll(".quick-filter-btn").forEach((btn) => {
         const key = btn.dataset.quickFilter;
@@ -2170,6 +2192,14 @@
           btn.className = isActive
             ? "quick-filter-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-amber-600 text-white border border-amber-700 shadow-xs transition-all duration-200 cursor-pointer"
             : "quick-filter-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-50 text-amber-800 hover:bg-amber-100 border border-amber-200/80 transition-all duration-200 cursor-pointer";
+        } else if (key === "TESTING_PHASE") {
+          btn.className = isActive
+            ? "quick-filter-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-purple-600 text-white border border-purple-700 shadow-xs transition-all duration-200 cursor-pointer"
+            : "quick-filter-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-purple-50 text-purple-700 hover:bg-purple-100 border border-purple-200/80 transition-all duration-200 cursor-pointer";
+        } else if (key === "DEPLOYMENT_PHASE") {
+          btn.className = isActive
+            ? "quick-filter-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-emerald-600 text-white border border-emerald-700 shadow-xs transition-all duration-200 cursor-pointer"
+            : "quick-filter-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200/80 transition-all duration-200 cursor-pointer";
         }
       });
     }
@@ -2201,6 +2231,8 @@
       return ALL_TASKS.filter((t) => {
         if (activeQuickTaskFilter === "OVERDUE_ZERO" && !isOverdueZeroTask(t, "2026-12-11")) return false;
         if (activeQuickTaskFilter === "STATUS_MISMATCH" && !isStatusMismatchTask(t)) return false;
+        if (activeQuickTaskFilter === "TESTING_PHASE" && !isTestingReleaseTask(t)) return false;
+        if (activeQuickTaskFilter === "DEPLOYMENT_PHASE" && !isDeploymentReleaseTask(t)) return false;
 
         if (ws === "HH_KCK" && t.workstream !== "HH_KCK") return false;
         if (ws === "KIOSK" && t.workstream !== "KIOSK") return false;
@@ -2270,6 +2302,12 @@
         }
         if (isStatusMismatchTask(t)) {
           flagTags.push(`<span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-amber-100 text-amber-800">Status Tidak Selaras</span>`);
+        }
+        if (isTestingReleaseTask(t)) {
+          flagTags.push(`<span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-purple-100 text-purple-700">Testing</span>`);
+        }
+        if (isDeploymentReleaseTask(t)) {
+          flagTags.push(`<span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-emerald-100 text-emerald-700">Deployment</span>`);
         }
 
         return `
