@@ -693,7 +693,26 @@
               </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 my-5">
+            <!-- QUICK EXCEPTION FILTER BUTTONS -->
+            <div id="quick-task-filter-bar" class="flex flex-wrap items-center justify-between gap-3 pt-4">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mr-1">Penapis Pantas:</span>
+                <button type="button" onclick="setQuickTaskFilter('ALL')" data-quick-filter="ALL" class="quick-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#0F172A] text-white transition-all duration-200 cursor-pointer">
+                  Semua Tugasan
+                </button>
+                <button type="button" onclick="setQuickTaskFilter('OVERDUE_ZERO')" data-quick-filter="OVERDUE_ZERO" class="quick-filter-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200/80 transition-all duration-200 cursor-pointer">
+                  <span>Lewat Tarikh (0%)</span>
+                  <span id="quick-count-overdue" class="px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-extrabold">0</span>
+                </button>
+                <button type="button" onclick="setQuickTaskFilter('STATUS_MISMATCH')" data-quick-filter="STATUS_MISMATCH" class="quick-filter-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-50 text-amber-800 hover:bg-amber-100 border border-amber-200/80 transition-all duration-200 cursor-pointer">
+                  <span>Status Tidak Selaras</span>
+                  <span id="quick-count-mismatch" class="px-2 py-0.5 rounded-full bg-amber-600 text-white text-[10px] font-extrabold">0</span>
+                </button>
+              </div>
+              <span class="text-[11px] font-semibold text-slate-400">Rujukan tarikh tamat: &lt; 11 Dis 2026</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 my-4">
               <select id="filter-workstream" onchange="renderTasksTable()" class="px-4 py-2.5 rounded-2xl bg-[#F4F7FA] text-xs font-bold text-[#0F172A] border border-slate-200/70 transition focus:outline-none">
                 <option value="ALL">Aliran: Semua (52 Tugasan)</option>
                 <option value="HH_KCK">Aliran: Handheld + KCK + Bank Code (30)</option>
@@ -1003,7 +1022,7 @@
     });
   </script>
 
-  <!-- CLIENT-SIDE SHORTCUT DETERRENT (NO FALSE-POSITIVE WINDOW DIFF) -->
+  <!-- CLIENT-SIDE SHORTCUT DETERRENT -->
   <script>
     function dismissDevtoolsGuard() {
       const overlay = document.getElementById("devtools-guard-overlay");
@@ -1407,6 +1426,7 @@
     }
 
     let currentTab = "overview";
+    let activeQuickTaskFilter = "ALL";
     let globalSearchQuery = "";
     let activeModalTaskId = null;
     let activeAuditSeverity = "ALL";
@@ -1428,10 +1448,6 @@
       "2026-12-28", "2026-12-29", "2026-12-30"
     ];
 
-    /* ========================================================================
-       WEIGHTED MAN-DAYS CALCULATION ENGINE
-       Formula: Weighted % = (Sum of (manDays * progressPct / 100)) / Total manDays * 100
-       ======================================================================== */
     function computeWeightedMetrics(tasks) {
       const validTasks = (tasks || []).filter((t) => Number(t.manDays) > 0);
       const totalMD = validTasks.reduce((sum, t) => sum + Number(t.manDays), 0);
@@ -1447,6 +1463,23 @@
         weightedPct: Number(weightedPct.toFixed(1)),
         taskCount: tasks.length
       };
+    }
+
+    function isOverdueZeroTask(t, todayRef = "2026-12-11") {
+      return t.phase !== "Training" &&
+        t.workstream === "HH_KCK" &&
+        t.start !== "TBC" &&
+        t.end < todayRef &&
+        Number(t.progressPct) === 0 &&
+        t.status !== "Completed";
+    }
+
+    function isStatusMismatchTask(t) {
+      if (t.phase === "Training") return false;
+      const pct = Number(t.progressPct) || 0;
+      const hasProgressButNotStarted = pct > 0 && t.status === "Not Started";
+      const completedButIncomplete = t.status === "Completed" && pct < 100;
+      return hasProgressButNotStarted || completedButIncomplete;
     }
 
     function animateValue(el, targetVal, decimals = 0, suffix = "") {
@@ -1866,6 +1899,7 @@
     }
 
     function filterAndGoToTasks(wsPreset) {
+      activeQuickTaskFilter = "ALL";
       document.getElementById("filter-workstream").value = wsPreset;
       document.getElementById("filter-phase").value = "ALL";
       document.getElementById("filter-team").value = "ALL";
@@ -1874,6 +1908,7 @@
     }
 
     function filterByTeamAndGoToTasks(teamName) {
+      activeQuickTaskFilter = "ALL";
       document.getElementById("filter-workstream").value = "ALL";
       document.getElementById("filter-phase").value = "ALL";
       const teamSelect = document.getElementById("filter-team");
@@ -2106,6 +2141,39 @@
       }
     }
 
+    function setQuickTaskFilter(filterKey) {
+      activeQuickTaskFilter = filterKey || "ALL";
+      renderTasksTable();
+    }
+
+    function updateQuickFilterButtonsUI() {
+      const overdueCount = ALL_TASKS.filter((t) => isOverdueZeroTask(t, "2026-12-11")).length;
+      const mismatchCount = ALL_TASKS.filter(isStatusMismatchTask).length;
+
+      const ovBadge = document.getElementById("quick-count-overdue");
+      const mmBadge = document.getElementById("quick-count-mismatch");
+      if (ovBadge) ovBadge.textContent = String(overdueCount);
+      if (mmBadge) mmBadge.textContent = String(mismatchCount);
+
+      document.querySelectorAll(".quick-filter-btn").forEach((btn) => {
+        const key = btn.dataset.quickFilter;
+        const isActive = key === activeQuickTaskFilter;
+        if (key === "ALL") {
+          btn.className = isActive
+            ? "quick-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#0F172A] text-white transition-all duration-200 cursor-pointer"
+            : "quick-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#F4F7FA] text-slate-600 hover:text-[#0F172A] border border-slate-200/70 transition-all duration-200 cursor-pointer";
+        } else if (key === "OVERDUE_ZERO") {
+          btn.className = isActive
+            ? "quick-filter-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-rose-600 text-white border border-rose-700 shadow-xs transition-all duration-200 cursor-pointer"
+            : "quick-filter-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200/80 transition-all duration-200 cursor-pointer";
+        } else if (key === "STATUS_MISMATCH") {
+          btn.className = isActive
+            ? "quick-filter-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-amber-600 text-white border border-amber-700 shadow-xs transition-all duration-200 cursor-pointer"
+            : "quick-filter-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-50 text-amber-800 hover:bg-amber-100 border border-amber-200/80 transition-all duration-200 cursor-pointer";
+        }
+      });
+    }
+
     function handleGlobalSearch(query) {
       globalSearchQuery = (query || "").trim().toLowerCase();
       if (globalSearchQuery && currentTab !== "tasks") {
@@ -2116,6 +2184,7 @@
     }
 
     function resetAllFilters() {
+      activeQuickTaskFilter = "ALL";
       document.getElementById("filter-workstream").value = "ALL";
       document.getElementById("filter-phase").value = "ALL";
       document.getElementById("filter-team").value = "ALL";
@@ -2130,6 +2199,9 @@
       const team = document.getElementById("filter-team")?.value || "ALL";
 
       return ALL_TASKS.filter((t) => {
+        if (activeQuickTaskFilter === "OVERDUE_ZERO" && !isOverdueZeroTask(t, "2026-12-11")) return false;
+        if (activeQuickTaskFilter === "STATUS_MISMATCH" && !isStatusMismatchTask(t)) return false;
+
         if (ws === "HH_KCK" && t.workstream !== "HH_KCK") return false;
         if (ws === "KIOSK" && t.workstream !== "KIOSK") return false;
         if (ws === "KIOSK_11" && !t.isKioskModule) return false;
@@ -2149,6 +2221,8 @@
     }
 
     function renderTasksTable() {
+      updateQuickFilterButtonsUI();
+
       const tbody = document.getElementById("tasks-table-body");
       const counter = document.getElementById("task-counter-pill");
       if (!tbody) return;
@@ -2190,6 +2264,14 @@
              </div>`
           : `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${phaseBadge}">${t.phase}</span>`;
 
+        const flagTags = [];
+        if (isOverdueZeroTask(t, "2026-12-11")) {
+          flagTags.push(`<span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-rose-100 text-rose-700">Lewat 0%</span>`);
+        }
+        if (isStatusMismatchTask(t)) {
+          flagTags.push(`<span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-amber-100 text-amber-800">Status Tidak Selaras</span>`);
+        }
+
         return `
           <tr onclick="openTaskModal('${t.id}')" style="animation-delay: ${Math.min(idx * 18, 360)}ms" class="stagger-item hover:bg-[#F4F7FA] transition-colors duration-200 cursor-pointer group">
             <td class="py-3.5 px-3 font-extrabold text-[#0F172A] whitespace-nowrap">#${t.no}</td>
@@ -2198,7 +2280,10 @@
               <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#0F172A] text-white">${t.team}</span>
             </td>
             <td class="py-3.5 px-3">
-              <div class="font-bold text-[#0F172A] group-hover:translate-x-0.5 transition-transform duration-200">${t.task}</div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="font-bold text-[#0F172A] group-hover:translate-x-0.5 transition-transform duration-200">${t.task}</span>
+                ${flagTags.join("")}
+              </div>
               <div class="text-[11px] text-slate-400 mt-0.5 line-clamp-1">${t.expected}</div>
             </td>
             <td class="py-3.5 px-3 whitespace-nowrap">${phaseCell}</td>
@@ -2256,17 +2341,10 @@
         );
       });
 
-      const overdueZeroHH = deliveryTasks.filter(
-        (t) => t.workstream === "HH_KCK" && t.end < todayRef && Number(t.progressPct) === 0 && t.status !== "Completed"
-      );
+      const overdueZeroHH = deliveryTasks.filter((t) => isOverdueZeroTask(t, todayRef));
       const overdueZeroMD = overdueZeroHH.reduce((sum, t) => sum + (Number(t.manDays) || 0), 0);
 
-      const statusMismatch = deliveryTasks.filter((t) => {
-        const pct = Number(t.progressPct) || 0;
-        const hasProgressButNotStarted = pct > 0 && t.status === "Not Started";
-        const completedButIncomplete = t.status === "Completed" && pct < 100;
-        return hasProgressButNotStarted || completedButIncomplete;
-      });
+      const statusMismatch = deliveryTasks.filter(isStatusMismatchTask);
 
       const teamTotals = {};
       deliveryTasks.forEach((t) => {
