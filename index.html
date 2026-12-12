@@ -40,7 +40,6 @@
       box-shadow: 0 8px 18px -4px rgba(15, 23, 42, 0.1);
     }
 
-    /* View & Staggered Entrance Animations */
     @keyframes viewFadeSlide {
       from {
         opacity: 0;
@@ -72,7 +71,6 @@
       animation: staggerItemIn 0.42s var(--ease-spring) forwards;
     }
 
-    /* Subtle Ambient Float for Isometric Stack */
     @keyframes gentleFloat {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-5px); }
@@ -92,7 +90,6 @@
       filter: drop-shadow(0 8px 14px rgba(15, 23, 42, 0.16));
     }
 
-    /* Equalizer Bars Ambient Wave */
     @keyframes eqPulse {
       0%, 100% { transform: scaleY(1); }
       50% { transform: scaleY(0.76); }
@@ -103,19 +100,16 @@
       animation: eqPulse 2.6s ease-in-out infinite;
     }
 
-    /* Progress Bar Smooth Fill */
     .progress-fill-anim {
       transition: width 0.85s var(--ease-spring);
     }
 
-    /* SVG Line Draw Transition */
     .svg-line-draw {
       stroke-dasharray: 600;
       stroke-dashoffset: 0;
       transition: stroke-dashoffset 0.75s var(--ease-spring);
     }
 
-    /* Modal Spring Transition */
     @keyframes modalPopIn {
       from {
         opacity: 0;
@@ -131,7 +125,6 @@
       animation: modalPopIn 0.34s var(--ease-spring) forwards;
     }
 
-    /* Interactive Button Tactile Press */
     button:active {
       transform: scale(0.97);
     }
@@ -161,6 +154,11 @@
   </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-[#0F172A] selection:text-white">
+
+  <!-- AUTO-CYCLE PROGRESS BAR (TOP EDGE) -->
+  <div id="autocycle-progress-track" class="fixed top-0 left-0 right-0 h-1 z-[60] bg-transparent pointer-events-none hidden">
+    <div id="autocycle-progress-fill" class="h-full bg-gradient-to-r from-emerald-400 via-[#5E8BB5] to-[#0F172A] w-0 transition-none"></div>
+  </div>
 
   <!-- CLIENT-SIDE CODE INSPECTION DETERRENT OVERLAY -->
   <div id="devtools-guard-overlay" class="fixed inset-0 z-[9999] hidden items-center justify-center bg-[#0B132B]/95 backdrop-blur-md p-6 text-white">
@@ -268,8 +266,22 @@
             </button>
           </div>
 
-          <!-- Right Status Badges, Page Resize, Search & Export CSV -->
+          <!-- Right Status Badges, Auto-Cycle, Page Resize, Search & Export CSV -->
           <div class="flex flex-wrap items-center gap-2">
+            <!-- Presentation Mode (Auto-Cycle) Control -->
+            <div class="inline-flex items-center bg-white rounded-full shadow-pill border border-slate-200/70 p-1 gap-1" title="Mod Pembentangan: Tukar tab automatik untuk monitor mesyuarat">
+              <button type="button" id="autocycle-toggle-btn" onclick="toggleAutoCycle()" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold text-[#0F172A] hover:bg-[#F4F7FA] transition cursor-pointer">
+                <span id="autocycle-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+                <span id="autocycle-label">Auto-Cycle</span>
+              </button>
+              <select id="autocycle-interval-select" onchange="updateAutoCycleInterval(this.value)" aria-label="Sela masa Auto-Cycle" class="px-2 py-1 rounded-full bg-[#F4F7FA] text-[11px] font-bold text-slate-700 focus:outline-none cursor-pointer">
+                <option value="5000">5s</option>
+                <option value="10000" selected>10s</option>
+                <option value="15000">15s</option>
+                <option value="30000">30s</option>
+              </select>
+            </div>
+
             <!-- Page Resize / Zoom Control -->
             <div class="inline-flex items-center bg-white rounded-full shadow-pill border border-slate-200/70 px-1.5 py-1 gap-1" title="Laraskan saiz paparan halaman">
               <button type="button" onclick="stepPageZoom(-10)" title="Kecilkan Halaman (-10%)" class="w-6 h-6 rounded-full hover:bg-[#F4F7FA] text-[#0F172A] font-extrabold text-xs flex items-center justify-center transition cursor-pointer">&minus;</button>
@@ -1260,7 +1272,7 @@
         : "";
       const isEditingInput = activeTag === "input" || activeTag === "textarea" || activeTag === "select";
 
-      if (!document.hidden && !isCurrentlySaving && !isModalOpen && !isEditingInput) {
+      if (!document.hidden && !isCurrentlySaving && !isModalOpen && !isEditingInput && !window.isAutoCycleActive) {
         window.location.reload();
       }
     }, AUTO_REFRESH_INTERVAL_MS);
@@ -1381,6 +1393,95 @@
       { id: "H-30", workstream: "HH_KCK", no: 30, team: "BA / Support", task: "Conduct Post-Deployment User Training (Handheld & KCK)", steps: "1. Prepare training materials for Handheld, KCK and EZPAY Web changes.\n2. Walk users through the updated payment, receipt, report and bank approval code flows.\n3. Record attendance, questions and notes.", expected: "Users trained and post-deployment completed.", start: "TBC", end: "TBC", displayDate: "Selepas 17 Dis (TBC)", manDays: 0, status: "Not Scheduled", phase: "Training", progressPct: 0, isKioskModule: false }
     ];
 
+    const AUTO_CYCLE_TABS = ["overview", "gantt", "tasks", "modules", "teams", "risks"];
+    let autoCycleTimerId = null;
+    let autoCycleRafId = null;
+    let autoCycleStartMs = 0;
+    let autoCycleDurationMs = 10000;
+    window.isAutoCycleActive = false;
+
+    function updateAutoCycleBadgeUI() {
+      const btn = document.getElementById("autocycle-toggle-btn");
+      const dot = document.getElementById("autocycle-dot");
+      const label = document.getElementById("autocycle-label");
+      const track = document.getElementById("autocycle-progress-track");
+
+      if (btn && dot && label) {
+        if (window.isAutoCycleActive) {
+          btn.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-[#0F172A] text-white transition cursor-pointer";
+          dot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-pulse";
+          label.textContent = "Auto-Cycle ON";
+        } else {
+          btn.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold text-[#0F172A] hover:bg-[#F4F7FA] transition cursor-pointer";
+          dot.className = "w-2 h-2 rounded-full bg-slate-400";
+          label.textContent = "Auto-Cycle";
+        }
+      }
+
+      if (track) {
+        if (window.isAutoCycleActive) track.classList.remove("hidden");
+        else track.classList.add("hidden");
+      }
+    }
+
+    function stepAutoCycleBar() {
+      const fill = document.getElementById("autocycle-progress-fill");
+      if (!window.isAutoCycleActive || !fill) return;
+      const elapsed = Date.now() - autoCycleStartMs;
+      const pct = Math.min(100, (elapsed / autoCycleDurationMs) * 100);
+      fill.style.width = `${pct.toFixed(1)}%`;
+      if (window.isAutoCycleActive) {
+        autoCycleRafId = requestAnimationFrame(stepAutoCycleBar);
+      }
+    }
+
+    function scheduleNextAutoCycleStep() {
+      clearTimeout(autoCycleTimerId);
+      cancelAnimationFrame(autoCycleRafId);
+      if (!window.isAutoCycleActive) return;
+
+      autoCycleStartMs = Date.now();
+      const fill = document.getElementById("autocycle-progress-fill");
+      if (fill) fill.style.width = "0%";
+      autoCycleRafId = requestAnimationFrame(stepAutoCycleBar);
+
+      autoCycleTimerId = setTimeout(() => {
+        const modal = document.getElementById("task-detail-modal");
+        const isModalOpen = modal && !modal.classList.contains("hidden");
+        const activeTag = document.activeElement && document.activeElement.tagName
+          ? document.activeElement.tagName.toLowerCase()
+          : "";
+        const isTyping = activeTag === "input" || activeTag === "textarea";
+
+        if (!document.hidden && !isModalOpen && !isTyping) {
+          const curIdx = AUTO_CYCLE_TABS.indexOf(currentTab);
+          const nextTab = AUTO_CYCLE_TABS[(curIdx + 1) % AUTO_CYCLE_TABS.length];
+          switchTab(nextTab, true);
+        }
+        scheduleNextAutoCycleStep();
+      }, autoCycleDurationMs);
+    }
+
+    function toggleAutoCycle() {
+      window.isAutoCycleActive = !window.isAutoCycleActive;
+      updateAutoCycleBadgeUI();
+      if (window.isAutoCycleActive) {
+        scheduleNextAutoCycleStep();
+      } else {
+        clearTimeout(autoCycleTimerId);
+        cancelAnimationFrame(autoCycleRafId);
+        const fill = document.getElementById("autocycle-progress-fill");
+        if (fill) fill.style.width = "0%";
+      }
+    }
+
+    function updateAutoCycleInterval(val) {
+      autoCycleDurationMs = Math.max(3000, Number(val) || 10000);
+      if (window.isAutoCycleActive) {
+        scheduleNextAutoCycleStep();
+      }
+    }
+
     let currentTab = "overview";
     let taskFilterWS = "ALL";
     let globalSearchQuery = "";
@@ -1404,7 +1505,6 @@
       "2026-12-28", "2026-12-29", "2026-12-30"
     ];
 
-    /* Smooth Number Counter Animation */
     function animateValue(el, targetVal, decimals = 0, suffix = "") {
       if (!el) return;
       const startVal = parseFloat(el.dataset.currentAnimated || "0") || 0;
@@ -1440,6 +1540,7 @@
 
     window.addEventListener("DOMContentLoaded", () => {
       updateAdminModeUI();
+      updateAutoCycleBadgeUI();
       refreshAllDashboardViews();
       runInitialCounters();
     });
@@ -1522,7 +1623,10 @@
       updateAdminModeUI();
     }
 
-    function switchTab(tabId) {
+    function switchTab(tabId, fromAutoCycle = false) {
+      if (!fromAutoCycle && window.isAutoCycleActive) {
+        scheduleNextAutoCycleStep();
+      }
       currentTab = tabId;
       if (tabId === "tasks" && typeof renderTasksTable === "function") {
         renderTasksTable();
