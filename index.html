@@ -338,6 +338,14 @@
                     <p class="mt-2.5 text-sm text-slate-500 leading-relaxed max-w-xl">
                       Prestasi berwajaran EZPAY berada pada <strong id="hero-overall-pct" class="text-[#0F172A] font-bold">0.0%</strong> (<span id="hero-completed-md" class="font-bold text-[#0F172A]">0.0</span> / <span id="hero-total-md" class="font-bold text-[#0F172A]">83.0</span> <em>man-days</em> &bull; 50 tugasan teknikal + 2 latihan TBC) menjelang <em>deployment</em> fasa 1 (<strong class="text-[#0F172A]">17 Dis</strong>) dan fasa 2 (<strong class="text-[#0F172A]">30 Dis 2026</strong>).
                     </p>
+                    <div id="pva-overview-strip" class="mt-3 p-3 rounded-2xl bg-[#F4F7FA] border border-slate-200/70 flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <span class="font-bold text-slate-600">
+                        Rujukan 11 Dis 2026: Planned <strong id="pva-planned-pct" class="text-[#0F172A]">0.0%</strong> vs Actual <strong id="pva-actual-pct" class="text-[#0F172A]">0.0%</strong>
+                      </span>
+                      <span id="pva-variance-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-200 text-slate-700">
+                        Jurang: 0.0% (0.0 md)
+                      </span>
+                    </div>
                   </div>
 
                   <div class="space-y-2.5 pt-1">
@@ -1286,7 +1294,7 @@
     });
   </script>
 
-  <!-- CORE DATA & WEIGHTED MAN-DAYS ANALYTICS ENGINE -->
+  <!-- CORE DATA, WEIGHTED MAN-DAYS & PLANNED VS ACTUAL ENGINE -->
   <script>
     const ALL_TASKS = [
       { id: "K-1", workstream: "KIOSK", no: 1, team: "BA", task: "Confirm Kiosk Module Requirements", steps: "1. Review the 11 Kiosk modules and the existing Handheld payment steps.\n2. Confirm the details, payment steps and receipts needed for each module.", expected: "Confirmed scope and payment steps for all 11 modules.", start: "2026-11-23", end: "2026-11-23", displayDate: "23 Nov 2026", manDays: 2.0, status: "Not Started", phase: "Planning", progressPct: 5, isKioskModule: false },
@@ -1470,6 +1478,49 @@
         completedMD: Number(completedMD.toFixed(2)),
         weightedPct: Number(weightedPct.toFixed(1)),
         taskCount: tasks.length
+      };
+    }
+
+    function computePlannedVsActual(tasks, refDateStr = "2026-12-11") {
+      const validTasks = (tasks || []).filter((t) => t.phase !== "Training" && t.start !== "TBC" && Number(t.manDays) > 0);
+      const totalMD = validTasks.reduce((sum, t) => sum + Number(t.manDays), 0);
+      const refMs = new Date(`${refDateStr}T23:59:59`).getTime();
+
+      let actualMD = 0;
+      let plannedMD = 0;
+
+      validTasks.forEach((t) => {
+        const md = Number(t.manDays);
+        const pct = Math.max(0, Math.min(100, Number(t.progressPct) || 0));
+        actualMD += (md * pct) / 100;
+
+        const startMs = new Date(`${t.start}T00:00:00`).getTime();
+        const endMs = new Date(`${t.end}T23:59:59`).getTime();
+
+        let plannedFrac = 0;
+        if (refMs >= endMs) {
+          plannedFrac = 1;
+        } else if (refMs >= startMs) {
+          const spanDays = Math.max(1, (endMs - startMs) / 86400000);
+          const elapsedDays = Math.max(0, (refMs - startMs) / 86400000);
+          plannedFrac = Math.min(1, elapsedDays / spanDays);
+        }
+        plannedMD += md * plannedFrac;
+      });
+
+      const actualPct = totalMD > 0 ? (actualMD / totalMD) * 100 : 0;
+      const plannedPct = totalMD > 0 ? (plannedMD / totalMD) * 100 : 0;
+      const variancePct = actualPct - plannedPct;
+      const varianceMD = actualMD - plannedMD;
+
+      return {
+        totalMD: Number(totalMD.toFixed(1)),
+        actualMD: Number(actualMD.toFixed(2)),
+        plannedMD: Number(plannedMD.toFixed(2)),
+        actualPct: Number(actualPct.toFixed(1)),
+        plannedPct: Number(plannedPct.toFixed(1)),
+        variancePct: Number(variancePct.toFixed(1)),
+        varianceMD: Number(varianceMD.toFixed(2))
       };
     }
 
@@ -1705,12 +1756,31 @@
       const hh = computeWeightedMetrics(hhTasks);
       const kiosk = computeWeightedMetrics(kioskTasks);
       const dreamsWeb = computeWeightedMetrics(dreamsWebTasks);
+      const pvaOverall = computePlannedVsActual(deliveryTasks, "2026-12-11");
 
       animateValue(document.getElementById("hero-overall-pct"), overall.weightedPct, 1, "%");
       const compMdEl = document.getElementById("hero-completed-md");
       const totMdEl = document.getElementById("hero-total-md");
       if (compMdEl) compMdEl.textContent = overall.completedMD.toFixed(1);
       if (totMdEl) totMdEl.textContent = overall.totalMD.toFixed(1);
+
+      const plannedPctEl = document.getElementById("pva-planned-pct");
+      const actualPctEl = document.getElementById("pva-actual-pct");
+      const varBadgeEl = document.getElementById("pva-variance-badge");
+      if (plannedPctEl) plannedPctEl.textContent = `${pvaOverall.plannedPct.toFixed(1)}% (${pvaOverall.plannedMD.toFixed(1)} md)`;
+      if (actualPctEl) actualPctEl.textContent = `${pvaOverall.actualPct.toFixed(1)}% (${pvaOverall.actualMD.toFixed(1)} md)`;
+      if (varBadgeEl) {
+        const sign = pvaOverall.variancePct > 0 ? "+" : "";
+        const mdSign = pvaOverall.varianceMD > 0 ? "+" : "";
+        varBadgeEl.textContent = `Jurang: ${sign}${pvaOverall.variancePct.toFixed(1)}% (${mdSign}${pvaOverall.varianceMD.toFixed(1)} md)`;
+        if (pvaOverall.variancePct < -1) {
+          varBadgeEl.className = "px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-rose-100 text-rose-700";
+        } else if (pvaOverall.variancePct > 1) {
+          varBadgeEl.className = "px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800";
+        } else {
+          varBadgeEl.className = "px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-200 text-slate-700";
+        }
+      }
 
       animateValue(document.getElementById("hero-hh-pct"), Math.round(hh.weightedPct), 0, "%");
       const hhBadge = document.getElementById("hero-hh-md-badge");
@@ -2369,6 +2439,8 @@
       const todayRef = "2026-12-11";
       const deliveryTasks = ALL_TASKS.filter((t) => t.phase !== "Training");
       const trainingTasks = ALL_TASKS.filter((t) => t.phase === "Training");
+      const pva = computePlannedVsActual(deliveryTasks, todayRef);
+
       const modifiedTasks = ALL_TASKS.filter((t) => {
         const base = BASELINE_TASKS.find((b) => b.id === t.id);
         return base && (
@@ -2497,6 +2569,7 @@
       ];
 
       return {
+        pva,
         overdueZeroCount: overdueZeroHH.length,
         overdueZeroMD,
         statusMismatchCount: statusMismatch.length,
@@ -2546,28 +2619,29 @@
         }
       });
 
+      const varSign = audit.pva.variancePct > 0 ? "+" : "";
       const kpiStrip = document.getElementById("ai-audit-kpi-strip");
       if (kpiStrip) {
         kpiStrip.innerHTML = `
-          <div class="stagger-item p-4 rounded-2xl bg-rose-50/70 border border-rose-200/80 hover:-translate-y-0.5 transition-all duration-300" style="animation-delay: 0ms">
+          <div class="stagger-item p-4 rounded-2xl bg-[#F4F7FA] border border-slate-200/80 hover:-translate-y-0.5 transition-all duration-300" style="animation-delay: 0ms">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Planned vs. Actual (11 Dis)</div>
+            <div class="text-2xl font-extrabold text-[#0F172A] mt-1">${audit.pva.plannedPct.toFixed(1)}% <span class="text-sm font-bold text-slate-400">vs</span> ${audit.pva.actualPct.toFixed(1)}%</div>
+            <div class="text-[11px] font-bold ${audit.pva.variancePct < 0 ? "text-rose-700" : "text-emerald-700"} mt-0.5">Jurang: ${varSign}${audit.pva.variancePct.toFixed(1)}% (${audit.pva.plannedMD.toFixed(1)} md dirancang vs ${audit.pva.actualMD.toFixed(1)} md)</div>
+          </div>
+          <div class="stagger-item p-4 rounded-2xl bg-rose-50/70 border border-rose-200/80 hover:-translate-y-0.5 transition-all duration-300" style="animation-delay: 50ms">
             <div class="text-[10px] font-extrabold uppercase tracking-wider text-rose-700">Tugasan Lewat Tarikh (0%)</div>
             <div class="text-2xl font-extrabold text-rose-900 mt-1">${audit.overdueZeroCount} Tugasan</div>
             <div class="text-[11px] font-semibold text-rose-700 mt-0.5">${audit.overdueZeroMD.toFixed(1)} man-days HH/KCK (&lt;11 Dis)</div>
           </div>
-          <div class="stagger-item p-4 rounded-2xl bg-amber-50/70 border border-amber-200/80 hover:-translate-y-0.5 transition-all duration-300" style="animation-delay: 50ms">
+          <div class="stagger-item p-4 rounded-2xl bg-amber-50/70 border border-amber-200/80 hover:-translate-y-0.5 transition-all duration-300" style="animation-delay: 100ms">
             <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-800">Ketidakselarasan Status</div>
             <div class="text-2xl font-extrabold text-amber-950 mt-1">${audit.statusMismatchCount} / ${audit.totalDeliveryCount}</div>
             <div class="text-[11px] font-semibold text-amber-800 mt-0.5">Disemak automatik selepas kemas kini</div>
           </div>
-          <div class="stagger-item p-4 rounded-2xl bg-[#F4F7FA] border border-slate-200/80 hover:-translate-y-0.5 transition-all duration-300" style="animation-delay: 100ms">
+          <div class="stagger-item p-4 rounded-2xl bg-[#F4F7FA] border border-slate-200/80 hover:-translate-y-0.5 transition-all duration-300" style="animation-delay: 150ms">
             <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Kemas Kini Disemak</div>
             <div class="text-2xl font-extrabold text-[#0F172A] mt-1">${audit.modifiedCount} Rekod</div>
             <div class="text-[11px] font-semibold text-slate-500 mt-0.5">Pasukan APP: ${audit.appOnlyMD.toFixed(1)} md (${audit.appPct}%)</div>
-          </div>
-          <div class="stagger-item p-4 rounded-2xl bg-[#F4F7FA] border border-slate-200/80 hover:-translate-y-0.5 transition-all duration-300" style="animation-delay: 150ms">
-            <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Penampan UAT &amp; Latihan</div>
-            <div class="text-2xl font-extrabold text-[#0F172A] mt-1">1 Hari &bull; ${audit.trainingCount} TBC</div>
-            <div class="text-[11px] font-semibold text-slate-500 mt-0.5">UAT Kiosk 28 Dis &bull; Latihan belum jadual</div>
           </div>
         `;
       }
