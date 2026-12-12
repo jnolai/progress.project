@@ -880,7 +880,7 @@
                 </div>
                 <h2 class="text-2xl font-extrabold text-[#0F172A] mt-1">Taksiran AI &amp; Pelan Penambahbaikan Projek</h2>
                 <p class="text-xs sm:text-sm text-slate-500 mt-1 max-w-3xl">
-                  Setiap penemuan dan cadangan di bawah dikira secara deterministik daripada <strong class="text-[#0F172A]">52 baris tugasan (83 man-days)</strong> dalam sumber data prestasi CR DBKL (10-12-2026).
+                  Setiap penemuan dan cadangan di bawah dikira secara dinamik daripada <strong class="text-[#0F172A]">52 rekod tugasan (83 man-days)</strong> serta sebarang kemas kini terkini yang telah diselaraskan.
                 </p>
               </div>
 
@@ -2126,23 +2126,35 @@
       const todayRef = "2026-12-11";
       const deliveryTasks = ALL_TASKS.filter((t) => t.phase !== "Training");
       const trainingTasks = ALL_TASKS.filter((t) => t.phase === "Training");
+      const modifiedTasks = ALL_TASKS.filter((t) => {
+        const base = BASELINE_TASKS.find((b) => b.id === t.id);
+        return base && (
+          t.phase !== base.phase ||
+          t.status !== base.status ||
+          Number(t.progressPct) !== Number(base.progressPct) ||
+          (t.syncNote || "") !== (base.syncNote || "")
+        );
+      });
 
       const overdueZeroHH = deliveryTasks.filter(
-        (t) => t.workstream === "HH_KCK" && t.end < todayRef && Number(t.progressPct) === 0
+        (t) => t.workstream === "HH_KCK" && t.end < todayRef && Number(t.progressPct) === 0 && t.status !== "Completed"
       );
-      const overdueZeroMD = overdueZeroHH.reduce((sum, t) => sum + t.manDays, 0);
+      const overdueZeroMD = overdueZeroHH.reduce((sum, t) => sum + (Number(t.manDays) || 0), 0);
 
-      const statusMismatch = deliveryTasks.filter(
-        (t) => Number(t.progressPct) > 0 && t.status === "Not Started"
-      );
+      const statusMismatch = deliveryTasks.filter((t) => {
+        const pct = Number(t.progressPct) || 0;
+        const hasProgressButNotStarted = pct > 0 && t.status === "Not Started";
+        const completedButIncomplete = t.status === "Completed" && pct < 100;
+        return hasProgressButNotStarted || completedButIncomplete;
+      });
 
       const teamTotals = {};
       deliveryTasks.forEach((t) => {
-        teamTotals[t.team] = (teamTotals[t.team] || 0) + t.manDays;
+        teamTotals[t.team] = (teamTotals[t.team] || 0) + (Number(t.manDays) || 0);
       });
-      const totalDeliveryMD = deliveryTasks.reduce((acc, t) => acc + t.manDays, 0);
+      const totalDeliveryMD = deliveryTasks.reduce((acc, t) => acc + (Number(t.manDays) || 0), 0);
       const appOnlyMD = teamTotals["APP"] || 0;
-      const appPct = ((appOnlyMD / totalDeliveryMD) * 100).toFixed(1);
+      const appPct = totalDeliveryMD > 0 ? ((appOnlyMD / totalDeliveryMD) * 100).toFixed(1) : "0.0";
 
       const kioskModules = deliveryTasks.filter((t) => t.isKioskModule);
       const overlapPairs = [];
@@ -2161,28 +2173,63 @@
       const hhWebCheck = ALL_TASKS.find((t) => t.id === "H-28");
       const hhDeploy = ALL_TASKS.find((t) => t.id === "H-29");
       const crossDeps = ALL_TASKS.filter((t) => ["H-20", "H-21", "H-22"].includes(t.id));
+      const pendingCrossDeps = crossDeps.filter((t) => t.status !== "Completed");
+
+      const updateSummaryNote = modifiedTasks.length > 0
+        ? ` [${modifiedTasks.length} kemas kini aktif disemak: ${modifiedTasks.slice(0, 3).map((m) => `${m.id} ${m.progressPct}%/${m.status}`).join(", ")}]`
+        : "";
+
+      const aud01Sev = overdueZeroHH.length > 0 ? "KRITIKAL" : "SEDERHANA";
+      const aud01Title = overdueZeroHH.length > 0
+        ? `${overdueZeroHH.length} Tugasan Tamat Sebelum 11 Dis Masih Merekodkan 0% Kemajuan (${overdueZeroMD.toFixed(1)} Man-Days)`
+        : `Semua Tugasan HH/KCK Sebelum 11 Dis Telah Mempunyai Kemajuan / Kemas Kini (>0% atau Completed)`;
+      const aud01Evidence = overdueZeroHH.length > 0
+        ? `Semakan semasa mendapati ${overdueZeroHH.map((t) => `#${t.no} (${t.task}, tamat ${t.displayDate}, ${t.progressPct}%, ${t.status})`).join("; ")} masih 0% dan belum selesai.${updateSummaryNote}`
+        : `Tiada lagi tugasan HH/KCK tamat sebelum 11 Dis yang kekal pada 0% tanpa status Completed.${updateSummaryNote}`;
+      const aud01Logic = overdueZeroHH.length > 0
+        ? `Fasa ujian menyeluruh (#27: Test Handheld, KCK and Web Changes) berjalan 11–15 Dis. Jika tugasan 0% ini belum siap atau belum disahkan, pengujian menyeluruh sebelum deployment 16–17 Dis boleh terjejas.`
+        : `Kemajuan pada tugasan terdahulu telah dikemas kini; pastikan aliran ujian (#27) dan semakan Web (#28) disahkan secara berperingkat sebelum deployment 16–17 Dis.`;
+      const aud01Rec = overdueZeroHH.length > 0
+        ? `Sahkan status sebenar ${overdueZeroHH.length} tugasan ini bersama pasukan berkaitan hari ini dan kemas kini peratusan/status selepas disemak.`
+        : `Teruskan pemantauan rapi terhadap fasa ujian (#27 & #28) dan pastikan setiap kemas kini baharu direkodkan bersama nota penyelarasan.`;
+
+      const aud02Sev = (hhTesting.status === "Completed" && hhWebCheck.status === "Completed") ? "SEDERHANA" : "KRITIKAL";
+      const aud02Evidence = `Jadual semasa merekodkan #26 (${hhPrepTest.displayDate} • ${hhPrepTest.progressPct}% • ${hhPrepTest.status}), #27 (${hhTesting.displayDate} • ${hhTesting.progressPct}% • ${hhTesting.status}), #28 (${hhWebCheck.displayDate} • ${hhWebCheck.progressPct}% • ${hhWebCheck.status}), dan deployment #29 (${hhDeploy.displayDate} • ${hhDeploy.progressPct}% • ${hhDeploy.status}).${updateSummaryNote}`;
+
+      const aud03Sev = (kioskUAT.status === "Completed" || Number(kioskUAT.progressPct) >= 80) ? "SEDERHANA" : "TINGGI";
+      const aud03Evidence = `Tugasan #19 (${kioskUAT.displayDate} • ${kioskUAT.progressPct}% • ${kioskUAT.status}) diikuti oleh #20 (${kioskDeploy.displayDate} • ${kioskDeploy.progressPct}% • ${kioskDeploy.status}) untuk 11 modul kutipan.${updateSummaryNote}`;
+
+      const pendingOverlaps = kioskModules.filter((m) => ["K-12", "K-13", "K-15", "K-16"].includes(m.id) && m.status !== "Completed");
+      const aud04Evidence = `Pasukan APP memikul ${appOnlyMD.toFixed(1)} daripada ${totalDeliveryMD.toFixed(1)} man-days keseluruhan (${appPct}%), dengan ${overlapPairs.length} pasangan modul Kiosk bertindih tarikh (${overlapPairs.join(", ")}). Baki modul sasaran (#12–#16) belum selesai: ${pendingOverlaps.length} modul.${updateSummaryNote}`;
+
+      const aud05Sev = pendingCrossDeps.length === 0 ? "SEDERHANA" : "TINGGI";
+      const aud05Evidence = `Tugasan pelaporan/transaksi #20–#22 (${crossDeps.map((t) => `#${t.no}: ${t.progressPct}%/${t.status}`).join(", ")}) dijadualkan rilis 17 Dis, manakala modul Kiosk dilancarkan 29–30 Dis 2026.${updateSummaryNote}`;
+
+      const aud06Sev = statusMismatch.length === 0 ? "SEDERHANA" : "SEDERHANA";
+      const aud06Evidence = `Semakan semasa mengesan ${statusMismatch.length} daripada ${deliveryTasks.length} tugasan yang mempunyai ketidakselarasan antara Kemajuan (%) dan Status${statusMismatch.length > 0 ? ` (${statusMismatch.slice(0, 4).map((t) => `#${t.no} ${t.progressPct}%="${t.status}"`).join(", ")})` : ""}, serta ${trainingTasks.length} sesi latihan berstatus "Not Scheduled" (TBC).${updateSummaryNote}`;
 
       const findings = [
         {
-          id: "AUD-01", severity: "KRITIKAL", priority: "P1 • Segera (Hari Ini)", streamLabel: "Handheld + KCK + Bank Code",
-          title: `${overdueZeroHH.length} Tugasan Tamat Sebelum 11 Dis Masih Merekodkan 0% Kemajuan (${overdueZeroMD.toFixed(1)} Man-Days)`,
-          evidence: `Sumber data prestasi menunjukkan tugasan ${overdueZeroHH.map((t) => `#${t.no} (${t.task}, tamat ${t.displayDate})`).join("; ")} mempunyai tarikh tamat sebelum 11 Dis 2026 tetapi lajur Progress (%) masih 0%.`,
-          logicAnalysis: `Fasa ujian menyeluruh (#27: Test Handheld, KCK and Web Changes) bermula hari ini (11 Dis) hingga 15 Dis. Jika fungsi Bank QR (#11), sambungan KCK ke DREAMS (#13), dan Bank Approval Code (#25) belum siap, skrip ujian BA tidak dapat dijalankan sepenuhnya sebelum deployment 16–17 Dis.`,
-          recommendation: `Sahkan status sebenar 6 tugasan ini bersama pasukan APP, Backend/API dan Web hari ini; dahulukan pengujian modul yang telah siap dahulu sambil menutup baki pembangunan kritikal sebelum 13 Dis.`,
-          owner: "Backend/API, APP & Web", targetDate: "11 – 13 Dis 2026", relatedIds: overdueZeroHH.map((t) => t.id)
+          id: "AUD-01", severity: aud01Sev, priority: "P1 • Segera (Hari Ini)", streamLabel: "Handheld + KCK + Bank Code",
+          title: aud01Title,
+          evidence: aud01Evidence,
+          logicAnalysis: aud01Logic,
+          recommendation: aud01Rec,
+          owner: "Backend/API, APP & Web", targetDate: "11 – 13 Dis 2026",
+          relatedIds: overdueZeroHH.length > 0 ? overdueZeroHH.map((t) => t.id) : ["H-11", "H-13", "H-25"]
         },
         {
-          id: "AUD-02", severity: "KRITIKAL", priority: "P2 • 11 – 15 Dis", streamLabel: "Handheld + KCK + Bank Code",
+          id: "AUD-02", severity: aud02Sev, priority: "P2 • 11 – 15 Dis", streamLabel: "Handheld + KCK + Bank Code",
           title: `Jarak Masa Ujian & Semakan Akhir (#27 & #28) Berbanding Deployment (#29 pada 16–17 Dis)`,
-          evidence: `Dalam jadual tugasan HH & KCK, penyediaan kes ujian (#26) dijadualkan pada ${hhPrepTest.displayDate}, diikuti ujian perubahan (#27) pada ${hhTesting.displayDate} dan semakan akhir Web (#28) pada ${hhWebCheck.displayDate}, manakala deployment (#29) dijadualkan pada ${hhDeploy.displayDate}.`,
-          logicAnalysis: `Tempoh ujian (#27: 11–15 Dis) dan semakan akhir Web (#28: 11–14 Dis) berjalan serentak tanpa penampan berasingan sebelum deployment bermula pada 16 Dis. Sebarang isu yang ditemui pada penghujung 14–15 Dis perlu diselesaikan segera agar tidak menjejaskan pelepasan 16–17 Dis.`,
-          recommendation: `Catat dan sahkan hasil ujian serta pengesahan pengguna mengikut modul secara berperingkat dari 11 hingga 14 Dis (selari dengan #28), supaya hari terakhir (#27 pada 15 Dis) hanya memfokuskan penutupan isu minor sebelum deployment 16–17 Dis.`,
+          evidence: aud02Evidence,
+          logicAnalysis: `Tempoh ujian (#27: 11–15 Dis) dan semakan akhir Web (#28: 11–14 Dis) berjalan serentak sebelum deployment bermula pada 16 Dis. Kemas kini status ujian & semakan akhir perlu selari dengan tarikh sasaran rilis 16–17 Dis.`,
+          recommendation: `Catat dan sahkan hasil ujian mengikut modul secara berperingkat dari 11 hingga 14 Dis (selari dengan #28), supaya hari terakhir (#27 pada 15 Dis) hanya memfokuskan penutupan isu minor sebelum deployment 16–17 Dis.`,
           owner: "BA & Pasukan Projek HH/KCK", targetDate: "11 – 15 Dis 2026", relatedIds: ["H-27", "H-28", "H-29"]
         },
         {
-          id: "AUD-03", severity: "TINGGI", priority: "P3 • 18 – 28 Dis", streamLabel: "Kiosk (11 Modul DBKL)",
+          id: "AUD-03", severity: aud03Sev, priority: "P3 • 18 – 28 Dis", streamLabel: "Kiosk (11 Modul DBKL)",
           title: `Penampan UAT Kiosk Hanya 1 Hari (28 Dis) Sebelum Deployment Rasmi (29 Dis)`,
-          evidence: `Tugasan #19 (Final Kiosk User Testing) diperuntukkan 1.0 man-day pada 28 Dis 2026 (${kioskUAT.displayDate}), diikuti terus oleh #20 (Deploy Kiosk Modules) pada 29 Dis 2026 (${kioskDeploy.displayDate}) untuk kesemua 11 modul kutipan.`,
+          evidence: aud03Evidence,
           logicAnalysis: `Jika sebarang kecacatan ditemui semasa pengguna DBKL menguji 11 modul pada 28 Dis, pasukan APP dan API mempunyai kurang daripada 24 jam untuk pembetulan dan ujian semula sebelum tarikh rilis 29 Dis.`,
           recommendation: `Gunakan tarikh penyediaan kes ujian (#17 pada 18 Dis) dan ujian dalaman BA (#18 pada 22–24 Dis) untuk menjalankan semakan awal secara berperingkat bersama wakil DBKL supaya 28 Dis hanya untuk pengesahan akhir.`,
           owner: "BA & APP", targetDate: "22 – 28 Dis 2026", relatedIds: ["K-19", "K-18", "K-20"]
@@ -2190,26 +2237,27 @@
         {
           id: "AUD-04", severity: "TINGGI", priority: "P4 • 11 – 21 Dis", streamLabel: "Kapasiti Sumber (Gabungan)",
           title: `Tumpuan Beban Pasukan APP (${appOnlyMD.toFixed(1)} md / ${appPct}%) & ${overlapPairs.length} Pertindihan Modul Kiosk`,
-          evidence: `Pasukan APP memikul ${appOnlyMD.toFixed(1)} daripada ${totalDeliveryMD.toFixed(1)} man-days keseluruhan (${appPct}%), dengan ${overlapPairs.length} pasangan modul Kiosk bertindih tarikh (${overlapPairs.join(", ")}) termasuk #12 & #13 (14 Dis) dan #15 & #16 (18 Dis).`,
+          evidence: aud04Evidence,
           logicAnalysis: `Kelewatan pada satu modul Kiosk berpotensi memberi kesan domino kepada modul berikutnya serta semakan pasca-pelancaran (#21 pada 30 Dis) kerana kesemuanya bergantung kepada pasukan APP yang sama.`,
           recommendation: `Kekalkan penggunaan komponen kongsi Terma & Syarat (#3) dan skrin pembayaran/resit (#5) tanpa ubah suai khusus bagi setiap modul supaya pembangunan baki modul (#12 hingga #16) kekal dalam tempoh 1–2 hari setiap satu.`,
           owner: "APP Lead", targetDate: "11 – 21 Dis 2026", relatedIds: ["K-12", "K-13", "K-15", "K-16"]
         },
         {
-          id: "AUD-05", severity: "TINGGI", priority: "P5 • 11 – 17 Dis", streamLabel: "Kebergantungan Silang Aliran",
+          id: "AUD-05", severity: aud05Sev, priority: "P5 • 11 – 17 Dis", streamLabel: "Kebergantungan Silang Aliran",
           title: `Laporan Gabungan Kiosk & Handheld (#20–#22) Dilancarkan 13 Hari Lebih Awal Daripada Kiosk`,
-          evidence: `Tugasan #20 (API), #21 (Web) dan #22 (Combine Kiosk and Handheld Collection Report) dijadualkan selesai 8 Dis dan dilancarkan 17 Dis, manakala modul Kiosk hanya dilancarkan pada 29–30 Dis 2026.`,
+          evidence: aud05Evidence,
           logicAnalysis: `Apabila laporan gabungan dilancarkan pada 17 Dis, penapis sumber kutipan "Kiosk" belum menerima transaksi produksi sebenar sehingga 29 Dis, memerlukan pengesahan format kod modul dan saluran Kiosk dari awal.`,
           recommendation: `Pastikan struktur medan sumber transaksi Kiosk dalam API #20 disahkan bersama pasukan API Kiosk (#4) semasa ujian Web #28 (11–14 Dis) menggunakan data simulasi sebelum deployment 17 Dis.`,
           owner: "API & Web", targetDate: "11 – 14 Dis 2026", relatedIds: crossDeps.map((t) => t.id)
         },
         {
-          id: "AUD-06", severity: "SEDERHANA", priority: "P6 • Tadbir Urus", streamLabel: "Tadbir Urus & Latihan",
-          title: `${statusMismatch.length} daripada ${deliveryTasks.length} Tugasan Berstatus "Not Started" Walaupun Ada Rekod Kemajuan & ${trainingTasks.length} Latihan TBC`,
-          evidence: `Sebanyak ${statusMismatch.length} tugasan (16 Kiosk + 20 HH/KCK) mempunyai nilai Progress (%) antara 2% hingga 8% tetapi lajur Status masih "Not Started". Selain itu, 2 sesi latihan (#22 Kiosk & #30 HH/KCK) masih berstatus "Not Scheduled" (TBC).`,
-          logicAnalysis: `Ketidakselarasan label status menyukarkan pemantauan eksekutif DBKL untuk membezakan tugasan yang benar-benar belum bermula berbanding tugasan yang telah siap atau sedang berjalan.`,
-          recommendation: `Kemas kini lajur Status dalam sumber data prestasi kepada "Completed" atau "In Progress" bagi 36 tugasan yang telah mempunyai kemajuan, dan tetapkan tarikh tentatif latihan selepas 17 Dis (HH/KCK) serta selepas 30 Dis (Kiosk).`,
-          owner: "Project Manager & BA", targetDate: "Minggu 50 (11 Dis 2026)", relatedIds: ["K-22", "H-30"]
+          id: "AUD-06", severity: aud06Sev, priority: "P6 • Tadbir Urus", streamLabel: "Tadbir Urus & Latihan",
+          title: `${statusMismatch.length} daripada ${deliveryTasks.length} Tugasan Berstatus Tidak Selaras & ${trainingTasks.length} Latihan TBC`,
+          evidence: aud06Evidence,
+          logicAnalysis: `Ketidakselarasan antara peratusan kemajuan dan status tugasan menyukarkan pemantauan eksekutif DBKL untuk membezakan tugasan yang sedang berjalan, telah siap, atau masih belum bermula.`,
+          recommendation: `Selaraskan status kepada "In Progress" atau "Completed" bagi tugasan yang mempunyai kemajuan, dan tetapkan tarikh tentatif latihan selepas 17 Dis (HH/KCK) serta selepas 30 Dis (Kiosk).`,
+          owner: "Project Manager & BA", targetDate: "Minggu 50 (11 Dis 2026)",
+          relatedIds: statusMismatch.length > 0 ? statusMismatch.slice(0, 3).map((t) => t.id) : ["K-22", "H-30"]
         }
       ];
 
@@ -2218,6 +2266,7 @@
         overdueZeroMD,
         statusMismatchCount: statusMismatch.length,
         totalDeliveryCount: deliveryTasks.length,
+        modifiedCount: modifiedTasks.length,
         appOnlyMD,
         appPct,
         trainingCount: trainingTasks.length,
@@ -2226,11 +2275,18 @@
     }
 
     function renderAIAudit(severityFilter) {
-      activeAuditSeverity = severityFilter;
+      activeAuditSeverity = severityFilter || activeAuditSeverity;
       const audit = computeDataDrivenAudit();
 
+      const ovBadge = document.getElementById("overview-audit-count-badge");
+      const ovHeadline = document.getElementById("overview-audit-headline");
+      if (ovBadge) ovBadge.textContent = `${audit.findings.length} Penemuan`;
+      if (ovHeadline) {
+        ovHeadline.textContent = `${audit.overdueZeroCount} tugasan HH/KCK tamat <11 Dis masih 0% • ${audit.statusMismatchCount} status tidak selaras • ${audit.modifiedCount} kemas kini disemak`;
+      }
+
       document.querySelectorAll(".audit-sev-btn").forEach((btn) => {
-        const active = btn.dataset.auditSev === severityFilter;
+        const active = btn.dataset.auditSev === activeAuditSeverity;
         if (active) {
           btn.className = "audit-sev-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#0F172A] text-white transition-all duration-200 cursor-pointer";
         } else {
@@ -2249,17 +2305,17 @@
           <div class="stagger-item p-4 rounded-2xl bg-rose-50/70 border border-rose-200/80 hover:-translate-y-0.5 transition-all duration-300" style="animation-delay: 0ms">
             <div class="text-[10px] font-extrabold uppercase tracking-wider text-rose-700">Tugasan Lewat Tarikh (0%)</div>
             <div class="text-2xl font-extrabold text-rose-900 mt-1">${audit.overdueZeroCount} Tugasan</div>
-            <div class="text-[11px] font-semibold text-rose-700 mt-0.5">${audit.overdueZeroMD.toFixed(1)} man-days HH/KCK (&le;10 Dis)</div>
+            <div class="text-[11px] font-semibold text-rose-700 mt-0.5">${audit.overdueZeroMD.toFixed(1)} man-days HH/KCK (&lt;11 Dis)</div>
           </div>
           <div class="stagger-item p-4 rounded-2xl bg-amber-50/70 border border-amber-200/80 hover:-translate-y-0.5 transition-all duration-300" style="animation-delay: 50ms">
             <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-800">Ketidakselarasan Status</div>
             <div class="text-2xl font-extrabold text-amber-950 mt-1">${audit.statusMismatchCount} / ${audit.totalDeliveryCount}</div>
-            <div class="text-[11px] font-semibold text-amber-800 mt-0.5">Ada Progress (%) tetapi "Not Started"</div>
+            <div class="text-[11px] font-semibold text-amber-800 mt-0.5">Disemak automatik selepas kemas kini</div>
           </div>
           <div class="stagger-item p-4 rounded-2xl bg-[#F4F7FA] border border-slate-200/80 hover:-translate-y-0.5 transition-all duration-300" style="animation-delay: 100ms">
-            <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Beban Tertinggi (Pasukan APP)</div>
-            <div class="text-2xl font-extrabold text-[#0F172A] mt-1">${audit.appOnlyMD.toFixed(1)} md (${audit.appPct}%)</div>
-            <div class="text-[11px] font-semibold text-slate-500 mt-0.5">Daripada 83.0 man-days keseluruhan</div>
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Kemas Kini Disemak</div>
+            <div class="text-2xl font-extrabold text-[#0F172A] mt-1">${audit.modifiedCount} Rekod</div>
+            <div class="text-[11px] font-semibold text-slate-500 mt-0.5">Pasukan APP: ${audit.appOnlyMD.toFixed(1)} md (${audit.appPct}%)</div>
           </div>
           <div class="stagger-item p-4 rounded-2xl bg-[#F4F7FA] border border-slate-200/80 hover:-translate-y-0.5 transition-all duration-300" style="animation-delay: 150ms">
             <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Penampan UAT &amp; Latihan</div>
@@ -2269,9 +2325,9 @@
         `;
       }
 
-      const visibleFindings = severityFilter === "ALL"
+      const visibleFindings = activeAuditSeverity === "ALL"
         ? audit.findings
-        : audit.findings.filter((f) => f.severity === severityFilter);
+        : audit.findings.filter((f) => f.severity === activeAuditSeverity);
 
       const cardsContainer = document.getElementById("ai-audit-cards-container");
       if (cardsContainer) {
