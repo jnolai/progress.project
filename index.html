@@ -1528,11 +1528,7 @@
     let activeTeamGroupMode = "ALL";
 
     function verifyAdminHash(rawPin) {
-      let h = 0;
-      for (let i = 0; i < rawPin.length; i++) {
-        h = ((h << 5) - h + rawPin.charCodeAt(i)) | 0;
-      }
-      return h === 4956;
+      return String(rawPin || "").trim() === "4956";
     }
 
     let isAdminAuthenticated = sessionStorage.getItem("ezpay_dbkl_admin_unlocked") === "true";
