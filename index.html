@@ -815,8 +815,8 @@
                 <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">ALIRAN SERAGAM: PILIHAN MODUL &rarr; TERMA &amp; SYARAT &rarr; QR BANK &rarr; RESIT</div>
                 <h2 class="text-2xl font-extrabold text-[#0F172A] mt-1">11 Modul Kutipan Kiosk EZPAY DBKL</h2>
               </div>
-              <div class="px-4 py-2 rounded-full bg-[#0F172A] text-white text-xs font-bold">
-                Jumlah Usaha: 21.0 Man-Days (30 Nov &ndash; 21 Dis 2026)
+              <div id="kiosk-modules-summary-badge" class="px-4 py-2 rounded-full bg-[#0F172A] text-white text-xs font-bold">
+                Jumlah Usaha: 21.0 Man-Days (30 Nov – 21 Dis 2026)
               </div>
             </div>
 
@@ -2003,6 +2003,9 @@
       if (tabId === "tasks" && typeof renderTasksTable === "function") {
         renderTasksTable();
       }
+      if (tabId === "modules" && typeof renderKioskModulesGrid === "function") {
+        renderKioskModulesGrid();
+      }
       if (tabId === "teams" && typeof renderTeamsView === "function") {
         renderTeamsView(activeTeamGroupMode);
       }
@@ -2958,31 +2961,70 @@
     function renderKioskModulesGrid() {
       const refIso = getReferenceDateIso();
       const grid = document.getElementById("kiosk-modules-grid");
+      const summaryBadge = document.getElementById("kiosk-modules-summary-badge");
       if (!grid) return;
 
       const modules = ALL_TASKS.filter((t) => t.isKioskModule);
+      const metrics = computeWeightedMetrics(modules);
+
+      const validStarts = modules.map((m) => m.start).filter((d) => d && d !== "TBC").sort();
+      const validEnds = modules.map((m) => getTaskActiveEndDate(m)).filter((d) => d && d !== "TBC").sort();
+      const dynamicRange = (validStarts.length > 0 && validEnds.length > 0)
+        ? formatMalayDateRange(validStarts[0], validEnds[validEnds.length - 1])
+        : "TBC";
+
+      if (summaryBadge) {
+        summaryBadge.textContent = `Usaha: ${metrics.completedMD.toFixed(1)} / ${metrics.totalMD.toFixed(1)} md (${metrics.weightedPct.toFixed(1)}%) • ${dynamicRange}`;
+      }
+
       grid.innerHTML = modules.map((m, idx) => {
         const cleanName = m.task.replace("Develop Kiosk Module: ", "");
         const pct = getEffectiveProgressPct(m);
         const earnedMD = ((Number(m.manDays) * pct) / 100).toFixed(2);
         const rollover = isRolloverTask(m, refIso);
+        const activeEnd = getTaskActiveEndDate(m);
+        const isLate = !rollover && activeEnd !== "TBC" && activeEnd < refIso && pct < 100 && m.status !== "Completed";
         const cleanDisp = cleanRawDisplayDate(m.displayDate, m.start, m.end);
+
+        const statusBadgeClass =
+          m.status === "Completed" || pct >= 100
+            ? "bg-emerald-100 text-emerald-800 border-emerald-200"
+            : m.status === "In Progress" || pct > 0
+            ? "bg-sky-100 text-sky-900 border-sky-200"
+            : "bg-white text-slate-600 border-slate-200/80";
+
+        const barFillClass =
+          m.status === "Completed" || pct >= 100
+            ? "bg-emerald-500"
+            : rollover
+            ? "bg-cyan-600"
+            : isLate
+            ? "bg-rose-500"
+            : "bg-[#0F172A]";
+
         return `
           <div onclick="openTaskModal('${m.id}')" style="animation-delay: ${idx * 45}ms" class="stagger-item p-5 rounded-3xl bg-[#F4F7FA] hover:bg-[#E8F0F7]/90 hover:-translate-y-1 hover:shadow-lg border border-slate-200/70 transition-all duration-300 cursor-pointer flex flex-col justify-between space-y-4">
             <div>
               <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-1.5">
+                <div class="flex flex-wrap items-center gap-1.5">
                   <span class="px-2.5 py-0.5 rounded-full bg-[#0F172A] text-white text-[10px] font-extrabold">MODUL ${String(idx + 1).padStart(2, "0")}</span>
                   ${rollover ? `<span class="px-2 py-0.5 rounded-full bg-cyan-100 text-cyan-900 text-[10px] font-extrabold">Fasa Baru</span>` : ""}
+                  ${isLate ? `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10px] font-extrabold">Lewat</span>` : ""}
                 </div>
-                <span class="text-xs font-extrabold text-[#335C81]">${m.manDays} Man-Days (${earnedMD} md)</span>
+                <span class="text-xs font-extrabold text-[#335C81] shrink-0">${Number(m.manDays).toFixed(1)} md (${earnedMD} siap)</span>
               </div>
               <h3 class="text-base font-extrabold text-[#0F172A] mt-3">${cleanName}</h3>
-              <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">${m.expected}</p>
+              <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">${m.syncNote ? m.syncNote : m.expected}</p>
             </div>
-            <div class="pt-3 border-t border-slate-200/70 flex items-center justify-between text-[11px] font-bold">
-              <span class="text-slate-600">${m.carryOverDate ? cleanDisp + " → " + m.carryOverDate : cleanDisp}</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-white text-[#0F172A] border border-slate-200/80">Rekod: ${pct}%</span>
+
+            <div class="space-y-2.5">
+              <div class="w-full h-1.5 bg-slate-200/80 rounded-full overflow-hidden">
+                <div class="h-full ${barFillClass} rounded-full progress-fill-anim" style="width: ${pct}%"></div>
+              </div>
+              <div class="pt-2 border-t border-slate-200/70 flex items-center justify-between gap-2 text-[11px] font-bold">
+                <span class="text-slate-600 truncate">${m.carryOverDate ? cleanDisp + " → " + m.carryOverDate : cleanDisp}</span>
+                <span class="px-2.5 py-0.5 rounded-full border shrink-0 ${statusBadgeClass}">${m.status} • ${pct}%</span>
+              </div>
             </div>
           </div>
         `;
