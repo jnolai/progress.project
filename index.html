@@ -691,7 +691,7 @@
               </div>
               <div class="flex flex-wrap items-center gap-2">
                 <span id="tasks-admin-hint" class="hidden px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-extrabold">
-                  Mod Admin Aktif: Klik FASA pada baris untuk ubah terus
+                  Mod Admin Aktif: Sunting Aliran, Pasukan, Tarikh, Fasa &amp; Man-Days terus pada baris
                 </span>
                 <div id="task-counter-pill" class="px-4 py-1.5 rounded-full bg-[#E8F0F7] text-[#0F172A] text-xs font-extrabold">
                   Menunjukkan 52 daripada 52 tugasan
@@ -868,7 +868,7 @@
                 <div class="p-3 rounded-2xl bg-white border border-slate-200/70">
                   <div class="font-extrabold text-[#0F172A]">1. Kemajuan Sebenar (Actual %)</div>
                   <p class="text-slate-600 mt-1">
-                    <code>&Sigma;(Man-Days &times; Kemajuan%) &divide; 83.0 md</code>. Menggunakan <em>Man-Days</em> asal tugasan; <strong>Completed</strong> = 100%, manakala 2 latihan (<code>0 md</code>) dikecualikan.
+                    <code>&Sigma;(Man-Days &times; Kemajuan%) &divide; Jumlah Man-Days</code>. Menggunakan <em>Man-Days</em> tugasan; <strong>Completed</strong> = 100%, manakala 2 latihan (<code>0 md</code>) dikecualikan.
                   </p>
                 </div>
                 <div class="p-3 rounded-2xl bg-white border border-slate-200/70">
@@ -929,7 +929,7 @@
     <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-white space-y-4 modal-panel-animate">
       <div class="flex items-start justify-between gap-3">
         <div>
-          <span class="px-3 py-0.5 rounded-full text-[10px] font-extrabold bg-[#E8F0F7] text-[#0F172A]">DOKUMENTASI METRIK &bull; 83.0 MAN-DAYS</span>
+          <span class="px-3 py-0.5 rounded-full text-[10px] font-extrabold bg-[#E8F0F7] text-[#0F172A]">DOKUMENTASI METRIK &bull; BERWAJARAN</span>
           <h3 class="text-lg font-extrabold text-[#0F172A] mt-2">Bagaimana Peratusan &amp; Rollover Dikira?</h3>
         </div>
         <button type="button" onclick="closeFormulaInfoModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold cursor-pointer">&times;</button>
@@ -1006,6 +1006,49 @@
         </div>
 
         <div id="modal-admin-edit-fields" class="hidden space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="modal-edit-ws" class="block text-[11px] font-bold text-slate-600 mb-1">Aliran Kerja</label>
+              <select id="modal-edit-ws" class="w-full px-3 py-2 rounded-xl bg-white text-xs font-bold text-[#0F172A] border border-slate-200 focus:outline-none">
+                <option value="HH_KCK">Handheld + KCK + Bank Code</option>
+                <option value="KIOSK">Kiosk (11 Modul DBKL)</option>
+              </select>
+            </div>
+            <div>
+              <label for="modal-edit-team" class="block text-[11px] font-bold text-slate-600 mb-1">Pasukan</label>
+              <select id="modal-edit-team" class="w-full px-3 py-2 rounded-xl bg-white text-xs font-bold text-[#0F172A] border border-slate-200 focus:outline-none">
+                <option value="APP">APP</option>
+                <option value="BA">BA</option>
+                <option value="Web">Web</option>
+                <option value="API">API</option>
+                <option value="Backend">Backend</option>
+                <option value="API/APP">API/APP</option>
+                <option value="Backend/API">Backend/API</option>
+                <option value="Web/API">Web/API</option>
+                <option value="Web/Backend">Web/Backend</option>
+                <option value="Mobile">Mobile</option>
+                <option value="Deployment & Support">Deployment &amp; Support</option>
+                <option value="Project Manager">Project Manager</option>
+                <option value="BA / Support">BA / Support</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="modal-edit-start" class="block text-[11px] font-bold text-slate-600 mb-1">Tarikh Mula</label>
+              <input id="modal-edit-start" type="date" class="w-full px-3 py-2 rounded-xl bg-white text-xs font-bold text-[#0F172A] border border-slate-200 focus:outline-none" />
+            </div>
+            <div>
+              <label for="modal-edit-end" class="block text-[11px] font-bold text-slate-600 mb-1">Tarikh Tamat</label>
+              <input id="modal-edit-end" type="date" class="w-full px-3 py-2 rounded-xl bg-white text-xs font-bold text-[#0F172A] border border-slate-200 focus:outline-none" />
+            </div>
+            <div>
+              <label for="modal-edit-mandays" class="block text-[11px] font-bold text-slate-600 mb-1">Man-Days</label>
+              <input id="modal-edit-mandays" type="number" min="0" max="365" step="0.5" class="w-full px-3 py-2 rounded-xl bg-white text-xs font-bold text-[#0F172A] border border-slate-200 focus:outline-none" />
+            </div>
+          </div>
+
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
               <label for="modal-edit-phase" class="block text-[11px] font-bold text-slate-600 mb-1">Fasa Tugasan</label>
@@ -1315,6 +1358,12 @@
         setSyncBadge("syncing", "Menyimpan & Menyemak...");
         const record = {
           taskId,
+          workstream: payload.workstream || "",
+          team: payload.team || "",
+          start: payload.start || "",
+          end: payload.end || "",
+          displayDate: payload.displayDate || "",
+          manDays: payload.manDays !== undefined ? Number(payload.manDays) : undefined,
           phase: payload.phase,
           status: payload.status,
           progressPct: Number(payload.progressPct) || 0,
@@ -1426,6 +1475,12 @@
       { id: "H-28", workstream: "HH_KCK", no: 28, team: "BA", task: "Final Check for Web Enhancements", steps: "1. Check the combined Kiosk and Handheld report.\n2. Check the payment matching job and department/module filters.\n3. Fix any issues found and record the final result.", expected: "Web enhancements confirmed before release.", start: "2026-12-11", end: "2026-12-14", displayDate: "11 – 14 Dis 2026", manDays: 1.0, status: "Not Started", phase: "Testing", progressPct: 0, isKioskModule: false },
       { id: "H-29", workstream: "HH_KCK", no: 29, team: "Deployment & Support", task: "Deploy Handheld, KCK and Web", steps: "1. Prepare the Web, API and Handheld release files.\n2. Deploy the updates and confirm the system settings.\n3. Check payments, receipts, reports and bank approval code after release.", expected: "Handheld, KCK and Web updates live.", start: "2026-12-16", end: "2026-12-17", displayDate: "16 – 17 Dis 2026", manDays: 2.0, status: "Not Started", phase: "Deployment", progressPct: 0, isKioskModule: false },
       { id: "H-30", workstream: "HH_KCK", no: 30, team: "BA / Support", task: "Conduct Post-Deployment User Training (Handheld & KCK)", steps: "1. Prepare training materials for Handheld, KCK and EZPAY Web changes.\n2. Walk users through the updated payment, receipt, report and bank approval code flows.\n3. Record attendance, questions and notes.", expected: "Users trained and post-deployment completed.", start: "TBC", end: "TBC", displayDate: "Selepas 17 Dis (TBC)", manDays: 0, status: "Not Scheduled", phase: "Training", progressPct: 0, isKioskModule: false }
+    ];
+
+    const TEAM_OPTIONS = [
+      "APP", "BA", "Web", "API", "Backend", "API/APP",
+      "Backend/API", "Web/API", "Web/Backend", "Mobile",
+      "Deployment & Support", "Project Manager", "BA / Support"
     ];
 
     const AUTO_CYCLE_TABS = ["overview", "gantt", "tasks", "modules", "teams", "risks"];
@@ -1550,6 +1605,38 @@
       "2026-12-28", "2026-12-29", "2026-12-30"
     ];
 
+    function formatMalayDateRange(startStr, endStr) {
+      if (!startStr || !endStr || startStr === "TBC" || endStr === "TBC") {
+        return "TBC";
+      }
+      const monthsMs = {
+        "01": "Jan", "02": "Feb", "03": "Mac", "04": "Apr",
+        "05": "Mei", "06": "Jun", "07": "Jul", "08": "Ogo",
+        "09": "Sep", "10": "Okt", "11": "Nov", "12": "Dis"
+      };
+      const sParts = String(startStr).split("-");
+      const eParts = String(endStr).split("-");
+      if (sParts.length !== 3 || eParts.length !== 3) {
+        return `${startStr} – ${endStr}`;
+      }
+
+      const sDay = String(Number(sParts[2]));
+      const sMon = monthsMs[sParts[1]] || sParts[1];
+      const sYear = sParts[0];
+
+      const eDay = String(Number(eParts[2]));
+      const eMon = monthsMs[eParts[1]] || eParts[1];
+      const eYear = eParts[0];
+
+      if (startStr === endStr) {
+        return `${sDay} ${sMon} ${eYear}`;
+      }
+      if (sParts[0] === eParts[0] && sParts[1] === eParts[1]) {
+        return `${sDay} – ${eDay} ${eMon} ${eYear}`;
+      }
+      return `${sDay} ${sMon} – ${eDay} ${eMon} ${eYear}`;
+    }
+
     function getEffectiveProgressPct(t) {
       if (!t || t.phase === "Training") return 0;
       if (t.status === "Completed") return 100;
@@ -1651,7 +1738,7 @@
         content.innerHTML = `
           <div class="p-3.5 rounded-2xl bg-[#F4F7FA] border border-slate-200/80 space-y-1.5">
             <div class="font-extrabold text-[#0F172A]">1. Formula Berwajaran Usaha Kerja (Man-Days)</div>
-            <p>Setiap tugasan didarabkan dengan berat <strong>Man-Days</strong> asal supaya tugasan besar memberi impak yang tepat:</p>
+            <p>Setiap tugasan didarabkan dengan berat <strong>Man-Days</strong> semasa supaya suntingan langsung memberi impak yang tepat:</p>
             <div class="p-2.5 rounded-xl bg-white font-mono text-[11px] text-[#0F172A] border border-slate-200">
               (${hh.completedMD.toFixed(2)} md [HH/KCK] + ${kiosk.completedMD.toFixed(2)} md [Kiosk]) &divide; ${overall.totalMD.toFixed(1)} md = <strong>${overall.weightedPct.toFixed(1)}%</strong>
             </div>
@@ -1891,8 +1978,28 @@
           const mergedStatus = (ov.status !== undefined && ov.status !== "") ? ov.status : base.status;
           let mergedPct = (ov.progressPct !== undefined && ov.progressPct !== "") ? Number(ov.progressPct) : base.progressPct;
           if (mergedStatus === "Completed" && mergedPct < 100) mergedPct = 100;
+
+          const mergedWs = (ov.workstream && ["HH_KCK", "KIOSK"].includes(ov.workstream)) ? ov.workstream : base.workstream;
+          const mergedTeam = (ov.team && String(ov.team).trim()) ? String(ov.team).trim() : base.team;
+          const mergedStart = (ov.start && String(ov.start).trim()) ? String(ov.start).trim() : base.start;
+          const mergedEnd = (ov.end && String(ov.end).trim()) ? String(ov.end).trim() : base.end;
+          const mergedManDays = (ov.manDays !== undefined && ov.manDays !== "" && !isNaN(Number(ov.manDays)))
+            ? Math.max(0, Math.min(365, Number(ov.manDays)))
+            : base.manDays;
+          const mergedDisplayDate = (ov.displayDate && String(ov.displayDate).trim())
+            ? String(ov.displayDate).trim()
+            : (ov.start || ov.end)
+              ? formatMalayDateRange(mergedStart, mergedEnd)
+              : base.displayDate;
+
           ALL_TASKS[idx] = {
             ...base,
+            workstream: mergedWs,
+            team: mergedTeam,
+            start: mergedStart,
+            end: mergedEnd,
+            displayDate: mergedDisplayDate,
+            manDays: mergedManDays,
             phase: (ov.phase !== undefined && ov.phase !== "") ? ov.phase : base.phase,
             status: mergedStatus,
             progressPct: mergedPct,
@@ -2446,24 +2553,94 @@
       `;
     }
 
-    async function quickUpdateTaskPhase(event, taskId, newPhase) {
-      event.stopPropagation();
+    async function persistTaskPatch(taskId, patchObj) {
       if (!isAdminAuthenticated) return;
       const idx = ALL_TASKS.findIndex((x) => x.id === taskId);
       if (idx === -1) return;
 
-      const t = ALL_TASKS[idx];
-      t.phase = newPhase;
+      const cur = ALL_TASKS[idx];
+      const nextStart = patchObj.start !== undefined ? (patchObj.start || "TBC") : cur.start;
+      const nextEnd = patchObj.end !== undefined ? (patchObj.end || "TBC") : cur.end;
+      const nextDisplayDate = patchObj.displayDate !== undefined
+        ? patchObj.displayDate
+        : (patchObj.start !== undefined || patchObj.end !== undefined)
+          ? formatMalayDateRange(nextStart, nextEnd)
+          : cur.displayDate;
+
+      const nextManDays = patchObj.manDays !== undefined
+        ? Math.max(0, Math.min(365, Number(patchObj.manDays) || 0))
+        : cur.manDays;
+
+      ALL_TASKS[idx] = {
+        ...cur,
+        workstream: patchObj.workstream || cur.workstream,
+        team: patchObj.team || cur.team,
+        start: nextStart,
+        end: nextEnd,
+        displayDate: nextDisplayDate,
+        manDays: nextManDays,
+        phase: patchObj.phase || cur.phase,
+        status: patchObj.status || cur.status,
+        progressPct: patchObj.progressPct !== undefined ? patchObj.progressPct : cur.progressPct,
+        carryOverDate: patchObj.carryOverDate !== undefined ? patchObj.carryOverDate : (cur.carryOverDate || ""),
+        carryOverReason: patchObj.carryOverReason !== undefined ? patchObj.carryOverReason : (cur.carryOverReason || ""),
+        syncNote: patchObj.syncNote !== undefined ? patchObj.syncNote : (cur.syncNote || "")
+      };
+
       refreshAllDashboardViews();
 
       if (typeof window.pushTaskOverrideToCloud === "function") {
         await window.pushTaskOverrideToCloud(taskId, {
-          phase: t.phase,
-          status: t.status,
-          progressPct: t.progressPct,
-          carryOverDate: t.carryOverDate || "",
-          carryOverReason: t.carryOverReason || "",
-          syncNote: t.syncNote || ""
+          workstream: ALL_TASKS[idx].workstream,
+          team: ALL_TASKS[idx].team,
+          start: ALL_TASKS[idx].start,
+          end: ALL_TASKS[idx].end,
+          displayDate: ALL_TASKS[idx].displayDate,
+          manDays: ALL_TASKS[idx].manDays,
+          phase: ALL_TASKS[idx].phase,
+          status: ALL_TASKS[idx].status,
+          progressPct: ALL_TASKS[idx].progressPct,
+          carryOverDate: ALL_TASKS[idx].carryOverDate,
+          carryOverReason: ALL_TASKS[idx].carryOverReason,
+          syncNote: ALL_TASKS[idx].syncNote
+        });
+      }
+    }
+
+    async function quickUpdateTaskPhase(event, taskId, newPhase) {
+      event.stopPropagation();
+      if (!isAdminAuthenticated) return;
+      await persistTaskPatch(taskId, { phase: newPhase });
+    }
+
+    function inlineUpdateTaskField(event, taskId, fieldName, rawValue) {
+      event.stopPropagation();
+      if (!isAdminAuthenticated) return;
+      const t = ALL_TASKS.find((x) => x.id === taskId);
+      if (!t) return;
+
+      if (fieldName === "workstream") {
+        persistTaskPatch(taskId, { workstream: rawValue });
+      } else if (fieldName === "team") {
+        persistTaskPatch(taskId, { team: rawValue });
+      } else if (fieldName === "manDays") {
+        const val = Math.max(0, Math.min(365, parseFloat(rawValue) || 0));
+        persistTaskPatch(taskId, { manDays: val });
+      } else if (fieldName === "start") {
+        const newStart = rawValue || "TBC";
+        const newEnd = (t.end === "TBC" || (newStart !== "TBC" && newStart > t.end)) ? newStart : t.end;
+        persistTaskPatch(taskId, {
+          start: newStart,
+          end: newEnd,
+          displayDate: formatMalayDateRange(newStart, newEnd)
+        });
+      } else if (fieldName === "end") {
+        const newEnd = rawValue || "TBC";
+        const newStart = (t.start === "TBC") ? newEnd : t.start;
+        persistTaskPatch(taskId, {
+          start: newStart,
+          end: newEnd,
+          displayDate: formatMalayDateRange(newStart, newEnd)
         });
       }
     }
@@ -2610,9 +2787,27 @@
       tbody.innerHTML = rows.map((t, idx) => {
         const effectivePct = getEffectiveProgressPct(t);
         const rollover = isRolloverTask(t, "2026-12-11");
+
         const wsBadge = t.workstream === "KIOSK"
           ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-sky-50 text-sky-800 border border-sky-200/70">Kiosk (11 Modul)</span>`
           : `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700">Handheld &amp; KCK</span>`;
+
+        const wsCell = isAdminAuthenticated
+          ? `<div onclick="event.stopPropagation()">
+               <select aria-label="Aliran Kerja ${t.task}" onchange="inlineUpdateTaskField(event, '${t.id}', 'workstream', this.value)" class="px-2.5 py-1 rounded-full text-[10px] font-extrabold border border-slate-200 bg-white text-[#0F172A] cursor-pointer focus:outline-none">
+                 <option value="HH_KCK" ${t.workstream === "HH_KCK" ? "selected" : ""}>Handheld &amp; KCK</option>
+                 <option value="KIOSK" ${t.workstream === "KIOSK" ? "selected" : ""}>Kiosk (11 Modul)</option>
+               </select>
+             </div>`
+          : wsBadge;
+
+        const teamCell = isAdminAuthenticated
+          ? `<div onclick="event.stopPropagation()">
+               <select aria-label="Pasukan ${t.task}" onchange="inlineUpdateTaskField(event, '${t.id}', 'team', this.value)" class="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-[#0F172A] text-white cursor-pointer focus:outline-none">
+                 ${TEAM_OPTIONS.map((tm) => `<option value="${tm}" ${t.team === tm ? "selected" : ""}>${tm}</option>`).join("")}
+               </select>
+             </div>`
+          : `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#0F172A] text-white">${t.team}</span>`;
 
         const phaseBadge =
           t.phase === "Planning"
@@ -2654,6 +2849,27 @@
           ? `<div>${t.displayDate}</div><div class="text-[10px] font-extrabold text-cyan-800">Lanjut: ${t.carryOverDate}</div>`
           : `<div>${t.displayDate}</div>`;
 
+        const dateCell = isAdminAuthenticated
+          ? `<div onclick="event.stopPropagation()" class="flex flex-col gap-1 min-w-[152px]">
+               <div class="flex items-center gap-1 text-[10px]">
+                 <span class="text-slate-400 font-bold w-8">Mula</span>
+                 <input type="date" value="${t.start !== "TBC" ? t.start : ""}" onchange="inlineUpdateTaskField(event, '${t.id}', 'start', this.value)" class="px-1.5 py-0.5 rounded-lg bg-white border border-slate-200 text-[10px] font-bold text-[#0F172A] focus:outline-none" />
+               </div>
+               <div class="flex items-center gap-1 text-[10px]">
+                 <span class="text-slate-400 font-bold w-8">Tamat</span>
+                 <input type="date" value="${t.end !== "TBC" ? t.end : ""}" onchange="inlineUpdateTaskField(event, '${t.id}', 'end', this.value)" class="px-1.5 py-0.5 rounded-lg bg-white border border-slate-200 text-[10px] font-bold text-[#0F172A] focus:outline-none" />
+               </div>
+               <span class="text-[9px] font-semibold text-slate-500">${t.displayDate}${t.carryOverDate ? " → " + t.carryOverDate : ""}</span>
+             </div>`
+          : `<div class="text-slate-600 font-medium">${dateDisplay}</div>`;
+
+        const manDaysCell = isAdminAuthenticated
+          ? `<div onclick="event.stopPropagation()" class="inline-flex items-center justify-end gap-1">
+               <input type="number" min="0" max="365" step="0.5" value="${t.manDays}" onchange="inlineUpdateTaskField(event, '${t.id}', 'manDays', this.value)" aria-label="Man-Days ${t.task}" class="w-16 px-2 py-1 rounded-xl bg-white border border-slate-200 text-right text-xs font-extrabold text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#0F172A]/20" />
+               <span class="text-[10px] font-bold text-slate-400">md</span>
+             </div>`
+          : `<span class="font-bold text-[#0F172A]">${t.manDays > 0 ? t.manDays.toFixed(1) : "TBC"}</span>`;
+
         const sublineText = rollover && t.carryOverReason
           ? `Rollover: ${t.carryOverReason} • ${t.expected}`
           : t.expected;
@@ -2661,10 +2877,8 @@
         return `
           <tr onclick="openTaskModal('${t.id}')" style="animation-delay: ${Math.min(idx * 18, 360)}ms" class="stagger-item hover:bg-[#F4F7FA] transition-colors duration-200 cursor-pointer group">
             <td class="py-3.5 px-3 font-extrabold text-[#0F172A] whitespace-nowrap">#${t.no}</td>
-            <td class="py-3.5 px-3 whitespace-nowrap">${wsBadge}</td>
-            <td class="py-3.5 px-3 whitespace-nowrap">
-              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#0F172A] text-white">${t.team}</span>
-            </td>
+            <td class="py-3.5 px-3 whitespace-nowrap">${wsCell}</td>
+            <td class="py-3.5 px-3 whitespace-nowrap">${teamCell}</td>
             <td class="py-3.5 px-3">
               <div class="flex flex-wrap items-center gap-1.5">
                 <span class="font-bold text-[#0F172A] group-hover:translate-x-0.5 transition-transform duration-200">${t.task}</span>
@@ -2673,8 +2887,8 @@
               <div class="text-[11px] ${rollover && t.carryOverReason ? "text-cyan-900 font-medium" : "text-slate-400"} mt-0.5 line-clamp-1">${sublineText}</div>
             </td>
             <td class="py-3.5 px-3 whitespace-nowrap">${phaseCell}</td>
-            <td class="py-3.5 px-3 whitespace-nowrap text-slate-600 font-medium">${dateDisplay}</td>
-            <td class="py-3.5 px-3 text-right font-bold text-[#0F172A] whitespace-nowrap">${t.manDays > 0 ? t.manDays.toFixed(1) : "TBC"}</td>
+            <td class="py-3.5 px-3 whitespace-nowrap">${dateCell}</td>
+            <td class="py-3.5 px-3 text-right whitespace-nowrap">${manDaysCell}</td>
             <td class="py-3.5 px-3 text-right whitespace-nowrap">
               <div class="inline-flex items-center gap-2">
                 <span class="font-extrabold text-[#0F172A]">${effectivePct}%</span>
@@ -2811,6 +3025,11 @@
       const modifiedTasks = ALL_TASKS.filter((t) => {
         const base = BASELINE_TASKS.find((b) => b.id === t.id);
         return base && (
+          t.workstream !== base.workstream ||
+          t.team !== base.team ||
+          t.start !== base.start ||
+          t.end !== base.end ||
+          Number(t.manDays) !== Number(base.manDays) ||
           t.phase !== base.phase ||
           t.status !== base.status ||
           Number(t.progressPct) !== Number(base.progressPct) ||
@@ -2861,7 +3080,7 @@
       const pendingCrossDeps = crossDeps.filter((t) => t.status !== "Completed");
 
       const updateSummaryNote = modifiedTasks.length > 0
-        ? ` [Diselaraskan daripada ${modifiedTasks.length} kemas kini aktif: ${modifiedTasks.slice(0, 3).map((m) => `${m.id} ${m.phase}/${getEffectiveProgressPct(m)}%/${m.status}`).join(", ")}]`
+        ? ` [Diselaraskan daripada ${modifiedTasks.length} kemas kini aktif: ${modifiedTasks.slice(0, 3).map((m) => `${m.id} (${m.team}/${m.manDays}md/${m.phase}/${getEffectiveProgressPct(m)}%)`).join(", ")}]`
         : "";
 
       const aud01Sev = overdueZeroHH.length > 0 ? "KRITIKAL" : "SEDERHANA";
@@ -2869,7 +3088,7 @@
         ? `${overdueZeroHH.length} Tugasan Tamat Sebelum 11 Dis Masih Merekodkan 0% Kemajuan (${overdueZeroMD.toFixed(1)} Man-Days)`
         : `Semua Tugasan HH/KCK Sebelum 11 Dis Telah Mempunyai Kemajuan / Rollover / Kemas Kini`;
       const aud01Evidence = overdueZeroHH.length > 0
-        ? `Semakan semasa mendapati ${overdueZeroHH.map((t) => `#${t.no} (${t.task}, tamat ${t.displayDate}, ${getEffectiveProgressPct(t)}%, ${t.status})`).join("; ")} masih 0% dan belum dibawa ke fasa baru.${updateSummaryNote}`
+        ? `Semakan semasa mendapati ${overdueZeroHH.map((t) => `#${t.no} (${t.task}, tamat ${t.displayDate}, ${t.manDays}md, ${getEffectiveProgressPct(t)}%, ${t.status})`).join("; ")} masih 0% dan belum dibawa ke fasa baru.${updateSummaryNote}`
         : `Tiada lagi tugasan HH/KCK tamat sebelum 11 Dis yang kekal pada 0% tanpa status Completed atau peralihan fasa.${updateSummaryNote}`;
       const aud01Logic = overdueZeroHH.length > 0
         ? `Fasa ujian menyeluruh (#27: Test Handheld, KCK and Web Changes) berjalan 11–15 Dis. Jika tugasan 0% ini belum siap atau belum disahkan, pengujian menyeluruh sebelum deployment 16–17 Dis boleh terjejas.`
@@ -2878,7 +3097,6 @@
         ? `Sahkan status sebenar ${overdueZeroHH.length} tugasan ini bersama pasukan berkaitan hari ini — sama ada selesai, sedang berjalan, atau dibawa ke fasa baru (carryOverDate).`
         : `Teruskan pemantauan rapi terhadap fasa ujian (#27 & #28) dan pastikan setiap rollover merekodkan tarikh lanjutan serta sebab yang jelas.`;
 
-      // DEDICATED ROLLOVER AI AUDIT FINDING (AUD-RO)
       const rolloverSev = pastReleaseCutoffRollovers.length > 0
         ? "KRITIKAL"
         : (rolloverTasks.length > 0 && missingReasonRollovers.length > 0)
@@ -2894,7 +3112,7 @@
         : `Belum ada tugasan yang ditetapkan sebagai rollover ke fasa baru (carryOverDate / carryOverReason) atau berstatus Testing/Deployment selepas tarikh asal.${updateSummaryNote}`;
 
       const rolloverLogic = rolloverTasks.length > 0
-        ? `Kiraan Planned vs. Actual telah melaraskan tarikh akhir tugasan rollover ke tarikh lanjutan (carryOverDate) supaya tidak menokok jurang jadual secara tidak tepat, manakala Man-Days asal dikekalkan agar jumlah keseluruhan 83.0 md tidak berganda.`
+        ? `Kiraan Planned vs. Actual telah melaraskan tarikh akhir tugasan rollover ke tarikh lanjutan (carryOverDate) supaya tidak menokok jurang jadual secara tidak tepat, manakala Man-Days dikira secara berwajaran.`
         : `Apabila tugasan melepasi tarikh tamat tetapi dibawa ke fasa baharu (contohnya ke Testing atau Deployment), tetapkan carryOverDate dan carryOverReason supaya impaknya terhadap 17 Dis / 30 Dis dapat dinilai AI.`;
 
       const rolloverRec = pastReleaseCutoffRollovers.length > 0
@@ -3201,6 +3419,11 @@
       document.getElementById("modal-progress").textContent = `${getEffectiveProgressPct(t)}% (${t.phase} • ${t.status})`;
       document.getElementById("modal-expected").textContent = t.expected;
 
+      document.getElementById("modal-edit-ws").value = t.workstream;
+      document.getElementById("modal-edit-team").value = t.team;
+      document.getElementById("modal-edit-start").value = t.start !== "TBC" ? t.start : "";
+      document.getElementById("modal-edit-end").value = t.end !== "TBC" ? t.end : "";
+      document.getElementById("modal-edit-mandays").value = t.manDays;
       document.getElementById("modal-edit-phase").value = t.phase;
       document.getElementById("modal-edit-status").value = t.status;
       document.getElementById("modal-edit-pct").value = getEffectiveProgressPct(t);
@@ -3215,7 +3438,7 @@
       if (pinInput) pinInput.value = "";
       if (errEl) errEl.classList.add("hidden");
       if (readonlySummary) {
-        readonlySummary.textContent = `Fasa: ${t.phase} • Status: ${t.status} (${getEffectiveProgressPct(t)}%)${t.carryOverDate ? " • Lanjut: " + t.carryOverDate : ""}${t.carryOverReason ? " • Sebab: " + t.carryOverReason : ""}${t.syncNote ? " • Nota: " + t.syncNote : ""}`;
+        readonlySummary.textContent = `Aliran: ${t.workstream} • Pasukan: ${t.team} • ${t.displayDate} • ${t.manDays} md • Fasa: ${t.phase} • Status: ${t.status} (${getEffectiveProgressPct(t)}%)`;
       }
       updateAdminModeUI();
 
@@ -3235,6 +3458,15 @@
 
     async function saveTaskSyncUpdate() {
       if (!activeModalTaskId || !isAdminAuthenticated) return;
+      const newWs = document.getElementById("modal-edit-ws").value;
+      const newTeam = document.getElementById("modal-edit-team").value;
+      const newStart = document.getElementById("modal-edit-start").value || "TBC";
+      const newEndRaw = document.getElementById("modal-edit-end").value || "TBC";
+      const newEnd = (newStart !== "TBC" && newEndRaw !== "TBC" && newEndRaw < newStart) ? newStart : newEndRaw;
+      const newDisplayDate = formatMalayDateRange(newStart, newEnd);
+      const rawMd = parseFloat(document.getElementById("modal-edit-mandays").value);
+      const newManDays = Math.max(0, Math.min(365, isNaN(rawMd) ? 0 : rawMd));
+
       const newPhase = document.getElementById("modal-edit-phase").value;
       const newStatus = document.getElementById("modal-edit-status").value;
       const rawPct = Number(document.getElementById("modal-edit-pct").value);
@@ -3253,22 +3485,36 @@
 
       const idx = ALL_TASKS.findIndex((x) => x.id === activeModalTaskId);
       if (idx !== -1) {
+        ALL_TASKS[idx].workstream = newWs;
+        ALL_TASKS[idx].team = newTeam;
+        ALL_TASKS[idx].start = newStart;
+        ALL_TASKS[idx].end = newEnd;
+        ALL_TASKS[idx].displayDate = newDisplayDate;
+        ALL_TASKS[idx].manDays = newManDays;
         ALL_TASKS[idx].phase = newPhase;
         ALL_TASKS[idx].status = newStatus;
         ALL_TASKS[idx].progressPct = newPct;
         ALL_TASKS[idx].carryOverDate = carryOverDate;
         ALL_TASKS[idx].carryOverReason = carryOverReason;
         ALL_TASKS[idx].syncNote = newNote;
+
+        document.getElementById("modal-badge-ws").textContent = newWs === "KIOSK" ? "CR Kiosk (11 Modul)" : "CR Handheld + KCK + Bank Code";
+        document.getElementById("modal-badge-team").textContent = `Pasukan: ${newTeam}`;
+        document.getElementById("modal-mandays").textContent = newManDays > 0 ? `${newManDays} Man-Days` : "TBC";
         document.getElementById("modal-progress").textContent = `${newPct}% (${newPhase} • ${newStatus})`;
-        document.getElementById("modal-dates").textContent = carryOverDate
-          ? `${ALL_TASKS[idx].displayDate} → ${carryOverDate}`
-          : ALL_TASKS[idx].displayDate;
+        document.getElementById("modal-dates").textContent = carryOverDate ? `${newDisplayDate} → ${carryOverDate}` : newDisplayDate;
         refreshAllDashboardViews();
       }
 
       try {
         if (typeof window.pushTaskOverrideToCloud === "function") {
           const ok = await window.pushTaskOverrideToCloud(activeModalTaskId, {
+            workstream: newWs,
+            team: newTeam,
+            start: newStart,
+            end: newEnd,
+            displayDate: newDisplayDate,
+            manDays: newManDays,
             phase: newPhase,
             status: newStatus,
             progressPct: newPct,
