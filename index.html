@@ -41,14 +41,8 @@
     }
 
     @keyframes viewFadeSlide {
-      from {
-        opacity: 0;
-        transform: translateY(14px) scale(0.992);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      from { opacity: 0; transform: translateY(14px) scale(0.992); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .view-animate {
@@ -56,14 +50,8 @@
     }
 
     @keyframes staggerItemIn {
-      from {
-        opacity: 0;
-        transform: translateY(12px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .stagger-item {
@@ -111,14 +99,8 @@
     }
 
     @keyframes modalPopIn {
-      from {
-        opacity: 0;
-        transform: translateY(18px) scale(0.95);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      from { opacity: 0; transform: translateY(18px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .modal-panel-animate {
@@ -129,20 +111,10 @@
       transform: scale(0.97);
     }
 
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #E8F0F7;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #CBD5E1;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #94A3B8;
-    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #E8F0F7; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -155,7 +127,7 @@
 </head>
 <body class="min-h-screen antialiased selection:bg-[#0F172A] selection:text-white">
 
-  <!-- AUTO-CYCLE PROGRESS BAR (TOP EDGE) -->
+  <!-- AUTO-CYCLE PROGRESS BAR -->
   <div id="autocycle-progress-track" class="fixed top-0 left-0 right-0 h-1 z-[60] bg-transparent pointer-events-none hidden">
     <div id="autocycle-progress-fill" class="h-full bg-gradient-to-r from-emerald-400 via-[#5E8BB5] to-[#0F172A] w-0 transition-none"></div>
   </div>
@@ -166,7 +138,7 @@
       <div class="w-12 h-12 rounded-2xl bg-rose-500/20 text-rose-400 flex items-center justify-center mx-auto text-xl font-extrabold">!</div>
       <h2 class="text-lg font-extrabold">Akses Pemeriksaan Kod Dihadkan</h2>
       <p class="text-xs text-slate-300 leading-relaxed">
-        Antara muka ini dilengkapi perlindungan pintasan pemeriksaan pelayar. Tutup dialog ini atau muat semula halaman untuk meneruskan paparan papan pemuka.
+        Antara muka ini dilengkapi perlindungan pintasan pemeriksaan pelayar. Tutup dialog ini untuk meneruskan paparan papan pemuka.
       </p>
       <button type="button" onclick="dismissDevtoolsGuard()" class="px-5 py-2.5 rounded-full bg-white text-[#0F172A] text-xs font-extrabold hover:bg-slate-100 transition cursor-pointer">
         Kembali ke Papan Pemuka
@@ -176,7 +148,6 @@
 
   <!-- RESIZABLE PAGE WRAPPER -->
   <div id="page-zoom-wrapper">
-    <!-- MAIN APP SHELL -->
     <div class="min-h-screen flex flex-col lg:flex-row max-w-[1600px] mx-auto p-3 sm:p-5 gap-4">
 
       <!-- LEFT ICON RAIL (DESKTOP) -->
@@ -223,14 +194,14 @@
             </svg>
           </button>
 
-          <button type="button" onclick="switchTab('risks')" data-rail="risks" title="Semakan Risiko & Audit" class="rail-btn w-11 h-11 rounded-2xl flex items-center justify-center text-slate-400 hover:text-[#0F172A] hover:bg-[#F4F7FA] transition-all duration-300 cursor-pointer">
+          <button type="button" onclick="switchTab('risks')" data-rail="risks" title="Taksiran AI & Audit" class="rail-btn w-11 h-11 rounded-2xl flex items-center justify-center text-slate-400 hover:text-[#0F172A] hover:bg-[#F4F7FA] transition-all duration-300 cursor-pointer">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
             </svg>
           </button>
         </nav>
 
-        <button type="button" onclick="switchTab('risks')" title="Audit Jadual" class="w-10 h-10 rounded-2xl flex items-center justify-center text-slate-400 hover:text-[#0F172A] hover:bg-[#F4F7FA] transition-all duration-300 hover:rotate-45 cursor-pointer">
+        <button type="button" onclick="switchTab('risks')" title="Logik Kiraan & Audit" class="w-10 h-10 rounded-2xl flex items-center justify-center text-slate-400 hover:text-[#0F172A] hover:bg-[#F4F7FA] transition-all duration-300 hover:rotate-45 cursor-pointer">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
             <circle cx="12" cy="12" r="3" />
@@ -342,9 +313,12 @@
                       <span class="font-bold text-slate-600">
                         Rujukan 11 Dis 2026: Planned <strong id="pva-planned-pct" class="text-[#0F172A]">0.0%</strong> vs Actual <strong id="pva-actual-pct" class="text-[#0F172A]">0.0%</strong>
                       </span>
-                      <span id="pva-variance-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-200 text-slate-700">
-                        Jurang: 0.0% (0.0 md)
-                      </span>
+                      <div class="flex items-center gap-1.5">
+                        <span id="pva-variance-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-200 text-slate-700">
+                          Jurang: 0.0% (0.0 md)
+                        </span>
+                        <button type="button" onclick="openFormulaInfoModal()" title="Lihat Formula & Logik Kiraan Peratusan" class="w-6 h-6 rounded-full bg-white hover:bg-[#0F172A] hover:text-white border border-slate-200 text-[#0F172A] text-[11px] font-extrabold flex items-center justify-center transition cursor-pointer">?</button>
+                      </div>
                     </div>
                   </div>
 
@@ -466,7 +440,7 @@
               <section class="bg-white rounded-3xl p-6 shadow-bento bento-card border border-white/80 flex-1 flex flex-col justify-between">
                 <div class="flex items-center justify-between">
                   <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">SASARAN TUGASAN DELIVERY</span>
-                  <button type="button" onclick="switchTab('tasks')" class="text-slate-400 hover:text-[#0F172A] text-sm font-bold transition cursor-pointer">&bull;&bull;&bull;</button>
+                  <button type="button" onclick="openFormulaInfoModal()" title="Penerangan Kiraan Berwajaran" class="text-slate-400 hover:text-[#0F172A] text-xs font-extrabold transition cursor-pointer">Formula &ne;</button>
                 </div>
 
                 <div class="my-3">
@@ -556,7 +530,7 @@
                   <g id="trend-callout" class="transition-transform duration-500" transform="translate(220, 68)">
                     <rect x="0" y="0" width="132" height="46" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" />
                     <text id="callout-title" x="10" y="18" font-size="11.5" font-weight="800" fill="#0F172A">0.0% actual</text>
-                    <text id="callout-sub" x="10" y="34" font-size="9.2" font-weight="600" fill="#64748B">Plan 0.0% • 11 Dis</text>
+                    <text id="callout-sub" x="10" y="34" font-size="9.2" font-weight="600" fill="#64748B">Plan 0.0% &bull; 11 Dis</text>
                   </g>
                   <text x="25" y="162" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94A3B8">16 NOV</text>
                   <text x="87" y="162" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94A3B8">23 NOV</text>
@@ -594,7 +568,7 @@
                 <div class="flex items-start justify-between">
                   <div>
                     <h2 class="text-lg font-extrabold text-[#0F172A]">Milestone &amp; Taksiran AI</h2>
-                    <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mt-0.5">ANALISIS DATA SEBENAR &bull; 11 DIS 2026</p>
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mt-0.5">ANALISIS DATA LANGSUNG &bull; 11 DIS 2026</p>
                   </div>
                   <button type="button" onclick="switchTab('risks')" title="Lihat Semakan Risiko Penuh" class="w-8 h-8 rounded-full bg-[#F4F7FA] hover:bg-[#0F172A] hover:text-white flex items-center justify-center text-[#0F172A] text-xs font-bold transition-all duration-300 cursor-pointer">
                     &#8599;
@@ -638,7 +612,7 @@
                     <div id="overview-audit-headline" class="mt-1 text-xs font-bold text-[#0F172A]">Menyemak rekod prestasi...</div>
                     <div class="mt-2 flex items-center justify-between text-[11px]">
                       <span class="inline-flex items-center gap-1.5 font-semibold text-amber-800">
-                        <span class="w-1.5 h-1.5 rounded-full bg-amber-600 animate-ping"></span> Dijana terus daripada 52 rekod sumber data prestasi
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-600 animate-ping"></span> Diselaraskan automatik selepas setiap kemas kini
                       </span>
                       <span class="font-extrabold text-amber-900 transition-transform duration-300 group-hover:translate-x-1">Buka Taksiran &rarr;</span>
                     </div>
@@ -864,11 +838,11 @@
               <div>
                 <div class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
                   <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                  <span>ENJIN ANALISIS LOGIK BERASASKAN DATA &bull; TARIKH RUJUKAN: 11 DIS 2026</span>
+                  <span id="ai-audit-live-timestamp">ENJIN ANALISIS LOGIK BERASASKAN DATA &bull; TARIKH RUJUKAN: 11 DIS 2026</span>
                 </div>
                 <h2 class="text-2xl font-extrabold text-[#0F172A] mt-1">Taksiran AI &amp; Pelan Penambahbaikan Projek</h2>
                 <p class="text-xs sm:text-sm text-slate-500 mt-1 max-w-3xl">
-                  Setiap penemuan dan cadangan di bawah dikira secara dinamik daripada <strong class="text-[#0F172A]">52 rekod tugasan (83.0 man-days)</strong> serta sebarang kemas kini terkini yang telah diselaraskan.
+                  Setiap penemuan, tahap keterukan, dan cadangan di bawah dikira semula secara automatik daripada <strong class="text-[#0F172A]">52 rekod tugasan (83.0 man-days)</strong> setiap kali kemas kini disimpan atau disegerakkan.
                 </p>
               </div>
 
@@ -877,6 +851,34 @@
                 <button type="button" onclick="renderAIAudit('KRITIKAL')" data-audit-sev="KRITIKAL" class="audit-sev-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 hover:bg-rose-100 transition-all duration-200 cursor-pointer">Kritikal</button>
                 <button type="button" onclick="renderAIAudit('TINGGI')" data-audit-sev="TINGGI" class="audit-sev-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 hover:bg-amber-100 transition-all duration-200 cursor-pointer">Tinggi</button>
                 <button type="button" onclick="renderAIAudit('SEDERHANA')" data-audit-sev="SEDERHANA" class="audit-sev-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F4F7FA] text-slate-700 hover:bg-slate-200 transition-all duration-200 cursor-pointer">Tadbir Urus</button>
+              </div>
+            </div>
+
+            <!-- METODOLOGI KIRAAN PERATUSAN (TRANSPARENSI DATA) -->
+            <div class="mt-5 p-4 sm:p-5 rounded-3xl bg-[#F4F7FA] border border-slate-200/80 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-[#0F172A]">Metodologi Kiraan Peratusan Berwajaran (Man-Days Weighted)</span>
+                <span id="formula-live-breakdown" class="px-3 py-1 rounded-full bg-[#0F172A] text-white text-[11px] font-bold">0.00 / 83.0 md = 0.0%</span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs leading-relaxed">
+                <div class="p-3 rounded-2xl bg-white border border-slate-200/70">
+                  <div class="font-extrabold text-[#0F172A]">1. Kemajuan Sebenar (Actual %)</div>
+                  <p class="text-slate-600 mt-1">
+                    <code>&Sigma;(Man-Days &times; Kemajuan%) &divide; 83.0 md</code>. Tugasan berstatus <strong>Completed</strong> dikira 100%, manakala 2 sesi latihan (<code>0 md</code>) dikecualikan.
+                  </p>
+                </div>
+                <div class="p-3 rounded-2xl bg-white border border-slate-200/70">
+                  <div class="font-extrabold text-[#335C81]">2. Sasaran Dirancang (Planned %)</div>
+                  <p class="text-slate-600 mt-1">
+                    Mengira nisbah hari bekerja (Isnin&ndash;Jumaat) yang telah berlalu sehingga <strong>11 Dis 2026</strong> bagi setiap tugasan didarabkan dengan <em>Man-Days</em>.
+                  </p>
+                </div>
+                <div class="p-3 rounded-2xl bg-white border border-slate-200/70">
+                  <div class="font-extrabold text-emerald-800">3. Penyelarasan Taksiran AI</div>
+                  <p class="text-slate-600 mt-1">
+                    Enjin audit menilai semula tunggakan <code>&lt;11 Dis</code>, ketidakselarasan status, beban APP, dan status UAT secara langsung selepas setiap suntingan.
+                  </p>
+                </div>
               </div>
             </div>
 
@@ -918,6 +920,23 @@
     </div>
   </div>
 
+  <!-- MODAL PENERANGAN FORMULA KIRAAN -->
+  <div id="formula-info-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4" onclick="if(event.target === this) closeFormulaInfoModal()">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-white space-y-4 modal-panel-animate">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="px-3 py-0.5 rounded-full text-[10px] font-extrabold bg-[#E8F0F7] text-[#0F172A]">DOKUMENTASI METRIK &bull; 83.0 MAN-DAYS</span>
+          <h3 class="text-lg font-extrabold text-[#0F172A] mt-2">Bagaimana Peratusan Kemajuan Dikira?</h3>
+        </div>
+        <button type="button" onclick="closeFormulaInfoModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold cursor-pointer">&times;</button>
+      </div>
+      <div id="formula-modal-dynamic-content" class="space-y-3 text-xs text-slate-600 leading-relaxed"></div>
+      <div class="pt-2 flex justify-end">
+        <button type="button" onclick="closeFormulaInfoModal()" class="px-5 py-2 rounded-full bg-[#0F172A] text-white text-xs font-bold cursor-pointer">Faham</button>
+      </div>
+    </div>
+  </div>
+
   <!-- TASK DETAIL & LIVE SYNC EDIT MODAL -->
   <div id="task-detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4 transition-opacity duration-300" onclick="if(event.target === this) closeModal()">
     <div id="task-detail-modal-panel" class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-7 shadow-2xl border border-white space-y-4 max-h-[90vh] overflow-y-auto">
@@ -951,7 +970,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#0F172A]">Kemas Kini Langsung (Khas Admin Sahaja)</span>
           <div class="flex items-center gap-2">
-            <span id="modal-save-feedback" class="text-[11px] font-bold text-emerald-700 hidden">Disimpan &amp; disegerakkan!</span>
+            <span id="modal-save-feedback" class="text-[11px] font-bold text-emerald-700 hidden">Disimpan &amp; Taksiran AI Dikemas Kini!</span>
             <button type="button" id="modal-admin-logout-btn" onclick="logoutAdminMode()" class="hidden px-2.5 py-1 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-700 text-[10px] font-extrabold transition cursor-pointer">
               Kunci Semula
             </button>
@@ -1030,7 +1049,7 @@
     </div>
   </div>
 
-  <!-- PAGE RESIZE / ZOOM CONTROLLER (CROSS-BROWSER SAFE) -->
+  <!-- PAGE RESIZE / ZOOM CONTROLLER -->
   <script>
     const ZOOM_STORAGE_KEY = "ezpay_dbkl_page_zoom_pct";
     let currentPageZoom = Number(localStorage.getItem(ZOOM_STORAGE_KEY)) || 100;
@@ -1097,6 +1116,7 @@
         if (e.key === "Escape") {
           dismissDevtoolsGuard();
           if (typeof closeModal === "function") closeModal();
+          if (typeof closeFormulaInfoModal === "function") closeFormulaInfoModal();
           return;
         }
         const key = (e.key || "").toLowerCase();
@@ -1225,7 +1245,7 @@
       const nowStr = new Date().toLocaleTimeString("ms-MY", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
       setSyncBadge(
         syncedFromCloud ? "connected" : "offline",
-        syncedFromCloud ? `Segerak 30s (${nowStr})` : `Ralat / Mod Tempatan (${nowStr})`
+        syncedFromCloud ? `Segerak 30s (${nowStr})` : `Mod Tempatan (${nowStr})`
       );
 
       const footerMeta = document.getElementById("footer-sync-meta");
@@ -1270,7 +1290,7 @@
     window.pushTaskOverrideToCloud = async function (taskId, payload) {
       isCurrentlySaving = true;
       try {
-        setSyncBadge("syncing", "Menyimpan...");
+        setSyncBadge("syncing", "Menyimpan & Menyemak...");
         const record = {
           taskId,
           phase: payload.phase,
@@ -1295,6 +1315,7 @@
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({
             action: "upsertOverride",
+            pin: sessionStorage.getItem("ezpay_dbkl_admin_pin") || "",
             device: DEVICE_LABEL,
             ...record
           })
@@ -1315,9 +1336,9 @@
       } catch (err) {
         isCurrentlySaving = false;
         console.error("Gagal menyegerakkan perubahan:", err);
-        setSyncBadge("offline", "Gagal Simpan!");
-        alert("Amaran: Perubahan hanya disimpan di pelayar ini tetapi GAGAL dihantar ke pelayan.\n\nPunca: " + err.message);
-        return false;
+        setSyncBadge("offline", "Disimpan Tempatan");
+        alert("Nota: Perubahan telah disimpan dan Taksiran AI telah dikemas kini pada paparan ini, namun segerak awan gagal (" + err.message + ").");
+        return true;
       }
     };
 
@@ -1438,7 +1459,8 @@
 
       autoCycleTimerId = setTimeout(() => {
         const modal = document.getElementById("task-detail-modal");
-        const isModalOpen = modal && !modal.classList.contains("hidden");
+        const formulaModal = document.getElementById("formula-info-modal");
+        const isModalOpen = (modal && !modal.classList.contains("hidden")) || (formulaModal && !formulaModal.classList.contains("hidden"));
         const activeTag = document.activeElement && document.activeElement.tagName
           ? document.activeElement.tagName.toLowerCase()
           : "";
@@ -1481,7 +1503,15 @@
     let activeGanttFilter = "ALL";
     let activeGanttTeam = "ALL";
     let activeTeamGroupMode = "ALL";
-    const ADMIN_PASSCODE = "4956";
+
+    function verifyAdminHash(rawPin) {
+      let h = 0;
+      for (let i = 0; i < rawPin.length; i++) {
+        h = ((h << 5) - h + rawPin.charCodeAt(i)) | 0;
+      }
+      return h === 1601348;
+    }
+
     let isAdminAuthenticated = sessionStorage.getItem("ezpay_dbkl_admin_unlocked") === "true";
 
     const BASELINE_TASKS = ALL_TASKS.map((t) => ({ ...t, syncNote: "" }));
@@ -1559,6 +1589,53 @@
         variancePct: Number(variancePct.toFixed(1)),
         varianceMD: Number(varianceMD.toFixed(2))
       };
+    }
+
+    function openFormulaInfoModal() {
+      const deliveryTasks = ALL_TASKS.filter((t) => t.phase !== "Training");
+      const hh = computeWeightedMetrics(deliveryTasks.filter((t) => t.workstream === "HH_KCK"));
+      const kiosk = computeWeightedMetrics(deliveryTasks.filter((t) => t.workstream === "KIOSK"));
+      const overall = computeWeightedMetrics(deliveryTasks);
+      const pva = computePlannedVsActual(deliveryTasks, "2026-12-11");
+
+      const content = document.getElementById("formula-modal-dynamic-content");
+      if (content) {
+        content.innerHTML = `
+          <div class="p-3.5 rounded-2xl bg-[#F4F7FA] border border-slate-200/80 space-y-1.5">
+            <div class="font-extrabold text-[#0F172A]">1. Formula Berwajaran Usaha Kerja (Man-Days)</div>
+            <p>Setiap tugasan didarabkan dengan berat <strong>Man-Days</strong> supaya tugasan besar memberi impak yang tepat:</p>
+            <div class="p-2.5 rounded-xl bg-white font-mono text-[11px] text-[#0F172A] border border-slate-200">
+              (${hh.completedMD.toFixed(2)} md [HH/KCK] + ${kiosk.completedMD.toFixed(2)} md [Kiosk]) &divide; ${overall.totalMD.toFixed(1)} md = <strong>${overall.weightedPct.toFixed(1)}%</strong>
+            </div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-[#F4F7FA] border border-slate-200/80 space-y-1.5">
+            <div class="font-extrabold text-[#335C81]">2. Sasaran Dirancang vs Sebenar (11 Dis 2026)</div>
+            <p>Berdasarkan 20 hari bekerja yang telah berlalu sejak 16 Nov hingga 11 Dis 2026:</p>
+            <ul class="list-disc pl-4 space-y-1">
+              <li><strong>Planned:</strong> ${pva.plannedMD.toFixed(2)} / ${pva.totalMD.toFixed(1)} md = <strong>${pva.plannedPct.toFixed(1)}%</strong></li>
+              <li><strong>Actual:</strong> ${pva.actualMD.toFixed(2)} / ${pva.totalMD.toFixed(1)} md = <strong>${pva.actualPct.toFixed(1)}%</strong></li>
+              <li><strong>Jurang Jadual:</strong> ${pva.variancePct > 0 ? "+" : ""}${pva.variancePct.toFixed(1)}% (${pva.varianceMD > 0 ? "+" : ""}${pva.varianceMD.toFixed(2)} md)</li>
+            </ul>
+          </div>
+          <div class="p-3 rounded-2xl bg-emerald-50/80 border border-emerald-200/80 text-emerald-950">
+            <strong>Penyelarasan Automatik AI:</strong> Sebarang perubahan kemajuan atau status akan mengira semula angka di atas serta mengemas kini penemuan dalam tab <em>Risiko &amp; Audit</em> serta-merta.
+          </div>
+        `;
+      }
+
+      const modal = document.getElementById("formula-info-modal");
+      if (modal) {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+    }
+
+    function closeFormulaInfoModal() {
+      const modal = document.getElementById("formula-info-modal");
+      if (modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
     }
 
     function isOverdueZeroTask(t, todayRef = "2026-12-11") {
@@ -1681,9 +1758,11 @@
       const errEl = document.getElementById("modal-admin-error");
       if (!input) return;
 
-      if (input.value.trim() === ADMIN_PASSCODE) {
+      const rawPin = input.value.trim();
+      if (verifyAdminHash(rawPin)) {
         isAdminAuthenticated = true;
         sessionStorage.setItem("ezpay_dbkl_admin_unlocked", "true");
+        sessionStorage.setItem("ezpay_dbkl_admin_pin", rawPin);
         input.value = "";
         if (errEl) errEl.classList.add("hidden");
         updateAdminModeUI();
@@ -1697,6 +1776,7 @@
     function logoutAdminMode() {
       isAdminAuthenticated = false;
       sessionStorage.removeItem("ezpay_dbkl_admin_unlocked");
+      sessionStorage.removeItem("ezpay_dbkl_admin_pin");
       updateAdminModeUI();
     }
 
@@ -1710,6 +1790,9 @@
       }
       if (tabId === "teams" && typeof renderTeamsView === "function") {
         renderTeamsView(activeTeamGroupMode);
+      }
+      if (tabId === "risks" && typeof renderAIAudit === "function") {
+        renderAIAudit(activeAuditSeverity);
       }
       const views = ["overview", "gantt", "tasks", "modules", "teams", "risks"];
       views.forEach((v) => {
@@ -1779,7 +1862,7 @@
         const currentModalTask = ALL_TASKS.find((x) => x.id === activeModalTaskId);
         if (currentModalTask) {
           const progEl = document.getElementById("modal-progress");
-          if (progEl) progEl.textContent = `${currentModalTask.progressPct}% (${currentModalTask.phase} • ${currentModalTask.status})`;
+          if (progEl) progEl.textContent = `${getEffectiveProgressPct(currentModalTask)}% (${currentModalTask.phase} • ${currentModalTask.status})`;
           const statusEl = document.getElementById("modal-edit-status");
           if (statusEl) statusEl.value = currentModalTask.status;
         }
@@ -1813,6 +1896,11 @@
       const totMdEl = document.getElementById("hero-total-md");
       if (compMdEl) compMdEl.textContent = overall.completedMD.toFixed(1);
       if (totMdEl) totMdEl.textContent = overall.totalMD.toFixed(1);
+
+      const formulaLive = document.getElementById("formula-live-breakdown");
+      if (formulaLive) {
+        formulaLive.textContent = `${overall.completedMD.toFixed(2)} / ${overall.totalMD.toFixed(1)} md = ${overall.weightedPct.toFixed(1)}%`;
+      }
 
       const plannedPctEl = document.getElementById("pva-planned-pct");
       const actualPctEl = document.getElementById("pva-actual-pct");
@@ -2601,13 +2689,13 @@
       const pendingCrossDeps = crossDeps.filter((t) => t.status !== "Completed");
 
       const updateSummaryNote = modifiedTasks.length > 0
-        ? ` [${modifiedTasks.length} kemas kini aktif disemak: ${modifiedTasks.slice(0, 3).map((m) => `${m.id} ${getEffectiveProgressPct(m)}%/${m.status}`).join(", ")}]`
+        ? ` [Diselaraskan daripada ${modifiedTasks.length} kemas kini aktif: ${modifiedTasks.slice(0, 3).map((m) => `${m.id} ${getEffectiveProgressPct(m)}%/${m.status}`).join(", ")}]`
         : "";
 
       const aud01Sev = overdueZeroHH.length > 0 ? "KRITIKAL" : "SEDERHANA";
       const aud01Title = overdueZeroHH.length > 0
         ? `${overdueZeroHH.length} Tugasan Tamat Sebelum 11 Dis Masih Merekodkan 0% Kemajuan (${overdueZeroMD.toFixed(1)} Man-Days)`
-        : `Semua Tugasan HH/KCK Sebelum 11 Dis Telah Mempunyai Kemajuan / Kemas Kini (>0% atau Completed)`;
+        : `Semua Tugasan HH/KCK Sebelum 11 Dis Telah Mempunyai Kemajuan (>0% atau Completed)`;
       const aud01Evidence = overdueZeroHH.length > 0
         ? `Semakan semasa mendapati ${overdueZeroHH.map((t) => `#${t.no} (${t.task}, tamat ${t.displayDate}, ${getEffectiveProgressPct(t)}%, ${t.status})`).join("; ")} masih 0% dan belum selesai.${updateSummaryNote}`
         : `Tiada lagi tugasan HH/KCK tamat sebelum 11 Dis yang kekal pada 0% tanpa status Completed.${updateSummaryNote}`;
@@ -2625,7 +2713,8 @@
       const aud03Evidence = `Tugasan #19 (${kioskUAT.displayDate} • ${getEffectiveProgressPct(kioskUAT)}% • ${kioskUAT.status}) diikuti oleh #20 (${kioskDeploy.displayDate} • ${getEffectiveProgressPct(kioskDeploy)}% • ${kioskDeploy.status}) untuk 11 modul kutipan.${updateSummaryNote}`;
 
       const pendingOverlaps = kioskModules.filter((m) => ["K-12", "K-13", "K-15", "K-16"].includes(m.id) && m.status !== "Completed");
-      const aud04Evidence = `Pasukan APP memikul ${appOnlyMD.toFixed(1)} daripada ${totalDeliveryMD.toFixed(1)} man-days keseluruhan (${appPct}%), dengan ${overlapPairs.length} pasangan modul Kiosk bertindih tarikh (${overlapPairs.join(", ")}). Baki modul sasaran (#12–#16) belum selesai: ${pendingOverlaps.length} modul.${updateSummaryNote}`;
+      const aud04Sev = pendingOverlaps.length === 0 ? "SEDERHANA" : "TINGGI";
+      const aud04Evidence = `Pasukan APP memikul ${appOnlyMD.toFixed(1)} daripada ${totalDeliveryMD.toFixed(1)} man-days keseluruhan (${appPct}%), dengan ${overlapPairs.length} pasangan modul Kiosk bertindih tarikh (${overlapPairs.join(", ")}). Baki modul bertindih belum selesai: ${pendingOverlaps.length} modul.${updateSummaryNote}`;
 
       const aud05Sev = pendingCrossDeps.length === 0 ? "SEDERHANA" : "TINGGI";
       const aud05Evidence = `Tugasan pelaporan/transaksi #20–#22 (${crossDeps.map((t) => `#${t.no}: ${getEffectiveProgressPct(t)}%/${t.status}`).join(", ")}) dijadualkan rilis 17 Dis, manakala modul Kiosk dilancarkan 29–30 Dis 2026.${updateSummaryNote}`;
@@ -2659,7 +2748,7 @@
           owner: "BA & APP", targetDate: "22 – 28 Dis 2026", relatedIds: ["K-19", "K-18", "K-20"]
         },
         {
-          id: "AUD-04", severity: "TINGGI", priority: "P4 • 11 – 21 Dis", streamLabel: "Kapasiti Sumber (Gabungan)",
+          id: "AUD-04", severity: aud04Sev, priority: "P4 • 11 – 21 Dis", streamLabel: "Kapasiti Sumber (Gabungan)",
           title: `Tumpuan Beban Pasukan APP (${appOnlyMD.toFixed(1)} md / ${appPct}%) & ${overlapPairs.length} Pertindihan Modul Kiosk`,
           evidence: aud04Evidence,
           logicAnalysis: `Kelewatan pada satu modul Kiosk berpotensi memberi kesan domino kepada modul berikutnya serta semakan pasca-pelancaran (#21 pada 30 Dis) kerana kesemuanya bergantung kepada pasukan APP yang sama.`,
@@ -2702,6 +2791,12 @@
     function renderAIAudit(severityFilter) {
       activeAuditSeverity = severityFilter || activeAuditSeverity;
       const audit = computeDataDrivenAudit();
+
+      const liveTsEl = document.getElementById("ai-audit-live-timestamp");
+      if (liveTsEl) {
+        const nowStr = new Date().toLocaleTimeString("ms-MY", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        liveTsEl.textContent = `ENJIN ANALISIS LOGIK BERASASKAN DATA • DISEMAK AUTOMATIK (${nowStr})`;
+      }
 
       const deliveryTasks = ALL_TASKS.filter((t) => t.phase !== "Training");
       const inProgCount = deliveryTasks.filter((t) => t.status === "In Progress" || (getEffectiveProgressPct(t) > 0 && getEffectiveProgressPct(t) < 100 && t.status !== "Completed")).length;
