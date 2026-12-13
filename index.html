@@ -607,7 +607,7 @@
                   <div onclick="switchTab('risks')" class="p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200/70 hover:bg-amber-50 hover:-translate-y-0.5 transition-all duration-300 cursor-pointer group">
                     <div class="flex items-center justify-between gap-2">
                       <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-700">ENJIN TAKSIRAN &amp; ROLLOVER AI</span>
-                      <span id="overview-audit-count-badge" class="px-2.5 py-0.5 rounded-full bg-amber-600 text-white text-[10px] font-bold shrink-0">6 Penemuan</span>
+                      <span id="overview-audit-count-badge" class="px-2.5 py-0.5 rounded-full bg-amber-600 text-white text-[10px] font-bold shrink-0">7 Penemuan</span>
                     </div>
                     <div id="overview-audit-headline" class="mt-1 text-xs font-bold text-[#0F172A]">Menyemak rekod prestasi &amp; rollover...</div>
                     <div class="mt-2 flex items-center justify-between text-[11px]">
@@ -1356,18 +1356,25 @@
       isCurrentlySaving = true;
       try {
         setSyncBadge("syncing", "Menyimpan & Menyemak...");
+        const normStart = typeof parseAnyDateToYMD === "function" ? parseAnyDateToYMD(payload.start || "") : (payload.start || "");
+        const normEnd = typeof parseAnyDateToYMD === "function" ? parseAnyDateToYMD(payload.end || "") : (payload.end || "");
+        const normCarry = typeof parseAnyDateToYMD === "function" ? parseAnyDateToYMD(payload.carryOverDate || "") : (payload.carryOverDate || "");
+        const cleanDisplayDate = (normStart && normEnd)
+          ? formatMalayDateRange(normStart, normEnd)
+          : (payload.displayDate || "");
+
         const record = {
           taskId,
           workstream: payload.workstream || "",
           team: payload.team || "",
-          start: payload.start || "",
-          end: payload.end || "",
-          displayDate: payload.displayDate || "",
+          start: normStart,
+          end: normEnd,
+          displayDate: cleanDisplayDate,
           manDays: payload.manDays !== undefined ? Number(payload.manDays) : undefined,
           phase: payload.phase,
           status: payload.status,
           progressPct: Number(payload.progressPct) || 0,
-          carryOverDate: payload.carryOverDate || "",
+          carryOverDate: normCarry,
           carryOverReason: payload.carryOverReason || "",
           syncNote: payload.syncNote || "",
           updatedAt: new Date().toISOString()
@@ -1605,19 +1612,45 @@
       "2026-12-28", "2026-12-29", "2026-12-30"
     ];
 
+    function parseAnyDateToYMD(val) {
+      if (!val) return "";
+      const str = String(val).trim();
+      if (!str || str === "TBC") return str;
+
+      const isoMatch = str.match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (isoMatch) {
+        return `${isoMatch[1]}-${isoMatch[2]}-${isoMatch[3]}`;
+      }
+
+      const parsed = new Date(str);
+      if (!isNaN(parsed.getTime())) {
+        const yyyy = parsed.getFullYear();
+        const mm = String(parsed.getMonth() + 1).padStart(2, "0");
+        const dd = String(parsed.getDate()).padStart(2, "0");
+        return `${yyyy}-${mm}-${dd}`;
+      }
+
+      return str;
+    }
+
     function formatMalayDateRange(startStr, endStr) {
-      if (!startStr || !endStr || startStr === "TBC" || endStr === "TBC") {
+      const normStart = parseAnyDateToYMD(startStr);
+      const normEnd = parseAnyDateToYMD(endStr);
+
+      if (!normStart || !normEnd || normStart === "TBC" || normEnd === "TBC") {
         return "TBC";
       }
+
       const monthsMs = {
         "01": "Jan", "02": "Feb", "03": "Mac", "04": "Apr",
         "05": "Mei", "06": "Jun", "07": "Jul", "08": "Ogo",
         "09": "Sep", "10": "Okt", "11": "Nov", "12": "Dis"
       };
-      const sParts = String(startStr).split("-");
-      const eParts = String(endStr).split("-");
+
+      const sParts = normStart.split("-");
+      const eParts = normEnd.split("-");
       if (sParts.length !== 3 || eParts.length !== 3) {
-        return `${startStr} – ${endStr}`;
+        return `${normStart} – ${normEnd}`;
       }
 
       const sDay = String(Number(sParts[2]));
@@ -1628,7 +1661,7 @@
       const eMon = monthsMs[eParts[1]] || eParts[1];
       const eYear = eParts[0];
 
-      if (startStr === endStr) {
+      if (normStart === normEnd) {
         return `${sDay} ${sMon} ${eYear}`;
       }
       if (sParts[0] === eParts[0] && sParts[1] === eParts[1]) {
@@ -1644,24 +1677,24 @@
     }
 
     function getTaskActiveEndDate(t) {
-      if (t && t.carryOverDate && /^\d{4}-\d{2}-\d{2}$/.test(t.carryOverDate)) {
-        return t.carryOverDate >= t.end ? t.carryOverDate : t.end;
+      const normEnd = parseAnyDateToYMD(t && t.end);
+      const normCarry = parseAnyDateToYMD(t && t.carryOverDate);
+      if (normCarry && /^\d{4}-\d{2}-\d{2}$/.test(normCarry)) {
+        return normCarry >= normEnd ? normCarry : normEnd;
       }
-      return t ? t.end : "TBC";
+      return normEnd || "TBC";
     }
 
     function isRolloverTask(t, todayRef = "2026-12-11") {
       if (!t || t.phase === "Training" || t.start === "TBC") return false;
-      const hasCarryDate = Boolean(t.carryOverDate && /^\d{4}-\d{2}-\d{2}$/.test(t.carryOverDate) && t.carryOverDate > t.end);
+      const normEnd = parseAnyDateToYMD(t.end);
+      const normCarry = parseAnyDateToYMD(t.carryOverDate);
+      const hasCarryDate = Boolean(normCarry && /^\d{4}-\d{2}-\d{2}$/.test(normCarry) && normCarry > normEnd);
       const hasCarryReason = Boolean(t.carryOverReason && t.carryOverReason.trim().length > 0);
-      const movedPastEndInLaterPhase = t.end < todayRef && t.status !== "Completed" && (
-        hasCarryDate ||
-        hasCarryReason ||
-        t.phase === "Testing" ||
-        t.phase === "Deployment" ||
-        (getEffectiveProgressPct(t) > 0 && t.phase !== "Development")
+      const movedToLaterPhaseAfterEnd = normEnd < todayRef && t.status !== "Completed" && (
+        t.phase === "Testing" || t.phase === "Deployment"
       );
-      return hasCarryDate || hasCarryReason || movedPastEndInLaterPhase;
+      return hasCarryDate || hasCarryReason || movedToLaterPhaseAfterEnd;
     }
 
     function computeWeightedMetrics(tasks) {
@@ -1693,8 +1726,9 @@
         const pct = getEffectiveProgressPct(t);
         actualMD += (md * pct) / 100;
 
+        const normStart = parseAnyDateToYMD(t.start);
         const effectiveEnd = getTaskActiveEndDate(t);
-        const taskWorkdays = WORKDAYS.filter((d) => d >= t.start && d <= effectiveEnd);
+        const taskWorkdays = WORKDAYS.filter((d) => d >= normStart && d <= effectiveEnd);
         let plannedFrac = 0;
 
         if (taskWorkdays.length > 0) {
@@ -1702,7 +1736,7 @@
           plannedFrac = completedWorkdays / taskWorkdays.length;
         } else if (refDateStr >= effectiveEnd) {
           plannedFrac = 1;
-        } else if (refDateStr >= t.start) {
+        } else if (refDateStr >= normStart) {
           plannedFrac = 0.5;
         }
 
@@ -1772,10 +1806,11 @@
 
     function isOverdueZeroTask(t, todayRef = "2026-12-11") {
       if (isRolloverTask(t, todayRef)) return false;
+      const normEnd = parseAnyDateToYMD(t.end);
       return t.phase !== "Training" &&
         t.workstream === "HH_KCK" &&
         t.start !== "TBC" &&
-        t.end < todayRef &&
+        normEnd < todayRef &&
         getEffectiveProgressPct(t) === 0 &&
         t.status !== "Completed";
     }
@@ -1981,16 +2016,23 @@
 
           const mergedWs = (ov.workstream && ["HH_KCK", "KIOSK"].includes(ov.workstream)) ? ov.workstream : base.workstream;
           const mergedTeam = (ov.team && String(ov.team).trim()) ? String(ov.team).trim() : base.team;
-          const mergedStart = (ov.start && String(ov.start).trim()) ? String(ov.start).trim() : base.start;
-          const mergedEnd = (ov.end && String(ov.end).trim()) ? String(ov.end).trim() : base.end;
+
+          const rawStart = (ov.start && String(ov.start).trim()) ? parseAnyDateToYMD(ov.start) : base.start;
+          const rawEnd = (ov.end && String(ov.end).trim()) ? parseAnyDateToYMD(ov.end) : base.end;
+          const mergedStart = rawStart || base.start;
+          const mergedEnd = rawEnd || base.end;
+
           const mergedManDays = (ov.manDays !== undefined && ov.manDays !== "" && !isNaN(Number(ov.manDays)))
             ? Math.max(0, Math.min(365, Number(ov.manDays)))
             : base.manDays;
-          const mergedDisplayDate = (ov.displayDate && String(ov.displayDate).trim())
-            ? String(ov.displayDate).trim()
-            : (ov.start || ov.end)
-              ? formatMalayDateRange(mergedStart, mergedEnd)
+
+          const mergedDisplayDate = (mergedStart && mergedEnd)
+            ? formatMalayDateRange(mergedStart, mergedEnd)
+            : (ov.displayDate && String(ov.displayDate).trim())
+              ? String(ov.displayDate).trim()
               : base.displayDate;
+
+          const mergedCarryOverDate = ov.carryOverDate ? parseAnyDateToYMD(ov.carryOverDate) : "";
 
           ALL_TASKS[idx] = {
             ...base,
@@ -2003,7 +2045,7 @@
             phase: (ov.phase !== undefined && ov.phase !== "") ? ov.phase : base.phase,
             status: mergedStatus,
             progressPct: mergedPct,
-            carryOverDate: ov.carryOverDate || "",
+            carryOverDate: mergedCarryOverDate,
             carryOverReason: ov.carryOverReason || "",
             syncNote: ov.syncNote || ""
           };
@@ -2020,6 +2062,11 @@
           if (progEl) progEl.textContent = `${getEffectiveProgressPct(currentModalTask)}% (${currentModalTask.phase} • ${currentModalTask.status})`;
           const statusEl = document.getElementById("modal-edit-status");
           if (statusEl) statusEl.value = currentModalTask.status;
+          const datesEl = document.getElementById("modal-dates");
+          if (datesEl) {
+            const carryLabel = currentModalTask.carryOverDate ? formatMalayDateRange(currentModalTask.carryOverDate, currentModalTask.carryOverDate) : "";
+            datesEl.textContent = carryLabel ? `${currentModalTask.displayDate} → ${carryLabel}` : currentModalTask.displayDate;
+          }
         }
       }
     };
@@ -2219,11 +2266,12 @@
           if (t.start === "TBC") return;
           const md = Number(t.manDays) || 0;
           const pct = getEffectiveProgressPct(t);
+          const normStart = parseAnyDateToYMD(t.start);
           const activeEnd = getTaskActiveEndDate(t);
           if (activeEnd <= cutoffDate) {
             earnedMD += (md * pct) / 100;
-          } else if (t.start <= cutoffDate) {
-            const taskDays = WORKDAYS.filter((d) => d >= t.start && d <= activeEnd);
+          } else if (normStart <= cutoffDate) {
+            const taskDays = WORKDAYS.filter((d) => d >= normStart && d <= activeEnd);
             const passedDays = taskDays.filter((d) => d <= cutoffDate).length;
             const ratio = taskDays.length > 0 ? Math.min(1, passedDays / taskDays.length) : 0.5;
             earnedMD += ((md * pct) / 100) * ratio;
@@ -2508,6 +2556,8 @@
       }).join("");
 
       const bodyRows = scheduled.map((t, rIdx) => {
+        const normStart = parseAnyDateToYMD(t.start);
+        const normEnd = parseAnyDateToYMD(t.end);
         const effectiveEnd = getTaskActiveEndDate(t);
         const rollover = isRolloverTask(t, todayStr);
         const barColor =
@@ -2522,8 +2572,8 @@
             : "bg-[#0F172A]";
 
         const cells = WORKDAYS.map((d) => {
-          const active = d >= t.start && d <= effectiveEnd;
-          const isExtension = rollover && d > t.end && d <= effectiveEnd;
+          const active = d >= normStart && d <= effectiveEnd;
+          const isExtension = rollover && d > normEnd && d <= effectiveEnd;
           const isToday = d === todayStr;
           return `<td class="p-0.5 border-l border-slate-100 ${isToday ? "bg-rose-50/60 border-x border-x-rose-300" : ""}">
             ${active ? `<div class="h-4 w-full rounded ${isExtension ? "bg-cyan-500 ring-1 ring-cyan-700/40" : barColor} shadow-xs transition-transform duration-200 group-hover:scale-y-125"></div>` : ""}
@@ -2559,13 +2609,12 @@
       if (idx === -1) return;
 
       const cur = ALL_TASKS[idx];
-      const nextStart = patchObj.start !== undefined ? (patchObj.start || "TBC") : cur.start;
-      const nextEnd = patchObj.end !== undefined ? (patchObj.end || "TBC") : cur.end;
-      const nextDisplayDate = patchObj.displayDate !== undefined
-        ? patchObj.displayDate
-        : (patchObj.start !== undefined || patchObj.end !== undefined)
-          ? formatMalayDateRange(nextStart, nextEnd)
-          : cur.displayDate;
+      const nextStart = patchObj.start !== undefined ? (parseAnyDateToYMD(patchObj.start) || "TBC") : parseAnyDateToYMD(cur.start);
+      const nextEnd = patchObj.end !== undefined ? (parseAnyDateToYMD(patchObj.end) || "TBC") : parseAnyDateToYMD(cur.end);
+      const nextCarry = patchObj.carryOverDate !== undefined ? parseAnyDateToYMD(patchObj.carryOverDate) : parseAnyDateToYMD(cur.carryOverDate || "");
+      const nextDisplayDate = (nextStart && nextEnd)
+        ? formatMalayDateRange(nextStart, nextEnd)
+        : (patchObj.displayDate || cur.displayDate);
 
       const nextManDays = patchObj.manDays !== undefined
         ? Math.max(0, Math.min(365, Number(patchObj.manDays) || 0))
@@ -2582,7 +2631,7 @@
         phase: patchObj.phase || cur.phase,
         status: patchObj.status || cur.status,
         progressPct: patchObj.progressPct !== undefined ? patchObj.progressPct : cur.progressPct,
-        carryOverDate: patchObj.carryOverDate !== undefined ? patchObj.carryOverDate : (cur.carryOverDate || ""),
+        carryOverDate: nextCarry,
         carryOverReason: patchObj.carryOverReason !== undefined ? patchObj.carryOverReason : (cur.carryOverReason || ""),
         syncNote: patchObj.syncNote !== undefined ? patchObj.syncNote : (cur.syncNote || "")
       };
@@ -2627,16 +2676,18 @@
         const val = Math.max(0, Math.min(365, parseFloat(rawValue) || 0));
         persistTaskPatch(taskId, { manDays: val });
       } else if (fieldName === "start") {
-        const newStart = rawValue || "TBC";
-        const newEnd = (t.end === "TBC" || (newStart !== "TBC" && newStart > t.end)) ? newStart : t.end;
+        const newStart = parseAnyDateToYMD(rawValue) || "TBC";
+        const curEnd = parseAnyDateToYMD(t.end);
+        const newEnd = (curEnd === "TBC" || !curEnd || (newStart !== "TBC" && newStart > curEnd)) ? newStart : curEnd;
         persistTaskPatch(taskId, {
           start: newStart,
           end: newEnd,
           displayDate: formatMalayDateRange(newStart, newEnd)
         });
       } else if (fieldName === "end") {
-        const newEnd = rawValue || "TBC";
-        const newStart = (t.start === "TBC") ? newEnd : t.start;
+        const newEnd = parseAnyDateToYMD(rawValue) || "TBC";
+        const curStart = parseAnyDateToYMD(t.start);
+        const newStart = (curStart === "TBC" || !curStart) ? newEnd : curStart;
         persistTaskPatch(taskId, {
           start: newStart,
           end: newEnd,
@@ -2787,6 +2838,10 @@
       tbody.innerHTML = rows.map((t, idx) => {
         const effectivePct = getEffectiveProgressPct(t);
         const rollover = isRolloverTask(t, "2026-12-11");
+        const normStart = parseAnyDateToYMD(t.start);
+        const normEnd = parseAnyDateToYMD(t.end);
+        const cleanDisplay = (normStart && normEnd) ? formatMalayDateRange(normStart, normEnd) : t.displayDate;
+        const cleanCarry = t.carryOverDate ? formatMalayDateRange(t.carryOverDate, t.carryOverDate) : "";
 
         const wsBadge = t.workstream === "KIOSK"
           ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-sky-50 text-sky-800 border border-sky-200/70">Kiosk (11 Modul)</span>`
@@ -2830,7 +2885,7 @@
 
         const flagTags = [];
         if (rollover) {
-          flagTags.push(`<span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-cyan-100 text-cyan-900 border border-cyan-300/80">Fasa Baru: ${t.phase}${t.carryOverDate ? " (" + t.carryOverDate + ")" : ""}</span>`);
+          flagTags.push(`<span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-cyan-100 text-cyan-900 border border-cyan-300/80">Fasa Baru: ${t.phase}${cleanCarry ? " (" + cleanCarry + ")" : ""}</span>`);
         }
         if (isOverdueZeroTask(t, "2026-12-11")) {
           flagTags.push(`<span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-rose-100 text-rose-700">Lewat 0%</span>`);
@@ -2845,21 +2900,21 @@
           flagTags.push(`<span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-emerald-100 text-emerald-700">Deployment</span>`);
         }
 
-        const dateDisplay = rollover && t.carryOverDate
-          ? `<div>${t.displayDate}</div><div class="text-[10px] font-extrabold text-cyan-800">Lanjut: ${t.carryOverDate}</div>`
-          : `<div>${t.displayDate}</div>`;
+        const dateDisplay = rollover && cleanCarry
+          ? `<div>${cleanDisplay}</div><div class="text-[10px] font-extrabold text-cyan-800">Lanjut: ${cleanCarry}</div>`
+          : `<div>${cleanDisplay}</div>`;
 
         const dateCell = isAdminAuthenticated
           ? `<div onclick="event.stopPropagation()" class="flex flex-col gap-1 min-w-[152px]">
                <div class="flex items-center gap-1 text-[10px]">
                  <span class="text-slate-400 font-bold w-8">Mula</span>
-                 <input type="date" value="${t.start !== "TBC" ? t.start : ""}" onchange="inlineUpdateTaskField(event, '${t.id}', 'start', this.value)" class="px-1.5 py-0.5 rounded-lg bg-white border border-slate-200 text-[10px] font-bold text-[#0F172A] focus:outline-none" />
+                 <input type="date" value="${normStart && normStart !== "TBC" ? normStart : ""}" onchange="inlineUpdateTaskField(event, '${t.id}', 'start', this.value)" class="px-1.5 py-0.5 rounded-lg bg-white border border-slate-200 text-[10px] font-bold text-[#0F172A] focus:outline-none" />
                </div>
                <div class="flex items-center gap-1 text-[10px]">
                  <span class="text-slate-400 font-bold w-8">Tamat</span>
-                 <input type="date" value="${t.end !== "TBC" ? t.end : ""}" onchange="inlineUpdateTaskField(event, '${t.id}', 'end', this.value)" class="px-1.5 py-0.5 rounded-lg bg-white border border-slate-200 text-[10px] font-bold text-[#0F172A] focus:outline-none" />
+                 <input type="date" value="${normEnd && normEnd !== "TBC" ? normEnd : ""}" onchange="inlineUpdateTaskField(event, '${t.id}', 'end', this.value)" class="px-1.5 py-0.5 rounded-lg bg-white border border-slate-200 text-[10px] font-bold text-[#0F172A] focus:outline-none" />
                </div>
-               <span class="text-[9px] font-semibold text-slate-500">${t.displayDate}${t.carryOverDate ? " → " + t.carryOverDate : ""}</span>
+               <span class="text-[9px] font-semibold text-slate-500">${cleanDisplay}${cleanCarry ? " → " + cleanCarry : ""}</span>
              </div>`
           : `<div class="text-slate-600 font-medium">${dateDisplay}</div>`;
 
@@ -2910,6 +2965,9 @@
         const pct = getEffectiveProgressPct(m);
         const earnedMD = ((Number(m.manDays) * pct) / 100).toFixed(2);
         const rollover = isRolloverTask(m, "2026-12-11");
+        const cleanDisp = formatMalayDateRange(m.start, m.end);
+        const cleanCarry = m.carryOverDate ? formatMalayDateRange(m.carryOverDate, m.carryOverDate) : "";
+
         return `
           <div onclick="openTaskModal('${m.id}')" style="animation-delay: ${idx * 45}ms" class="stagger-item p-5 rounded-3xl bg-[#F4F7FA] hover:bg-[#E8F0F7]/90 hover:-translate-y-1 hover:shadow-lg border border-slate-200/70 transition-all duration-300 cursor-pointer flex flex-col justify-between space-y-4">
             <div>
@@ -2924,92 +2982,8 @@
               <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">${m.expected}</p>
             </div>
             <div class="pt-3 border-t border-slate-200/70 flex items-center justify-between text-[11px] font-bold">
-              <span class="text-slate-600">${m.carryOverDate ? m.displayDate + " → " + m.carryOverDate : m.displayDate}</span>
+              <span class="text-slate-600">${cleanCarry ? cleanDisp + " → " + cleanCarry : cleanDisp}</span>
               <span class="px-2.5 py-0.5 rounded-full bg-white text-[#0F172A] border border-slate-200/80">Rekod: ${pct}%</span>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function renderTeamsView(mode) {
-      activeTeamGroupMode = mode || "ALL";
-      document.querySelectorAll(".team-group-btn").forEach((btn) => {
-        const active = btn.dataset.teamGroup === activeTeamGroupMode;
-        btn.className = active
-          ? "team-group-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#0F172A] text-white transition-all duration-200 cursor-pointer"
-          : "team-group-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F4F7FA] text-slate-600 hover:text-[#0F172A] transition-all duration-200 cursor-pointer";
-      });
-
-      const grid = document.getElementById("teams-category-grid");
-      if (!grid) return;
-
-      let groups = [];
-      if (activeTeamGroupMode === "CORE") {
-        const definitions = [
-          { name: "APP (Aplikasi Kiosk & Handheld)", filterVal: "APP", desc: "Pembangunan skrin 11 modul Kiosk, Terma & Syarat, resit kongsi serta aliran QR Bank Handheld.", matcher: (t) => t.team === "APP" || t.team === "API/APP" },
-          { name: "BA (Business Analyst & Ujian)", filterVal: "BA", desc: "Pengesahan keperluan projek, penyediaan kes ujian, ujian dalaman semua modul dan penyelarasan UAT.", matcher: (t) => t.team === "BA" || t.team === "BA / Support" },
-          { name: "Web (Portal & Laporan EZPAY)", filterVal: "Web", desc: "Laporan gabungan Kiosk & Handheld, penapis carian bebas, Jabatan ALL serta sokongan kod kelulusan bank.", matcher: (t) => t.team === "Web" || t.team === "Web/API" || t.team === "Web/Backend" },
-          { name: "API (Perkhidmatan & Gerbang Bank)", filterVal: "API", desc: "API Terma & Syarat Kiosk, integrasi pembayaran EZPAY, respons bank dan data transaksi laporan.", matcher: (t) => t.team === "API" || t.team === "Backend/API" },
-          { name: "Backend (Sistem Teras & DREAMS)", filterVal: "Backend", desc: "Pencegahan penghantaran berganda, penyimpanan resit, carian nombor telefon dan kerja auto-reconcile tanpa bil.", matcher: (t) => t.team === "Backend" },
-          { name: "Deployment, Mobile & PM", filterVal: "Deployment & Support", desc: "Pelancaran versi production (17 Dis & 29 Dis), paparan QR resit mudah alih serta latihan pasca-pelancaran.", matcher: (t) => ["Deployment & Support", "Mobile", "Project Manager"].includes(t.team) }
-        ];
-        groups = definitions.map((d) => ({
-          title: d.name,
-          filterVal: d.filterVal,
-          subtitle: d.desc,
-          tasks: ALL_TASKS.filter(d.matcher)
-        }));
-      } else {
-        const exactOrder = [
-          "APP", "BA", "Web", "API", "Backend", "Backend/API",
-          "Mobile", "API/APP", "Deployment & Support", "Web/API",
-          "Web/Backend", "Project Manager", "BA / Support"
-        ];
-        groups = exactOrder.map((teamLabel) => {
-          const items = ALL_TASKS.filter((t) => t.team === teamLabel);
-          const streams = [...new Set(items.map((x) => x.workstream === "KIOSK" ? "Kiosk (11 Modul)" : "Handheld & KCK"))].join(" + ");
-          return {
-            title: teamLabel,
-            filterVal: teamLabel,
-            subtitle: `Aliran terlibat: ${streams}`,
-            tasks: items
-          };
-        }).filter((g) => g.tasks.length > 0);
-      }
-
-      grid.innerHTML = groups.map((g, idx) => {
-        const m = computeWeightedMetrics(g.tasks);
-        const kioskCount = g.tasks.filter((x) => x.workstream === "KIOSK").length;
-        const hhCount = g.tasks.filter((x) => x.workstream === "HH_KCK").length;
-        const sampleTasks = g.tasks.slice(0, 3).map((t) =>
-          `<li onclick="event.stopPropagation(); openTaskModal('${t.id}')" class="flex items-center justify-between gap-2 text-[11px] py-1 px-2 rounded-lg hover:bg-white transition cursor-pointer">
-            <span class="truncate text-slate-700 font-medium"><strong class="text-[#0F172A]">#${t.no}</strong> ${t.task}</span>
-            <span class="text-[10px] font-bold text-slate-400 shrink-0">${t.manDays > 0 ? t.manDays + "d" : "TBC"}</span>
-          </li>`
-        ).join("");
-
-        return `
-          <div onclick="filterByTeamAndGoToTasks('${g.filterVal}')" style="animation-delay: ${idx * 40}ms" class="stagger-item p-5 rounded-3xl bg-[#F4F7FA] hover:bg-[#E8F0F7]/90 hover:-translate-y-1 hover:shadow-lg border border-slate-200/70 transition-all duration-300 cursor-pointer flex flex-col justify-between space-y-4">
-            <div>
-              <div class="flex items-center justify-between gap-2">
-                <span class="px-3 py-1 rounded-full bg-[#0F172A] text-white text-xs font-extrabold">${g.title}</span>
-                <span class="text-sm font-extrabold text-[#335C81]">${m.totalMD > 0 ? m.totalMD.toFixed(1) + " Man-Days (" + m.weightedPct.toFixed(0) + "%)" : "TBC"}</span>
-              </div>
-              <p class="text-xs text-slate-500 mt-2.5 leading-relaxed">${g.subtitle}</p>
-              <div class="flex items-center gap-2 mt-3 text-[11px] font-bold">
-                <span class="px-2.5 py-0.5 rounded-full bg-white text-[#0F172A] border border-slate-200/70">Jumlah: ${g.tasks.length} Tugasan</span>
-                ${hhCount > 0 ? `<span class="px-2.5 py-0.5 rounded-full bg-slate-200/70 text-slate-700">HH/KCK: ${hhCount}</span>` : ""}
-                ${kioskCount > 0 ? `<span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800">Kiosk: ${kioskCount}</span>` : ""}
-              </div>
-              <div class="mt-3 pt-2.5 border-t border-slate-200/70">
-                <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">Contoh Tugasan Utama:</div>
-                <ul class="space-y-0.5">${sampleTasks}</ul>
-              </div>
-            </div>
-            <div class="pt-2 flex items-center justify-between text-xs font-extrabold text-[#0F172A] group">
-              <span>Lihat semua ${g.tasks.length} tugasan pasukan</span>
-              <span class="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
             </div>
           </div>
         `;
@@ -3027,13 +3001,13 @@
         return base && (
           t.workstream !== base.workstream ||
           t.team !== base.team ||
-          t.start !== base.start ||
-          t.end !== base.end ||
+          parseAnyDateToYMD(t.start) !== parseAnyDateToYMD(base.start) ||
+          parseAnyDateToYMD(t.end) !== parseAnyDateToYMD(base.end) ||
           Number(t.manDays) !== Number(base.manDays) ||
           t.phase !== base.phase ||
           t.status !== base.status ||
           Number(t.progressPct) !== Number(base.progressPct) ||
-          (t.carryOverDate || "") !== (base.carryOverDate || "") ||
+          parseAnyDateToYMD(t.carryOverDate || "") !== parseAnyDateToYMD(base.carryOverDate || "") ||
           (t.carryOverReason || "") !== (base.carryOverReason || "") ||
           (t.syncNote || "") !== (base.syncNote || "")
         );
@@ -3064,7 +3038,11 @@
       const overlapPairs = [];
       for (let i = 0; i < kioskModules.length; i++) {
         for (let j = i + 1; j < kioskModules.length; j++) {
-          if (kioskModules[i].start <= kioskModules[j].end && kioskModules[j].start <= kioskModules[i].end) {
+          const s1 = parseAnyDateToYMD(kioskModules[i].start);
+          const e1 = parseAnyDateToYMD(kioskModules[i].end);
+          const s2 = parseAnyDateToYMD(kioskModules[j].start);
+          const e2 = parseAnyDateToYMD(kioskModules[j].end);
+          if (s1 <= e2 && s2 <= e1) {
             overlapPairs.push(`#${kioskModules[i].no} & #${kioskModules[j].no}`);
           }
         }
@@ -3088,7 +3066,7 @@
         ? `${overdueZeroHH.length} Tugasan Tamat Sebelum 11 Dis Masih Merekodkan 0% Kemajuan (${overdueZeroMD.toFixed(1)} Man-Days)`
         : `Semua Tugasan HH/KCK Sebelum 11 Dis Telah Mempunyai Kemajuan / Rollover / Kemas Kini`;
       const aud01Evidence = overdueZeroHH.length > 0
-        ? `Semakan semasa mendapati ${overdueZeroHH.map((t) => `#${t.no} (${t.task}, tamat ${t.displayDate}, ${t.manDays}md, ${getEffectiveProgressPct(t)}%, ${t.status})`).join("; ")} masih 0% dan belum dibawa ke fasa baru.${updateSummaryNote}`
+        ? `Semakan semasa mendapati ${overdueZeroHH.map((t) => `#${t.no} (${t.task}, tamat ${formatMalayDateRange(t.start, t.end)}, ${t.manDays}md, ${getEffectiveProgressPct(t)}%, ${t.status})`).join("; ")} masih 0% dan belum dibawa ke fasa baru.${updateSummaryNote}`
         : `Tiada lagi tugasan HH/KCK tamat sebelum 11 Dis yang kekal pada 0% tanpa status Completed atau peralihan fasa.${updateSummaryNote}`;
       const aud01Logic = overdueZeroHH.length > 0
         ? `Fasa ujian menyeluruh (#27: Test Handheld, KCK and Web Changes) berjalan 11–15 Dis. Jika tugasan 0% ini belum siap atau belum disahkan, pengujian menyeluruh sebelum deployment 16–17 Dis boleh terjejas.`
@@ -3108,7 +3086,7 @@
         : `Semakan Rollover: Tiada Tugasan Rollover Fasa Baru Direkodkan Setakat 11 Dis 2026`;
 
       const rolloverEvidence = rolloverTasks.length > 0
-        ? `Tugasan rollover aktif: ${rolloverTasks.map((t) => `#${t.no} (${t.task} → Fasa ${t.phase}, asal ${t.end}${t.carryOverDate ? ", lanjut " + t.carryOverDate : ""}${t.carryOverReason ? ", sebab: " + t.carryOverReason : ", TIADA SEBAB DICATAT"})`).join("; ")}.${pastReleaseCutoffRollovers.length > 0 ? ` Amaran: ${pastReleaseCutoffRollovers.length} tugasan melepasi tarikh rilis fasa!` : ""}${updateSummaryNote}`
+        ? `Tugasan rollover aktif: ${rolloverTasks.map((t) => `#${t.no} (${t.task} → Fasa ${t.phase}, asal ${formatMalayDateRange(t.start, t.end)}${t.carryOverDate ? ", lanjut " + formatMalayDateRange(t.carryOverDate, t.carryOverDate) : ""}${t.carryOverReason ? ", sebab: " + t.carryOverReason : ", TIADA SEBAB DICATAT"})`).join("; ")}.${pastReleaseCutoffRollovers.length > 0 ? ` Amaran: ${pastReleaseCutoffRollovers.length} tugasan melepasi tarikh rilis fasa!` : ""}${updateSummaryNote}`
         : `Belum ada tugasan yang ditetapkan sebagai rollover ke fasa baru (carryOverDate / carryOverReason) atau berstatus Testing/Deployment selepas tarikh asal.${updateSummaryNote}`;
 
       const rolloverLogic = rolloverTasks.length > 0
@@ -3122,10 +3100,10 @@
         : `Pantau kemajuan tugasan rollover sehingga mencapai 100% / Completed sebelum pintu ujian akhir dan deployment ditutup.`;
 
       const aud02Sev = (hhTesting.status === "Completed" && hhWebCheck.status === "Completed") ? "SEDERHANA" : "KRITIKAL";
-      const aud02Evidence = `Jadual semasa merekodkan #26 (${hhPrepTest.displayDate} • ${getEffectiveProgressPct(hhPrepTest)}% • ${hhPrepTest.status}), #27 (${hhTesting.displayDate} • ${getEffectiveProgressPct(hhTesting)}% • ${hhTesting.status}), #28 (${hhWebCheck.displayDate} • ${getEffectiveProgressPct(hhWebCheck)}% • ${hhWebCheck.status}), dan deployment #29 (${hhDeploy.displayDate} • ${getEffectiveProgressPct(hhDeploy)}% • ${hhDeploy.status}).${updateSummaryNote}`;
+      const aud02Evidence = `Jadual semasa merekodkan #26 (${formatMalayDateRange(hhPrepTest.start, hhPrepTest.end)} • ${getEffectiveProgressPct(hhPrepTest)}% • ${hhPrepTest.status}), #27 (${formatMalayDateRange(hhTesting.start, hhTesting.end)} • ${getEffectiveProgressPct(hhTesting)}% • ${hhTesting.status}), #28 (${formatMalayDateRange(hhWebCheck.start, hhWebCheck.end)} • ${getEffectiveProgressPct(hhWebCheck)}% • ${hhWebCheck.status}), dan deployment #29 (${formatMalayDateRange(hhDeploy.start, hhDeploy.end)} • ${getEffectiveProgressPct(hhDeploy)}% • ${hhDeploy.status}).${updateSummaryNote}`;
 
       const aud03Sev = (kioskUAT.status === "Completed" || getEffectiveProgressPct(kioskUAT) >= 80) ? "SEDERHANA" : "TINGGI";
-      const aud03Evidence = `Tugasan #19 (${kioskUAT.displayDate} • ${getEffectiveProgressPct(kioskUAT)}% • ${kioskUAT.status}) diikuti oleh #20 (${kioskDeploy.displayDate} • ${getEffectiveProgressPct(kioskDeploy)}% • ${kioskDeploy.status}) untuk 11 modul kutipan.${updateSummaryNote}`;
+      const aud03Evidence = `Tugasan #19 (${formatMalayDateRange(kioskUAT.start, kioskUAT.end)} • ${getEffectiveProgressPct(kioskUAT)}% • ${kioskUAT.status}) diikuti oleh #20 (${formatMalayDateRange(kioskDeploy.start, kioskDeploy.end)} • ${getEffectiveProgressPct(kioskDeploy)}% • ${kioskDeploy.status}) untuk 11 modul kutipan.${updateSummaryNote}`;
 
       const pendingOverlaps = kioskModules.filter((m) => ["K-12", "K-13", "K-15", "K-16"].includes(m.id) && m.status !== "Completed");
       const aud04Sev = pendingOverlaps.length === 0 ? "SEDERHANA" : "TINGGI";
@@ -3389,11 +3367,17 @@
       if (!t) return;
       activeModalTaskId = taskId;
 
+      const normStart = parseAnyDateToYMD(t.start);
+      const normEnd = parseAnyDateToYMD(t.end);
+      const normCarry = parseAnyDateToYMD(t.carryOverDate || "");
+      const cleanDisp = (normStart && normEnd) ? formatMalayDateRange(normStart, normEnd) : t.displayDate;
+      const cleanCarry = normCarry ? formatMalayDateRange(normCarry, normCarry) : "";
+
       const rollover = isRolloverTask(t, "2026-12-11");
       const badgeRollover = document.getElementById("modal-badge-rollover");
       if (badgeRollover) {
         if (rollover) {
-          badgeRollover.textContent = `Fasa Baru: ${t.phase}${t.carryOverDate ? " → " + t.carryOverDate : ""}`;
+          badgeRollover.textContent = `Fasa Baru: ${t.phase}${cleanCarry ? " → " + cleanCarry : ""}`;
           badgeRollover.classList.remove("hidden");
         } else {
           badgeRollover.classList.add("hidden");
@@ -3405,7 +3389,7 @@
       if (rolloverBox && rolloverSummary) {
         if (rollover) {
           rolloverBox.classList.remove("hidden");
-          rolloverSummary.textContent = `Tarikh asal: ${t.displayDate}${t.carryOverDate ? " • Tarikh lanjutan: " + t.carryOverDate : ""} • Sebab: ${t.carryOverReason || "Belum dicatatkan"}`;
+          rolloverSummary.textContent = `Tarikh asal: ${cleanDisp}${cleanCarry ? " • Tarikh lanjutan: " + cleanCarry : ""} • Sebab: ${t.carryOverReason || "Belum dicatatkan"}`;
         } else {
           rolloverBox.classList.add("hidden");
         }
@@ -3414,20 +3398,20 @@
       document.getElementById("modal-badge-ws").textContent = t.workstream === "KIOSK" ? "CR Kiosk (11 Modul)" : "CR Handheld + KCK + Bank Code";
       document.getElementById("modal-badge-team").textContent = `Pasukan: ${t.team}`;
       document.getElementById("modal-title").textContent = `#${t.no} — ${t.task}`;
-      document.getElementById("modal-dates").textContent = t.carryOverDate ? `${t.displayDate} → ${t.carryOverDate}` : t.displayDate;
+      document.getElementById("modal-dates").textContent = cleanCarry ? `${cleanDisp} → ${cleanCarry}` : cleanDisp;
       document.getElementById("modal-mandays").textContent = t.manDays > 0 ? `${t.manDays} Man-Days` : "TBC";
       document.getElementById("modal-progress").textContent = `${getEffectiveProgressPct(t)}% (${t.phase} • ${t.status})`;
       document.getElementById("modal-expected").textContent = t.expected;
 
       document.getElementById("modal-edit-ws").value = t.workstream;
       document.getElementById("modal-edit-team").value = t.team;
-      document.getElementById("modal-edit-start").value = t.start !== "TBC" ? t.start : "";
-      document.getElementById("modal-edit-end").value = t.end !== "TBC" ? t.end : "";
+      document.getElementById("modal-edit-start").value = normStart && normStart !== "TBC" ? normStart : "";
+      document.getElementById("modal-edit-end").value = normEnd && normEnd !== "TBC" ? normEnd : "";
       document.getElementById("modal-edit-mandays").value = t.manDays;
       document.getElementById("modal-edit-phase").value = t.phase;
       document.getElementById("modal-edit-status").value = t.status;
       document.getElementById("modal-edit-pct").value = getEffectiveProgressPct(t);
-      document.getElementById("modal-edit-carryover-date").value = t.carryOverDate || "";
+      document.getElementById("modal-edit-carryover-date").value = normCarry || "";
       document.getElementById("modal-edit-carryover-reason").value = t.carryOverReason || "";
       document.getElementById("modal-edit-note").value = t.syncNote || "";
       document.getElementById("modal-save-feedback").classList.add("hidden");
@@ -3438,7 +3422,7 @@
       if (pinInput) pinInput.value = "";
       if (errEl) errEl.classList.add("hidden");
       if (readonlySummary) {
-        readonlySummary.textContent = `Aliran: ${t.workstream} • Pasukan: ${t.team} • ${t.displayDate} • ${t.manDays} md • Fasa: ${t.phase} • Status: ${t.status} (${getEffectiveProgressPct(t)}%)`;
+        readonlySummary.textContent = `Aliran: ${t.workstream} • Pasukan: ${t.team} • ${cleanDisp} • ${t.manDays} md • Fasa: ${t.phase} • Status: ${t.status} (${getEffectiveProgressPct(t)}%)`;
       }
       updateAdminModeUI();
 
@@ -3460,8 +3444,8 @@
       if (!activeModalTaskId || !isAdminAuthenticated) return;
       const newWs = document.getElementById("modal-edit-ws").value;
       const newTeam = document.getElementById("modal-edit-team").value;
-      const newStart = document.getElementById("modal-edit-start").value || "TBC";
-      const newEndRaw = document.getElementById("modal-edit-end").value || "TBC";
+      const newStart = parseAnyDateToYMD(document.getElementById("modal-edit-start").value) || "TBC";
+      const newEndRaw = parseAnyDateToYMD(document.getElementById("modal-edit-end").value) || "TBC";
       const newEnd = (newStart !== "TBC" && newEndRaw !== "TBC" && newEndRaw < newStart) ? newStart : newEndRaw;
       const newDisplayDate = formatMalayDateRange(newStart, newEnd);
       const rawMd = parseFloat(document.getElementById("modal-edit-mandays").value);
@@ -3475,9 +3459,10 @@
         newPct = 100;
         document.getElementById("modal-edit-pct").value = "100";
       }
-      const carryOverDate = document.getElementById("modal-edit-carryover-date").value || "";
+      const carryOverDate = parseAnyDateToYMD(document.getElementById("modal-edit-carryover-date").value) || "";
       const carryOverReason = document.getElementById("modal-edit-carryover-reason").value.trim();
       const newNote = document.getElementById("modal-edit-note").value.trim();
+      const cleanCarry = carryOverDate ? formatMalayDateRange(carryOverDate, carryOverDate) : "";
 
       const btn = document.getElementById("modal-save-sync-btn");
       btn.disabled = true;
@@ -3490,94 +3475,4 @@
         ALL_TASKS[idx].start = newStart;
         ALL_TASKS[idx].end = newEnd;
         ALL_TASKS[idx].displayDate = newDisplayDate;
-        ALL_TASKS[idx].manDays = newManDays;
-        ALL_TASKS[idx].phase = newPhase;
-        ALL_TASKS[idx].status = newStatus;
-        ALL_TASKS[idx].progressPct = newPct;
-        ALL_TASKS[idx].carryOverDate = carryOverDate;
-        ALL_TASKS[idx].carryOverReason = carryOverReason;
-        ALL_TASKS[idx].syncNote = newNote;
-
-        document.getElementById("modal-badge-ws").textContent = newWs === "KIOSK" ? "CR Kiosk (11 Modul)" : "CR Handheld + KCK + Bank Code";
-        document.getElementById("modal-badge-team").textContent = `Pasukan: ${newTeam}`;
-        document.getElementById("modal-mandays").textContent = newManDays > 0 ? `${newManDays} Man-Days` : "TBC";
-        document.getElementById("modal-progress").textContent = `${newPct}% (${newPhase} • ${newStatus})`;
-        document.getElementById("modal-dates").textContent = carryOverDate ? `${newDisplayDate} → ${carryOverDate}` : newDisplayDate;
-        refreshAllDashboardViews();
-      }
-
-      try {
-        if (typeof window.pushTaskOverrideToCloud === "function") {
-          const ok = await window.pushTaskOverrideToCloud(activeModalTaskId, {
-            workstream: newWs,
-            team: newTeam,
-            start: newStart,
-            end: newEnd,
-            displayDate: newDisplayDate,
-            manDays: newManDays,
-            phase: newPhase,
-            status: newStatus,
-            progressPct: newPct,
-            carryOverDate,
-            carryOverReason,
-            syncNote: newNote
-          });
-          if (ok) {
-            const fb = document.getElementById("modal-save-feedback");
-            if (fb) fb.classList.remove("hidden");
-          }
-        }
-      } catch (err) {
-        console.error("Gagal menyegerakkan perubahan:", err);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Simpan & Segerak";
-      }
-    }
-
-    function closeModal() {
-      activeModalTaskId = null;
-      const modal = document.getElementById("task-detail-modal");
-      if (!modal) return;
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-    }
-
-    function exportFilteredCSV() {
-      const rows = getFilteredTasks();
-      const headers = ["ID", "Aliran Kerja", "No", "Pasukan", "Tugasan", "Fasa", "Tarikh Mula", "Tarikh Tamat", "Tarikh Lanjutan (Rollover)", "Sebab Rollover", "Man-Days", "Status", "Kemajuan (%)", "Hasil Dijangka"];
-      const escapeCSV = (val) => `"${String(val ?? "").replace(/"/g, '""')}"`;
-
-      const csvContent = [
-        headers.join(","),
-        ...rows.map((r) => [
-          r.id,
-          r.workstream === "KIOSK" ? "Kiosk (11 Modul)" : "Handheld + KCK + Bank Code",
-          r.no,
-          r.team,
-          r.task,
-          r.phase,
-          r.start,
-          r.end,
-          r.carryOverDate || "",
-          r.carryOverReason || "",
-          r.manDays,
-          r.status,
-          getEffectiveProgressPct(r),
-          r.expected
-        ].map(escapeCSV).join(","))
-      ].join("\n");
-
-      const blob = new Blob(["\uFEFF" + csvContent], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = "EZPAY_DBKL_Prestasi_2026.csv";
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(url);
-    }
-  </script>
-</body>
-</html>
+        ALL_TASKS[idx].
