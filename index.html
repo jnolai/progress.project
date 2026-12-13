@@ -1449,7 +1449,7 @@
       { id: "H-2", workstream: "HH_KCK", no: 2, team: "API", task: "Set Up Payment Options", steps: "1. Set up card and QR payment options.\n2. Save the bank connection settings for EZPAY.", expected: "Payment options and bank settings ready.", start: "2026-11-18", end: "2026-11-18", displayDate: "18 Nov 2026", manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 3, isKioskModule: false },
       { id: "H-3", workstream: "HH_KCK", no: 3, team: "API", task: "Receive Bank Payment Result", steps: "1. Receive the payment result from the bank.\n2. Update the payment status and save bank errors, if any.\n3. Start the related processing job and generate a receipt number after successful payment.", expected: "Payment result, status and receipt number updated correctly.", start: "2026-11-18", end: "2026-11-19", displayDate: "18 – 19 Nov 2026", manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 3, isKioskModule: false },
       { id: "H-4", workstream: "HH_KCK", no: 4, team: "API/APP", task: "Show Payment Errors in Handheld", steps: "1. Show clear payment status and error messages in the handheld app.\n2. Save errors so the support team can check them.", expected: "Clear payment messages and error records.", start: "2026-11-19", end: "2026-11-19", displayDate: "19 Nov 2026", manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 3, isKioskModule: false },
-      { id: "H-5", workstream: "HH_KCK", no: 5, team: "Backend", task: "Prevent Repeat Processing", steps: "1. Stop the same payment from being submitted more than once.\n2. Send the payment to DREAMS through a job.", expected: "No duplicate payment submissions.", start: "2026-11-20", end: "2026-11-20", displayDate: "2026-11-20", displayDate: "20 Nov 2026", manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 2, isKioskModule: false },
+      { id: "H-5", workstream: "HH_KCK", no: 5, team: "Backend", task: "Prevent Repeat Processing", steps: "1. Stop the same payment from being submitted more than once.\n2. Send the payment to DREAMS through a job.", expected: "No duplicate payment submissions.", start: "2026-11-20", end: "2026-11-20", displayDate: "20 Nov 2026", manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 2, isKioskModule: false },
       { id: "H-6", workstream: "HH_KCK", no: 6, team: "Backend", task: "Save Bank and EZPAY Receipts", steps: "1. Save receipts from the bank and EZPAY.\n2. Keep the receipt details so they can be opened later.", expected: "Bank and EZPAY receipts saved.", start: "2026-11-20", end: "2026-11-23", displayDate: "20 – 23 Nov 2026", manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 2, isKioskModule: false },
       { id: "H-7", workstream: "HH_KCK", no: 7, team: "API/APP", task: "Print Receipt from Handheld", steps: "1. Add the print_e-receipt API for the handheld app.\n2. Return the receipt details needed for printing.", expected: "Handheld receipt printing ready.", start: "2026-11-23", end: "2026-11-24", displayDate: "23 – 24 Nov 2026", manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 2, isKioskModule: false },
       { id: "H-8", workstream: "HH_KCK", no: 8, team: "APP", task: "Show Payment Method in Transactions", steps: "1. Show the payment method in the transaction list.\n2. Show the same details when users open a transaction.", expected: "Payment method shown in transaction details.", start: "2026-11-24", end: "2026-11-24", displayDate: "24 Nov 2026", manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 2, isKioskModule: false },
@@ -1633,6 +1633,24 @@
         return `${sDay} – ${eDay} ${eMon} ${eYear}`;
       }
       return `${sDay} ${sMon} – ${eDay} ${eMon} ${eYear}`;
+    }
+
+    function cleanRawDisplayDate(rawStr, startIso, endIso) {
+      if (!rawStr && (!startIso || !endIso)) return "";
+      const str = String(rawStr || "").trim();
+
+      if (/GMT|Standard Time|^\w{3}\s+\w{3}\s+\d{1,2}\s+\d{4}|^\d{4}-\d{2}-\d{2}/i.test(str)) {
+        const parsed = new Date(str);
+        if (!isNaN(parsed.getTime())) {
+          const monthsMs = ["Jan", "Feb", "Mac", "Apr", "Mei", "Jun", "Jul", "Ogo", "Sep", "Okt", "Nov", "Dis"];
+          const day = parsed.getDate();
+          const mon = monthsMs[parsed.getMonth()];
+          const year = parsed.getFullYear();
+          return `${day} ${mon} ${year}`;
+        }
+      }
+
+      return str || formatMalayDateRange(startIso, endIso);
     }
 
     function getEffectiveProgressPct(t) {
@@ -1985,7 +2003,7 @@
             ? Math.max(0, Math.min(365, Number(ov.manDays)))
             : base.manDays;
           const mergedDisplayDate = (ov.displayDate && String(ov.displayDate).trim())
-            ? String(ov.displayDate).trim()
+            ? cleanRawDisplayDate(ov.displayDate, mergedStart, mergedEnd)
             : (ov.start || ov.end)
               ? formatMalayDateRange(mergedStart, mergedEnd)
               : base.displayDate;
@@ -2725,6 +2743,7 @@
       tbody.innerHTML = rows.map((t, idx) => {
         const effectivePct = getEffectiveProgressPct(t);
         const rollover = isRolloverTask(t, "2026-12-11");
+        const cleanDisp = cleanRawDisplayDate(t.displayDate, t.start, t.end);
 
         const wsBadge = t.workstream === "KIOSK"
           ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-sky-50 text-sky-800 border border-sky-200/70">Kiosk (11 Modul)</span>`
@@ -2784,8 +2803,8 @@
         }
 
         const dateDisplay = rollover && t.carryOverDate
-          ? `<div>${t.displayDate}</div><div class="text-[10px] font-extrabold text-cyan-800">Lanjut: ${t.carryOverDate}</div>`
-          : `<div>${t.displayDate}</div>`;
+          ? `<div>${cleanDisp}</div><div class="text-[10px] font-extrabold text-cyan-800">Lanjut: ${t.carryOverDate}</div>`
+          : `<div>${cleanDisp}</div>`;
 
         const dateCell = isAdminAuthenticated
           ? `<div onclick="event.stopPropagation()" class="flex flex-col gap-1 min-w-[152px]">
@@ -2797,7 +2816,7 @@
                  <span class="text-slate-400 font-bold w-8">Tamat</span>
                  <input type="date" value="${t.end !== "TBC" ? t.end : ""}" onchange="inlineUpdateTaskField(event, '${t.id}', 'end', this.value)" class="px-1.5 py-0.5 rounded-lg bg-white border border-slate-200 text-[10px] font-bold text-[#0F172A] focus:outline-none" />
                </div>
-               <span class="text-[9px] font-semibold text-slate-500">${t.displayDate}${t.carryOverDate ? " → " + t.carryOverDate : ""}</span>
+               <span class="text-[9px] font-semibold text-slate-500">${cleanDisp}${t.carryOverDate ? " → " + t.carryOverDate : ""}</span>
              </div>`
           : `<div class="text-slate-600 font-medium">${dateDisplay}</div>`;
 
@@ -2848,6 +2867,7 @@
         const pct = getEffectiveProgressPct(m);
         const earnedMD = ((Number(m.manDays) * pct) / 100).toFixed(2);
         const rollover = isRolloverTask(m, "2026-12-11");
+        const cleanDisp = cleanRawDisplayDate(m.displayDate, m.start, m.end);
         return `
           <div onclick="openTaskModal('${m.id}')" style="animation-delay: ${idx * 45}ms" class="stagger-item p-5 rounded-3xl bg-[#F4F7FA] hover:bg-[#E8F0F7]/90 hover:-translate-y-1 hover:shadow-lg border border-slate-200/70 transition-all duration-300 cursor-pointer flex flex-col justify-between space-y-4">
             <div>
@@ -2862,7 +2882,7 @@
               <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">${m.expected}</p>
             </div>
             <div class="pt-3 border-t border-slate-200/70 flex items-center justify-between text-[11px] font-bold">
-              <span class="text-slate-600">${m.carryOverDate ? m.displayDate + " → " + m.carryOverDate : m.displayDate}</span>
+              <span class="text-slate-600">${m.carryOverDate ? cleanDisp + " → " + m.carryOverDate : cleanDisp}</span>
               <span class="px-2.5 py-0.5 rounded-full bg-white text-[#0F172A] border border-slate-200/80">Rekod: ${pct}%</span>
             </div>
           </div>
@@ -3026,7 +3046,7 @@
         ? `${overdueZeroHH.length} Tugasan Tamat Sebelum 11 Dis Masih Merekodkan 0% Kemajuan (${overdueZeroMD.toFixed(1)} Man-Days)`
         : `Semua Tugasan HH/KCK Sebelum 11 Dis Telah Mempunyai Kemajuan / Rollover / Kemas Kini`;
       const aud01Evidence = overdueZeroHH.length > 0
-        ? `Semakan semasa mendapati ${overdueZeroHH.map((t) => `#${t.no} (${t.task}, tamat ${t.displayDate}, ${t.manDays}md, ${getEffectiveProgressPct(t)}%, ${t.status})`).join("; ")} masih 0% dan belum dibawa ke fasa baru.${updateSummaryNote}`
+        ? `Semakan semasa mendapati ${overdueZeroHH.map((t) => `#${t.no} (${t.task}, tamat ${cleanRawDisplayDate(t.displayDate, t.start, t.end)}, ${t.manDays}md, ${getEffectiveProgressPct(t)}%, ${t.status})`).join("; ")} masih 0% dan belum dibawa ke fasa baru.${updateSummaryNote}`
         : `Tiada lagi tugasan HH/KCK tamat sebelum 11 Dis yang kekal pada 0% tanpa status Completed atau peralihan fasa.${updateSummaryNote}`;
       const aud01Logic = overdueZeroHH.length > 0
         ? `Fasa ujian menyeluruh (#27: Test Handheld, KCK and Web Changes) berjalan 11–15 Dis. Jika tugasan 0% ini belum siap atau belum disahkan, pengujian menyeluruh sebelum deployment 16–17 Dis boleh terjejas.`
@@ -3060,10 +3080,10 @@
         : `Pantau kemajuan tugasan rollover sehingga mencapai 100% / Completed sebelum pintu ujian akhir dan deployment ditutup.`;
 
       const aud02Sev = (hhTesting.status === "Completed" && hhWebCheck.status === "Completed") ? "SEDERHANA" : "KRITIKAL";
-      const aud02Evidence = `Jadual semasa merekodkan #26 (${hhPrepTest.displayDate} • ${getEffectiveProgressPct(hhPrepTest)}% • ${hhPrepTest.status}), #27 (${hhTesting.displayDate} • ${getEffectiveProgressPct(hhTesting)}% • ${hhTesting.status}), #28 (${hhWebCheck.displayDate} • ${getEffectiveProgressPct(hhWebCheck)}% • ${hhWebCheck.status}), dan deployment #29 (${hhDeploy.displayDate} • ${getEffectiveProgressPct(hhDeploy)}% • ${hhDeploy.status}).${updateSummaryNote}`;
+      const aud02Evidence = `Jadual semasa merekodkan #26 (${cleanRawDisplayDate(hhPrepTest.displayDate, hhPrepTest.start, hhPrepTest.end)} • ${getEffectiveProgressPct(hhPrepTest)}% • ${hhPrepTest.status}), #27 (${cleanRawDisplayDate(hhTesting.displayDate, hhTesting.start, hhTesting.end)} • ${getEffectiveProgressPct(hhTesting)}% • ${hhTesting.status}), #28 (${cleanRawDisplayDate(hhWebCheck.displayDate, hhWebCheck.start, hhWebCheck.end)} • ${getEffectiveProgressPct(hhWebCheck)}% • ${hhWebCheck.status}), dan deployment #29 (${cleanRawDisplayDate(hhDeploy.displayDate, hhDeploy.start, hhDeploy.end)} • ${getEffectiveProgressPct(hhDeploy)}% • ${hhDeploy.status}).${updateSummaryNote}`;
 
       const aud03Sev = (kioskUAT.status === "Completed" || getEffectiveProgressPct(kioskUAT) >= 80) ? "SEDERHANA" : "TINGGI";
-      const aud03Evidence = `Tugasan #19 (${kioskUAT.displayDate} • ${getEffectiveProgressPct(kioskUAT)}% • ${kioskUAT.status}) diikuti oleh #20 (${kioskDeploy.displayDate} • ${getEffectiveProgressPct(kioskDeploy)}% • ${kioskDeploy.status}) untuk 11 modul kutipan.${updateSummaryNote}`;
+      const aud03Evidence = `Tugasan #19 (${cleanRawDisplayDate(kioskUAT.displayDate, kioskUAT.start, kioskUAT.end)} • ${getEffectiveProgressPct(kioskUAT)}% • ${kioskUAT.status}) diikuti oleh #20 (${cleanRawDisplayDate(kioskDeploy.displayDate, kioskDeploy.start, kioskDeploy.end)} • ${getEffectiveProgressPct(kioskDeploy)}% • ${kioskDeploy.status}) untuk 11 modul kutipan.${updateSummaryNote}`;
 
       const pendingOverlaps = kioskModules.filter((m) => ["K-12", "K-13", "K-15", "K-16"].includes(m.id) && m.status !== "Completed");
       const aud04Sev = pendingOverlaps.length === 0 ? "SEDERHANA" : "TINGGI";
@@ -3328,6 +3348,7 @@
       activeModalTaskId = taskId;
 
       const rollover = isRolloverTask(t, "2026-12-11");
+      const cleanDisp = cleanRawDisplayDate(t.displayDate, t.start, t.end);
       const badgeRollover = document.getElementById("modal-badge-rollover");
       if (badgeRollover) {
         if (rollover) {
@@ -3343,7 +3364,7 @@
       if (rolloverBox && rolloverSummary) {
         if (rollover) {
           rolloverBox.classList.remove("hidden");
-          rolloverSummary.textContent = `Tarikh asal: ${t.displayDate}${t.carryOverDate ? " • Tarikh lanjutan: " + t.carryOverDate : ""} • Sebab: ${t.carryOverReason || "Belum dicatatkan"}`;
+          rolloverSummary.textContent = `Tarikh asal: ${cleanDisp}${t.carryOverDate ? " • Tarikh lanjutan: " + t.carryOverDate : ""} • Sebab: ${t.carryOverReason || "Belum dicatatkan"}`;
         } else {
           rolloverBox.classList.add("hidden");
         }
@@ -3352,7 +3373,7 @@
       document.getElementById("modal-badge-ws").textContent = t.workstream === "KIOSK" ? "CR Kiosk (11 Modul)" : "CR Handheld + KCK + Bank Code";
       document.getElementById("modal-badge-team").textContent = `Pasukan: ${t.team}`;
       document.getElementById("modal-title").textContent = `#${t.no} — ${t.task}`;
-      document.getElementById("modal-dates").textContent = t.carryOverDate ? `${t.displayDate} → ${t.carryOverDate}` : t.displayDate;
+      document.getElementById("modal-dates").textContent = t.carryOverDate ? `${cleanDisp} → ${t.carryOverDate}` : cleanDisp;
       document.getElementById("modal-mandays").textContent = t.manDays > 0 ? `${t.manDays} Man-Days` : "TBC";
       document.getElementById("modal-progress").textContent = `${getEffectiveProgressPct(t)}% (${t.phase} • ${t.status})`;
       document.getElementById("modal-expected").textContent = t.expected;
@@ -3376,7 +3397,7 @@
       if (pinInput) pinInput.value = "";
       if (errEl) errEl.classList.add("hidden");
       if (readonlySummary) {
-        readonlySummary.textContent = `Aliran: ${t.workstream} • Pasukan: ${t.team} • ${t.displayDate} • ${t.manDays} md • Fasa: ${t.phase} • Status: ${t.status} (${getEffectiveProgressPct(t)}%)`;
+        readonlySummary.textContent = `Aliran: ${t.workstream} • Pasukan: ${t.team} • ${cleanDisp} • ${t.manDays} md • Fasa: ${t.phase} • Status: ${t.status} (${getEffectiveProgressPct(t)}%)`;
       }
       updateAdminModeUI();
 
