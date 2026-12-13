@@ -273,7 +273,7 @@
                 <line x1="8" y1="2" x2="8" y2="6" />
                 <line x1="3" y1="10" x2="21" y2="10" />
               </svg>
-              <span>11 Dis 2026 &bull; Minggu 50</span>
+              <span id="header-live-date-label">Hari Ini &bull; Minggu 50</span>
             </div>
 
             <div class="relative">
@@ -301,7 +301,7 @@
                 <div class="xl:col-span-7 space-y-5">
                   <div>
                     <div class="text-[11px] font-bold uppercase tracking-widest text-slate-400">
-                      MINGGU 50 &bull; UMKB JABATAN KEWANGAN DBKL[cite: 1]
+                      MINGGU 50 &bull; UMKB JABATAN KEWANGAN DBKL
                     </div>
                     <h1 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A]">
                       Selamat pagi, Zainol.
@@ -310,8 +310,8 @@
                       Prestasi berwajaran EZPAY berada pada <strong id="hero-overall-pct" class="text-[#0F172A] font-bold">0.0%</strong> (<span id="hero-completed-md" class="font-bold text-[#0F172A]">0.0</span> / <span id="hero-total-md" class="font-bold text-[#0F172A]">83.0</span> <em>man-days</em> &bull; 50 tugasan teknikal + 2 latihan TBC) menjelang <em>deployment</em> fasa 1 (<strong class="text-[#0F172A]">17 Dis</strong>) dan fasa 2 (<strong class="text-[#0F172A]">30 Dis 2026</strong>).
                     </p>
                     <div id="pva-overview-strip" class="mt-3 p-3 rounded-2xl bg-[#F4F7FA] border border-slate-200/70 flex flex-wrap items-center justify-between gap-2 text-xs">
-                      <span class="font-bold text-slate-600">
-                        Rujukan 11 Dis 2026: Planned <strong id="pva-planned-pct" class="text-[#0F172A]">0.0%</strong> vs Actual <strong id="pva-actual-pct" class="text-[#0F172A]">0.0%</strong>
+                      <span id="pva-ref-label" class="font-bold text-slate-600">
+                        Rujukan Hari Ini: Planned <strong id="pva-planned-pct" class="text-[#0F172A]">0.0%</strong> vs Actual <strong id="pva-actual-pct" class="text-[#0F172A]">0.0%</strong>
                       </span>
                       <div class="flex items-center gap-1.5">
                         <span id="pva-variance-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-200 text-slate-700">
@@ -490,7 +490,7 @@
                   </div>
                 </div>
                 <div id="trend-pva-summary-line" class="mt-1.5 text-[11px] font-semibold text-slate-500">
-                  Planned 11 Dis: <strong class="text-[#5E8BB5]">0.0%</strong> &bull; Jurang: <strong id="trend-pva-gap-label" class="text-[#0F172A]">0.0%</strong>
+                  Planned Semasa: <strong class="text-[#5E8BB5]">0.0%</strong> &bull; Jurang: <strong id="trend-pva-gap-label" class="text-[#0F172A]">0.0%</strong>
                 </div>
               </div>
 
@@ -530,12 +530,12 @@
                   <g id="trend-callout" class="transition-transform duration-500" transform="translate(220, 68)">
                     <rect x="0" y="0" width="132" height="46" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" />
                     <text id="callout-title" x="10" y="18" font-size="11.5" font-weight="800" fill="#0F172A">0.0% actual</text>
-                    <text id="callout-sub" x="10" y="34" font-size="9.2" font-weight="600" fill="#64748B">Plan 0.0% &bull; 11 Dis</text>
+                    <text id="callout-sub" x="10" y="34" font-size="9.2" font-weight="600" fill="#64748B">Plan 0.0% &bull; Semasa</text>
                   </g>
                   <text x="25" y="162" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94A3B8">16 NOV</text>
                   <text x="87" y="162" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94A3B8">23 NOV</text>
                   <text x="149" y="162" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94A3B8">30 NOV</text>
-                  <text x="211" y="162" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0F172A">11 DIS</text>
+                  <text id="trend-x-current" x="211" y="162" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0F172A">HARI INI</text>
                   <text x="273" y="162" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94A3B8">17 DIS</text>
                   <text x="335" y="162" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94A3B8">30 DIS</text>
                 </svg>
@@ -568,7 +568,7 @@
                 <div class="flex items-start justify-between">
                   <div>
                     <h2 class="text-lg font-extrabold text-[#0F172A]">Milestone &amp; Taksiran AI</h2>
-                    <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mt-0.5">ANALISIS DATA LANGSUNG &bull; 11 DIS 2026</p>
+                    <p id="milestone-live-ref-subtitle" class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mt-0.5">ANALISIS DATA LANGSUNG &bull; HARI INI</p>
                   </div>
                   <button type="button" onclick="switchTab('risks')" title="Lihat Semakan Risiko Penuh" class="w-8 h-8 rounded-full bg-[#F4F7FA] hover:bg-[#0F172A] hover:text-white flex items-center justify-center text-[#0F172A] text-xs font-bold transition-all duration-300 cursor-pointer">
                     &#8599;
@@ -679,8 +679,8 @@
                 <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500"></span> Deployment</span>
                 <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-cyan-500"></span> Rollover Lanjutan</span>
               </div>
-              <span class="px-3 py-1 rounded-full bg-rose-50 text-rose-600 font-bold border border-rose-200">
-                Garis Merah: Hari Ini (11 Dis 2026)
+              <span id="gantt-today-marker-badge" class="px-3 py-1 rounded-full bg-rose-50 text-rose-600 font-bold border border-rose-200">
+                Garis Hari Ini: Memuatkan...
               </span>
             </div>
 
@@ -742,7 +742,7 @@
                   <span id="quick-count-release-p2" class="px-2 py-0.5 rounded-full bg-[#335C81] text-white text-[10px] font-extrabold">0</span>
                 </button>
               </div>
-              <span class="text-[11px] font-semibold text-slate-400">Rujukan: Lewat &lt; 11 Dis &bull; Rollover dikira ke tarikh lanjutan</span>
+              <span id="quick-filter-ref-note" class="text-[11px] font-semibold text-slate-400">Rujukan: Tarikh semasa &bull; Rollover dikira ke tarikh lanjutan</span>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 my-4">
@@ -849,7 +849,7 @@
               <div>
                 <div class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
                   <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                  <span id="ai-audit-live-timestamp">ENJIN ANALISIS LOGIK BERASASKAN DATA &bull; TARIKH RUJUKAN: 11 DIS 2026</span>
+                  <span id="ai-audit-live-timestamp">ENJIN ANALISIS LOGIK BERASASKAN DATA &bull; TARIKH RUJUKAN DINAMIK</span>
                 </div>
                 <h2 class="text-2xl font-extrabold text-[#0F172A] mt-1">Taksiran AI &amp; Pelan Penambahbaikan Projek</h2>
                 <p class="text-xs sm:text-sm text-slate-500 mt-1 max-w-3xl">
@@ -880,8 +880,8 @@
                 </div>
                 <div class="p-3 rounded-2xl bg-white border border-slate-200/70">
                   <div class="font-extrabold text-[#335C81]">2. Sasaran Dirancang &amp; Rollover</div>
-                  <p class="text-slate-600 mt-1">
-                    Mengira nisbah hari bekerja dari tarikh mula hingga <strong>Tarikh Lanjutan (carryOverDate)</strong> jika ada (atau tarikh tamat asal) sehingga <strong>11 Dis 2026</strong>.
+                  <p id="formula-planned-rule-desc" class="text-slate-600 mt-1">
+                    Mengira nisbah hari bekerja dari tarikh mula hingga <strong>Tarikh Lanjutan (carryOverDate)</strong> jika ada (atau tarikh tamat asal) sehingga tarikh rujukan semasa.
                   </p>
                 </div>
                 <div class="p-3 rounded-2xl bg-white border border-slate-200/70">
@@ -900,7 +900,7 @@
               <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div>
                   <h3 class="text-base font-extrabold text-[#0F172A]">Pelan Tindakan Pembetulan Mengikut Keutamaan Tarikh</h3>
-                  <p class="text-xs text-slate-500">Susunan pelaksanaan berdasarkan tarikh akhir terdekat (11 Dis &rarr; 17 Dis &rarr; 30 Dis 2026) dan pasukan bertanggungjawab dalam jadual.</p>
+                  <p class="text-xs text-slate-500">Susunan pelaksanaan berdasarkan tarikh akhir terdekat (Hari Ini &rarr; 17 Dis &rarr; 30 Dis 2026) dan pasukan bertanggungjawab dalam jadual.</p>
                 </div>
                 <span class="px-3 py-1 rounded-full bg-[#E8F0F7] text-[#0F172A] text-[11px] font-bold">Berasaskan Bukti Sumber Data Prestasi</span>
               </div>
@@ -925,7 +925,7 @@
 
         <footer class="py-2 px-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 font-medium">
           <span>Papan Pemuka Bersepadu Prestasi EZPAY &bull; UMKB Jabatan Kewangan DBKL &bull; &copy; 2026 Design by JnolAi</span>
-          <span id="footer-sync-meta">Tarikh Rujukan Semasa: 11 Disember 2026 &bull; Auto-Sync 30s &bull; Auto-Refresh 3m</span>
+          <span id="footer-sync-meta">Tarikh Rujukan Semasa: Hari Ini &bull; Auto-Sync 30s &bull; Auto-Refresh 3m</span>
         </footer>
       </div>
     </div>
@@ -1320,9 +1320,10 @@
         syncedFromCloud ? `Segerak 30s (${nowStr})` : `Mod Tempatan (${nowStr})`
       );
 
+      const refDateLabel = typeof getReferenceDateMalay === "function" ? getReferenceDateMalay() : "Hari Ini";
       const footerMeta = document.getElementById("footer-sync-meta");
       if (footerMeta) {
-        footerMeta.textContent = `Tarikh Rujukan: 11 Disember 2026 • Auto-Sync 30s • Refresh 3m (${nowStr})`;
+        footerMeta.textContent = `Tarikh Rujukan: ${refDateLabel} • Auto-Sync 30s • Refresh 3m (${nowStr})`;
       }
     }
 
@@ -1426,8 +1427,64 @@
     });
   </script>
 
-  <!-- CORE DATA, WEIGHTED MAN-DAYS, CARRY-OVER & PLANNED VS ACTUAL ENGINE -->
+  <!-- CORE DATA, DYNAMIC REFERENCE DATE, WEIGHTED MAN-DAYS, CARRY-OVER & PLANNED VS ACTUAL ENGINE -->
   <script>
+    function getReferenceDateIso() {
+      const parts = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Kuala_Lumpur",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      }).formatToParts(new Date());
+      const y = parts.find((p) => p.type === "year")?.value || "2026";
+      const m = parts.find((p) => p.type === "month")?.value || "12";
+      const d = parts.find((p) => p.type === "day")?.value || "13";
+      return `${y}-${m}-${d}`;
+    }
+
+    function getReferenceDateMalay(isoStr = getReferenceDateIso()) {
+      const monthsMs = {
+        "01": "Jan", "02": "Feb", "03": "Mac", "04": "Apr",
+        "05": "Mei", "06": "Jun", "07": "Jul", "08": "Ogo",
+        "09": "Sep", "10": "Okt", "11": "Nov", "12": "Dis"
+      };
+      const p = String(isoStr).split("-");
+      if (p.length !== 3) return isoStr;
+      return `${Number(p[2])} ${monthsMs[p[1]] || p[1]} ${p[0]}`;
+    }
+
+    function syncReferenceDateUI() {
+      const iso = getReferenceDateIso();
+      const malay = getReferenceDateMalay(iso);
+
+      const headerLbl = document.getElementById("header-live-date-label");
+      if (headerLbl) headerLbl.textContent = `${malay} • Minggu 50`;
+
+      const pvaRef = document.getElementById("pva-ref-label");
+      if (pvaRef) {
+        const planVal = document.getElementById("pva-planned-pct")?.textContent || "0.0%";
+        const actVal = document.getElementById("pva-actual-pct")?.textContent || "0.0%";
+        pvaRef.innerHTML = `Rujukan ${malay}: Planned <strong id="pva-planned-pct" class="text-[#0F172A]">${planVal}</strong> vs Actual <strong id="pva-actual-pct" class="text-[#0F172A]">${actVal}</strong>`;
+      }
+
+      const msSub = document.getElementById("milestone-live-ref-subtitle");
+      if (msSub) msSub.textContent = `ANALISIS DATA LANGSUNG • ${malay.toUpperCase()}`;
+
+      const ganttBadge = document.getElementById("gantt-today-marker-badge");
+      if (ganttBadge) ganttBadge.textContent = `Garis Hari Ini: ${malay}`;
+
+      const quickNote = document.getElementById("quick-filter-ref-note");
+      if (quickNote) quickNote.textContent = `Rujukan: Lewat < ${malay} • Rollover dikira ke tarikh lanjutan`;
+
+      const formulaDesc = document.getElementById("formula-planned-rule-desc");
+      if (formulaDesc) {
+        formulaDesc.innerHTML = `Mengira nisbah hari bekerja dari tarikh mula hingga <strong>Tarikh Lanjutan (carryOverDate)</strong> jika ada (atau tarikh tamat asal) sehingga <strong>${malay}</strong>.`;
+      }
+
+      const xCur = document.getElementById("trend-x-current");
+      if (xCur) xCur.textContent = malay.replace(/\s+\d{4}$/, "").toUpperCase();
+    }
+
     const ALL_TASKS = [
       { id: "K-1", workstream: "KIOSK", no: 1, team: "BA", task: "Confirm Kiosk Module Requirements", steps: "1. Review the 11 Kiosk modules and the existing Handheld payment steps.\n2. Confirm the details, payment steps and receipts needed for each module.", expected: "Confirmed scope and payment steps for all 11 modules.", start: "2026-11-23", end: "2026-11-23", displayDate: "23 Nov 2026", manDays: 2.0, status: "Not Started", phase: "Planning", progressPct: 5, isKioskModule: false },
       { id: "K-2", workstream: "KIOSK", no: 2, team: "API", task: "Create Kiosk Terms & Conditions API", steps: "1. Create one API to return the Terms & Conditions for the selected Kiosk module.\n2. Return the information needed to show and confirm the terms before payment.", expected: "Terms & Conditions API ready for all modules.", start: "2026-11-24", end: "2026-11-24", displayDate: "24 Nov 2026", manDays: 2.0, status: "Not Started", phase: "Development", progressPct: 5, isKioskModule: false },
@@ -1673,7 +1730,7 @@
       return t ? t.end : "TBC";
     }
 
-    function isRolloverTask(t, todayRef = "2026-12-11") {
+    function isRolloverTask(t, todayRef = getReferenceDateIso()) {
       if (!t || t.phase === "Training" || t.start === "TBC") return false;
       const hasCarryDate = Boolean(t.carryOverDate && /^\d{4}-\d{2}-\d{2}$/.test(t.carryOverDate) && t.carryOverDate > t.end);
       const hasCarryReason = Boolean(t.carryOverReason && t.carryOverReason.trim().length > 0);
@@ -1704,7 +1761,7 @@
       };
     }
 
-    function computePlannedVsActual(tasks, refDateStr = "2026-12-11") {
+    function computePlannedVsActual(tasks, refDateStr = getReferenceDateIso()) {
       const validTasks = (tasks || []).filter((t) => t.phase !== "Training" && t.start !== "TBC" && Number(t.manDays) > 0);
       const totalMD = validTasks.reduce((sum, t) => sum + Number(t.manDays), 0);
 
@@ -1749,12 +1806,14 @@
     }
 
     function openFormulaInfoModal() {
+      const refIso = getReferenceDateIso();
+      const refMalay = getReferenceDateMalay(refIso);
       const deliveryTasks = ALL_TASKS.filter((t) => t.phase !== "Training");
       const hh = computeWeightedMetrics(deliveryTasks.filter((t) => t.workstream === "HH_KCK"));
       const kiosk = computeWeightedMetrics(deliveryTasks.filter((t) => t.workstream === "KIOSK"));
       const overall = computeWeightedMetrics(deliveryTasks);
-      const pva = computePlannedVsActual(deliveryTasks, "2026-12-11");
-      const rolloverCount = deliveryTasks.filter((t) => isRolloverTask(t, "2026-12-11")).length;
+      const pva = computePlannedVsActual(deliveryTasks, refIso);
+      const rolloverCount = deliveryTasks.filter((t) => isRolloverTask(t, refIso)).length;
 
       const content = document.getElementById("formula-modal-dynamic-content");
       if (content) {
@@ -1767,7 +1826,7 @@
             </div>
           </div>
           <div class="p-3.5 rounded-2xl bg-[#F4F7FA] border border-slate-200/80 space-y-1.5">
-            <div class="font-extrabold text-[#335C81]">2. Sasaran Dirancang vs Sebenar &amp; Rollover (11 Dis 2026)</div>
+            <div class="font-extrabold text-[#335C81]">2. Sasaran Dirancang vs Sebenar &amp; Rollover (${refMalay})</div>
             <p>Tugasan rollover aktif dikesan: <strong>${rolloverCount} tugasan</strong> (menggunakan <code>carryOverDate</code> jika ditetapkan):</p>
             <ul class="list-disc pl-4 space-y-1">
               <li><strong>Planned:</strong> ${pva.plannedMD.toFixed(2)} / ${pva.totalMD.toFixed(1)} md = <strong>${pva.plannedPct.toFixed(1)}%</strong></li>
@@ -1793,7 +1852,7 @@
       }
     }
 
-    function isOverdueZeroTask(t, todayRef = "2026-12-11") {
+    function isOverdueZeroTask(t, todayRef = getReferenceDateIso()) {
       if (isRolloverTask(t, todayRef)) return false;
       return t.phase !== "Training" &&
         t.workstream === "HH_KCK" &&
@@ -1981,6 +2040,7 @@
     }
 
     function refreshAllDashboardViews() {
+      syncReferenceDateUI();
       updateOverviewStreamSummary();
       renderKeyScopeProgressBars();
       renderOverviewTeamStrip();
@@ -2081,6 +2141,8 @@
     }
 
     function updateOverviewStreamSummary() {
+      const refIso = getReferenceDateIso();
+      const refMalay = getReferenceDateMalay(refIso);
       const deliveryTasks = ALL_TASKS.filter((t) => t.phase !== "Training");
       const hhTasks = deliveryTasks.filter((t) => t.workstream === "HH_KCK");
       const kioskTasks = deliveryTasks.filter((t) => t.workstream === "KIOSK");
@@ -2091,7 +2153,7 @@
       const hh = computeWeightedMetrics(hhTasks);
       const kiosk = computeWeightedMetrics(kioskTasks);
       const dreamsWeb = computeWeightedMetrics(dreamsWebTasks);
-      const pvaOverall = computePlannedVsActual(deliveryTasks, "2026-12-11");
+      const pvaOverall = computePlannedVsActual(deliveryTasks, refIso);
 
       animateValue(document.getElementById("hero-overall-pct"), overall.weightedPct, 1, "%");
       const compMdEl = document.getElementById("hero-completed-md");
@@ -2104,11 +2166,12 @@
         formulaLive.textContent = `${overall.completedMD.toFixed(2)} / ${overall.totalMD.toFixed(1)} md = ${overall.weightedPct.toFixed(1)}%`;
       }
 
-      const plannedPctEl = document.getElementById("pva-planned-pct");
-      const actualPctEl = document.getElementById("pva-actual-pct");
+      const pvaRef = document.getElementById("pva-ref-label");
+      if (pvaRef) {
+        pvaRef.innerHTML = `Rujukan ${refMalay}: Planned <strong id="pva-planned-pct" class="text-[#0F172A]">${pvaOverall.plannedPct.toFixed(1)}% (${pvaOverall.plannedMD.toFixed(1)} md)</strong> vs Actual <strong id="pva-actual-pct" class="text-[#0F172A]">${pvaOverall.actualPct.toFixed(1)}% (${pvaOverall.actualMD.toFixed(1)} md)</strong>`;
+      }
+
       const varBadgeEl = document.getElementById("pva-variance-badge");
-      if (plannedPctEl) plannedPctEl.textContent = `${pvaOverall.plannedPct.toFixed(1)}% (${pvaOverall.plannedMD.toFixed(1)} md)`;
-      if (actualPctEl) actualPctEl.textContent = `${pvaOverall.actualPct.toFixed(1)}% (${pvaOverall.actualMD.toFixed(1)} md)`;
       if (varBadgeEl) {
         const sign = pvaOverall.variancePct > 0 ? "+" : "";
         const mdSign = pvaOverall.varianceMD > 0 ? "+" : "";
@@ -2247,6 +2310,8 @@
     }
 
     function updateTrendChart(stream) {
+      const refIso = getReferenceDateIso();
+      const refMalayShort = getReferenceDateMalay(refIso).replace(/\s+\d{4}$/, "");
       const deliveryTasks = ALL_TASKS.filter((t) => t.phase !== "Training");
       const pool = stream === "KIOSK"
         ? deliveryTasks.filter((t) => t.workstream === "KIOSK")
@@ -2257,7 +2322,7 @@
       const currentMetrics = computeWeightedMetrics(pool);
       const totalPoolMD = currentMetrics.totalMD;
       const currentPct = currentMetrics.weightedPct;
-      const pvaStream = computePlannedVsActual(pool, "2026-12-11");
+      const pvaStream = computePlannedVsActual(pool, refIso);
 
       const calcActualCumulativePct = (cutoffDate) => {
         if (totalPoolMD <= 0) return 0;
@@ -2284,12 +2349,12 @@
       const p16Nov = calcActualCumulativePct("2026-11-17");
       const p23Nov = calcActualCumulativePct("2026-11-23");
       const p30Nov = calcActualCumulativePct("2026-11-30");
-      const p11Dis = currentPct;
+      const pCurrent = currentPct;
 
       const plan16Nov = calcPlannedUpTo("2026-11-17");
       const plan23Nov = calcPlannedUpTo("2026-11-23");
       const plan30Nov = calcPlannedUpTo("2026-11-30");
-      const plan11Dis = pvaStream.plannedPct;
+      const planCurrent = pvaStream.plannedPct;
       const plan17Dis = calcPlannedUpTo("2026-12-17");
       const plan30Dis = 100;
 
@@ -2299,14 +2364,14 @@
       };
 
       const actualXs = [25, 87, 149, 211];
-      const actualYs = [pctToY(p16Nov), pctToY(p23Nov), pctToY(p30Nov), pctToY(p11Dis)];
+      const actualYs = [pctToY(p16Nov), pctToY(p23Nov), pctToY(p30Nov), pctToY(pCurrent)];
 
       const planXs = [25, 87, 149, 211, 273, 335];
       const pys = [
         pctToY(plan16Nov),
         pctToY(plan23Nov),
         pctToY(plan30Nov),
-        pctToY(plan11Dis),
+        pctToY(planCurrent),
         pctToY(plan17Dis),
         pctToY(plan30Dis)
       ];
@@ -2326,13 +2391,13 @@
       const pvaSummaryLine = document.getElementById("trend-pva-summary-line");
       if (pvaSummaryLine) {
         const sign = pvaStream.variancePct > 0 ? "+" : "";
-        pvaSummaryLine.innerHTML = `Planned 11 Dis: <strong class="text-[#5E8BB5]">${plan11Dis.toFixed(1)}%</strong> (${pvaStream.plannedMD.toFixed(1)} md) &bull; Jurang: <strong class="${pvaStream.variancePct < -1 ? "text-rose-600" : "text-emerald-700"}">${sign}${pvaStream.variancePct.toFixed(1)}%</strong>`;
+        pvaSummaryLine.innerHTML = `Planned ${refMalayShort}: <strong class="text-[#5E8BB5]">${planCurrent.toFixed(1)}%</strong> (${pvaStream.plannedMD.toFixed(1)} md) &bull; Jurang: <strong class="${pvaStream.variancePct < -1 ? "text-rose-600" : "text-emerald-700"}">${sign}${pvaStream.variancePct.toFixed(1)}%</strong>`;
       }
 
       const calloutTitle = document.getElementById("callout-title");
       const calloutSub = document.getElementById("callout-sub");
       if (calloutTitle) calloutTitle.textContent = `${currentPct.toFixed(1)}% actual`;
-      if (calloutSub) calloutSub.textContent = `Plan ${plan11Dis.toFixed(1)}% • 11 Dis`;
+      if (calloutSub) calloutSub.textContent = `Plan ${planCurrent.toFixed(1)}% • ${refMalayShort}`;
 
       const calloutGroup = document.getElementById("trend-callout");
       if (calloutGroup) {
@@ -2440,7 +2505,11 @@
         activeGanttTeam = teamFilter;
       }
 
-      const todayStr = "2026-12-11";
+      const todayStr = getReferenceDateIso();
+      const todayMalay = getReferenceDateMalay(todayStr);
+      const badgeEl = document.getElementById("gantt-today-marker-badge");
+      if (badgeEl) badgeEl.textContent = `Garis Hari Ini: ${todayMalay}`;
+
       const scheduledAll = ALL_TASKS.filter((t) => t.start && t.end && t.start !== "TBC" && t.end !== "TBC");
       const hhScheduledCount = scheduledAll.filter((t) => t.workstream === "HH_KCK").length;
       const kioskScheduledCount = scheduledAll.filter((t) => t.workstream === "KIOSK").length;
@@ -2633,8 +2702,9 @@
     }
 
     function updateQuickFilterButtonsUI() {
-      const rolloverCount = ALL_TASKS.filter((t) => isRolloverTask(t, "2026-12-11")).length;
-      const overdueCount = ALL_TASKS.filter((t) => isOverdueZeroTask(t, "2026-12-11")).length;
+      const refIso = getReferenceDateIso();
+      const rolloverCount = ALL_TASKS.filter((t) => isRolloverTask(t, refIso)).length;
+      const overdueCount = ALL_TASKS.filter((t) => isOverdueZeroTask(t, refIso)).length;
       const mismatchCount = ALL_TASKS.filter(isStatusMismatchTask).length;
       const testingCount = ALL_TASKS.filter(isTestingReleaseTask).length;
       const deploymentCount = ALL_TASKS.filter(isDeploymentReleaseTask).length;
@@ -2715,13 +2785,14 @@
     }
 
     function getFilteredTasks() {
+      const refIso = getReferenceDateIso();
       const ws = document.getElementById("filter-workstream")?.value || "ALL";
       const phase = document.getElementById("filter-phase")?.value || "ALL";
       const team = document.getElementById("filter-team")?.value || "ALL";
 
       return ALL_TASKS.filter((t) => {
-        if (activeQuickTaskFilter === "ROLLOVER_PHASE" && !isRolloverTask(t, "2026-12-11")) return false;
-        if (activeQuickTaskFilter === "OVERDUE_ZERO" && !isOverdueZeroTask(t, "2026-12-11")) return false;
+        if (activeQuickTaskFilter === "ROLLOVER_PHASE" && !isRolloverTask(t, refIso)) return false;
+        if (activeQuickTaskFilter === "OVERDUE_ZERO" && !isOverdueZeroTask(t, refIso)) return false;
         if (activeQuickTaskFilter === "STATUS_MISMATCH" && !isStatusMismatchTask(t)) return false;
         if (activeQuickTaskFilter === "TESTING_PHASE" && !isTestingReleaseTask(t)) return false;
         if (activeQuickTaskFilter === "DEPLOYMENT_PHASE" && !isDeploymentReleaseTask(t)) return false;
@@ -2749,6 +2820,7 @@
     function renderTasksTable() {
       updateQuickFilterButtonsUI();
 
+      const refIso = getReferenceDateIso();
       const tbody = document.getElementById("tasks-table-body");
       const counter = document.getElementById("task-counter-pill");
       if (!tbody) return;
@@ -2768,7 +2840,7 @@
 
       tbody.innerHTML = rows.map((t, idx) => {
         const effectivePct = getEffectiveProgressPct(t);
-        const rollover = isRolloverTask(t, "2026-12-11");
+        const rollover = isRolloverTask(t, refIso);
         const cleanDisp = cleanRawDisplayDate(t.displayDate, t.start, t.end);
 
         const wsBadge = t.workstream === "KIOSK"
@@ -2815,7 +2887,7 @@
         if (rollover) {
           flagTags.push(`<span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-cyan-100 text-cyan-900 border border-cyan-300/80">Fasa Baru: ${t.phase}${t.carryOverDate ? " (" + t.carryOverDate + ")" : ""}</span>`);
         }
-        if (isOverdueZeroTask(t, "2026-12-11")) {
+        if (isOverdueZeroTask(t, refIso)) {
           flagTags.push(`<span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-rose-100 text-rose-700">Lewat 0%</span>`);
         }
         if (isStatusMismatchTask(t)) {
@@ -2884,6 +2956,7 @@
     }
 
     function renderKioskModulesGrid() {
+      const refIso = getReferenceDateIso();
       const grid = document.getElementById("kiosk-modules-grid");
       if (!grid) return;
 
@@ -2892,7 +2965,7 @@
         const cleanName = m.task.replace("Develop Kiosk Module: ", "");
         const pct = getEffectiveProgressPct(m);
         const earnedMD = ((Number(m.manDays) * pct) / 100).toFixed(2);
-        const rollover = isRolloverTask(m, "2026-12-11");
+        const rollover = isRolloverTask(m, refIso);
         const cleanDisp = cleanRawDisplayDate(m.displayDate, m.start, m.end);
         return `
           <div onclick="openTaskModal('${m.id}')" style="animation-delay: ${idx * 45}ms" class="stagger-item p-5 rounded-3xl bg-[#F4F7FA] hover:bg-[#E8F0F7]/90 hover:-translate-y-1 hover:shadow-lg border border-slate-200/70 transition-all duration-300 cursor-pointer flex flex-col justify-between space-y-4">
@@ -3001,7 +3074,8 @@
     }
 
     function computeDataDrivenAudit() {
-      const todayRef = "2026-12-11";
+      const todayRef = getReferenceDateIso();
+      const todayMalay = getReferenceDateMalay(todayRef);
       const deliveryTasks = ALL_TASKS.filter((t) => t.phase !== "Training");
       const trainingTasks = ALL_TASKS.filter((t) => t.phase === "Training");
       const pva = computePlannedVsActual(deliveryTasks, todayRef);
@@ -3069,11 +3143,11 @@
 
       const aud01Sev = overdueZeroHH.length > 0 ? "KRITIKAL" : "SEDERHANA";
       const aud01Title = overdueZeroHH.length > 0
-        ? `${overdueZeroHH.length} Tugasan Tamat Sebelum 11 Dis Masih Merekodkan 0% Kemajuan (${overdueZeroMD.toFixed(1)} Man-Days)`
-        : `Semua Tugasan HH/KCK Sebelum 11 Dis Telah Mempunyai Kemajuan / Rollover / Kemas Kini`;
+        ? `${overdueZeroHH.length} Tugasan Tamat Sebelum ${todayMalay} Masih Merekodkan 0% Kemajuan (${overdueZeroMD.toFixed(1)} Man-Days)`
+        : `Semua Tugasan HH/KCK Sebelum ${todayMalay} Telah Mempunyai Kemajuan / Rollover / Kemas Kini`;
       const aud01Evidence = overdueZeroHH.length > 0
         ? `Semakan semasa mendapati ${overdueZeroHH.map((t) => `#${t.no} (${t.task}, tamat ${cleanRawDisplayDate(t.displayDate, t.start, t.end)}, ${t.manDays}md, ${getEffectiveProgressPct(t)}%, ${t.status})`).join("; ")} masih 0% dan belum dibawa ke fasa baru.${updateSummaryNote}`
-        : `Tiada lagi tugasan HH/KCK tamat sebelum 11 Dis yang kekal pada 0% tanpa status Completed atau peralihan fasa.${updateSummaryNote}`;
+        : `Tiada lagi tugasan HH/KCK tamat sebelum ${todayMalay} yang kekal pada 0% tanpa status Completed atau peralihan fasa.${updateSummaryNote}`;
       const aud01Logic = overdueZeroHH.length > 0
         ? `Fasa ujian menyeluruh (#27: Test Handheld, KCK and Web Changes) berjalan 11–15 Dis. Jika tugasan 0% ini belum siap atau belum disahkan, pengujian menyeluruh sebelum deployment 16–17 Dis boleh terjejas.`
         : `Kemajuan atau peralihan fasa pada tugasan terdahulu telah direkodkan; pastikan aliran ujian (#27) dan semakan Web (#28) disahkan secara berperingkat sebelum deployment 16–17 Dis.`;
@@ -3089,7 +3163,7 @@
 
       const rolloverTitle = rolloverTasks.length > 0
         ? `Semakan Rollover: ${rolloverTasks.length} Tugasan (${rolloverMD.toFixed(1)} Man-Days) Dibawa Ke Fasa Baru`
-        : `Semakan Rollover: Tiada Tugasan Rollover Fasa Baru Direkodkan Setakat 11 Dis 2026`;
+        : `Semakan Rollover: Tiada Tugasan Rollover Fasa Baru Direkodkan Setakat ${todayMalay}`;
 
       const rolloverEvidence = rolloverTasks.length > 0
         ? `Tugasan rollover aktif: ${rolloverTasks.map((t) => `#${t.no} (${t.task} → Fasa ${t.phase}, asal ${t.end}${t.carryOverDate ? ", lanjut " + t.carryOverDate : ""}${t.carryOverReason ? ", sebab: " + t.carryOverReason : ", TIADA SEBAB DICATAT"})`).join("; ")}.${pastReleaseCutoffRollovers.length > 0 ? ` Amaran: ${pastReleaseCutoffRollovers.length} tugasan melepasi tarikh rilis fasa!` : ""}${updateSummaryNote}`
@@ -3178,7 +3252,7 @@
           evidence: aud06Evidence,
           logicAnalysis: `Ketidakselarasan antara peratusan kemajuan dan status tugasan menyukarkan pemantauan eksekutif DBKL untuk membezakan tugasan yang sedang berjalan, telah siap, atau masih belum bermula.`,
           recommendation: `Selaraskan status kepada "In Progress" atau "Completed" bagi tugasan yang mempunyai kemajuan, dan tetapkan tarikh tentatif latihan selepas 17 Dis (HH/KCK) serta selepas 30 Dis (Kiosk).`,
-          owner: "Project Manager & BA", targetDate: "Minggu 50 (11 Dis 2026)",
+          owner: "Project Manager & BA", targetDate: `Minggu 50 (${todayMalay})`,
           relatedIds: statusMismatch.length > 0 ? statusMismatch.slice(0, 3).map((t) => t.id) : ["K-22", "H-30"]
         }
       ];
@@ -3201,12 +3275,13 @@
 
     function renderAIAudit(severityFilter) {
       activeAuditSeverity = severityFilter || activeAuditSeverity;
+      const refMalay = getReferenceDateMalay();
       const audit = computeDataDrivenAudit();
 
       const liveTsEl = document.getElementById("ai-audit-live-timestamp");
       if (liveTsEl) {
         const nowStr = new Date().toLocaleTimeString("ms-MY", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-        liveTsEl.textContent = `ENJIN ANALISIS LOGIK & ROLLOVER • DISEMAK AUTOMATIK (${nowStr})`;
+        liveTsEl.textContent = `ENJIN ANALISIS LOGIK & ROLLOVER • RUJUKAN ${refMalay.toUpperCase()} (${nowStr})`;
       }
 
       const deliveryTasks = ALL_TASKS.filter((t) => t.phase !== "Training");
@@ -3250,7 +3325,7 @@
       if (kpiStrip) {
         kpiStrip.innerHTML = `
           <div class="stagger-item p-4 rounded-2xl bg-[#F4F7FA] border border-slate-200/80 hover:-translate-y-0.5 transition-all duration-300" style="animation-delay: 0ms">
-            <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Planned vs. Actual (11 Dis)</div>
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Planned vs. Actual (${refMalay})</div>
             <div class="text-2xl font-extrabold text-[#0F172A] mt-1">${audit.pva.plannedPct.toFixed(1)}% <span class="text-sm font-bold text-slate-400">vs</span> ${audit.pva.actualPct.toFixed(1)}%</div>
             <div class="text-[11px] font-bold ${audit.pva.variancePct < 0 ? "text-rose-700" : "text-emerald-700"} mt-0.5">Jurang: ${varSign}${audit.pva.variancePct.toFixed(1)}% (${audit.pva.plannedMD.toFixed(1)} md dirancang vs ${audit.pva.actualMD.toFixed(1)} md)</div>
           </div>
@@ -3369,11 +3444,12 @@
     }
 
     function openTaskModal(taskId) {
+      const refIso = getReferenceDateIso();
       const t = ALL_TASKS.find((x) => x.id === taskId);
       if (!t) return;
       activeModalTaskId = taskId;
 
-      const rollover = isRolloverTask(t, "2026-12-11");
+      const rollover = isRolloverTask(t, refIso);
       const cleanDisp = cleanRawDisplayDate(t.displayDate, t.start, t.end);
       const badgeRollover = document.getElementById("modal-badge-rollover");
       if (badgeRollover) {
