@@ -607,7 +607,7 @@
                   <div onclick="switchTab('risks')" class="p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200/70 hover:bg-amber-50 hover:-translate-y-0.5 transition-all duration-300 cursor-pointer group">
                     <div class="flex items-center justify-between gap-2">
                       <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-700">ENJIN TAKSIRAN &amp; ROLLOVER AI</span>
-                      <span id="overview-audit-count-badge" class="px-2.5 py-0.5 rounded-full bg-amber-600 text-white text-[10px] font-bold shrink-0">6 Penemuan</span>
+                      <span id="overview-audit-count-badge" class="px-2.5 py-0.5 rounded-full bg-amber-600 text-white text-[10px] font-bold shrink-0">7 Penemuan</span>
                     </div>
                     <div id="overview-audit-headline" class="mt-1 text-xs font-bold text-[#0F172A]">Menyemak rekod prestasi &amp; rollover...</div>
                     <div class="mt-2 flex items-center justify-between text-[11px]">
@@ -1449,7 +1449,7 @@
       { id: "H-2", workstream: "HH_KCK", no: 2, team: "API", task: "Set Up Payment Options", steps: "1. Set up card and QR payment options.\n2. Save the bank connection settings for EZPAY.", expected: "Payment options and bank settings ready.", start: "2026-11-18", end: "2026-11-18", displayDate: "18 Nov 2026", manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 3, isKioskModule: false },
       { id: "H-3", workstream: "HH_KCK", no: 3, team: "API", task: "Receive Bank Payment Result", steps: "1. Receive the payment result from the bank.\n2. Update the payment status and save bank errors, if any.\n3. Start the related processing job and generate a receipt number after successful payment.", expected: "Payment result, status and receipt number updated correctly.", start: "2026-11-18", end: "2026-11-19", displayDate: "18 – 19 Nov 2026", manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 3, isKioskModule: false },
       { id: "H-4", workstream: "HH_KCK", no: 4, team: "API/APP", task: "Show Payment Errors in Handheld", steps: "1. Show clear payment status and error messages in the handheld app.\n2. Save errors so the support team can check them.", expected: "Clear payment messages and error records.", start: "2026-11-19", end: "2026-11-19", displayDate: "19 Nov 2026", manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 3, isKioskModule: false },
-      { id: "H-5", workstream: "HH_KCK", no: 5, team: "Backend", task: "Prevent Repeat Processing", steps: "1. Stop the same payment from being submitted more than once.\n2. Send the payment to DREAMS through a job.", expected: "No duplicate payment submissions.", start: "2026-11-20", end: "2026-11-20", displayDate: "20 Nov 2026", manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 2, isKioskModule: false },
+      { id: "H-5", workstream: "HH_KCK", no: 5, team: "Backend", task: "Prevent Repeat Processing", steps: "1. Stop the same payment from being submitted more than once.\n2. Send the payment to DREAMS through a job.", expected: "No duplicate payment submissions.", start: "2026-11-20", end: "2026-11-20", displayDate: "2026-11-20", displayDate: "20 Nov 2026", manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 2, isKioskModule: false },
       { id: "H-6", workstream: "HH_KCK", no: 6, team: "Backend", task: "Save Bank and EZPAY Receipts", steps: "1. Save receipts from the bank and EZPAY.\n2. Keep the receipt details so they can be opened later.", expected: "Bank and EZPAY receipts saved.", start: "2026-11-20", end: "2026-11-23", displayDate: "20 – 23 Nov 2026", manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 2, isKioskModule: false },
       { id: "H-7", workstream: "HH_KCK", no: 7, team: "API/APP", task: "Print Receipt from Handheld", steps: "1. Add the print_e-receipt API for the handheld app.\n2. Return the receipt details needed for printing.", expected: "Handheld receipt printing ready.", start: "2026-11-23", end: "2026-11-24", displayDate: "23 – 24 Nov 2026", manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 2, isKioskModule: false },
       { id: "H-8", workstream: "HH_KCK", no: 8, team: "APP", task: "Show Payment Method in Transactions", steps: "1. Show the payment method in the transaction list.\n2. Show the same details when users open a transaction.", expected: "Payment method shown in transaction details.", start: "2026-11-24", end: "2026-11-24", displayDate: "24 Nov 2026", manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 2, isKioskModule: false },
@@ -1622,8 +1622,6 @@
 
       const sDay = String(Number(sParts[2]));
       const sMon = monthsMs[sParts[1]] || sParts[1];
-      const sYear = sParts[0];
-
       const eDay = String(Number(eParts[2]));
       const eMon = monthsMs[eParts[1]] || eParts[1];
       const eYear = eParts[0];
@@ -2016,10 +2014,34 @@
       if (activeModalTaskId) {
         const currentModalTask = ALL_TASKS.find((x) => x.id === activeModalTaskId);
         if (currentModalTask) {
+          const effPct = getEffectiveProgressPct(currentModalTask);
           const progEl = document.getElementById("modal-progress");
-          if (progEl) progEl.textContent = `${getEffectiveProgressPct(currentModalTask)}% (${currentModalTask.phase} • ${currentModalTask.status})`;
-          const statusEl = document.getElementById("modal-edit-status");
-          if (statusEl) statusEl.value = currentModalTask.status;
+          if (progEl) progEl.textContent = `${effPct}% (${currentModalTask.phase} • ${currentModalTask.status})`;
+          const wsBadge = document.getElementById("modal-badge-ws");
+          if (wsBadge) wsBadge.textContent = currentModalTask.workstream === "KIOSK" ? "CR Kiosk (11 Modul)" : "CR Handheld + KCK + Bank Code";
+          const teamBadge = document.getElementById("modal-badge-team");
+          if (teamBadge) teamBadge.textContent = `Pasukan: ${currentModalTask.team}`;
+          const datesEl = document.getElementById("modal-dates");
+          if (datesEl) datesEl.textContent = currentModalTask.carryOverDate ? `${currentModalTask.displayDate} → ${currentModalTask.carryOverDate}` : currentModalTask.displayDate;
+          const mdEl = document.getElementById("modal-mandays");
+          if (mdEl) mdEl.textContent = currentModalTask.manDays > 0 ? `${currentModalTask.manDays} Man-Days` : "TBC";
+
+          const activeEl = document.activeElement;
+          const isEditingModal = activeEl && document.getElementById("task-detail-modal")?.contains(activeEl) && ["INPUT", "SELECT"].includes(activeEl.tagName);
+          if (!isEditingModal) {
+            const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val; };
+            setVal("modal-edit-ws", currentModalTask.workstream);
+            setVal("modal-edit-team", currentModalTask.team);
+            setVal("modal-edit-start", currentModalTask.start !== "TBC" ? currentModalTask.start : "");
+            setVal("modal-edit-end", currentModalTask.end !== "TBC" ? currentModalTask.end : "");
+            setVal("modal-edit-mandays", currentModalTask.manDays);
+            setVal("modal-edit-phase", currentModalTask.phase);
+            setVal("modal-edit-status", currentModalTask.status);
+            setVal("modal-edit-pct", effPct);
+            setVal("modal-edit-carryover-date", currentModalTask.carryOverDate || "");
+            setVal("modal-edit-carryover-reason", currentModalTask.carryOverReason || "");
+            setVal("modal-edit-note", currentModalTask.syncNote || "");
+          }
         }
       }
     };
@@ -2383,90 +2405,6 @@
               <span class="text-[11px] font-bold text-[#5E8BB5] group-hover:text-emerald-300 transition-colors">${m.weightedPct.toFixed(1)}% siap</span>
             </div>
           </button>
-        `;
-      }).join("");
-    }
-
-    function renderTeamsView(mode) {
-      activeTeamGroupMode = mode || "ALL";
-      document.querySelectorAll(".team-group-btn").forEach((btn) => {
-        const active = btn.dataset.teamGroup === activeTeamGroupMode;
-        btn.className = active
-          ? "team-group-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#0F172A] text-white transition-all duration-200 cursor-pointer"
-          : "team-group-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F4F7FA] text-slate-600 hover:text-[#0F172A] transition-all duration-200 cursor-pointer";
-      });
-
-      const grid = document.getElementById("teams-category-grid");
-      if (!grid) return;
-
-      let groups = [];
-      if (activeTeamGroupMode === "CORE") {
-        const definitions = [
-          { name: "APP (Aplikasi Kiosk & Handheld)", filterVal: "APP", desc: "Pembangunan skrin 11 modul Kiosk, Terma & Syarat, resit kongsi serta aliran QR Bank Handheld.", matcher: (t) => t.team === "APP" || t.team === "API/APP" },
-          { name: "BA (Business Analyst & Ujian)", filterVal: "BA", desc: "Pengesahan keperluan projek, penyediaan kes ujian, ujian dalaman semua modul dan penyelarasan UAT.", matcher: (t) => t.team === "BA" || t.team === "BA / Support" },
-          { name: "Web (Portal & Laporan EZPAY)", filterVal: "Web", desc: "Laporan gabungan Kiosk & Handheld, penapis carian bebas, Jabatan ALL serta sokongan kod kelulusan bank.", matcher: (t) => t.team === "Web" || t.team === "Web/API" || t.team === "Web/Backend" },
-          { name: "API (Perkhidmatan & Gerbang Bank)", filterVal: "API", desc: "API Terma & Syarat Kiosk, integrasi pembayaran EZPAY, respons bank dan data transaksi laporan.", matcher: (t) => t.team === "API" || t.team === "Backend/API" },
-          { name: "Backend (Sistem Teras & DREAMS)", filterVal: "Backend", desc: "Pencegahan penghantaran berganda, penyimpanan resit, carian nombor telefon dan kerja auto-reconcile tanpa bil.", matcher: (t) => t.team === "Backend" },
-          { name: "Deployment, Mobile & PM", filterVal: "Deployment & Support", desc: "Pelancaran versi production (17 Dis & 29 Dis), paparan QR resit mudah alih serta latihan pasca-pelancaran.", matcher: (t) => ["Deployment & Support", "Mobile", "Project Manager"].includes(t.team) }
-        ];
-        groups = definitions.map((d) => ({
-          title: d.name,
-          filterVal: d.filterVal,
-          subtitle: d.desc,
-          tasks: ALL_TASKS.filter(d.matcher)
-        }));
-      } else {
-        const exactOrder = [
-          "APP", "BA", "Web", "API", "Backend", "Backend/API",
-          "Mobile", "API/APP", "Deployment & Support", "Web/API",
-          "Web/Backend", "Project Manager", "BA / Support"
-        ];
-        groups = exactOrder.map((teamLabel) => {
-          const items = ALL_TASKS.filter((t) => t.team === teamLabel);
-          const streams = [...new Set(items.map((x) => x.workstream === "KIOSK" ? "Kiosk (11 Modul)" : "Handheld & KCK"))].join(" + ");
-          return {
-            title: teamLabel,
-            filterVal: teamLabel,
-            subtitle: `Aliran terlibat: ${streams}`,
-            tasks: items
-          };
-        }).filter((g) => g.tasks.length > 0);
-      }
-
-      grid.innerHTML = groups.map((g, idx) => {
-        const m = computeWeightedMetrics(g.tasks);
-        const kioskCount = g.tasks.filter((x) => x.workstream === "KIOSK").length;
-        const hhCount = g.tasks.filter((x) => x.workstream === "HH_KCK").length;
-        const sampleTasks = g.tasks.slice(0, 3).map((t) =>
-          `<li onclick="event.stopPropagation(); openTaskModal('${t.id}')" class="flex items-center justify-between gap-2 text-[11px] py-1 px-2 rounded-lg hover:bg-white transition cursor-pointer">
-            <span class="truncate text-slate-700 font-medium"><strong class="text-[#0F172A]">#${t.no}</strong> ${t.task}</span>
-            <span class="text-[10px] font-bold text-slate-400 shrink-0">${t.manDays > 0 ? t.manDays + "d" : "TBC"}</span>
-          </li>`
-        ).join("");
-
-        return `
-          <div onclick="filterByTeamAndGoToTasks('${g.filterVal}')" style="animation-delay: ${idx * 40}ms" class="stagger-item p-5 rounded-3xl bg-[#F4F7FA] hover:bg-[#E8F0F7]/90 hover:-translate-y-1 hover:shadow-lg border border-slate-200/70 transition-all duration-300 cursor-pointer flex flex-col justify-between space-y-4">
-            <div>
-              <div class="flex items-center justify-between gap-2">
-                <span class="px-3 py-1 rounded-full bg-[#0F172A] text-white text-xs font-extrabold">${g.title}</span>
-                <span class="text-sm font-extrabold text-[#335C81]">${m.totalMD > 0 ? m.totalMD.toFixed(1) + " Man-Days (" + m.weightedPct.toFixed(0) + "%)" : "TBC"}</span>
-              </div>
-              <p class="text-xs text-slate-500 mt-2.5 leading-relaxed">${g.subtitle}</p>
-              <div class="flex items-center gap-2 mt-3 text-[11px] font-bold">
-                <span class="px-2.5 py-0.5 rounded-full bg-white text-[#0F172A] border border-slate-200/70">Jumlah: ${g.tasks.length} Tugasan</span>
-                ${hhCount > 0 ? `<span class="px-2.5 py-0.5 rounded-full bg-slate-200/70 text-slate-700">HH/KCK: ${hhCount}</span>` : ""}
-                ${kioskCount > 0 ? `<span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800">Kiosk: ${kioskCount}</span>` : ""}
-              </div>
-              <div class="mt-3 pt-2.5 border-t border-slate-200/70">
-                <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">Contoh Tugasan Utama:</div>
-                <ul class="space-y-0.5">${sampleTasks}</ul>
-              </div>
-            </div>
-            <div class="pt-2 flex items-center justify-between text-xs font-extrabold text-[#0F172A] group">
-              <span>Lihat semua ${g.tasks.length} tugasan pasukan</span>
-              <span class="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
-            </div>
-          </div>
         `;
       }).join("");
     }
