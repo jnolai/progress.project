@@ -606,10 +606,10 @@
 
                   <div onclick="switchTab('risks')" class="p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200/70 hover:bg-amber-50 hover:-translate-y-0.5 transition-all duration-300 cursor-pointer group">
                     <div class="flex items-center justify-between gap-2">
-                      <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-700">ENJIN TAKSIRAN DATA (11 DIS)</span>
+                      <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-700">ENJIN TAKSIRAN &amp; ROLLOVER AI</span>
                       <span id="overview-audit-count-badge" class="px-2.5 py-0.5 rounded-full bg-amber-600 text-white text-[10px] font-bold shrink-0">6 Penemuan</span>
                     </div>
-                    <div id="overview-audit-headline" class="mt-1 text-xs font-bold text-[#0F172A]">Menyemak rekod prestasi...</div>
+                    <div id="overview-audit-headline" class="mt-1 text-xs font-bold text-[#0F172A]">Menyemak rekod prestasi &amp; rollover...</div>
                     <div class="mt-2 flex items-center justify-between text-[11px]">
                       <span class="inline-flex items-center gap-1.5 font-semibold text-amber-800">
                         <span class="w-1.5 h-1.5 rounded-full bg-amber-600 animate-ping"></span> Diselaraskan automatik selepas setiap kemas kini
@@ -706,6 +706,10 @@
                 <button type="button" onclick="setQuickTaskFilter('ALL')" data-quick-filter="ALL" class="quick-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#0F172A] text-white transition-all duration-200 cursor-pointer">
                   Semua Tugasan
                 </button>
+                <button type="button" onclick="setQuickTaskFilter('ROLLOVER_PHASE')" data-quick-filter="ROLLOVER_PHASE" class="quick-filter-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-cyan-50 text-cyan-900 hover:bg-cyan-100 border border-cyan-200/80 transition-all duration-200 cursor-pointer">
+                  <span>Fasa Baru (Rollover)</span>
+                  <span id="quick-count-rollover" class="px-2 py-0.5 rounded-full bg-cyan-700 text-white text-[10px] font-extrabold">0</span>
+                </button>
                 <button type="button" onclick="setQuickTaskFilter('OVERDUE_ZERO')" data-quick-filter="OVERDUE_ZERO" class="quick-filter-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200/80 transition-all duration-200 cursor-pointer">
                   <span>Lewat Tarikh (0%)</span>
                   <span id="quick-count-overdue" class="px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-extrabold">0</span>
@@ -731,7 +735,7 @@
                   <span id="quick-count-release-p2" class="px-2 py-0.5 rounded-full bg-[#335C81] text-white text-[10px] font-extrabold">0</span>
                 </button>
               </div>
-              <span class="text-[11px] font-semibold text-slate-400">Rujukan: Lewat &lt; 11 Dis &bull; Rilis 17 &amp; 30 Dis 2026</span>
+              <span class="text-[11px] font-semibold text-slate-400">Rujukan: Lewat &lt; 11 Dis &bull; Rollover dikira ke tarikh lanjutan</span>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 my-4">
@@ -842,12 +846,12 @@
                 </div>
                 <h2 class="text-2xl font-extrabold text-[#0F172A] mt-1">Taksiran AI &amp; Pelan Penambahbaikan Projek</h2>
                 <p class="text-xs sm:text-sm text-slate-500 mt-1 max-w-3xl">
-                  Setiap penemuan, tahap keterukan, dan cadangan di bawah dikira semula secara automatik daripada <strong class="text-[#0F172A]">52 rekod tugasan (83.0 man-days)</strong> setiap kali kemas kini disimpan atau disegerakkan.
+                  Setiap penemuan, semakan rollover fasa baru, tahap keterukan, dan cadangan di bawah dikira semula secara automatik daripada <strong class="text-[#0F172A]">52 rekod tugasan (83.0 man-days)</strong> setiap kali kemas kini disimpan atau disegerakkan.
                 </p>
               </div>
 
               <div class="flex flex-wrap items-center gap-2">
-                <button type="button" onclick="renderAIAudit('ALL')" data-audit-sev="ALL" class="audit-sev-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#0F172A] text-white transition-all duration-200 cursor-pointer">Semua (6)</button>
+                <button type="button" onclick="renderAIAudit('ALL')" data-audit-sev="ALL" class="audit-sev-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#0F172A] text-white transition-all duration-200 cursor-pointer">Semua (7)</button>
                 <button type="button" onclick="renderAIAudit('KRITIKAL')" data-audit-sev="KRITIKAL" class="audit-sev-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 hover:bg-rose-100 transition-all duration-200 cursor-pointer">Kritikal</button>
                 <button type="button" onclick="renderAIAudit('TINGGI')" data-audit-sev="TINGGI" class="audit-sev-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 hover:bg-amber-100 transition-all duration-200 cursor-pointer">Tinggi</button>
                 <button type="button" onclick="renderAIAudit('SEDERHANA')" data-audit-sev="SEDERHANA" class="audit-sev-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F4F7FA] text-slate-700 hover:bg-slate-200 transition-all duration-200 cursor-pointer">Tadbir Urus</button>
@@ -864,19 +868,19 @@
                 <div class="p-3 rounded-2xl bg-white border border-slate-200/70">
                   <div class="font-extrabold text-[#0F172A]">1. Kemajuan Sebenar (Actual %)</div>
                   <p class="text-slate-600 mt-1">
-                    <code>&Sigma;(Man-Days &times; Kemajuan%) &divide; 83.0 md</code>. Tugasan berstatus <strong>Completed</strong> dikira 100%, manakala 2 sesi latihan (<code>0 md</code>) dikecualikan.
+                    <code>&Sigma;(Man-Days &times; Kemajuan%) &divide; 83.0 md</code>. Menggunakan <em>Man-Days</em> asal tugasan; <strong>Completed</strong> = 100%, manakala 2 latihan (<code>0 md</code>) dikecualikan.
                   </p>
                 </div>
                 <div class="p-3 rounded-2xl bg-white border border-slate-200/70">
-                  <div class="font-extrabold text-[#335C81]">2. Sasaran Dirancang (Planned %)</div>
+                  <div class="font-extrabold text-[#335C81]">2. Sasaran Dirancang &amp; Rollover</div>
                   <p class="text-slate-600 mt-1">
-                    Mengira nisbah hari bekerja (Isnin&ndash;Jumaat) yang telah berlalu sehingga <strong>11 Dis 2026</strong> bagi setiap tugasan didarabkan dengan <em>Man-Days</em>.
+                    Mengira nisbah hari bekerja dari tarikh mula hingga <strong>Tarikh Lanjutan (carryOverDate)</strong> jika ada (atau tarikh tamat asal) sehingga <strong>11 Dis 2026</strong>.
                   </p>
                 </div>
                 <div class="p-3 rounded-2xl bg-white border border-slate-200/70">
-                  <div class="font-extrabold text-emerald-800">3. Penyelarasan Taksiran AI</div>
+                  <div class="font-extrabold text-emerald-800">3. Semakan AI Rollover</div>
                   <p class="text-slate-600 mt-1">
-                    Enjin audit menilai semula tunggakan <code>&lt;11 Dis</code>, ketidakselarasan status, beban APP, dan status UAT secara langsung selepas setiap suntingan.
+                    Menilai tugasan dibawa ke fasa baru: kesan terhadap tingkap ujian/rilis (<strong>17 Dis</strong> &amp; <strong>30 Dis</strong>), kelengkapan sebab rollover, dan risiko kelewatan.
                   </p>
                 </div>
               </div>
@@ -926,7 +930,7 @@
       <div class="flex items-start justify-between gap-3">
         <div>
           <span class="px-3 py-0.5 rounded-full text-[10px] font-extrabold bg-[#E8F0F7] text-[#0F172A]">DOKUMENTASI METRIK &bull; 83.0 MAN-DAYS</span>
-          <h3 class="text-lg font-extrabold text-[#0F172A] mt-2">Bagaimana Peratusan Kemajuan Dikira?</h3>
+          <h3 class="text-lg font-extrabold text-[#0F172A] mt-2">Bagaimana Peratusan &amp; Rollover Dikira?</h3>
         </div>
         <button type="button" onclick="closeFormulaInfoModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold cursor-pointer">&times;</button>
       </div>
@@ -945,6 +949,7 @@
           <div class="flex flex-wrap items-center gap-2">
             <span id="modal-badge-ws" class="px-3 py-0.5 rounded-full text-[11px] font-bold bg-[#E8F0F7] text-[#0F172A]"></span>
             <span id="modal-badge-team" class="px-3 py-0.5 rounded-full text-[11px] font-bold bg-[#0F172A] text-white"></span>
+            <span id="modal-badge-rollover" class="hidden px-3 py-0.5 rounded-full text-[11px] font-extrabold bg-cyan-100 text-cyan-900 border border-cyan-300">Fasa Baru (Rollover)</span>
           </div>
           <h3 id="modal-title" class="text-xl font-extrabold text-[#0F172A] mt-2"></h3>
         </div>
@@ -953,7 +958,7 @@
 
       <div class="grid grid-cols-3 gap-3 p-3.5 rounded-2xl bg-[#F4F7FA] text-xs">
         <div>
-          <span class="text-slate-400 font-semibold block">Tempoh</span>
+          <span class="text-slate-400 font-semibold block">Tempoh / Lanjutan</span>
           <span id="modal-dates" class="font-extrabold text-[#0F172A]"></span>
         </div>
         <div>
@@ -964,6 +969,11 @@
           <span class="text-slate-400 font-semibold block">Fasa &amp; Rekod</span>
           <span id="modal-progress" class="font-extrabold text-[#0F172A]"></span>
         </div>
+      </div>
+
+      <div id="modal-rollover-detail-box" class="hidden p-3.5 rounded-2xl bg-cyan-50/80 border border-cyan-200/90 text-xs space-y-1">
+        <div class="font-extrabold text-cyan-950">Rekod Peralihan Fasa Baru (Rollover)</div>
+        <div id="modal-rollover-summary" class="text-cyan-900 font-medium"></div>
       </div>
 
       <div class="p-4 rounded-2xl bg-[#E8F0F7]/70 border border-[#5E8BB5]/30 space-y-3">
@@ -1021,6 +1031,18 @@
               <input id="modal-edit-pct" type="number" min="0" max="100" step="1" class="w-full px-3 py-2 rounded-xl bg-white text-xs font-bold text-[#0F172A] border border-slate-200 focus:outline-none" />
             </div>
           </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 border-t border-[#5E8BB5]/20">
+            <div>
+              <label for="modal-edit-carryover-date" class="block text-[11px] font-bold text-slate-600 mb-1">Tarikh Lanjutan / Fasa Baru (carryOverDate)</label>
+              <input id="modal-edit-carryover-date" type="date" class="w-full px-3 py-2 rounded-xl bg-white text-xs font-bold text-[#0F172A] border border-slate-200 focus:outline-none" />
+            </div>
+            <div>
+              <label for="modal-edit-carryover-reason" class="block text-[11px] font-bold text-slate-600 mb-1">Sebab Rollover Fasa Baru (carryOverReason)</label>
+              <input id="modal-edit-carryover-reason" type="text" placeholder="Contoh: Menunggu semakan BA / DREAMS..." class="w-full px-3 py-2 rounded-xl bg-white text-xs font-medium text-[#0F172A] border border-slate-200 focus:outline-none" />
+            </div>
+          </div>
+
           <div>
             <label for="modal-edit-note" class="block text-[11px] font-bold text-slate-600 mb-1">Nota Penyelarasan Pasukan / DBKL</label>
             <input id="modal-edit-note" type="text" placeholder="Contoh: Selesai semakan payload dengan bank..." class="w-full px-3 py-2 rounded-xl bg-white text-xs font-medium text-[#0F172A] border border-slate-200 focus:outline-none" />
@@ -1296,6 +1318,8 @@
           phase: payload.phase,
           status: payload.status,
           progressPct: Number(payload.progressPct) || 0,
+          carryOverDate: payload.carryOverDate || "",
+          carryOverReason: payload.carryOverReason || "",
           syncNote: payload.syncNote || "",
           updatedAt: new Date().toISOString()
         };
@@ -1335,9 +1359,8 @@
         return true;
       } catch (err) {
         isCurrentlySaving = false;
-        console.error("Gagal menyegerakkan perubahan:", err);
+        console.warn("Segerak awan tidak dapat dicapai, kekal di mod tempatan:", err);
         setSyncBadge("offline", "Disimpan Tempatan");
-        alert("Nota: Perubahan telah disimpan dan Taksiran AI telah dikemas kini pada paparan ini, namun segerak awan gagal (" + err.message + ").");
         return true;
       }
     };
@@ -1347,7 +1370,7 @@
     });
   </script>
 
-  <!-- CORE DATA, WEIGHTED MAN-DAYS & PLANNED VS ACTUAL ENGINE -->
+  <!-- CORE DATA, WEIGHTED MAN-DAYS, CARRY-OVER & PLANNED VS ACTUAL ENGINE -->
   <script>
     const ALL_TASKS = [
       { id: "K-1", workstream: "KIOSK", no: 1, team: "BA", task: "Confirm Kiosk Module Requirements", steps: "1. Review the 11 Kiosk modules and the existing Handheld payment steps.\n2. Confirm the details, payment steps and receipts needed for each module.", expected: "Confirmed scope and payment steps for all 11 modules.", start: "2026-11-23", end: "2026-11-23", displayDate: "23 Nov 2026", manDays: 2.0, status: "Not Started", phase: "Planning", progressPct: 5, isKioskModule: false },
@@ -1514,7 +1537,12 @@
 
     let isAdminAuthenticated = sessionStorage.getItem("ezpay_dbkl_admin_unlocked") === "true";
 
-    const BASELINE_TASKS = ALL_TASKS.map((t) => ({ ...t, syncNote: "" }));
+    const BASELINE_TASKS = ALL_TASKS.map((t) => ({
+      ...t,
+      carryOverDate: "",
+      carryOverReason: "",
+      syncNote: ""
+    }));
 
     const WORKDAYS = [
       "2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20",
@@ -1530,6 +1558,27 @@
       if (!t || t.phase === "Training") return 0;
       if (t.status === "Completed") return 100;
       return Math.max(0, Math.min(100, Number(t.progressPct) || 0));
+    }
+
+    function getTaskActiveEndDate(t) {
+      if (t && t.carryOverDate && /^\d{4}-\d{2}-\d{2}$/.test(t.carryOverDate)) {
+        return t.carryOverDate >= t.end ? t.carryOverDate : t.end;
+      }
+      return t ? t.end : "TBC";
+    }
+
+    function isRolloverTask(t, todayRef = "2026-12-11") {
+      if (!t || t.phase === "Training" || t.start === "TBC") return false;
+      const hasCarryDate = Boolean(t.carryOverDate && /^\d{4}-\d{2}-\d{2}$/.test(t.carryOverDate) && t.carryOverDate > t.end);
+      const hasCarryReason = Boolean(t.carryOverReason && t.carryOverReason.trim().length > 0);
+      const movedPastEndInLaterPhase = t.end < todayRef && t.status !== "Completed" && (
+        hasCarryDate ||
+        hasCarryReason ||
+        t.phase === "Testing" ||
+        t.phase === "Deployment" ||
+        (getEffectiveProgressPct(t) > 0 && t.phase !== "Development")
+      );
+      return hasCarryDate || hasCarryReason || movedPastEndInLaterPhase;
     }
 
     function computeWeightedMetrics(tasks) {
@@ -1561,15 +1610,17 @@
         const pct = getEffectiveProgressPct(t);
         actualMD += (md * pct) / 100;
 
-        const taskWorkdays = WORKDAYS.filter((d) => d >= t.start && d <= t.end);
+        const effectiveEnd = getTaskActiveEndDate(t);
+        const taskWorkdays = WORKDAYS.filter((d) => d >= t.start && d <= effectiveEnd);
         let plannedFrac = 0;
 
         if (taskWorkdays.length > 0) {
           const completedWorkdays = taskWorkdays.filter((d) => d <= refDateStr).length;
           plannedFrac = completedWorkdays / taskWorkdays.length;
-        } else {
-          if (refDateStr >= t.end) plannedFrac = 1;
-          else if (refDateStr >= t.start) plannedFrac = 0.5;
+        } else if (refDateStr >= effectiveEnd) {
+          plannedFrac = 1;
+        } else if (refDateStr >= t.start) {
+          plannedFrac = 0.5;
         }
 
         plannedMD += md * plannedFrac;
@@ -1597,28 +1648,26 @@
       const kiosk = computeWeightedMetrics(deliveryTasks.filter((t) => t.workstream === "KIOSK"));
       const overall = computeWeightedMetrics(deliveryTasks);
       const pva = computePlannedVsActual(deliveryTasks, "2026-12-11");
+      const rolloverCount = deliveryTasks.filter((t) => isRolloverTask(t, "2026-12-11")).length;
 
       const content = document.getElementById("formula-modal-dynamic-content");
       if (content) {
         content.innerHTML = `
           <div class="p-3.5 rounded-2xl bg-[#F4F7FA] border border-slate-200/80 space-y-1.5">
             <div class="font-extrabold text-[#0F172A]">1. Formula Berwajaran Usaha Kerja (Man-Days)</div>
-            <p>Setiap tugasan didarabkan dengan berat <strong>Man-Days</strong> supaya tugasan besar memberi impak yang tepat:</p>
+            <p>Setiap tugasan didarabkan dengan berat <strong>Man-Days</strong> asal supaya tugasan besar memberi impak yang tepat:</p>
             <div class="p-2.5 rounded-xl bg-white font-mono text-[11px] text-[#0F172A] border border-slate-200">
               (${hh.completedMD.toFixed(2)} md [HH/KCK] + ${kiosk.completedMD.toFixed(2)} md [Kiosk]) &divide; ${overall.totalMD.toFixed(1)} md = <strong>${overall.weightedPct.toFixed(1)}%</strong>
             </div>
           </div>
           <div class="p-3.5 rounded-2xl bg-[#F4F7FA] border border-slate-200/80 space-y-1.5">
-            <div class="font-extrabold text-[#335C81]">2. Sasaran Dirancang vs Sebenar (11 Dis 2026)</div>
-            <p>Berdasarkan 20 hari bekerja yang telah berlalu sejak 16 Nov hingga 11 Dis 2026:</p>
+            <div class="font-extrabold text-[#335C81]">2. Sasaran Dirancang vs Sebenar &amp; Rollover (11 Dis 2026)</div>
+            <p>Tugasan rollover aktif dikesan: <strong>${rolloverCount} tugasan</strong> (menggunakan <code>carryOverDate</code> jika ditetapkan):</p>
             <ul class="list-disc pl-4 space-y-1">
               <li><strong>Planned:</strong> ${pva.plannedMD.toFixed(2)} / ${pva.totalMD.toFixed(1)} md = <strong>${pva.plannedPct.toFixed(1)}%</strong></li>
               <li><strong>Actual:</strong> ${pva.actualMD.toFixed(2)} / ${pva.totalMD.toFixed(1)} md = <strong>${pva.actualPct.toFixed(1)}%</strong></li>
               <li><strong>Jurang Jadual:</strong> ${pva.variancePct > 0 ? "+" : ""}${pva.variancePct.toFixed(1)}% (${pva.varianceMD > 0 ? "+" : ""}${pva.varianceMD.toFixed(2)} md)</li>
             </ul>
-          </div>
-          <div class="p-3 rounded-2xl bg-emerald-50/80 border border-emerald-200/80 text-emerald-950">
-            <strong>Penyelarasan Automatik AI:</strong> Sebarang perubahan kemajuan atau status akan mengira semula angka di atas serta mengemas kini penemuan dalam tab <em>Risiko &amp; Audit</em> serta-merta.
           </div>
         `;
       }
@@ -1639,6 +1688,7 @@
     }
 
     function isOverdueZeroTask(t, todayRef = "2026-12-11") {
+      if (isRolloverTask(t, todayRef)) return false;
       return t.phase !== "Training" &&
         t.workstream === "HH_KCK" &&
         t.start !== "TBC" &&
@@ -1656,19 +1706,19 @@
     }
 
     function isTestingReleaseTask(t) {
-      return t.phase === "Testing" && t.start !== "TBC" && t.end <= "2026-12-30";
+      return t.phase === "Testing" && t.start !== "TBC" && getTaskActiveEndDate(t) <= "2026-12-30";
     }
 
     function isDeploymentReleaseTask(t) {
-      return t.phase === "Deployment" && t.start !== "TBC" && t.end <= "2026-12-30";
+      return t.phase === "Deployment" && t.start !== "TBC" && getTaskActiveEndDate(t) <= "2026-12-30";
     }
 
     function isReleasePhase1Task(t) {
-      return t.workstream === "HH_KCK" && t.start !== "TBC" && t.end <= "2026-12-17";
+      return t.workstream === "HH_KCK" && t.start !== "TBC" && getTaskActiveEndDate(t) <= "2026-12-17";
     }
 
     function isReleasePhase2Task(t) {
-      return t.workstream === "KIOSK" && t.start !== "TBC" && t.end <= "2026-12-30";
+      return t.workstream === "KIOSK" && t.start !== "TBC" && getTaskActiveEndDate(t) <= "2026-12-30";
     }
 
     function animateValue(el, targetVal, decimals = 0, suffix = "") {
@@ -1850,6 +1900,8 @@
             phase: (ov.phase !== undefined && ov.phase !== "") ? ov.phase : base.phase,
             status: mergedStatus,
             progressPct: mergedPct,
+            carryOverDate: ov.carryOverDate || "",
+            carryOverReason: ov.carryOverReason || "",
             syncNote: ov.syncNote || ""
           };
         } else {
@@ -2064,10 +2116,11 @@
           if (t.start === "TBC") return;
           const md = Number(t.manDays) || 0;
           const pct = getEffectiveProgressPct(t);
-          if (t.end <= cutoffDate) {
+          const activeEnd = getTaskActiveEndDate(t);
+          if (activeEnd <= cutoffDate) {
             earnedMD += (md * pct) / 100;
           } else if (t.start <= cutoffDate) {
-            const taskDays = WORKDAYS.filter((d) => d >= t.start && d <= t.end);
+            const taskDays = WORKDAYS.filter((d) => d >= t.start && d <= activeEnd);
             const passedDays = taskDays.filter((d) => d <= cutoffDate).length;
             const ratio = taskDays.length > 0 ? Math.min(1, passedDays / taskDays.length) : 0.5;
             earnedMD += ((md * pct) / 100) * ratio;
@@ -2352,6 +2405,8 @@
       }).join("");
 
       const bodyRows = scheduled.map((t, rIdx) => {
+        const effectiveEnd = getTaskActiveEndDate(t);
+        const rollover = isRolloverTask(t, todayStr);
         const barColor =
           t.phase === "Planning"
             ? "bg-amber-400"
@@ -2364,16 +2419,17 @@
             : "bg-[#0F172A]";
 
         const cells = WORKDAYS.map((d) => {
-          const active = d >= t.start && d <= t.end;
+          const active = d >= t.start && d <= effectiveEnd;
+          const isExtension = rollover && d > t.end && d <= effectiveEnd;
           const isToday = d === todayStr;
           return `<td class="p-0.5 border-l border-slate-100 ${isToday ? "bg-rose-50/60 border-x border-x-rose-300" : ""}">
-            ${active ? `<div class="h-4 w-full rounded ${barColor} shadow-xs transition-transform duration-200 group-hover:scale-y-125"></div>` : ""}
+            ${active ? `<div class="h-4 w-full rounded ${isExtension ? "bg-cyan-500 ring-1 ring-cyan-700/40" : barColor} shadow-xs transition-transform duration-200 group-hover:scale-y-125"></div>` : ""}
           </td>`;
         }).join("");
 
         return `<tr onclick="openTaskModal('${t.id}')" style="animation-delay: ${Math.min(rIdx * 15, 350)}ms" class="stagger-item group hover:bg-[#F4F7FA] transition-colors duration-200 cursor-pointer border-b border-slate-100">
           <td class="sticky left-0 z-10 bg-white group-hover:bg-[#F4F7FA] py-2 px-3 text-[11px] font-bold text-[#0F172A] whitespace-nowrap border-r border-slate-200/80 max-w-[260px] truncate transition-colors">
-            <span class="text-slate-400 mr-1">#${t.no}</span>${t.task}
+            <span class="text-slate-400 mr-1">#${t.no}</span>${t.task}${rollover ? ' <span class="ml-1 px-1.5 py-0.5 rounded bg-cyan-100 text-cyan-900 text-[9px] font-extrabold">ROLLOVER</span>' : ""}
           </td>
           <td class="py-2 px-2 text-[10px] font-bold text-slate-500 whitespace-nowrap">${t.team}</td>
           ${cells}
@@ -2409,6 +2465,8 @@
           phase: t.phase,
           status: t.status,
           progressPct: t.progressPct,
+          carryOverDate: t.carryOverDate || "",
+          carryOverReason: t.carryOverReason || "",
           syncNote: t.syncNote || ""
         });
       }
@@ -2420,6 +2478,7 @@
     }
 
     function updateQuickFilterButtonsUI() {
+      const rolloverCount = ALL_TASKS.filter((t) => isRolloverTask(t, "2026-12-11")).length;
       const overdueCount = ALL_TASKS.filter((t) => isOverdueZeroTask(t, "2026-12-11")).length;
       const mismatchCount = ALL_TASKS.filter(isStatusMismatchTask).length;
       const testingCount = ALL_TASKS.filter(isTestingReleaseTask).length;
@@ -2427,12 +2486,14 @@
       const p1Count = ALL_TASKS.filter(isReleasePhase1Task).length;
       const p2Count = ALL_TASKS.filter(isReleasePhase2Task).length;
 
+      const rlBadge = document.getElementById("quick-count-rollover");
       const ovBadge = document.getElementById("quick-count-overdue");
       const mmBadge = document.getElementById("quick-count-mismatch");
       const tsBadge = document.getElementById("quick-count-testing");
       const dpBadge = document.getElementById("quick-count-deployment");
       const p1Badge = document.getElementById("quick-count-release-p1");
       const p2Badge = document.getElementById("quick-count-release-p2");
+      if (rlBadge) rlBadge.textContent = String(rolloverCount);
       if (ovBadge) ovBadge.textContent = String(overdueCount);
       if (mmBadge) mmBadge.textContent = String(mismatchCount);
       if (tsBadge) tsBadge.textContent = String(testingCount);
@@ -2447,6 +2508,10 @@
           btn.className = isActive
             ? "quick-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#0F172A] text-white transition-all duration-200 cursor-pointer"
             : "quick-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#F4F7FA] text-slate-600 hover:text-[#0F172A] border border-slate-200/70 transition-all duration-200 cursor-pointer";
+        } else if (key === "ROLLOVER_PHASE") {
+          btn.className = isActive
+            ? "quick-filter-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-cyan-700 text-white border border-cyan-800 shadow-xs transition-all duration-200 cursor-pointer"
+            : "quick-filter-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-cyan-50 text-cyan-900 hover:bg-cyan-100 border border-cyan-200/80 transition-all duration-200 cursor-pointer";
         } else if (key === "OVERDUE_ZERO") {
           btn.className = isActive
             ? "quick-filter-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-rose-600 text-white border border-rose-700 shadow-xs transition-all duration-200 cursor-pointer"
@@ -2500,6 +2565,7 @@
       const team = document.getElementById("filter-team")?.value || "ALL";
 
       return ALL_TASKS.filter((t) => {
+        if (activeQuickTaskFilter === "ROLLOVER_PHASE" && !isRolloverTask(t, "2026-12-11")) return false;
         if (activeQuickTaskFilter === "OVERDUE_ZERO" && !isOverdueZeroTask(t, "2026-12-11")) return false;
         if (activeQuickTaskFilter === "STATUS_MISMATCH" && !isStatusMismatchTask(t)) return false;
         if (activeQuickTaskFilter === "TESTING_PHASE" && !isTestingReleaseTask(t)) return false;
@@ -2518,7 +2584,7 @@
         if (team !== "ALL" && t.team !== team) return false;
 
         if (globalSearchQuery) {
-          const blob = `${t.id} ${t.no} ${t.team} ${t.task} ${t.expected} ${t.phase}`.toLowerCase();
+          const blob = `${t.id} ${t.no} ${t.team} ${t.task} ${t.expected} ${t.phase} ${t.carryOverDate || ""} ${t.carryOverReason || ""}`.toLowerCase();
           if (!blob.includes(globalSearchQuery)) return false;
         }
         return true;
@@ -2547,6 +2613,7 @@
 
       tbody.innerHTML = rows.map((t, idx) => {
         const effectivePct = getEffectiveProgressPct(t);
+        const rollover = isRolloverTask(t, "2026-12-11");
         const wsBadge = t.workstream === "KIOSK"
           ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-sky-50 text-sky-800 border border-sky-200/70">Kiosk (11 Modul)</span>`
           : `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700">Handheld &amp; KCK</span>`;
@@ -2571,6 +2638,9 @@
           : `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${phaseBadge}">${t.phase}</span>`;
 
         const flagTags = [];
+        if (rollover) {
+          flagTags.push(`<span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-cyan-100 text-cyan-900 border border-cyan-300/80">Fasa Baru: ${t.phase}${t.carryOverDate ? " (" + t.carryOverDate + ")" : ""}</span>`);
+        }
         if (isOverdueZeroTask(t, "2026-12-11")) {
           flagTags.push(`<span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-rose-100 text-rose-700">Lewat 0%</span>`);
         }
@@ -2584,6 +2654,14 @@
           flagTags.push(`<span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-emerald-100 text-emerald-700">Deployment</span>`);
         }
 
+        const dateDisplay = rollover && t.carryOverDate
+          ? `<div>${t.displayDate}</div><div class="text-[10px] font-extrabold text-cyan-800">Lanjut: ${t.carryOverDate}</div>`
+          : `<div>${t.displayDate}</div>`;
+
+        const sublineText = rollover && t.carryOverReason
+          ? `Rollover: ${t.carryOverReason} • ${t.expected}`
+          : t.expected;
+
         return `
           <tr onclick="openTaskModal('${t.id}')" style="animation-delay: ${Math.min(idx * 18, 360)}ms" class="stagger-item hover:bg-[#F4F7FA] transition-colors duration-200 cursor-pointer group">
             <td class="py-3.5 px-3 font-extrabold text-[#0F172A] whitespace-nowrap">#${t.no}</td>
@@ -2596,10 +2674,10 @@
                 <span class="font-bold text-[#0F172A] group-hover:translate-x-0.5 transition-transform duration-200">${t.task}</span>
                 ${flagTags.join("")}
               </div>
-              <div class="text-[11px] text-slate-400 mt-0.5 line-clamp-1">${t.expected}</div>
+              <div class="text-[11px] ${rollover && t.carryOverReason ? "text-cyan-900 font-medium" : "text-slate-400"} mt-0.5 line-clamp-1">${sublineText}</div>
             </td>
             <td class="py-3.5 px-3 whitespace-nowrap">${phaseCell}</td>
-            <td class="py-3.5 px-3 whitespace-nowrap text-slate-600 font-medium">${t.displayDate}</td>
+            <td class="py-3.5 px-3 whitespace-nowrap text-slate-600 font-medium">${dateDisplay}</td>
             <td class="py-3.5 px-3 text-right font-bold text-[#0F172A] whitespace-nowrap">${t.manDays > 0 ? t.manDays.toFixed(1) : "TBC"}</td>
             <td class="py-3.5 px-3 text-right whitespace-nowrap">
               <div class="inline-flex items-center gap-2">
@@ -2621,19 +2699,107 @@
         const cleanName = m.task.replace("Develop Kiosk Module: ", "");
         const pct = getEffectiveProgressPct(m);
         const earnedMD = ((Number(m.manDays) * pct) / 100).toFixed(2);
+        const rollover = isRolloverTask(m, "2026-12-11");
         return `
           <div onclick="openTaskModal('${m.id}')" style="animation-delay: ${idx * 45}ms" class="stagger-item p-5 rounded-3xl bg-[#F4F7FA] hover:bg-[#E8F0F7]/90 hover:-translate-y-1 hover:shadow-lg border border-slate-200/70 transition-all duration-300 cursor-pointer flex flex-col justify-between space-y-4">
             <div>
               <div class="flex items-center justify-between gap-2">
-                <span class="px-2.5 py-0.5 rounded-full bg-[#0F172A] text-white text-[10px] font-extrabold">MODUL ${String(idx + 1).padStart(2, "0")}</span>
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2.5 py-0.5 rounded-full bg-[#0F172A] text-white text-[10px] font-extrabold">MODUL ${String(idx + 1).padStart(2, "0")}</span>
+                  ${rollover ? `<span class="px-2 py-0.5 rounded-full bg-cyan-100 text-cyan-900 text-[10px] font-extrabold">Fasa Baru</span>` : ""}
+                </div>
                 <span class="text-xs font-extrabold text-[#335C81]">${m.manDays} Man-Days (${earnedMD} md)</span>
               </div>
               <h3 class="text-base font-extrabold text-[#0F172A] mt-3">${cleanName}</h3>
               <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">${m.expected}</p>
             </div>
             <div class="pt-3 border-t border-slate-200/70 flex items-center justify-between text-[11px] font-bold">
-              <span class="text-slate-600">${m.displayDate}</span>
+              <span class="text-slate-600">${m.carryOverDate ? m.displayDate + " → " + m.carryOverDate : m.displayDate}</span>
               <span class="px-2.5 py-0.5 rounded-full bg-white text-[#0F172A] border border-slate-200/80">Rekod: ${pct}%</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderTeamsView(mode) {
+      activeTeamGroupMode = mode || "ALL";
+      document.querySelectorAll(".team-group-btn").forEach((btn) => {
+        const active = btn.dataset.teamGroup === activeTeamGroupMode;
+        btn.className = active
+          ? "team-group-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#0F172A] text-white transition-all duration-200 cursor-pointer"
+          : "team-group-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F4F7FA] text-slate-600 hover:text-[#0F172A] transition-all duration-200 cursor-pointer";
+      });
+
+      const grid = document.getElementById("teams-category-grid");
+      if (!grid) return;
+
+      let groups = [];
+      if (activeTeamGroupMode === "CORE") {
+        const definitions = [
+          { name: "APP (Aplikasi Kiosk & Handheld)", filterVal: "APP", desc: "Pembangunan skrin 11 modul Kiosk, Terma & Syarat, resit kongsi serta aliran QR Bank Handheld.", matcher: (t) => t.team === "APP" || t.team === "API/APP" },
+          { name: "BA (Business Analyst & Ujian)", filterVal: "BA", desc: "Pengesahan keperluan projek, penyediaan kes ujian, ujian dalaman semua modul dan penyelarasan UAT.", matcher: (t) => t.team === "BA" || t.team === "BA / Support" },
+          { name: "Web (Portal & Laporan EZPAY)", filterVal: "Web", desc: "Laporan gabungan Kiosk & Handheld, penapis carian bebas, Jabatan ALL serta sokongan kod kelulusan bank.", matcher: (t) => t.team === "Web" || t.team === "Web/API" || t.team === "Web/Backend" },
+          { name: "API (Perkhidmatan & Gerbang Bank)", filterVal: "API", desc: "API Terma & Syarat Kiosk, integrasi pembayaran EZPAY, respons bank dan data transaksi laporan.", matcher: (t) => t.team === "API" || t.team === "Backend/API" },
+          { name: "Backend (Sistem Teras & DREAMS)", filterVal: "Backend", desc: "Pencegahan penghantaran berganda, penyimpanan resit, carian nombor telefon dan kerja auto-reconcile tanpa bil.", matcher: (t) => t.team === "Backend" },
+          { name: "Deployment, Mobile & PM", filterVal: "Deployment & Support", desc: "Pelancaran versi production (17 Dis & 29 Dis), paparan QR resit mudah alih serta latihan pasca-pelancaran.", matcher: (t) => ["Deployment & Support", "Mobile", "Project Manager"].includes(t.team) }
+        ];
+        groups = definitions.map((d) => ({
+          title: d.name,
+          filterVal: d.filterVal,
+          subtitle: d.desc,
+          tasks: ALL_TASKS.filter(d.matcher)
+        }));
+      } else {
+        const exactOrder = [
+          "APP", "BA", "Web", "API", "Backend", "Backend/API",
+          "Mobile", "API/APP", "Deployment & Support", "Web/API",
+          "Web/Backend", "Project Manager", "BA / Support"
+        ];
+        groups = exactOrder.map((teamLabel) => {
+          const items = ALL_TASKS.filter((t) => t.team === teamLabel);
+          const streams = [...new Set(items.map((x) => x.workstream === "KIOSK" ? "Kiosk (11 Modul)" : "Handheld & KCK"))].join(" + ");
+          return {
+            title: teamLabel,
+            filterVal: teamLabel,
+            subtitle: `Aliran terlibat: ${streams}`,
+            tasks: items
+          };
+        }).filter((g) => g.tasks.length > 0);
+      }
+
+      grid.innerHTML = groups.map((g, idx) => {
+        const m = computeWeightedMetrics(g.tasks);
+        const kioskCount = g.tasks.filter((x) => x.workstream === "KIOSK").length;
+        const hhCount = g.tasks.filter((x) => x.workstream === "HH_KCK").length;
+        const sampleTasks = g.tasks.slice(0, 3).map((t) =>
+          `<li onclick="event.stopPropagation(); openTaskModal('${t.id}')" class="flex items-center justify-between gap-2 text-[11px] py-1 px-2 rounded-lg hover:bg-white transition cursor-pointer">
+            <span class="truncate text-slate-700 font-medium"><strong class="text-[#0F172A]">#${t.no}</strong> ${t.task}</span>
+            <span class="text-[10px] font-bold text-slate-400 shrink-0">${t.manDays > 0 ? t.manDays + "d" : "TBC"}</span>
+          </li>`
+        ).join("");
+
+        return `
+          <div onclick="filterByTeamAndGoToTasks('${g.filterVal}')" style="animation-delay: ${idx * 40}ms" class="stagger-item p-5 rounded-3xl bg-[#F4F7FA] hover:bg-[#E8F0F7]/90 hover:-translate-y-1 hover:shadow-lg border border-slate-200/70 transition-all duration-300 cursor-pointer flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-full bg-[#0F172A] text-white text-xs font-extrabold">${g.title}</span>
+                <span class="text-sm font-extrabold text-[#335C81]">${m.totalMD > 0 ? m.totalMD.toFixed(1) + " Man-Days (" + m.weightedPct.toFixed(0) + "%)" : "TBC"}</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-2.5 leading-relaxed">${g.subtitle}</p>
+              <div class="flex items-center gap-2 mt-3 text-[11px] font-bold">
+                <span class="px-2.5 py-0.5 rounded-full bg-white text-[#0F172A] border border-slate-200/70">Jumlah: ${g.tasks.length} Tugasan</span>
+                ${hhCount > 0 ? `<span class="px-2.5 py-0.5 rounded-full bg-slate-200/70 text-slate-700">HH/KCK: ${hhCount}</span>` : ""}
+                ${kioskCount > 0 ? `<span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800">Kiosk: ${kioskCount}</span>` : ""}
+              </div>
+              <div class="mt-3 pt-2.5 border-t border-slate-200/70">
+                <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">Contoh Tugasan Utama:</div>
+                <ul class="space-y-0.5">${sampleTasks}</ul>
+              </div>
+            </div>
+            <div class="pt-2 flex items-center justify-between text-xs font-extrabold text-[#0F172A] group">
+              <span>Lihat semua ${g.tasks.length} tugasan pasukan</span>
+              <span class="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
             </div>
           </div>
         `;
@@ -2652,8 +2818,18 @@
           t.phase !== base.phase ||
           t.status !== base.status ||
           Number(t.progressPct) !== Number(base.progressPct) ||
+          (t.carryOverDate || "") !== (base.carryOverDate || "") ||
+          (t.carryOverReason || "") !== (base.carryOverReason || "") ||
           (t.syncNote || "") !== (base.syncNote || "")
         );
+      });
+
+      const rolloverTasks = deliveryTasks.filter((t) => isRolloverTask(t, todayRef));
+      const rolloverMD = rolloverTasks.reduce((sum, t) => sum + (Number(t.manDays) || 0), 0);
+      const missingReasonRollovers = rolloverTasks.filter((t) => !t.carryOverReason || !t.carryOverReason.trim());
+      const pastReleaseCutoffRollovers = rolloverTasks.filter((t) => {
+        const cutoff = t.workstream === "HH_KCK" ? "2026-12-17" : "2026-12-30";
+        return getTaskActiveEndDate(t) > cutoff;
       });
 
       const overdueZeroHH = deliveryTasks.filter((t) => isOverdueZeroTask(t, todayRef));
@@ -2689,22 +2865,47 @@
       const pendingCrossDeps = crossDeps.filter((t) => t.status !== "Completed");
 
       const updateSummaryNote = modifiedTasks.length > 0
-        ? ` [Diselaraskan daripada ${modifiedTasks.length} kemas kini aktif: ${modifiedTasks.slice(0, 3).map((m) => `${m.id} ${getEffectiveProgressPct(m)}%/${m.status}`).join(", ")}]`
+        ? ` [Diselaraskan daripada ${modifiedTasks.length} kemas kini aktif: ${modifiedTasks.slice(0, 3).map((m) => `${m.id} ${m.phase}/${getEffectiveProgressPct(m)}%/${m.status}`).join(", ")}]`
         : "";
 
       const aud01Sev = overdueZeroHH.length > 0 ? "KRITIKAL" : "SEDERHANA";
       const aud01Title = overdueZeroHH.length > 0
         ? `${overdueZeroHH.length} Tugasan Tamat Sebelum 11 Dis Masih Merekodkan 0% Kemajuan (${overdueZeroMD.toFixed(1)} Man-Days)`
-        : `Semua Tugasan HH/KCK Sebelum 11 Dis Telah Mempunyai Kemajuan (>0% atau Completed)`;
+        : `Semua Tugasan HH/KCK Sebelum 11 Dis Telah Mempunyai Kemajuan / Rollover / Kemas Kini`;
       const aud01Evidence = overdueZeroHH.length > 0
-        ? `Semakan semasa mendapati ${overdueZeroHH.map((t) => `#${t.no} (${t.task}, tamat ${t.displayDate}, ${getEffectiveProgressPct(t)}%, ${t.status})`).join("; ")} masih 0% dan belum selesai.${updateSummaryNote}`
-        : `Tiada lagi tugasan HH/KCK tamat sebelum 11 Dis yang kekal pada 0% tanpa status Completed.${updateSummaryNote}`;
+        ? `Semakan semasa mendapati ${overdueZeroHH.map((t) => `#${t.no} (${t.task}, tamat ${t.displayDate}, ${getEffectiveProgressPct(t)}%, ${t.status})`).join("; ")} masih 0% dan belum dibawa ke fasa baru.${updateSummaryNote}`
+        : `Tiada lagi tugasan HH/KCK tamat sebelum 11 Dis yang kekal pada 0% tanpa status Completed atau peralihan fasa.${updateSummaryNote}`;
       const aud01Logic = overdueZeroHH.length > 0
         ? `Fasa ujian menyeluruh (#27: Test Handheld, KCK and Web Changes) berjalan 11–15 Dis. Jika tugasan 0% ini belum siap atau belum disahkan, pengujian menyeluruh sebelum deployment 16–17 Dis boleh terjejas.`
-        : `Kemajuan pada tugasan terdahulu telah dikemas kini; pastikan aliran ujian (#27) dan semakan Web (#28) disahkan secara berperingkat sebelum deployment 16–17 Dis.`;
+        : `Kemajuan atau peralihan fasa pada tugasan terdahulu telah direkodkan; pastikan aliran ujian (#27) dan semakan Web (#28) disahkan secara berperingkat sebelum deployment 16–17 Dis.`;
       const aud01Rec = overdueZeroHH.length > 0
-        ? `Sahkan status sebenar ${overdueZeroHH.length} tugasan ini bersama pasukan berkaitan hari ini dan kemas kini peratusan/status selepas disemak.`
-        : `Teruskan pemantauan rapi terhadap fasa ujian (#27 & #28) dan pastikan setiap kemas kini baharu direkodkan bersama nota penyelarasan.`;
+        ? `Sahkan status sebenar ${overdueZeroHH.length} tugasan ini bersama pasukan berkaitan hari ini — sama ada selesai, sedang berjalan, atau dibawa ke fasa baru (carryOverDate).`
+        : `Teruskan pemantauan rapi terhadap fasa ujian (#27 & #28) dan pastikan setiap rollover merekodkan tarikh lanjutan serta sebab yang jelas.`;
+
+      // DEDICATED ROLLOVER AI AUDIT FINDING (AUD-RO)
+      const rolloverSev = pastReleaseCutoffRollovers.length > 0
+        ? "KRITIKAL"
+        : (rolloverTasks.length > 0 && missingReasonRollovers.length > 0)
+        ? "TINGGI"
+        : "SEDERHANA";
+
+      const rolloverTitle = rolloverTasks.length > 0
+        ? `Semakan Rollover: ${rolloverTasks.length} Tugasan (${rolloverMD.toFixed(1)} Man-Days) Dibawa Ke Fasa Baru`
+        : `Semakan Rollover: Tiada Tugasan Rollover Fasa Baru Direkodkan Setakat 11 Dis 2026`;
+
+      const rolloverEvidence = rolloverTasks.length > 0
+        ? `Tugasan rollover aktif: ${rolloverTasks.map((t) => `#${t.no} (${t.task} → Fasa ${t.phase}, asal ${t.end}${t.carryOverDate ? ", lanjut " + t.carryOverDate : ""}${t.carryOverReason ? ", sebab: " + t.carryOverReason : ", TIADA SEBAB DICATAT"})`).join("; ")}.${pastReleaseCutoffRollovers.length > 0 ? ` Amaran: ${pastReleaseCutoffRollovers.length} tugasan melepasi tarikh rilis fasa!` : ""}${updateSummaryNote}`
+        : `Belum ada tugasan yang ditetapkan sebagai rollover ke fasa baru (carryOverDate / carryOverReason) atau berstatus Testing/Deployment selepas tarikh asal.${updateSummaryNote}`;
+
+      const rolloverLogic = rolloverTasks.length > 0
+        ? `Kiraan Planned vs. Actual telah melaraskan tarikh akhir tugasan rollover ke tarikh lanjutan (carryOverDate) supaya tidak menokok jurang jadual secara tidak tepat, manakala Man-Days asal dikekalkan agar jumlah keseluruhan 83.0 md tidak berganda.`
+        : `Apabila tugasan melepasi tarikh tamat tetapi dibawa ke fasa baharu (contohnya ke Testing atau Deployment), tetapkan carryOverDate dan carryOverReason supaya impaknya terhadap 17 Dis / 30 Dis dapat dinilai AI.`;
+
+      const rolloverRec = pastReleaseCutoffRollovers.length > 0
+        ? `Sejajarkan semula tarikh lanjutan (carryOverDate) tugasan yang melepasi tarikh rilis (17 Dis / 30 Dis) atau dapatkan kelulusan penjadualan semula rilis bersama pihak pengurusan DBKL.`
+        : missingReasonRollovers.length > 0
+        ? `Lengkapkan medan carryOverReason bagi ${missingReasonRollovers.length} tugasan rollover supaya sebab peralihan fasa terdokumentasi untuk audit dan mesyuarat.`
+        : `Pantau kemajuan tugasan rollover sehingga mencapai 100% / Completed sebelum pintu ujian akhir dan deployment ditutup.`;
 
       const aud02Sev = (hhTesting.status === "Completed" && hhWebCheck.status === "Completed") ? "SEDERHANA" : "KRITIKAL";
       const aud02Evidence = `Jadual semasa merekodkan #26 (${hhPrepTest.displayDate} • ${getEffectiveProgressPct(hhPrepTest)}% • ${hhPrepTest.status}), #27 (${hhTesting.displayDate} • ${getEffectiveProgressPct(hhTesting)}% • ${hhTesting.status}), #28 (${hhWebCheck.displayDate} • ${getEffectiveProgressPct(hhWebCheck)}% • ${hhWebCheck.status}), dan deployment #29 (${hhDeploy.displayDate} • ${getEffectiveProgressPct(hhDeploy)}% • ${hhDeploy.status}).${updateSummaryNote}`;
@@ -2722,6 +2923,16 @@
       const aud06Evidence = `Semakan semasa mengesan ${statusMismatch.length} daripada ${deliveryTasks.length} tugasan yang mempunyai ketidakselarasan antara Kemajuan (%) dan Status${statusMismatch.length > 0 ? ` (${statusMismatch.slice(0, 4).map((t) => `#${t.no} ${t.progressPct}%="${t.status}"`).join(", ")})` : ""}, serta ${trainingTasks.length} sesi latihan berstatus "Not Scheduled" (TBC).${updateSummaryNote}`;
 
       const findings = [
+        {
+          id: "AUD-RO", severity: rolloverSev, priority: "P1 • Rollover Fasa Baru", streamLabel: "Semakan AI Rollover (Semua Aliran)",
+          title: rolloverTitle,
+          evidence: rolloverEvidence,
+          logicAnalysis: rolloverLogic,
+          recommendation: rolloverRec,
+          owner: "Project Manager, BA & Pasukan Terlibat",
+          targetDate: pastReleaseCutoffRollovers.length > 0 ? "Segera (Sebelum 17/30 Dis)" : "11 – 28 Dis 2026",
+          relatedIds: rolloverTasks.length > 0 ? rolloverTasks.map((t) => t.id) : ["H-27", "K-18"]
+        },
         {
           id: "AUD-01", severity: aud01Sev, priority: "P1 • Segera (Hari Ini)", streamLabel: "Handheld + KCK + Bank Code",
           title: aud01Title,
@@ -2776,6 +2987,8 @@
 
       return {
         pva,
+        rolloverCount: rolloverTasks.length,
+        rolloverMD,
         overdueZeroCount: overdueZeroHH.length,
         overdueZeroMD,
         statusMismatchCount: statusMismatch.length,
@@ -2795,7 +3008,7 @@
       const liveTsEl = document.getElementById("ai-audit-live-timestamp");
       if (liveTsEl) {
         const nowStr = new Date().toLocaleTimeString("ms-MY", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-        liveTsEl.textContent = `ENJIN ANALISIS LOGIK BERASASKAN DATA • DISEMAK AUTOMATIK (${nowStr})`;
+        liveTsEl.textContent = `ENJIN ANALISIS LOGIK & ROLLOVER • DISEMAK AUTOMATIK (${nowStr})`;
       }
 
       const deliveryTasks = ALL_TASKS.filter((t) => t.phase !== "Training");
@@ -2805,8 +3018,8 @@
       if (footerDots) {
         footerDots.innerHTML = `
           <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> ${compCount} Selesai</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-cyan-600"></span> ${audit.rolloverCount} Rollover</span>
           <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#5E8BB5]"></span> ${inProgCount} Berjalan</span>
-          <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-slate-300"></span> ${audit.trainingCount} Latihan TBC</span>
         `;
       }
 
@@ -2814,11 +3027,14 @@
       const ovHeadline = document.getElementById("overview-audit-headline");
       if (ovBadge) ovBadge.textContent = `${audit.findings.length} Penemuan`;
       if (ovHeadline) {
-        ovHeadline.textContent = `${audit.overdueZeroCount} tugasan HH/KCK tamat <11 Dis masih 0% • ${audit.statusMismatchCount} status tidak selaras • ${audit.modifiedCount} kemas kini disemak`;
+        ovHeadline.textContent = `${audit.rolloverCount} rollover fasa baru • ${audit.overdueZeroCount} lewat 0% • ${audit.statusMismatchCount} status tidak selaras • ${audit.modifiedCount} kemas kini`;
       }
 
       document.querySelectorAll(".audit-sev-btn").forEach((btn) => {
         const active = btn.dataset.auditSev === activeAuditSeverity;
+        if (btn.dataset.auditSev === "ALL") {
+          btn.textContent = `Semua (${audit.findings.length})`;
+        }
         if (active) {
           btn.className = "audit-sev-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#0F172A] text-white transition-all duration-200 cursor-pointer";
         } else {
@@ -2840,15 +3056,15 @@
             <div class="text-2xl font-extrabold text-[#0F172A] mt-1">${audit.pva.plannedPct.toFixed(1)}% <span class="text-sm font-bold text-slate-400">vs</span> ${audit.pva.actualPct.toFixed(1)}%</div>
             <div class="text-[11px] font-bold ${audit.pva.variancePct < 0 ? "text-rose-700" : "text-emerald-700"} mt-0.5">Jurang: ${varSign}${audit.pva.variancePct.toFixed(1)}% (${audit.pva.plannedMD.toFixed(1)} md dirancang vs ${audit.pva.actualMD.toFixed(1)} md)</div>
           </div>
-          <div class="stagger-item p-4 rounded-2xl bg-rose-50/70 border border-rose-200/80 hover:-translate-y-0.5 transition-all duration-300" style="animation-delay: 50ms">
-            <div class="text-[10px] font-extrabold uppercase tracking-wider text-rose-700">Tugasan Lewat Tarikh (0%)</div>
-            <div class="text-2xl font-extrabold text-rose-900 mt-1">${audit.overdueZeroCount} Tugasan</div>
-            <div class="text-[11px] font-semibold text-rose-700 mt-0.5">${audit.overdueZeroMD.toFixed(1)} man-days HH/KCK (&lt;11 Dis)</div>
+          <div class="stagger-item p-4 rounded-2xl bg-cyan-50/70 border border-cyan-200/80 hover:-translate-y-0.5 transition-all duration-300" style="animation-delay: 50ms">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-cyan-800">Tugasan Rollover Fasa Baru</div>
+            <div class="text-2xl font-extrabold text-cyan-950 mt-1">${audit.rolloverCount} Tugasan</div>
+            <div class="text-[11px] font-semibold text-cyan-800 mt-0.5">${audit.rolloverMD.toFixed(1)} man-days dibawa ke fasa baharu</div>
           </div>
-          <div class="stagger-item p-4 rounded-2xl bg-amber-50/70 border border-amber-200/80 hover:-translate-y-0.5 transition-all duration-300" style="animation-delay: 100ms">
-            <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-800">Ketidakselarasan Status</div>
-            <div class="text-2xl font-extrabold text-amber-950 mt-1">${audit.statusMismatchCount} / ${audit.totalDeliveryCount}</div>
-            <div class="text-[11px] font-semibold text-amber-800 mt-0.5">Disemak automatik selepas kemas kini</div>
+          <div class="stagger-item p-4 rounded-2xl bg-rose-50/70 border border-rose-200/80 hover:-translate-y-0.5 transition-all duration-300" style="animation-delay: 100ms">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-rose-700">Lewat Tarikh (0%) &amp; Status</div>
+            <div class="text-2xl font-extrabold text-rose-900 mt-1">${audit.overdueZeroCount} Lewat &bull; ${audit.statusMismatchCount} Status</div>
+            <div class="text-[11px] font-semibold text-rose-700 mt-0.5">${audit.overdueZeroMD.toFixed(1)} md belum ada kemajuan/rollover</div>
           </div>
           <div class="stagger-item p-4 rounded-2xl bg-[#F4F7FA] border border-slate-200/80 hover:-translate-y-0.5 transition-all duration-300" style="animation-delay: 150ms">
             <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Kemas Kini Disemak</div>
@@ -2959,10 +3175,32 @@
       if (!t) return;
       activeModalTaskId = taskId;
 
+      const rollover = isRolloverTask(t, "2026-12-11");
+      const badgeRollover = document.getElementById("modal-badge-rollover");
+      if (badgeRollover) {
+        if (rollover) {
+          badgeRollover.textContent = `Fasa Baru: ${t.phase}${t.carryOverDate ? " → " + t.carryOverDate : ""}`;
+          badgeRollover.classList.remove("hidden");
+        } else {
+          badgeRollover.classList.add("hidden");
+        }
+      }
+
+      const rolloverBox = document.getElementById("modal-rollover-detail-box");
+      const rolloverSummary = document.getElementById("modal-rollover-summary");
+      if (rolloverBox && rolloverSummary) {
+        if (rollover) {
+          rolloverBox.classList.remove("hidden");
+          rolloverSummary.textContent = `Tarikh asal: ${t.displayDate}${t.carryOverDate ? " • Tarikh lanjutan: " + t.carryOverDate : ""} • Sebab: ${t.carryOverReason || "Belum dicatatkan"}`;
+        } else {
+          rolloverBox.classList.add("hidden");
+        }
+      }
+
       document.getElementById("modal-badge-ws").textContent = t.workstream === "KIOSK" ? "CR Kiosk (11 Modul)" : "CR Handheld + KCK + Bank Code";
       document.getElementById("modal-badge-team").textContent = `Pasukan: ${t.team}`;
       document.getElementById("modal-title").textContent = `#${t.no} — ${t.task}`;
-      document.getElementById("modal-dates").textContent = t.displayDate;
+      document.getElementById("modal-dates").textContent = t.carryOverDate ? `${t.displayDate} → ${t.carryOverDate}` : t.displayDate;
       document.getElementById("modal-mandays").textContent = t.manDays > 0 ? `${t.manDays} Man-Days` : "TBC";
       document.getElementById("modal-progress").textContent = `${getEffectiveProgressPct(t)}% (${t.phase} • ${t.status})`;
       document.getElementById("modal-expected").textContent = t.expected;
@@ -2970,6 +3208,8 @@
       document.getElementById("modal-edit-phase").value = t.phase;
       document.getElementById("modal-edit-status").value = t.status;
       document.getElementById("modal-edit-pct").value = getEffectiveProgressPct(t);
+      document.getElementById("modal-edit-carryover-date").value = t.carryOverDate || "";
+      document.getElementById("modal-edit-carryover-reason").value = t.carryOverReason || "";
       document.getElementById("modal-edit-note").value = t.syncNote || "";
       document.getElementById("modal-save-feedback").classList.add("hidden");
 
@@ -2979,7 +3219,7 @@
       if (pinInput) pinInput.value = "";
       if (errEl) errEl.classList.add("hidden");
       if (readonlySummary) {
-        readonlySummary.textContent = `Fasa: ${t.phase} • Status Semasa: ${t.status} (${getEffectiveProgressPct(t)}%)${t.syncNote ? " • Nota: " + t.syncNote : ""}`;
+        readonlySummary.textContent = `Fasa: ${t.phase} • Status: ${t.status} (${getEffectiveProgressPct(t)}%)${t.carryOverDate ? " • Lanjut: " + t.carryOverDate : ""}${t.carryOverReason ? " • Sebab: " + t.carryOverReason : ""}${t.syncNote ? " • Nota: " + t.syncNote : ""}`;
       }
       updateAdminModeUI();
 
@@ -3007,6 +3247,8 @@
         newPct = 100;
         document.getElementById("modal-edit-pct").value = "100";
       }
+      const carryOverDate = document.getElementById("modal-edit-carryover-date").value || "";
+      const carryOverReason = document.getElementById("modal-edit-carryover-reason").value.trim();
       const newNote = document.getElementById("modal-edit-note").value.trim();
 
       const btn = document.getElementById("modal-save-sync-btn");
@@ -3018,8 +3260,13 @@
         ALL_TASKS[idx].phase = newPhase;
         ALL_TASKS[idx].status = newStatus;
         ALL_TASKS[idx].progressPct = newPct;
+        ALL_TASKS[idx].carryOverDate = carryOverDate;
+        ALL_TASKS[idx].carryOverReason = carryOverReason;
         ALL_TASKS[idx].syncNote = newNote;
         document.getElementById("modal-progress").textContent = `${newPct}% (${newPhase} • ${newStatus})`;
+        document.getElementById("modal-dates").textContent = carryOverDate
+          ? `${ALL_TASKS[idx].displayDate} → ${carryOverDate}`
+          : ALL_TASKS[idx].displayDate;
         refreshAllDashboardViews();
       }
 
@@ -3029,6 +3276,8 @@
             phase: newPhase,
             status: newStatus,
             progressPct: newPct,
+            carryOverDate,
+            carryOverReason,
             syncNote: newNote
           });
           if (ok) {
@@ -3054,7 +3303,7 @@
 
     function exportFilteredCSV() {
       const rows = getFilteredTasks();
-      const headers = ["ID", "Aliran Kerja", "No", "Pasukan", "Tugasan", "Fasa", "Tarikh Mula", "Tarikh Tamat", "Man-Days", "Status", "Kemajuan (%)", "Hasil Dijangka"];
+      const headers = ["ID", "Aliran Kerja", "No", "Pasukan", "Tugasan", "Fasa", "Tarikh Mula", "Tarikh Tamat", "Tarikh Lanjutan (Rollover)", "Sebab Rollover", "Man-Days", "Status", "Kemajuan (%)", "Hasil Dijangka"];
       const escapeCSV = (val) => `"${String(val ?? "").replace(/"/g, '""')}"`;
 
       const csvContent = [
@@ -3068,6 +3317,8 @@
           r.phase,
           r.start,
           r.end,
+          r.carryOverDate || "",
+          r.carryOverReason || "",
           r.manDays,
           r.status,
           getEffectiveProgressPct(r),
