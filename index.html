@@ -261,7 +261,7 @@
               <span id="admin-mode-label">Mod Paparan</span>
             </button>
 
-            <button type="button" id="cloud-sync-badge" onclick="loadSavedOverrides(true)" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 shadow-pill transition cursor-pointer" title="Auto-sync setiap 30s • Auto-refresh setiap 3m • Klik untuk segerak sekarang">
+            <button type="button" id="cloud-sync-badge" onclick="loadSavedOverrides(true)" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 shadow-pill transition cursor-pointer" title="Auto-sync setiap 30s • Auto-refresh setiap 15m • Klik untuk segerak sekarang">
               <span id="cloud-sync-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
               <span id="cloud-sync-label">Menyambung Segerak...</span>
             </button>
@@ -628,7 +628,7 @@
             <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
               <div>
                 <h2 class="text-base font-extrabold text-[#0F172A]">Agihan Tugasan &amp; Usaha Kerja Mengikut Pasukan</h2>
-                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mt-0.5">KLIK MANA-MANA PASUKAN UNTUK MELIHAT SENARAI TUGASAN BERKAITAN</p>
+                <p id="overview-team-strip-subtitle" class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mt-0.5">DISELARASKAN SECARA MASA NYATA &bull; KLIK PASUKAN UNTUK MELIHAT TUGASAN</p>
               </div>
               <button type="button" onclick="switchTab('teams')" class="px-3.5 py-1.5 rounded-full bg-[#F4F7FA] hover:bg-[#0F172A] hover:text-white text-[#0F172A] text-xs font-bold transition-all duration-300 cursor-pointer">
                 Lihat Pecahan Pasukan Penuh &rarr;
@@ -780,6 +780,11 @@
                 <option value="Deployment & Support">Deployment &amp; Support</option>
                 <option value="Project Manager">Project Manager</option>
                 <option value="BA / Support">BA / Support</option>
+                <option value="CORE_APP">Kumpulan: APP + API/APP</option>
+                <option value="CORE_BA">Kumpulan: BA + BA / Support</option>
+                <option value="CORE_WEB">Kumpulan: Web + Web/API + Web/Backend</option>
+                <option value="CORE_API">Kumpulan: API + Backend/API</option>
+                <option value="CORE_OPS">Kumpulan: Deployment, Mobile &amp; PM</option>
               </select>
 
               <button type="button" onclick="resetAllFilters()" class="px-4 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 transition cursor-pointer">
@@ -829,12 +834,12 @@
           <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-bento border border-white/80">
             <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-slate-100">
               <div>
-                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">PECAHAN SUMBER &amp; TANGGUNGJAWAB PELAKSANAAN (83.0 MAN-DAYS)</div>
+                <div id="teams-view-live-subtitle" class="text-[11px] font-bold uppercase tracking-wider text-slate-400">PECAHAN SUMBER &amp; TANGGUNGJAWAB PELAKSANAAN (83.0 MAN-DAYS &bull; 0.0% SIAP)</div>
                 <h2 class="text-2xl font-extrabold text-[#0F172A] mt-1">Kategori Pasukan Projek EZPAY DBKL</h2>
               </div>
               <div class="flex flex-wrap items-center gap-2">
-                <button type="button" onclick="renderTeamsView('ALL')" data-team-group="ALL" class="team-group-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#0F172A] text-white transition-all duration-200 cursor-pointer">Semua Pasukan (13 Label)</button>
-                <button type="button" onclick="renderTeamsView('CORE')" data-team-group="CORE" class="team-group-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F4F7FA] text-slate-600 hover:text-[#0F172A] transition-all duration-200 cursor-pointer">Kumpulan Utama (6)</button>
+                <button type="button" id="teams-btn-all" onclick="renderTeamsView('ALL')" data-team-group="ALL" class="team-group-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#0F172A] text-white transition-all duration-200 cursor-pointer">Semua Pasukan (13 Label)</button>
+                <button type="button" id="teams-btn-core" onclick="renderTeamsView('CORE')" data-team-group="CORE" class="team-group-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F4F7FA] text-slate-600 hover:text-[#0F172A] transition-all duration-200 cursor-pointer">Kumpulan Utama (6)</button>
               </div>
             </div>
 
@@ -853,7 +858,7 @@
                 </div>
                 <h2 class="text-2xl font-extrabold text-[#0F172A] mt-1">Taksiran AI &amp; Pelan Penambahbaikan Projek</h2>
                 <p class="text-xs sm:text-sm text-slate-500 mt-1 max-w-3xl">
-                  Setiap penemuan, semakan rollover fasa baru, tahap keterukan, dan cadangan di bawah dikira semula secara automatik daripada <strong class="text-[#0F172A]">52 rekod tugasan (83.0 man-days)</strong> setiap kali kemas kini disimpan atau disegerakkan.
+                  Setiap penemuan, semakan rollover fasa baru, tahap keterukan, dan cadangan di bawah dikira semula secara automatik daripada <strong class="text-[#0F172A]">52 rekod tugasan</strong> setiap kali kemas kini disimpan atau disegerakkan.
                 </p>
               </div>
 
@@ -925,7 +930,7 @@
 
         <footer class="py-2 px-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 font-medium">
           <span>Papan Pemuka Bersepadu Prestasi EZPAY &bull; UMKB Jabatan Kewangan DBKL &bull; &copy; 2026 Design by JnolAi</span>
-          <span id="footer-sync-meta">Tarikh Rujukan Semasa: Hari Ini &bull; Auto-Sync 30s &bull; Auto-Refresh 3m</span>
+          <span id="footer-sync-meta">Tarikh Rujukan Semasa: Hari Ini &bull; Auto-Sync 30s &bull; Auto-Refresh 15m</span>
         </footer>
       </div>
     </div>
@@ -1212,7 +1217,7 @@
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwddFnAjpUmSlnNC1BQSIq7GzChgpKC7jzrwSkQ1Mdb94nKokc1UKTS6S-Rh8F09AH6/exec";
     const STORAGE_KEY = "ezpay_dbkl_prestasi_overrides_v1";
     const AUTO_SYNC_INTERVAL_MS = 30000;
-    const AUTO_REFRESH_INTERVAL_MS = 180000;
+    const AUTO_REFRESH_INTERVAL_MS = 900000; // Refresh automatik setiap 15 minit (900,000 ms)
 
     const DEVICE_LABEL = navigator.userAgent.includes("Android")
       ? "Android Browser"
@@ -1323,7 +1328,7 @@
       const refDateLabel = typeof getReferenceDateMalay === "function" ? getReferenceDateMalay() : "Hari Ini";
       const footerMeta = document.getElementById("footer-sync-meta");
       if (footerMeta) {
-        footerMeta.textContent = `Tarikh Rujukan: ${refDateLabel} • Auto-Sync 30s • Refresh 3m (${nowStr})`;
+        footerMeta.textContent = `Tarikh Rujukan: ${refDateLabel} • Auto-Sync 30s • Auto-Refresh 15m (${nowStr})`;
       }
     }
 
@@ -1438,7 +1443,7 @@
       }).formatToParts(new Date());
       const y = parts.find((p) => p.type === "year")?.value || "2026";
       const m = parts.find((p) => p.type === "month")?.value || "12";
-      const d = parts.find((p) => p.type === "day")?.value || "13";
+      const d = parts.find((p) => p.type === "day")?.value || "14";
       return `${y}-${m}-${d}`;
     }
 
@@ -1513,7 +1518,7 @@
       { id: "H-2", workstream: "HH_KCK", no: 2, team: "API", task: "Set Up Payment Options", steps: "1. Set up card and QR payment options.\n2. Save the bank connection settings for EZPAY.", expected: "Payment options and bank settings ready.", start: "2026-11-18", end: "2026-11-18", displayDate: "18 Nov 2026", manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 3, isKioskModule: false },
       { id: "H-3", workstream: "HH_KCK", no: 3, team: "API", task: "Receive Bank Payment Result", steps: "1. Receive the payment result from the bank.\n2. Update the payment status and save bank errors, if any.\n3. Start the related processing job and generate a receipt number after successful payment.", expected: "Payment result, status and receipt number updated correctly.", start: "2026-11-18", end: "2026-11-19", displayDate: "18 – 19 Nov 2026", manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 3, isKioskModule: false },
       { id: "H-4", workstream: "HH_KCK", no: 4, team: "API/APP", task: "Show Payment Errors in Handheld", steps: "1. Show clear payment status and error messages in the handheld app.\n2. Save errors so the support team can check them.", expected: "Clear payment messages and error records.", start: "2026-11-19", end: "2026-11-19", displayDate: "19 Nov 2026", manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 3, isKioskModule: false },
-      { id: "H-5", workstream: "HH_KCK", no: 5, team: "Backend", task: "Prevent Repeat Processing", steps: "1. Stop the same payment from being submitted more than once.\n2. Send the payment to DREAMS through a job.", expected: "No duplicate payment submissions.", start: "2026-11-20", end: "2026-11-20", displayDate: "20 Nov 2026", manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 2, isKioskModule: false },
+      { id: "H-5", workstream: "HH_KCK", no: 5, team: "Backend", task: "Prevent Repeat Processing", steps: "1. Stop the same payment from being submitted more than once.\n2. Send the payment to DREAMS through a job.", expected: "No duplicate payment submissions.", start: "2026-11-20", end: "2026-11-20", displayDate: "2026 Nov 20", manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 2, isKioskModule: false },
       { id: "H-6", workstream: "HH_KCK", no: 6, team: "Backend", task: "Save Bank and EZPAY Receipts", steps: "1. Save receipts from the bank and EZPAY.\n2. Keep the receipt details so they can be opened later.", expected: "Bank and EZPAY receipts saved.", start: "2026-11-20", end: "2026-11-23", displayDate: "20 – 23 Nov 2026", manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 2, isKioskModule: false },
       { id: "H-7", workstream: "HH_KCK", no: 7, team: "API/APP", task: "Print Receipt from Handheld", steps: "1. Add the print_e-receipt API for the handheld app.\n2. Return the receipt details needed for printing.", expected: "Handheld receipt printing ready.", start: "2026-11-23", end: "2026-11-24", displayDate: "23 – 24 Nov 2026", manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 2, isKioskModule: false },
       { id: "H-8", workstream: "HH_KCK", no: 8, team: "APP", task: "Show Payment Method in Transactions", steps: "1. Show the payment method in the transaction list.\n2. Show the same details when users open a transaction.", expected: "Payment method shown in transaction details.", start: "2026-11-24", end: "2026-11-24", displayDate: "24 Nov 2026", manDays: 1.0, status: "Not Started", phase: "Development", progressPct: 2, isKioskModule: false },
@@ -1546,6 +1551,22 @@
       "Backend/API", "Web/API", "Web/Backend", "Mobile",
       "Deployment & Support", "Project Manager", "BA / Support"
     ];
+
+    const TEAM_ROLE_DESCRIPTIONS = {
+      "APP": "Pembangunan skrin 11 modul Kiosk, Terma & Syarat, resit kongsi serta ciri aplikasi Handheld.",
+      "BA": "Pengesahan keperluan projek, penyediaan kes ujian, ujian dalaman modul dan penyelarasan UAT.",
+      "Web": "Laporan gabungan Kiosk & Handheld, penapis carian bebas serta paparan Jabatan ALL di portal Web.",
+      "API": "API Terma & Syarat Kiosk, integrasi pembayaran EZPAY serta penyediaan data transaksi & laporan.",
+      "Backend": "Pencegahan penghantaran berganda, penyimpanan resit, carian nombor telefon & kerja auto-reconcile.",
+      "API/APP": "Penyelarasan paparan ralat pembayaran dan cetakan e-resit antara API serta aplikasi Handheld.",
+      "Backend/API": "Integrasi transaksi Kutipan Caj Kapit (KCK) dengan sistem kewangan DREAMS.",
+      "Web/API": "Penerimaan serta pengesahan medan kod kelulusan bank (Bank Approval Code) untuk status Berjaya.",
+      "Web/Backend": "Konfigurasi pilihan Jabatan ALL dan pautan modul terlibat di pangkalan data serta Web.",
+      "Mobile": "Paparan kod QR resit rasmi EZPAY dan resit bank pada antaramuka peranti mudah alih.",
+      "Deployment & Support": "Pelancaran versi production (17 Dis & 29 Dis) serta pengesahan capaian sistem.",
+      "Project Manager": "Penyelarasan tadbir urus projek dan pelaksanaan latihan pasca-pelancaran Kiosk.",
+      "BA / Support": "Latihan pengguna pasca-pelancaran dan sokongan operasi bagi Handheld, KCK serta Web."
+    };
 
     const AUTO_CYCLE_TABS = ["overview", "gantt", "tasks", "modules", "teams", "risks"];
     let autoCycleTimerId = null;
@@ -2475,20 +2496,19 @@
       if (!container) return;
 
       const coreBuckets = [
-        { key: "APP", label: "APP (Aplikasi)", match: (t) => t.team === "APP" || t.team === "API/APP" },
-        { key: "BA", label: "BA (Analisis & Ujian)", match: (t) => t.team === "BA" || t.team === "BA / Support" },
-        { key: "Web", label: "Web & Portal", match: (t) => t.team === "Web" || t.team === "Web/API" || t.team === "Web/Backend" },
-        { key: "API", label: "API & Integrasi", match: (t) => t.team === "API" || t.team === "Backend/API" },
-        { key: "Backend", label: "Backend & DREAMS", match: (t) => t.team === "Backend" },
-        { key: "Deployment & Support", label: "Rilis, Mobile & PM", match: (t) => ["Deployment & Support", "Mobile", "Project Manager"].includes(t.team) }
+        { filterKey: "CORE_APP", label: "APP (Aplikasi)", match: (t) => t.team === "APP" || t.team === "API/APP" },
+        { filterKey: "CORE_BA", label: "BA (Analisis & Ujian)", match: (t) => t.team === "BA" || t.team === "BA / Support" },
+        { filterKey: "CORE_WEB", label: "Web & Portal", match: (t) => t.team === "Web" || t.team === "Web/API" || t.team === "Web/Backend" },
+        { filterKey: "CORE_API", label: "API & Integrasi", match: (t) => t.team === "API" || t.team === "Backend/API" },
+        { filterKey: "Backend", label: "Backend & DREAMS", match: (t) => t.team === "Backend" },
+        { filterKey: "CORE_OPS", label: "Rilis, Mobile & PM", match: (t) => ["Deployment & Support", "Mobile", "Project Manager"].includes(t.team) }
       ];
 
       container.innerHTML = coreBuckets.map((b, idx) => {
         const items = ALL_TASKS.filter(b.match);
         const m = computeWeightedMetrics(items);
-        const filterTarget = ["APP", "BA", "Web", "API", "Backend", "Deployment & Support"].includes(b.key) ? b.key : "ALL";
         return `
-          <button type="button" onclick="filterByTeamAndGoToTasks('${filterTarget}')" style="animation-delay: ${idx * 45}ms" class="stagger-item p-3.5 rounded-2xl bg-[#F4F7FA] hover:bg-[#0F172A] hover:-translate-y-1 group text-left transition-all duration-300 cursor-pointer border border-slate-200/60">
+          <button type="button" onclick="filterByTeamAndGoToTasks('${b.filterKey}')" style="animation-delay: ${idx * 45}ms" class="stagger-item p-3.5 rounded-2xl bg-[#F4F7FA] hover:bg-[#0F172A] hover:-translate-y-1 group text-left transition-all duration-300 cursor-pointer border border-slate-200/60">
             <div class="flex items-center justify-between text-[11px] font-bold text-slate-500 group-hover:text-slate-300">
               <span class="truncate">${b.label}</span>
               <span class="px-2 py-0.5 rounded-full bg-white group-hover:bg-white/15 text-[#0F172A] group-hover:text-white text-[10px] font-extrabold transition-colors">${items.length}</span>
@@ -2810,7 +2830,22 @@
         if (ws === "BANK_QR" && !isBankQrTask(t)) return false;
 
         if (phase !== "ALL" && t.phase !== phase) return false;
-        if (team !== "ALL" && t.team !== team) return false;
+
+        if (team !== "ALL") {
+          if (team === "CORE_APP") {
+            if (!["APP", "API/APP"].includes(t.team)) return false;
+          } else if (team === "CORE_BA") {
+            if (!["BA", "BA / Support"].includes(t.team)) return false;
+          } else if (team === "CORE_WEB") {
+            if (!["Web", "Web/API", "Web/Backend"].includes(t.team)) return false;
+          } else if (team === "CORE_API") {
+            if (!["API", "Backend/API"].includes(t.team)) return false;
+          } else if (team === "CORE_OPS") {
+            if (!["Deployment & Support", "Mobile", "Project Manager"].includes(t.team)) return false;
+          } else if (t.team !== team) {
+            return false;
+          }
+        }
 
         if (globalSearchQuery) {
           const blob = `${t.id} ${t.no} ${t.team} ${t.task} ${t.expected} ${t.phase} ${t.carryOverDate || ""} ${t.carryOverReason || ""}`.toLowerCase();
@@ -3033,6 +3068,28 @@
 
     function renderTeamsView(mode) {
       activeTeamGroupMode = mode || "ALL";
+      const refIso = getReferenceDateIso();
+      const overallAll = computeWeightedMetrics(ALL_TASKS);
+
+      // Penemuan dinamik semua label pasukan aktif daripada data semasa ALL_TASKS
+      const activeTeamLabels = [...new Set(ALL_TASKS.map((t) => String(t.team || "").trim()).filter(Boolean))];
+      activeTeamLabels.sort((a, b) => {
+        const mdA = computeWeightedMetrics(ALL_TASKS.filter((t) => t.team === a)).totalMD;
+        const mdB = computeWeightedMetrics(ALL_TASKS.filter((t) => t.team === b)).totalMD;
+        if (mdB !== mdA) return mdB - mdA;
+        return ALL_TASKS.filter((t) => t.team === b).length - ALL_TASKS.filter((t) => t.team === a).length;
+      });
+
+      const liveSubtitle = document.getElementById("teams-view-live-subtitle");
+      if (liveSubtitle) {
+        liveSubtitle.textContent = `PECAHAN SUMBER & TANGGUNGJAWAB PELAKSANAAN (${overallAll.completedMD.toFixed(1)} / ${overallAll.totalMD.toFixed(1)} MAN-DAYS • ${overallAll.weightedPct.toFixed(1)}% SIAP)`;
+      }
+
+      const btnAll = document.getElementById("teams-btn-all");
+      if (btnAll) {
+        btnAll.textContent = `Semua Pasukan (${activeTeamLabels.length} Label)`;
+      }
+
       document.querySelectorAll(".team-group-btn").forEach((btn) => {
         const active = btn.dataset.teamGroup === activeTeamGroupMode;
         btn.className = active
@@ -3046,12 +3103,12 @@
       let groups = [];
       if (activeTeamGroupMode === "CORE") {
         const definitions = [
-          { name: "APP (Aplikasi Kiosk & Handheld)", filterVal: "APP", desc: "Pembangunan skrin 11 modul Kiosk, Terma & Syarat, resit kongsi serta aliran QR Bank Handheld.", matcher: (t) => t.team === "APP" || t.team === "API/APP" },
-          { name: "BA (Business Analyst & Ujian)", filterVal: "BA", desc: "Pengesahan keperluan projek, penyediaan kes ujian, ujian dalaman semua modul dan penyelarasan UAT.", matcher: (t) => t.team === "BA" || t.team === "BA / Support" },
-          { name: "Web (Portal & Laporan EZPAY)", filterVal: "Web", desc: "Laporan gabungan Kiosk & Handheld, penapis carian bebas, Jabatan ALL serta sokongan kod kelulusan bank.", matcher: (t) => t.team === "Web" || t.team === "Web/API" || t.team === "Web/Backend" },
-          { name: "API (Perkhidmatan & Gerbang Bank)", filterVal: "API", desc: "API Terma & Syarat Kiosk, integrasi pembayaran EZPAY, respons bank dan data transaksi laporan.", matcher: (t) => t.team === "API" || t.team === "Backend/API" },
+          { name: "APP (Aplikasi Kiosk & Handheld)", filterVal: "CORE_APP", desc: "Pembangunan skrin 11 modul Kiosk, Terma & Syarat, resit kongsi serta aliran QR Bank Handheld.", matcher: (t) => t.team === "APP" || t.team === "API/APP" },
+          { name: "BA (Business Analyst & Ujian)", filterVal: "CORE_BA", desc: "Pengesahan keperluan projek, penyediaan kes ujian, ujian dalaman semua modul dan penyelarasan UAT.", matcher: (t) => t.team === "BA" || t.team === "BA / Support" },
+          { name: "Web (Portal & Laporan EZPAY)", filterVal: "CORE_WEB", desc: "Laporan gabungan Kiosk & Handheld, penapis carian bebas, Jabatan ALL serta sokongan kod kelulusan bank.", matcher: (t) => t.team === "Web" || t.team === "Web/API" || t.team === "Web/Backend" },
+          { name: "API (Perkhidmatan & Gerbang Bank)", filterVal: "CORE_API", desc: "API Terma & Syarat Kiosk, integrasi pembayaran EZPAY, respons bank dan data transaksi laporan.", matcher: (t) => t.team === "API" || t.team === "Backend/API" },
           { name: "Backend (Sistem Teras & DREAMS)", filterVal: "Backend", desc: "Pencegahan penghantaran berganda, penyimpanan resit, carian nombor telefon dan kerja auto-reconcile tanpa bil.", matcher: (t) => t.team === "Backend" },
-          { name: "Deployment, Mobile & PM", filterVal: "Deployment & Support", desc: "Pelancaran versi production (17 Dis & 29 Dis), paparan QR resit mudah alih serta latihan pasca-pelancaran.", matcher: (t) => ["Deployment & Support", "Mobile", "Project Manager"].includes(t.team) }
+          { name: "Deployment, Mobile & PM", filterVal: "CORE_OPS", desc: "Pelancaran versi production (17 Dis & 29 Dis), paparan QR resit mudah alih serta latihan pasca-pelancaran.", matcher: (t) => ["Deployment & Support", "Mobile", "Project Manager"].includes(t.team) }
         ];
         groups = definitions.map((d) => ({
           title: d.name,
@@ -3060,18 +3117,14 @@
           tasks: ALL_TASKS.filter(d.matcher)
         }));
       } else {
-        const exactOrder = [
-          "APP", "BA", "Web", "API", "Backend", "Backend/API",
-          "Mobile", "API/APP", "Deployment & Support", "Web/API",
-          "Web/Backend", "Project Manager", "BA / Support"
-        ];
-        groups = exactOrder.map((teamLabel) => {
+        groups = activeTeamLabels.map((teamLabel) => {
           const items = ALL_TASKS.filter((t) => t.team === teamLabel);
           const streams = [...new Set(items.map((x) => x.workstream === "KIOSK" ? "Kiosk (11 Modul)" : "Handheld & KCK"))].join(" + ");
+          const roleDesc = TEAM_ROLE_DESCRIPTIONS[teamLabel] || "Pelaksanaan tugasan teknikal dan penyelarasan projek EZPAY DBKL.";
           return {
             title: teamLabel,
             filterVal: teamLabel,
-            subtitle: `Aliran terlibat: ${streams}`,
+            subtitle: `${roleDesc} (${streams})`,
             tasks: items
           };
         }).filter((g) => g.tasks.length > 0);
@@ -3081,28 +3134,48 @@
         const m = computeWeightedMetrics(g.tasks);
         const kioskCount = g.tasks.filter((x) => x.workstream === "KIOSK").length;
         const hhCount = g.tasks.filter((x) => x.workstream === "HH_KCK").length;
-        const sampleTasks = g.tasks.slice(0, 3).map((t) =>
-          `<li onclick="event.stopPropagation(); openTaskModal('${t.id}')" class="flex items-center justify-between gap-2 text-[11px] py-1 px-2 rounded-lg hover:bg-white transition cursor-pointer">
+        const rolloverCount = g.tasks.filter((x) => isRolloverTask(x, refIso)).length;
+        const completedCount = g.tasks.filter((x) => x.status === "Completed" || getEffectiveProgressPct(x) >= 100).length;
+
+        // Susun sampel tugasan mengutamakan tugasan aktif/rollover terlebih dahulu
+        const prioritizedTasks = [...g.tasks].sort((a, b) => {
+          const score = (t) => {
+            if (isRolloverTask(t, refIso)) return 0;
+            const p = getEffectiveProgressPct(t);
+            if (p > 0 && p < 100) return 1;
+            if (p === 0 && t.phase !== "Training") return 2;
+            return 3;
+          };
+          return score(a) - score(b) || a.no - b.no;
+        });
+
+        const sampleTasks = prioritizedTasks.slice(0, 3).map((t) => {
+          const pct = getEffectiveProgressPct(t);
+          return `<li onclick="event.stopPropagation(); openTaskModal('${t.id}')" class="flex items-center justify-between gap-2 text-[11px] py-1 px-2 rounded-lg hover:bg-white transition cursor-pointer">
             <span class="truncate text-slate-700 font-medium"><strong class="text-[#0F172A]">#${t.no}</strong> ${t.task}</span>
-            <span class="text-[10px] font-bold text-slate-400 shrink-0">${t.manDays > 0 ? t.manDays + "d" : "TBC"}</span>
-          </li>`
-        ).join("");
+            <span class="text-[10px] font-bold ${pct >= 100 ? "text-emerald-700" : pct > 0 ? "text-[#335C81]" : "text-slate-400"} shrink-0">${t.manDays > 0 ? `${t.manDays}d • ${pct}%` : "TBC"}</span>
+          </li>`;
+        }).join("");
 
         return `
           <div onclick="filterByTeamAndGoToTasks('${g.filterVal}')" style="animation-delay: ${idx * 40}ms" class="stagger-item p-5 rounded-3xl bg-[#F4F7FA] hover:bg-[#E8F0F7]/90 hover:-translate-y-1 hover:shadow-lg border border-slate-200/70 transition-all duration-300 cursor-pointer flex flex-col justify-between space-y-4">
             <div>
               <div class="flex items-center justify-between gap-2">
                 <span class="px-3 py-1 rounded-full bg-[#0F172A] text-white text-xs font-extrabold">${g.title}</span>
-                <span class="text-sm font-extrabold text-[#335C81]">${m.totalMD > 0 ? m.totalMD.toFixed(1) + " Man-Days (" + m.weightedPct.toFixed(0) + "%)" : "TBC"}</span>
+                <span class="text-sm font-extrabold text-[#335C81]">${m.totalMD > 0 ? `${m.completedMD.toFixed(1)} / ${m.totalMD.toFixed(1)} md (${m.weightedPct.toFixed(1)}%)` : "TBC"}</span>
               </div>
               <p class="text-xs text-slate-500 mt-2.5 leading-relaxed">${g.subtitle}</p>
-              <div class="flex items-center gap-2 mt-3 text-[11px] font-bold">
-                <span class="px-2.5 py-0.5 rounded-full bg-white text-[#0F172A] border border-slate-200/70">Jumlah: ${g.tasks.length} Tugasan</span>
+              <div class="w-full h-1.5 bg-slate-200/80 rounded-full overflow-hidden mt-3">
+                <div class="h-full ${m.weightedPct >= 100 ? "bg-emerald-500" : "bg-[#0F172A]"} rounded-full progress-fill-anim" style="width: ${Math.min(100, Math.max(0, m.weightedPct)).toFixed(1)}%"></div>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5 mt-3 text-[11px] font-bold">
+                <span class="px-2.5 py-0.5 rounded-full bg-white text-[#0F172A] border border-slate-200/70">Jumlah: ${g.tasks.length} (${completedCount} siap)</span>
                 ${hhCount > 0 ? `<span class="px-2.5 py-0.5 rounded-full bg-slate-200/70 text-slate-700">HH/KCK: ${hhCount}</span>` : ""}
                 ${kioskCount > 0 ? `<span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800">Kiosk: ${kioskCount}</span>` : ""}
+                ${rolloverCount > 0 ? `<span class="px-2.5 py-0.5 rounded-full bg-cyan-100 text-cyan-900">Rollover: ${rolloverCount}</span>` : ""}
               </div>
               <div class="mt-3 pt-2.5 border-t border-slate-200/70">
-                <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">Contoh Tugasan Utama:</div>
+                <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">Tugasan Keutamaan Pasukan:</div>
                 <ul class="space-y-0.5">${sampleTasks}</ul>
               </div>
             </div>
@@ -3253,7 +3326,7 @@
           evidence: aud01Evidence,
           logicAnalysis: aud01Logic,
           recommendation: aud01Rec,
-          owner: "Backend/API, APP & Web", targetDate: "11 – 13 Dis 2026",
+          owner: "Backend/API, APP & Web", targetDate: "11 – 14 Dis 2026",
           relatedIds: overdueZeroHH.length > 0 ? overdueZeroHH.map((t) => t.id) : ["H-11", "H-13", "H-25"]
         },
         {
