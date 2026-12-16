@@ -12,6 +12,7 @@
     :root {
       --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
       --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-cinema: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     body {
@@ -20,95 +21,223 @@
       color: #0F172A;
     }
 
+    /* =====================================================================
+       MOTION ENGINE ALA VIDEO V22 (SPLASH INTRO, SKELETON SHIMMER,
+       STAGGERED BENTO REVEAL, SLIDING TAB PILL & RADIAL WIPE TRANSITIONS)
+       ===================================================================== */
+    #intro-splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      background: radial-gradient(circle at 50% 42%, #132A3A 0%, #09151E 58%, #04090E 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.65s var(--ease-cinema), transform 0.75s var(--ease-cinema), visibility 0.75s;
+    }
+
+    #intro-splash-screen.splash-exit {
+      opacity: 0;
+      transform: scale(1.06);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    @keyframes logoSpringPop {
+      0% { opacity: 0; transform: scale(0.55) translateY(16px); filter: blur(8px); }
+      65% { opacity: 1; transform: scale(1.06) translateY(-2px); filter: blur(0); }
+      100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
+    }
+
+    @keyframes splashTextRise {
+      0% { opacity: 0; transform: translateY(14px); letter-spacing: 0.25em; }
+      100% { opacity: 1; transform: translateY(0); letter-spacing: 0.14em; }
+    }
+
+    @keyframes splashPulseRing {
+      0% { transform: scale(0.9); opacity: 0.55; }
+      70% { transform: scale(1.45); opacity: 0; }
+      100% { transform: scale(1.45); opacity: 0; }
+    }
+
+    .splash-logo-anim {
+      animation: logoSpringPop 0.85s var(--ease-bounce) forwards;
+    }
+
+    .splash-text-anim {
+      opacity: 0;
+      animation: splashTextRise 0.75s var(--ease-cinema) 0.25s forwards;
+    }
+
+    .splash-ring-anim {
+      animation: splashPulseRing 1.8s var(--ease-cinema) infinite;
+    }
+
+    /* Shell Reveal & Bento Card Stagger Entrance */
+    @keyframes shellReveal {
+      from { opacity: 0; transform: scale(0.965) translateY(18px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .app-shell-animate {
+      animation: shellReveal 0.8s var(--ease-cinema) forwards;
+    }
+
+    @keyframes bentoPopEntrance {
+      0% {
+        opacity: 0;
+        transform: translateY(24px) scale(0.96);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .bento-entrance {
+      opacity: 0;
+      animation: bentoPopEntrance 0.72s var(--ease-spring) var(--delay, 0ms) forwards;
+    }
+
+    /* Skeleton Shimmer Loader sebelum data masuk (seperti frame 00:01.000) */
+    @keyframes skeletonShimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    .skeleton-shimmer-bar {
+      background: linear-gradient(90deg, #E2E8F0 25%, #F8FAFC 50%, #E2E8F0 75%);
+      background-size: 200% 100%;
+      animation: skeletonShimmer 1.3s ease-in-out infinite;
+    }
+
+    /* Radial / Directional Tab Transition (seperti frame 00:03.000 & 00:04.500) */
+    @keyframes radialWipeIn {
+      0% {
+        opacity: 0;
+        clip-path: circle(8% at 18% 12%);
+        transform: translateY(12px) scale(0.985);
+      }
+      100% {
+        opacity: 1;
+        clip-path: circle(145% at 50% 50%);
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .view-animate {
+      animation: radialWipeIn 0.62s var(--ease-cinema) forwards;
+    }
+
+    /* Sliding Active Pill Indicator pada Header & Rail */
+    #top-nav-slider {
+      position: absolute;
+      top: 6px;
+      bottom: 6px;
+      left: 6px;
+      border-radius: 9999px;
+      background-color: #0F172A;
+      box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.35);
+      transition: transform 0.42s var(--ease-spring), width 0.42s var(--ease-spring);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    #rail-nav-slider {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      height: 44px;
+      border-radius: 1rem;
+      background-color: #0F172A;
+      box-shadow: 0 8px 20px -4px rgba(15, 23, 42, 0.35);
+      transition: transform 0.42s var(--ease-spring);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Interactive Card Hover Physics (whileHover y: -5) */
     .shadow-bento {
       box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.03);
       transition: transform 0.38s var(--ease-spring), box-shadow 0.38s var(--ease-spring), border-color 0.3s ease;
     }
 
     .bento-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 20px 38px -12px rgba(15, 23, 42, 0.11), 0 4px 12px -2px rgba(15, 23, 42, 0.05);
+      transform: translateY(-5px);
+      box-shadow: 0 24px 44px -14px rgba(15, 23, 42, 0.13), 0 6px 16px -3px rgba(15, 23, 42, 0.06);
     }
 
     .shadow-pill {
       box-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.06);
-      transition: transform 0.25s var(--ease-spring), box-shadow 0.25s ease, background-color 0.2s ease;
+      transition: transform 0.28s var(--ease-spring), box-shadow 0.28s ease, background-color 0.2s ease;
     }
 
     .shadow-pill:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 8px 18px -4px rgba(15, 23, 42, 0.1);
-    }
-
-    @keyframes viewFadeSlide {
-      from { opacity: 0; transform: translateY(14px) scale(0.992); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    .view-animate {
-      animation: viewFadeSlide 0.45s var(--ease-spring) forwards;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px -4px rgba(15, 23, 42, 0.12);
     }
 
     @keyframes staggerItemIn {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .stagger-item {
       opacity: 0;
-      animation: staggerItemIn 0.42s var(--ease-spring) forwards;
+      animation: staggerItemIn 0.48s var(--ease-spring) forwards;
     }
 
     @keyframes gentleFloat {
       0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-5px); }
+      50% { transform: translateY(-6px); }
     }
 
     .iso-float {
-      animation: gentleFloat 4.8s ease-in-out infinite;
+      animation: gentleFloat 4.6s ease-in-out infinite;
     }
 
     .iso-layer {
-      transition: transform 0.35s var(--ease-bounce), filter 0.3s ease;
+      transition: transform 0.38s var(--ease-bounce), filter 0.3s ease;
       transform-origin: center;
     }
 
     .iso-layer:hover {
-      transform: translateY(-6px) scale(1.02);
-      filter: drop-shadow(0 8px 14px rgba(15, 23, 42, 0.16));
+      transform: translateY(-7px) scale(1.03);
+      filter: drop-shadow(0 10px 18px rgba(15, 23, 42, 0.18));
     }
 
     @keyframes eqPulse {
       0%, 100% { transform: scaleY(1); }
-      50% { transform: scaleY(0.76); }
+      50% { transform: scaleY(0.72); }
     }
 
     .eq-bar {
       transform-origin: bottom;
-      animation: eqPulse 2.6s ease-in-out infinite;
+      animation: eqPulse 2.4s ease-in-out infinite;
     }
 
     .progress-fill-anim {
-      transition: width 0.85s var(--ease-spring);
+      transition: width 0.95s var(--ease-spring);
     }
 
     .svg-line-draw {
       stroke-dasharray: 600;
       stroke-dashoffset: 0;
-      transition: stroke-dashoffset 0.75s var(--ease-spring);
+      transition: stroke-dashoffset 0.85s var(--ease-cinema);
     }
 
     @keyframes modalPopIn {
-      from { opacity: 0; transform: translateY(18px) scale(0.95); }
+      from { opacity: 0; transform: translateY(20px) scale(0.94); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .modal-panel-animate {
-      animation: modalPopIn 0.34s var(--ease-spring) forwards;
+      animation: modalPopIn 0.36s var(--ease-spring) forwards;
     }
 
     button:active {
-      transform: scale(0.97);
+      transform: scale(0.96);
     }
 
     ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -122,10 +251,29 @@
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
       }
+      #intro-splash-screen { display: none !important; }
     }
   </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-[#0F172A] selection:text-white">
+
+  <!-- CINEMATIC SPLASH SCREEN INTRO (SEPERTI FRAME 00:00.000 - 00:01.000) -->
+  <div id="intro-splash-screen" aria-hidden="true">
+    <div class="relative flex items-center justify-center">
+      <div class="absolute w-24 h-24 rounded-3xl border border-emerald-400/35 splash-ring-anim"></div>
+      <div class="w-16 h-16 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-white shadow-2xl splash-logo-anim">
+        <svg class="w-8 h-8 text-emerald-300" viewBox="0 0 24 24" fill="currentColor">
+          <circle cx="9" cy="7" r="2.3" />
+          <circle cx="15.5" cy="12" r="2.3" />
+          <circle cx="9" cy="17" r="2.3" />
+        </svg>
+      </div>
+    </div>
+    <div class="mt-5 text-center splash-text-anim">
+      <div class="text-xs font-extrabold uppercase text-white tracking-[0.18em]">EZPAY DBKL Workspace</div>
+      <div class="text-[11px] font-medium text-slate-400 mt-1">Menyelaras Prestasi &amp; Analitik Masa Nyata...</div>
+    </div>
+  </div>
 
   <!-- AUTO-CYCLE PROGRESS BAR -->
   <div id="autocycle-progress-track" class="fixed top-0 left-0 right-0 h-1 z-[60] bg-transparent pointer-events-none hidden">
@@ -147,21 +295,23 @@
   </div>
 
   <!-- RESIZABLE PAGE WRAPPER -->
-  <div id="page-zoom-wrapper">
+  <div id="page-zoom-wrapper" class="app-shell-animate">
     <div class="min-h-screen flex flex-col lg:flex-row max-w-[1600px] mx-auto p-3 sm:p-5 gap-4">
 
-      <!-- LEFT ICON RAIL (DESKTOP) -->
-      <aside class="hidden lg:flex flex-col items-center justify-between w-16 bg-white/90 backdrop-blur rounded-[28px] py-6 shadow-bento shrink-0 border border-white">
-        <div class="w-10 h-10 rounded-2xl bg-[#F4F7FA] flex items-center justify-center text-[#0F172A] shadow-sm transition-transform duration-300 hover:rotate-90">
+      <!-- LEFT ICON RAIL (DESKTOP) DENGAN SLIDING ACTIVE INDICATOR -->
+      <aside class="hidden lg:flex flex-col items-center justify-between w-16 bg-white/90 backdrop-blur rounded-[28px] py-6 shadow-bento shrink-0 border border-white bento-entrance" style="--delay: 80ms;">
+        <button type="button" onclick="replayDashboardMotion()" title="Main Semula Animasi Intro" class="w-10 h-10 rounded-2xl bg-[#F4F7FA] hover:bg-[#0F172A] hover:text-white flex items-center justify-center text-[#0F172A] shadow-sm transition-all duration-300 hover:rotate-90 cursor-pointer">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
             <circle cx="9" cy="7" r="2.2" />
             <circle cx="15" cy="12" r="2.2" />
             <circle cx="9" cy="17" r="2.2" />
           </svg>
-        </div>
+        </button>
 
-        <nav class="flex flex-col items-center gap-3" aria-label="Navigasi Pantas">
-          <button type="button" onclick="switchTab('overview')" data-rail="overview" title="Overview" class="rail-btn w-11 h-11 rounded-2xl flex items-center justify-center bg-[#0F172A] text-white shadow-md transition-all duration-300 cursor-pointer">
+        <nav id="rail-nav-container" class="relative flex flex-col items-center gap-3 w-full" aria-label="Navigasi Pantas">
+          <div id="rail-nav-slider"></div>
+
+          <button type="button" onclick="switchTab('overview')" data-rail="overview" title="Overview" class="rail-btn relative z-10 w-11 h-11 rounded-2xl flex items-center justify-center text-white transition-colors duration-300 cursor-pointer">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <rect x="3" y="3" width="7" height="7" rx="1.5" />
               <rect x="14" y="3" width="7" height="7" rx="1.5" />
@@ -170,31 +320,31 @@
             </svg>
           </button>
 
-          <button type="button" onclick="switchTab('gantt')" data-rail="gantt" title="Jadual & Gantt" class="rail-btn w-11 h-11 rounded-2xl flex items-center justify-center text-slate-400 hover:text-[#0F172A] hover:bg-[#F4F7FA] transition-all duration-300 cursor-pointer">
+          <button type="button" onclick="switchTab('gantt')" data-rail="gantt" title="Jadual & Gantt" class="rail-btn relative z-10 w-11 h-11 rounded-2xl flex items-center justify-center text-slate-400 hover:text-[#0F172A] transition-colors duration-300 cursor-pointer">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h10M4 12h16M8 18h12" />
             </svg>
           </button>
 
-          <button type="button" onclick="switchTab('tasks')" data-rail="tasks" title="Senarai Tugasan (52)" class="rail-btn w-11 h-11 rounded-2xl flex items-center justify-center text-slate-400 hover:text-[#0F172A] hover:bg-[#F4F7FA] transition-all duration-300 cursor-pointer">
+          <button type="button" onclick="switchTab('tasks')" data-rail="tasks" title="Senarai Tugasan (52)" class="rail-btn relative z-10 w-11 h-11 rounded-2xl flex items-center justify-center text-slate-400 hover:text-[#0F172A] transition-colors duration-300 cursor-pointer">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
           </button>
 
-          <button type="button" onclick="switchTab('modules')" data-rail="modules" title="11 Modul Kiosk DBKL" class="rail-btn w-11 h-11 rounded-2xl flex items-center justify-center text-slate-400 hover:text-[#0F172A] hover:bg-[#F4F7FA] transition-all duration-300 cursor-pointer">
+          <button type="button" onclick="switchTab('modules')" data-rail="modules" title="11 Modul Kiosk DBKL" class="rail-btn relative z-10 w-11 h-11 rounded-2xl flex items-center justify-center text-slate-400 hover:text-[#0F172A] transition-colors duration-300 cursor-pointer">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
             </svg>
           </button>
 
-          <button type="button" onclick="switchTab('teams')" data-rail="teams" title="Kategori Pasukan" class="rail-btn w-11 h-11 rounded-2xl flex items-center justify-center text-slate-400 hover:text-[#0F172A] hover:bg-[#F4F7FA] transition-all duration-300 cursor-pointer">
+          <button type="button" onclick="switchTab('teams')" data-rail="teams" title="Kategori Pasukan" class="rail-btn relative z-10 w-11 h-11 rounded-2xl flex items-center justify-center text-slate-400 hover:text-[#0F172A] transition-colors duration-300 cursor-pointer">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
             </svg>
           </button>
 
-          <button type="button" onclick="switchTab('risks')" data-rail="risks" title="Taksiran AI & Audit" class="rail-btn w-11 h-11 rounded-2xl flex items-center justify-center text-slate-400 hover:text-[#0F172A] hover:bg-[#F4F7FA] transition-all duration-300 cursor-pointer">
+          <button type="button" onclick="switchTab('risks')" data-rail="risks" title="Taksiran AI & Audit" class="rail-btn relative z-10 w-11 h-11 rounded-2xl flex items-center justify-center text-slate-400 hover:text-[#0F172A] transition-colors duration-300 cursor-pointer">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
             </svg>
@@ -212,26 +362,28 @@
       <!-- MAIN CONTENT WORKSPACE -->
       <div class="flex-1 flex flex-col gap-5 min-w-0">
 
-        <!-- TOP NAVIGATION BAR -->
-        <header class="flex flex-wrap items-center justify-between gap-3">
-          <div class="inline-flex items-center bg-white/95 p-1.5 rounded-full shadow-pill border border-white overflow-x-auto max-w-full">
-            <button type="button" onclick="switchTab('overview')" data-tab="overview" class="top-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-[#0F172A] text-white flex items-center gap-2 transition-all duration-300 cursor-pointer whitespace-nowrap">
+        <!-- TOP NAVIGATION BAR DENGAN SLIDING ACTIVE PILL -->
+        <header class="flex flex-wrap items-center justify-between gap-3 bento-entrance" style="--delay: 120ms;">
+          <div id="top-nav-container" class="relative inline-flex items-center bg-white/95 p-1.5 rounded-full shadow-pill border border-white overflow-x-auto max-w-full">
+            <div id="top-nav-slider"></div>
+
+            <button type="button" onclick="switchTab('overview')" data-tab="overview" class="top-tab-btn relative z-10 px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-white flex items-center gap-2 transition-colors duration-300 cursor-pointer whitespace-nowrap">
               <span>Overview</span>
             </button>
-            <button type="button" onclick="switchTab('gantt')" data-tab="gantt" class="top-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#0F172A] transition-all duration-300 cursor-pointer whitespace-nowrap">
+            <button type="button" onclick="switchTab('gantt')" data-tab="gantt" class="top-tab-btn relative z-10 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#0F172A] transition-colors duration-300 cursor-pointer whitespace-nowrap">
               Jadual &amp; Gantt
             </button>
-            <button type="button" onclick="switchTab('tasks')" data-tab="tasks" class="top-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#0F172A] flex items-center gap-2 transition-all duration-300 cursor-pointer whitespace-nowrap">
+            <button type="button" onclick="switchTab('tasks')" data-tab="tasks" class="top-tab-btn relative z-10 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#0F172A] flex items-center gap-2 transition-colors duration-300 cursor-pointer whitespace-nowrap">
               <span>Senarai Tugasan</span>
               <span id="nav-task-count-badge" class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-[#E8F0F7] text-[#0F172A]">52</span>
             </button>
-            <button type="button" onclick="switchTab('modules')" data-tab="modules" class="top-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#0F172A] transition-all duration-300 cursor-pointer whitespace-nowrap">
+            <button type="button" onclick="switchTab('modules')" data-tab="modules" class="top-tab-btn relative z-10 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#0F172A] transition-colors duration-300 cursor-pointer whitespace-nowrap">
               11 Modul Kiosk
             </button>
-            <button type="button" onclick="switchTab('teams')" data-tab="teams" class="top-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#0F172A] transition-all duration-300 cursor-pointer whitespace-nowrap">
+            <button type="button" onclick="switchTab('teams')" data-tab="teams" class="top-tab-btn relative z-10 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#0F172A] transition-colors duration-300 cursor-pointer whitespace-nowrap">
               Pasukan
             </button>
-            <button type="button" onclick="switchTab('risks')" data-tab="risks" class="top-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#0F172A] transition-all duration-300 cursor-pointer whitespace-nowrap">
+            <button type="button" onclick="switchTab('risks')" data-tab="risks" class="top-tab-btn relative z-10 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#0F172A] transition-colors duration-300 cursor-pointer whitespace-nowrap">
               Risiko &amp; Audit
             </button>
           </div>
@@ -294,9 +446,9 @@
         </header>
 
         <!-- VIEW 1: OVERVIEW -->
-        <main id="view-overview" class="space-y-5 view-animate">
+        <main id="view-overview" class="space-y-5">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-            <section class="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-8 shadow-bento bento-card border border-white/80 flex flex-col justify-between relative overflow-hidden">
+            <section class="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-8 shadow-bento bento-card border border-white/80 flex flex-col justify-between relative overflow-hidden bento-entrance" style="--delay: 180ms;">
               <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-center">
                 <div class="xl:col-span-7 space-y-5">
                   <div>
@@ -323,7 +475,7 @@
                   </div>
 
                   <div class="space-y-2.5 pt-1">
-                    <button type="button" onclick="filterAndGoToTasks('HH_KCK')" class="w-full flex items-center justify-between py-2 px-3 -mx-3 rounded-2xl hover:bg-[#F4F7FA] hover:translate-x-1 transition-all duration-300 group cursor-pointer text-left">
+                    <button type="button" onclick="filterAndGoToTasks('HH_KCK')" class="w-full flex items-center justify-between py-2 px-3 -mx-3 rounded-2xl hover:bg-[#F4F7FA] hover:translate-x-1.5 transition-all duration-300 group cursor-pointer text-left">
                       <div class="flex items-center gap-3">
                         <span class="w-3 h-1.5 rounded-full bg-[#9CC0E2] transition-all duration-300 group-hover:w-5"></span>
                         <span class="text-xs font-bold tracking-wide text-slate-700 group-hover:text-[#0F172A]">01 &bull; HH &amp; KCK + BANK CODE</span>
@@ -334,7 +486,7 @@
                       </div>
                     </button>
 
-                    <button type="button" onclick="filterAndGoToTasks('KIOSK')" class="w-full flex items-center justify-between py-2 px-3 -mx-3 rounded-2xl hover:bg-[#F4F7FA] hover:translate-x-1 transition-all duration-300 group cursor-pointer text-left">
+                    <button type="button" onclick="filterAndGoToTasks('KIOSK')" class="w-full flex items-center justify-between py-2 px-3 -mx-3 rounded-2xl hover:bg-[#F4F7FA] hover:translate-x-1.5 transition-all duration-300 group cursor-pointer text-left">
                       <div class="flex items-center gap-3">
                         <span class="w-3 h-1.5 rounded-full bg-[#5E8BB5] transition-all duration-300 group-hover:w-5"></span>
                         <span class="text-xs font-bold tracking-wide text-slate-700 group-hover:text-[#0F172A]">02 &bull; KIOSK (11 MODUL DBKL)</span>
@@ -345,7 +497,7 @@
                       </div>
                     </button>
 
-                    <button type="button" onclick="filterAndGoToTasks('DREAMS_WEB')" class="w-full flex items-center justify-between py-2 px-3 -mx-3 rounded-2xl hover:bg-[#F4F7FA] hover:translate-x-1 transition-all duration-300 group cursor-pointer text-left">
+                    <button type="button" onclick="filterAndGoToTasks('DREAMS_WEB')" class="w-full flex items-center justify-between py-2 px-3 -mx-3 rounded-2xl hover:bg-[#F4F7FA] hover:translate-x-1.5 transition-all duration-300 group cursor-pointer text-left">
                       <div class="flex items-center gap-3">
                         <span class="w-3 h-1.5 rounded-full bg-[#335C81] transition-all duration-300 group-hover:w-5"></span>
                         <span class="text-xs font-bold tracking-wide text-slate-700 group-hover:text-[#0F172A]">03 &bull; INTEGRASI DREAMS &amp; WEB</span>
@@ -356,7 +508,7 @@
                       </div>
                     </button>
 
-                    <button type="button" onclick="filterAndGoToTasks('TRAINING')" class="w-full flex items-center justify-between py-2 px-3 -mx-3 rounded-2xl hover:bg-[#F4F7FA] hover:translate-x-1 transition-all duration-300 group cursor-pointer text-left">
+                    <button type="button" onclick="filterAndGoToTasks('TRAINING')" class="w-full flex items-center justify-between py-2 px-3 -mx-3 rounded-2xl hover:bg-[#F4F7FA] hover:translate-x-1.5 transition-all duration-300 group cursor-pointer text-left">
                       <div class="flex items-center gap-3">
                         <span class="w-3 h-1.5 rounded-full bg-[#0F172A] transition-all duration-300 group-hover:w-5"></span>
                         <span class="text-xs font-bold tracking-wide text-slate-700 group-hover:text-[#0F172A]">04 &bull; LATIHAN PASCA-PELANCARAN</span>
@@ -413,7 +565,7 @@
             </section>
 
             <div class="lg:col-span-4 flex flex-col gap-5">
-              <section class="bg-gradient-to-br from-[#0B132B] via-[#0F172A] to-[#172544] text-white rounded-3xl p-6 shadow-bento bento-card flex flex-col justify-between relative overflow-hidden">
+              <section class="bg-gradient-to-br from-[#0B132B] via-[#0F172A] to-[#172544] text-white rounded-3xl p-6 shadow-bento bento-card flex flex-col justify-between relative overflow-hidden bento-entrance" style="--delay: 250ms;">
                 <div class="flex items-center justify-between">
                   <div class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-300">
                     <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -437,7 +589,7 @@
                 <div id="deployment-eq-bars" class="grid grid-cols-10 gap-1.5 pt-1 items-end h-7" title="Kemajuan Berwajaran Semasa"></div>
               </section>
 
-              <section class="bg-white rounded-3xl p-6 shadow-bento bento-card border border-white/80 flex-1 flex flex-col justify-between">
+              <section class="bg-white rounded-3xl p-6 shadow-bento bento-card border border-white/80 flex-1 flex flex-col justify-between bento-entrance" style="--delay: 320ms;">
                 <div class="flex items-center justify-between">
                   <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">SASARAN TUGASAN DELIVERY</span>
                   <button type="button" onclick="openFormulaInfoModal()" title="Penerangan Kiraan Berwajaran" class="text-slate-400 hover:text-[#0F172A] text-xs font-extrabold transition cursor-pointer">Formula &ne;</button>
@@ -461,7 +613,7 @@
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-            <section class="bg-white rounded-3xl p-6 shadow-bento bento-card border border-white/80 flex flex-col justify-between">
+            <section class="bg-white rounded-3xl p-6 shadow-bento bento-card border border-white/80 flex flex-col justify-between bento-entrance" style="--delay: 390ms;">
               <div>
                 <div class="flex items-start justify-between gap-2">
                   <div>
@@ -542,7 +694,7 @@
               </div>
             </section>
 
-            <section class="bg-white rounded-3xl p-6 shadow-bento bento-card border border-white/80 flex flex-col justify-between">
+            <section class="bg-white rounded-3xl p-6 shadow-bento bento-card border border-white/80 flex flex-col justify-between bento-entrance" style="--delay: 460ms;">
               <div>
                 <div class="flex items-start justify-between">
                   <div>
@@ -563,7 +715,7 @@
               </button>
             </section>
 
-            <section class="bg-white rounded-3xl p-6 shadow-bento bento-card border border-white/80 flex flex-col justify-between">
+            <section class="bg-white rounded-3xl p-6 shadow-bento bento-card border border-white/80 flex flex-col justify-between bento-entrance" style="--delay: 530ms;">
               <div>
                 <div class="flex items-start justify-between">
                   <div>
@@ -624,7 +776,7 @@
             </section>
           </div>
 
-          <section class="bg-white rounded-3xl p-6 shadow-bento bento-card border border-white/80">
+          <section class="bg-white rounded-3xl p-6 shadow-bento bento-card border border-white/80 bento-entrance" style="--delay: 600ms;">
             <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
               <div>
                 <h2 class="text-base font-extrabold text-[#0F172A]">Agihan Tugasan &amp; Usaha Kerja Mengikut Pasukan</h2>
@@ -1126,6 +1278,64 @@
     </div>
   </div>
 
+  <!-- CINEMATIC MOTION CHOREOGRAPHY CONTROLLER (SPLASH + SLIDING PILLS + STAGGER REVEAL) -->
+  <script>
+    function positionNavSliders(tabId) {
+      const topContainer = document.getElementById("top-nav-container");
+      const topSlider = document.getElementById("top-nav-slider");
+      const activeTopBtn = topContainer?.querySelector(`.top-tab-btn[data-tab="${tabId}"]`);
+      if (topContainer && topSlider && activeTopBtn) {
+        topSlider.style.width = `${activeTopBtn.offsetWidth}px`;
+        topSlider.style.transform = `translateX(${activeTopBtn.offsetLeft - 6}px)`;
+      }
+
+      const railContainer = document.getElementById("rail-nav-container");
+      const railSlider = document.getElementById("rail-nav-slider");
+      const activeRailBtn = railContainer?.querySelector(`.rail-btn[data-rail="${tabId}"]`);
+      if (railContainer && railSlider && activeRailBtn) {
+        railSlider.style.transform = `translateY(${activeRailBtn.offsetTop}px)`;
+      }
+    }
+
+    function runIntroSplashChoreography() {
+      const splash = document.getElementById("intro-splash-screen");
+      if (!splash) return;
+      splash.classList.remove("splash-exit");
+
+      setTimeout(() => {
+        splash.classList.add("splash-exit");
+        positionNavSliders(typeof currentTab !== "undefined" ? currentTab : "overview");
+      }, 950);
+    }
+
+    function replayDashboardMotion() {
+      runIntroSplashChoreography();
+      const shell = document.getElementById("page-zoom-wrapper");
+      if (shell) {
+        shell.classList.remove("app-shell-animate");
+        void shell.offsetWidth;
+        shell.classList.add("app-shell-animate");
+      }
+      document.querySelectorAll(".bento-entrance").forEach((card) => {
+        card.style.animation = "none";
+        void card.offsetWidth;
+        card.style.animation = "";
+      });
+      setTimeout(() => {
+        if (typeof refreshAllDashboardViews === "function") refreshAllDashboardViews();
+      }, 450);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      runIntroSplashChoreography();
+      requestAnimationFrame(() => positionNavSliders("overview"));
+    });
+
+    window.addEventListener("resize", () => {
+      positionNavSliders(typeof currentTab !== "undefined" ? currentTab : "overview");
+    });
+  </script>
+
   <!-- PAGE RESIZE / ZOOM CONTROLLER -->
   <script>
     const ZOOM_STORAGE_KEY = "ezpay_dbkl_page_zoom_pct";
@@ -1155,6 +1365,7 @@
           wrapper.style.marginBottom = `${Math.round(deltaHeight)}px`;
         }
       }
+      requestAnimationFrame(() => positionNavSliders(typeof currentTab !== "undefined" ? currentTab : "overview"));
     }
 
     function stepPageZoom(delta) {
@@ -1217,7 +1428,7 @@
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwddFnAjpUmSlnNC1BQSIq7GzChgpKC7jzrwSkQ1Mdb94nKokc1UKTS6S-Rh8F09AH6/exec";
     const STORAGE_KEY = "ezpay_dbkl_prestasi_overrides_v1";
     const AUTO_SYNC_INTERVAL_MS = 30000;
-    const AUTO_REFRESH_INTERVAL_MS = 900000; // Refresh automatik setiap 15 minit (900,000 ms)
+    const AUTO_REFRESH_INTERVAL_MS = 900000;
 
     const DEVICE_LABEL = navigator.userAgent.includes("Android")
       ? "Android Browser"
@@ -1910,7 +2121,7 @@
     function animateValue(el, targetVal, decimals = 0, suffix = "") {
       if (!el) return;
       const startVal = parseFloat(el.dataset.currentAnimated || "0") || 0;
-      const duration = 620;
+      const duration = 750;
       const startTime = performance.now();
 
       function tick(now) {
@@ -2051,16 +2262,18 @@
       document.querySelectorAll(".top-tab-btn").forEach((btn) => {
         const active = btn.dataset.tab === tabId;
         btn.className = active
-          ? "top-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-[#0F172A] text-white flex items-center gap-2 transition-all duration-300 cursor-pointer whitespace-nowrap shadow-sm"
-          : "top-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#0F172A] flex items-center gap-2 transition-all duration-300 cursor-pointer whitespace-nowrap";
+          ? "top-tab-btn relative z-10 px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-white flex items-center gap-2 transition-colors duration-300 cursor-pointer whitespace-nowrap"
+          : "top-tab-btn relative z-10 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#0F172A] flex items-center gap-2 transition-colors duration-300 cursor-pointer whitespace-nowrap";
       });
 
       document.querySelectorAll(".rail-btn").forEach((btn) => {
         const active = btn.dataset.rail === tabId;
         btn.className = active
-          ? "rail-btn w-11 h-11 rounded-2xl flex items-center justify-center bg-[#0F172A] text-white shadow-md scale-105 transition-all duration-300 cursor-pointer"
-          : "rail-btn w-11 h-11 rounded-2xl flex items-center justify-center text-slate-400 hover:text-[#0F172A] hover:bg-[#F4F7FA] transition-all duration-300 cursor-pointer";
+          ? "rail-btn relative z-10 w-11 h-11 rounded-2xl flex items-center justify-center text-white scale-105 transition-all duration-300 cursor-pointer"
+          : "rail-btn relative z-10 w-11 h-11 rounded-2xl flex items-center justify-center text-slate-400 hover:text-[#0F172A] transition-all duration-300 cursor-pointer";
       });
+
+      requestAnimationFrame(() => positionNavSliders(tabId));
     }
 
     function refreshAllDashboardViews() {
@@ -2238,7 +2451,7 @@
       const activeCountEl = document.getElementById("delivery-active-count");
       const totalMetaEl = document.getElementById("delivery-total-meta");
       const captionEl = document.getElementById("delivery-weighted-caption");
-      if (activeCountEl) activeCountEl.textContent = String(completedDeliveryCount > 0 ? completedDeliveryCount : activeDeliveryCount);
+      if (activeCountEl) animateValue(activeCountEl, completedDeliveryCount > 0 ? completedDeliveryCount : activeDeliveryCount, 0, "");
       if (totalMetaEl) totalMetaEl.textContent = `/ ${deliveryTasks.length} teknikal • ${overall.totalMD.toFixed(1)} md`;
       if (captionEl) captionEl.textContent = `${overall.weightedPct.toFixed(1)}% berwajaran (${overall.completedMD.toFixed(1)}/${overall.totalMD.toFixed(1)} md) • ${trainingTasks.length} latihan TBC`;
 
@@ -2508,7 +2721,7 @@
         const items = ALL_TASKS.filter(b.match);
         const m = computeWeightedMetrics(items);
         return `
-          <button type="button" onclick="filterByTeamAndGoToTasks('${b.filterKey}')" style="animation-delay: ${idx * 45}ms" class="stagger-item p-3.5 rounded-2xl bg-[#F4F7FA] hover:bg-[#0F172A] hover:-translate-y-1 group text-left transition-all duration-300 cursor-pointer border border-slate-200/60">
+          <button type="button" onclick="filterByTeamAndGoToTasks('${b.filterKey}')" style="animation-delay: ${650 + idx * 55}ms" class="stagger-item p-3.5 rounded-2xl bg-[#F4F7FA] hover:bg-[#0F172A] hover:-translate-y-1.5 group text-left transition-all duration-300 cursor-pointer border border-slate-200/60">
             <div class="flex items-center justify-between text-[11px] font-bold text-slate-500 group-hover:text-slate-300">
               <span class="truncate">${b.label}</span>
               <span class="px-2 py-0.5 rounded-full bg-white group-hover:bg-white/15 text-[#0F172A] group-hover:text-white text-[10px] font-extrabold transition-colors">${items.length}</span>
@@ -3038,7 +3251,7 @@
             : "bg-[#0F172A]";
 
         return `
-          <div onclick="openTaskModal('${m.id}')" style="animation-delay: ${idx * 45}ms" class="stagger-item p-5 rounded-3xl bg-[#F4F7FA] hover:bg-[#E8F0F7]/90 hover:-translate-y-1 hover:shadow-lg border border-slate-200/70 transition-all duration-300 cursor-pointer flex flex-col justify-between space-y-4">
+          <div onclick="openTaskModal('${m.id}')" style="animation-delay: ${idx * 45}ms" class="stagger-item p-5 rounded-3xl bg-[#F4F7FA] hover:bg-[#E8F0F7]/90 hover:-translate-y-1.5 hover:shadow-lg border border-slate-200/70 transition-all duration-300 cursor-pointer flex flex-col justify-between space-y-4">
             <div>
               <div class="flex items-center justify-between gap-2">
                 <div class="flex flex-wrap items-center gap-1.5">
@@ -3071,7 +3284,6 @@
       const refIso = getReferenceDateIso();
       const overallAll = computeWeightedMetrics(ALL_TASKS);
 
-      // Penemuan dinamik semua label pasukan aktif daripada data semasa ALL_TASKS
       const activeTeamLabels = [...new Set(ALL_TASKS.map((t) => String(t.team || "").trim()).filter(Boolean))];
       activeTeamLabels.sort((a, b) => {
         const mdA = computeWeightedMetrics(ALL_TASKS.filter((t) => t.team === a)).totalMD;
@@ -3137,7 +3349,6 @@
         const rolloverCount = g.tasks.filter((x) => isRolloverTask(x, refIso)).length;
         const completedCount = g.tasks.filter((x) => x.status === "Completed" || getEffectiveProgressPct(x) >= 100).length;
 
-        // Susun sampel tugasan mengutamakan tugasan aktif/rollover terlebih dahulu
         const prioritizedTasks = [...g.tasks].sort((a, b) => {
           const score = (t) => {
             if (isRolloverTask(t, refIso)) return 0;
@@ -3158,7 +3369,7 @@
         }).join("");
 
         return `
-          <div onclick="filterByTeamAndGoToTasks('${g.filterVal}')" style="animation-delay: ${idx * 40}ms" class="stagger-item p-5 rounded-3xl bg-[#F4F7FA] hover:bg-[#E8F0F7]/90 hover:-translate-y-1 hover:shadow-lg border border-slate-200/70 transition-all duration-300 cursor-pointer flex flex-col justify-between space-y-4">
+          <div onclick="filterByTeamAndGoToTasks('${g.filterVal}')" style="animation-delay: ${idx * 40}ms" class="stagger-item p-5 rounded-3xl bg-[#F4F7FA] hover:bg-[#E8F0F7]/90 hover:-translate-y-1.5 hover:shadow-lg border border-slate-200/70 transition-all duration-300 cursor-pointer flex flex-col justify-between space-y-4">
             <div>
               <div class="flex items-center justify-between gap-2">
                 <span class="px-3 py-1 rounded-full bg-[#0F172A] text-white text-xs font-extrabold">${g.title}</span>
