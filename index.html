@@ -10,7 +10,6 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="EZPAY DBKL" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- SheetJS untuk membaca fail Google Sheets / .xlsx secara langsung -->
   <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -138,7 +137,7 @@
     </div>
     <div class="mt-5 text-center">
       <div class="text-xs font-extrabold uppercase text-white tracking-[0.18em]">EZPAY, KCK &amp; Handheld DBKL</div>
-      <div id="splash-status-text" class="text-[11px] font-medium text-slate-400 mt-1">Membaca data langsung daripada Google Sheets...</div>
+      <div id="splash-status-text" class="text-[11px] font-medium text-slate-400 mt-1">Membaca data langsung daripada DB...</div>
     </div>
   </div>
 
@@ -190,7 +189,7 @@
         </button>
       </nav>
 
-      <button type="button" onclick="fetchLiveSpreadsheetData(true)" title="Segerak Semula Data Google Sheets" class="w-10 h-10 rounded-2xl flex items-center justify-center text-slate-400 hover:text-[#0F172A] hover:bg-[#F4F7FA] transition-all duration-300 hover:rotate-180 cursor-pointer">
+      <button type="button" onclick="fetchLiveSpreadsheetData(true)" title="Segerak Semula Data DB" class="w-10 h-10 rounded-2xl flex items-center justify-center text-slate-400 hover:text-[#0F172A] hover:bg-[#F4F7FA] transition-all duration-300 hover:rotate-180 cursor-pointer">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
         </svg>
@@ -215,9 +214,9 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <button type="button" id="cloud-sync-badge" onclick="fetchLiveSpreadsheetData(true)" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 shadow-pill transition cursor-pointer" title="Klik untuk segerak data terkini">
+          <button type="button" id="cloud-sync-badge" onclick="fetchLiveSpreadsheetData(true)" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 shadow-pill transition cursor-pointer" title="Klik untuk segerak data DB terkini">
             <span id="cloud-sync-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-            <span id="cloud-sync-label">Memuatkan Data...</span>
+            <span id="cloud-sync-label">Memuatkan DB...</span>
           </button>
 
           <div class="relative">
@@ -233,9 +232,9 @@
         </div>
       </header>
 
-      <!-- BANNER RALAT (JIKA LINK GAGAL DIAKSES) -->
+      <!-- BANNER RALAT -->
       <div id="sync-error-banner" class="hidden p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-semibold flex items-center justify-between gap-3">
-        <span id="sync-error-text">Tidak dapat membaca data daripada pautan Google Sheets. Pastikan tetapan perkongsian fail adalah "Anyone with the link can view".</span>
+        <span id="sync-error-text">Tidak dapat membaca data daripada DB. Pastikan tetapan perkongsian fail adalah "Anyone with the link can view".</span>
         <button type="button" onclick="fetchLiveSpreadsheetData(true)" class="px-3 py-1.5 rounded-full bg-rose-600 text-white font-bold cursor-pointer shrink-0">Cuba Semula</button>
       </div>
 
@@ -245,7 +244,7 @@
           <section class="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-8 shadow-bento bento-card border border-white/80 flex flex-col justify-between">
             <div>
               <div class="text-[11px] font-bold uppercase tracking-widest text-slate-400">
-                UMKB JABATAN KEWANGAN DBKL &bull; SUMBER DATA LANGSUNG
+                UMKB JABATAN KEWANGAN DBKL &bull; SUMBER DB LANGSUNG
               </div>
               <h1 class="mt-2 text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A]">
                 EZPAY, KCK &amp; Handheld Enhancement
@@ -286,7 +285,7 @@
               </div>
               <div class="my-4">
                 <div id="card-date-range" class="text-2xl sm:text-3xl font-extrabold tracking-tight">-</div>
-                <p id="card-date-sub" class="mt-1.5 text-xs text-slate-300">Menyelaras daripada jadual...</p>
+                <p id="card-date-sub" class="mt-1.5 text-xs text-slate-300">Menyelaras daripada jadual DB...</p>
               </div>
               <div class="flex items-center justify-between text-xs pt-2 border-t border-white/10">
                 <span class="text-slate-300">Tugasan Selesai</span>
@@ -296,7 +295,6 @@
           </div>
         </div>
 
-        <!-- AGIHAN MAN-DAYS MENGIKUT WORK PACKAGE -->
         <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-bento bento-card border border-white/80">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
             <div>
@@ -308,12 +306,11 @@
           <div id="wp-bars-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
         </section>
 
-        <!-- AGIHAN PASUKAN -->
         <section class="bg-white rounded-3xl p-6 shadow-bento bento-card border border-white/80">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div>
               <h2 class="text-base font-extrabold text-[#0F172A]">Agihan Tugasan Mengikut Owner / Discipline</h2>
-              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mt-0.5">DIJANA AUTOMATIK DARIPADA DATA SUMBER</p>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mt-0.5">DIJANA AUTOMATIK DARIPADA DB</p>
             </div>
           </div>
           <div id="overview-team-pills-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></div>
@@ -343,7 +340,7 @@
         <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-bento border border-white/80">
           <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-slate-100">
             <div>
-              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">DATA LANGSUNG: TAB TASK PLANNING</div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">DATA DB LANGSUNG: TASK PLANNING</div>
               <h2 class="text-2xl font-extrabold text-[#0F172A] mt-1">Senarai Tugasan Projek</h2>
             </div>
             <div id="task-counter-pill" class="px-4 py-1.5 rounded-full bg-[#E8F0F7] text-[#0F172A] text-xs font-extrabold">0 tugasan</div>
@@ -384,9 +381,12 @@
       <!-- VIEW 4: MILESTONES -->
       <section id="view-milestones" class="hidden space-y-5">
         <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-bento border border-white/80">
-          <div class="pb-5 border-b border-slate-100">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">DATA LANGSUNG: TAB MILESTONE TIMELINE</div>
-            <h2 class="text-2xl font-extrabold text-[#0F172A] mt-1">Milestone Checkpoints (M1 &ndash; M9)</h2>
+          <div class="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-slate-100">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">DATA DB LANGSUNG: MILESTONE TIMELINE</div>
+              <h2 class="text-2xl font-extrabold text-[#0F172A] mt-1">Milestone Checkpoints (M1 &ndash; M9)</h2>
+            </div>
+            <div id="milestone-summary-pills" class="flex flex-wrap items-center gap-2 text-xs font-extrabold"></div>
           </div>
           <div id="milestones-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 mt-6"></div>
         </div>
@@ -405,7 +405,7 @@
 
       <footer class="py-2 px-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 font-medium">
         <span>Papan Pemuka Prestasi EZPAY, KCK &amp; Handheld &bull; UMKB Jabatan Kewangan DBKL &bull; &copy; 2026 Design by JnolAi</span>
-        <span id="footer-sync-meta">Auto-Sync 30s daripada Google Sheets</span>
+        <span id="footer-sync-meta">Auto-Sync 30s daripada DB</span>
       </footer>
     </div>
   </div>
@@ -445,7 +445,7 @@
 
   <script>
     // =========================================================================
-    // SUMBER DATA TUNGGAL (GOOGLE SHEETS / EXCEL LANGSUNG - TIADA DATA LOCAL)
+    // SUMBER DB TUNGGAL (LANGSUNG - TIADA DATA LOCAL)
     // =========================================================================
     const SHEET_ID = "1bWiClUWXwy3fmETsZgkaOorKz6cO1LYi";
     const XLSX_EXPORT_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=xlsx`;
@@ -473,17 +473,48 @@
       else dot.className = "w-2 h-2 rounded-full bg-rose-500";
     }
 
-    function formatExcelDate(val) {
-      if (!val) return "-";
+    function parseDateValue(val) {
+      if (!val && val !== 0) return null;
       if (typeof val === "number") {
         const d = new Date(Math.round((val - 25569) * 86400 * 1000));
-        return d.toLocaleDateString("ms-MY", { day: "2-digit", month: "short", year: "numeric" });
+        return isNaN(d.getTime()) ? null : new Date(d.getFullYear(), d.getMonth(), d.getDate());
       }
-      return String(val).trim();
+      const str = String(val).trim();
+      if (!str || /^(-|n\/a|tbc)$/i.test(str)) return null;
+
+      // Sokong format DD-MMM-YYYY (cth: 06-Jan-2027)
+      const months = {
+        jan: 0, feb: 1, mar: 2, mac: 2, apr: 3, may: 4, mei: 4, jun: 5,
+        jul: 6, aug: 7, ogo: 7, sep: 8, oct: 9, okt: 9, nov: 10, dec: 11, dis: 11
+      };
+      const mMatch = str.match(/^(\d{1,2})[-\/\s]([A-Za-z]{3,})[-\/\s](\d{4})$/);
+      if (mMatch) {
+        const day = Number(mMatch[1]);
+        const mon = months[mMatch[2].slice(0, 3).toLowerCase()];
+        const yr = Number(mMatch[3]);
+        if (mon !== undefined) return new Date(yr, mon, day);
+      }
+
+      const d = new Date(str);
+      return isNaN(d.getTime()) ? null : new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    }
+
+    function formatDateLabel(val) {
+      const d = parseDateValue(val);
+      if (!d) return val ? String(val).trim() : "-";
+      return d.toLocaleDateString("ms-MY", { day: "2-digit", month: "short", year: "numeric" });
+    }
+
+    function findColumnIndex(headers, candidates, fallbackIdx = -1) {
+      const norm = headers.map(h => String(h || "").trim().toLowerCase().replace(/[^a-z0-9]/g, ""));
+      for (const c of candidates) {
+        const idx = norm.indexOf(c);
+        if (idx !== -1) return idx;
+      }
+      return fallbackIdx;
     }
 
     function parseWorkbook(wb) {
-      // 1. Parse Tab "Task Planning"
       const taskSheetName = wb.SheetNames.find(n => n.toLowerCase().includes("task")) || wb.SheetNames[1];
       const taskRows = XLSX.utils.sheet_to_json(wb.Sheets[taskSheetName], { header: 1, defval: "" });
 
@@ -495,7 +526,7 @@
           break;
         }
         if (String(taskRows[i][0]).toLowerCase().includes("project start date") && taskRows[i][1]) {
-          LIVE_PROJECT_META.startDate = formatExcelDate(taskRows[i][1]);
+          LIVE_PROJECT_META.startDate = formatDateLabel(taskRows[i][1]);
         }
       }
 
@@ -523,7 +554,6 @@
         }
       }
 
-      // 2. Parse Tab "Milestone Timeline"
       const msSheetName = wb.SheetNames.find(n => n.toLowerCase().includes("milestone"));
       const parsedMilestones = [];
       if (msSheetName) {
@@ -537,25 +567,45 @@
           }
         }
         if (msHeaderIdx !== -1) {
+          const hdr = msRows[msHeaderIdx];
+          const colId = findColumnIndex(hdr, ["milestone"], 0);
+          const colDesc = findColumnIndex(hdr, ["milestonedescription", "description"], 1);
+          const colWbs = findColumnIndex(hdr, ["wbs"], 2);
+          const colCrit = findColumnIndex(hdr, ["acceptanceexitcriteria", "criteria"], 3);
+          const colDay = findColumnIndex(hdr, ["targetday", "day"], 4);
+          const colWeek = findColumnIndex(hdr, ["indicativeweek", "week"], 5);
+          const colTargetDate = findColumnIndex(hdr, ["targetdate"], 6);
+          const colStatus = findColumnIndex(hdr, ["status"], 7);
+          const colActualDate = findColumnIndex(hdr, ["actualdate", "actualcompletiondate", "tarikhsebenar"], 8);
+          const colDelayNote = findColumnIndex(hdr, ["delaynote", "delaynotes", "delay", "nota", "catatan", "note"], 9);
+
           for (let i = msHeaderIdx + 1; i < msRows.length; i++) {
             const r = msRows[i];
-            const id = String(r[0] || "").trim();
-            if (!id || !id.startsWith("M")) continue;
+            const id = String(r[colId] || "").trim();
+            if (!id || !/^M\d+/i.test(id)) continue;
+
+            const rawTarget = r[colTargetDate];
+            const rawActual = colActualDate >= 0 ? r[colActualDate] : "";
+            const delayNote = colDelayNote >= 0 ? String(r[colDelayNote] || "").trim() : "";
+
             parsedMilestones.push({
               id,
-              description: String(r[1] || "").trim(),
-              wbs: String(r[2] || "").trim(),
-              criteria: String(r[3] || "").trim(),
-              targetDay: parseFloat(r[4]) || 0,
-              week: String(r[5] || "").trim(),
-              targetDate: formatExcelDate(r[6]),
-              status: String(r[7] || "Not Started").trim()
+              description: String(r[colDesc] || "").trim(),
+              wbs: String(r[colWbs] || "").trim(),
+              criteria: String(r[colCrit] || "").trim(),
+              targetDay: parseFloat(r[colDay]) || 0,
+              week: String(r[colWeek] || "").trim(),
+              targetDateObj: parseDateValue(rawTarget),
+              targetDate: formatDateLabel(rawTarget),
+              actualDateObj: parseDateValue(rawActual),
+              actualDate: formatDateLabel(rawActual),
+              delayNote,
+              status: String(r[colStatus] || "Not Started").trim()
             });
           }
         }
       }
 
-      // 3. Kemas kini meta projek
       if (parsedMilestones.length > 0) {
         LIVE_PROJECT_META.finishDate = parsedMilestones[parsedMilestones.length - 1].targetDate;
       }
@@ -567,10 +617,85 @@
       LIVE_MILESTONES = parsedMilestones;
     }
 
+    function evaluateMilestoneStatus(m) {
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const statusLower = String(m.status || "").trim().toLowerCase();
+      const isDone = ["completed", "done", "selesai", "completed late"].includes(statusLower);
+      const isExplicitLate = ["delayed", "overdue", "lajak", "lewat"].some(k => statusLower.includes(k));
+
+      const dayMs = 86400000;
+      const target = m.targetDateObj;
+      const actual = m.actualDateObj;
+
+      if (isDone) {
+        if (actual && target) {
+          const diffDays = Math.round((actual - target) / dayMs);
+          if (diffDays > 0) {
+            return {
+              category: "LATE_DONE",
+              label: `Selesai Lajak (+${diffDays}h)`,
+              cardClass: "bg-amber-50/90 border-amber-300",
+              badgeClass: "bg-amber-100 text-amber-900 border border-amber-300",
+              pillClass: "bg-amber-600 text-white",
+              metaText: `Siap: ${m.actualDate} (+${diffDays} hari)`
+            };
+          }
+          return {
+            category: "ON_TIME",
+            label: "Tepat Masa",
+            cardClass: "bg-emerald-50/70 border-emerald-200",
+            badgeClass: "bg-emerald-100 text-emerald-800 border border-emerald-300",
+            pillClass: "bg-emerald-600 text-white",
+            metaText: `Siap: ${m.actualDate}`
+          };
+        }
+        if (statusLower.includes("late") || statusLower.includes("lajak")) {
+          return {
+            category: "LATE_DONE",
+            label: "Selesai Lajak",
+            cardClass: "bg-amber-50/90 border-amber-300",
+            badgeClass: "bg-amber-100 text-amber-900 border border-amber-300",
+            pillClass: "bg-amber-600 text-white",
+            metaText: m.actualDate !== "-" ? `Siap: ${m.actualDate}` : "Selesai lewat"
+          };
+        }
+        return {
+          category: "ON_TIME",
+          label: "Tepat Masa",
+          cardClass: "bg-emerald-50/70 border-emerald-200",
+          badgeClass: "bg-emerald-100 text-emerald-800 border border-emerald-300",
+          pillClass: "bg-emerald-600 text-white",
+          metaText: m.actualDate !== "-" ? `Siap: ${m.actualDate}` : "Selesai tepat masa"
+        };
+      }
+
+      if (isExplicitLate || (target && today > target)) {
+        const overdueDays = target ? Math.max(1, Math.round((today - target) / dayMs)) : 0;
+        return {
+          category: "OVERDUE",
+          label: overdueDays > 0 ? `Melebihi Tarikh (+${overdueDays}h)` : "Melebihi Tarikh",
+          cardClass: "bg-rose-50/90 border-rose-300",
+          badgeClass: "bg-rose-100 text-rose-800 border border-rose-300",
+          pillClass: "bg-rose-600 text-white",
+          metaText: m.actualDate !== "-" ? `Actual: ${m.actualDate}` : "Belum selesai"
+        };
+      }
+
+      return {
+        category: "PENDING",
+        label: m.status || "Not Started",
+        cardClass: "bg-[#F4F7FA] border-slate-200/80",
+        badgeClass: "bg-white text-slate-700 border border-slate-200",
+        pillClass: "bg-[#0F172A] text-white",
+        metaText: m.actualDate !== "-" ? `Actual: ${m.actualDate}` : "Menunggu giliran"
+      };
+    }
+
     async function fetchLiveSpreadsheetData(isManual = false) {
       const errBanner = document.getElementById("sync-error-banner");
       try {
-        setSyncBadge("syncing", "Menyegerak Google Sheets...");
+        setSyncBadge("syncing", "Menyegerak DB...");
         const res = await fetch(`${XLSX_EXPORT_URL}&_ts=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const arrayBuffer = await res.arrayBuffer();
@@ -582,16 +707,16 @@
         refreshAllViews();
 
         const timeStr = new Date().toLocaleTimeString("ms-MY", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-        setSyncBadge("connected", `Live Sheet (${timeStr})`);
+        setSyncBadge("connected", `Live DB (${timeStr})`);
         const footerMeta = document.getElementById("footer-sync-meta");
-        if (footerMeta) footerMeta.textContent = `Sumber: Google Sheets Langsung • Kemas kini terakhir: ${timeStr} • Auto-Sync 30s`;
+        if (footerMeta) footerMeta.textContent = `Sumber: DB Langsung • Kemas kini terakhir: ${timeStr} • Auto-Sync 30s`;
       } catch (err) {
-        console.error("Gagal membaca fail:", err);
+        console.error("Gagal membaca DB:", err);
         setSyncBadge("offline", "Gagal Segerak");
         if (errBanner) {
           errBanner.classList.remove("hidden");
           const txt = document.getElementById("sync-error-text");
-          if (txt) txt.textContent = `Gagal memuat turun data daripada Google Sheets (${err.message}). Pastikan akses pautan ditetapkan kepada "Anyone with the link can view".`;
+          if (txt) txt.textContent = `Gagal memuat turun data daripada DB (${err.message}). Pastikan akses pautan ditetapkan kepada "Anyone with the link can view".`;
         }
       } finally {
         const splash = document.getElementById("intro-splash-screen");
@@ -797,20 +922,53 @@
 
     function renderMilestones() {
       const grid = document.getElementById("milestones-grid");
+      const summaryPills = document.getElementById("milestone-summary-pills");
       if (!grid) return;
-      grid.innerHTML = LIVE_MILESTONES.map(m => `
-        <div class="p-5 rounded-3xl bg-[#F4F7FA] border border-slate-200/70 flex flex-col justify-between space-y-3">
+
+      const evaluated = LIVE_MILESTONES.map(m => ({ m, ev: evaluateMilestoneStatus(m) }));
+      const onTimeCount = evaluated.filter(x => x.ev.category === "ON_TIME").length;
+      const lateDoneCount = evaluated.filter(x => x.ev.category === "LATE_DONE").length;
+      const overdueCount = evaluated.filter(x => x.ev.category === "OVERDUE").length;
+
+      if (summaryPills) {
+        summaryPills.innerHTML = `
+          <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">Tepat Masa: ${onTimeCount}</span>
+          <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300">Selesai Lajak: ${lateDoneCount}</span>
+          <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-800 border border-rose-300">Melebihi Tarikh: ${overdueCount}</span>
+        `;
+      }
+
+      grid.innerHTML = evaluated.map(({ m, ev }) => `
+        <div class="p-5 rounded-3xl border ${ev.cardClass} flex flex-col justify-between space-y-3.5 transition">
           <div>
-            <div class="flex items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="px-2.5 py-0.5 rounded-full bg-[#0F172A] text-white text-[10px] font-extrabold">${m.id} &bull; ${m.wbs}</span>
-              <span class="text-xs font-extrabold text-[#335C81]">Day ${m.targetDay} (Minggu ${m.week})</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${ev.badgeClass}">${ev.label}</span>
             </div>
             <h3 class="text-base font-extrabold text-[#0F172A] mt-3">${m.description}</h3>
-            <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">${m.criteria}</p>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${m.criteria}</p>
+
+            <div class="mt-3 grid grid-cols-2 gap-2 text-[11px] bg-white/80 p-2.5 rounded-2xl border border-slate-200/60">
+              <div>
+                <span class="text-slate-400 block font-semibold">Target Date</span>
+                <span class="font-extrabold text-[#0F172A]">${m.targetDate}</span>
+              </div>
+              <div>
+                <span class="text-slate-400 block font-semibold">Actual Date</span>
+                <span class="font-extrabold text-[#0F172A]">${m.actualDate}</span>
+              </div>
+            </div>
+
+            ${m.delayNote ? `
+              <div class="mt-2.5 text-[11px] bg-white/90 px-3 py-2 rounded-xl border border-slate-200/70 text-slate-700">
+                <span class="font-extrabold text-[#0F172A]">Delay Note:</span> ${m.delayNote}
+              </div>
+            ` : ""}
           </div>
+
           <div class="pt-2 border-t border-slate-200/70 flex items-center justify-between text-[11px] font-bold">
-            <span class="text-slate-600">${m.targetDate}</span>
-            <span class="px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-slate-600">${m.status}</span>
+            <span class="text-slate-600">Day ${m.targetDay} (M${m.week})</span>
+            <span class="px-2.5 py-0.5 rounded-full ${ev.pillClass}">${ev.metaText}</span>
           </div>
         </div>
       `).join("");
@@ -942,7 +1100,7 @@
       const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = "EZPAY_KCK_Handheld_Live_Export.csv";
+      a.download = "EZPAY_KCK_Handheld_DB_Export.csv";
       a.click();
     }
 
