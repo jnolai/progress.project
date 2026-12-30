@@ -648,7 +648,6 @@
   </div>
 
   <script>
-    const SHEET_ID = "1wZU3xdWzxROIxA0Yp6ptJRhuJMPccWuG";
     const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbw5X75qlUHe4yBYmWWrrMpughQ7sLHahGMbdDTddpaqWAZnYyKBcayH_O1uhbD4MwK6tQ/exec";
     const AUTO_SYNC_INTERVAL_MS = 30000;
 
@@ -870,7 +869,7 @@
         const timeStr = new Date().toLocaleTimeString("ms-MY", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
         setSyncBadge("connected", `Live DB (${timeStr})`);
         const footerMeta = document.getElementById("footer-sync-meta");
-        if (footerMeta) footerMeta.textContent = `Sheet: ${SHEET_ID} • 2-Way Sync • Kemas kini: ${timeStr} • Auto-Sync 30s`;
+        if (footerMeta) footerMeta.textContent = `2-Way Sync • Kemas kini: ${timeStr} • Auto-Sync 30s`;
       } catch (err) {
         console.error("Gagal membaca DB:", err);
         setSyncBadge("offline", "Gagal Segerak");
@@ -996,9 +995,6 @@
       renderAiBriefCard(m);
     }
 
-    // =========================================================================
-    // PEMBANTU AI EKSEKUTIF (GROUNDED ON LIVE DB DATA)
-    // =========================================================================
     function toggleAiDrawer(open) {
       const drawer = document.getElementById("ai-assistant-drawer");
       if (!drawer) return;
@@ -1042,15 +1038,9 @@
 
       if (q.includes("risiko") || q.includes("lewat") || q.includes("delay") || q.includes("lajak")) {
         const lines = [];
-        if (m.overdueMs.length) {
-          lines.push(`<strong>Milestone Melebihi Tarikh:</strong> ${m.overdueMs.map(x => `${x.m.id} (${x.ev.label})`).join(", ")}.`);
-        }
-        if (m.delayedTasks.length) {
-          lines.push(`<strong>Tugasan Delayed:</strong> ${m.delayedTasks.map(t => `${t.wbs} [${t.owner}]`).join(", ")}.`);
-        }
-        if (m.lateDoneMs.length) {
-          lines.push(`<strong>Selesai Lajak:</strong> ${m.lateDoneMs.map(x => `${x.m.id} (${x.ev.label})`).join(", ")}.`);
-        }
+        if (m.overdueMs.length) lines.push(`<strong>Milestone Melebihi Tarikh:</strong> ${m.overdueMs.map(x => `${x.m.id} (${x.ev.label})`).join(", ")}.`);
+        if (m.delayedTasks.length) lines.push(`<strong>Tugasan Delayed:</strong> ${m.delayedTasks.map(t => `${t.wbs} [${t.owner}]`).join(", ")}.`);
+        if (m.lateDoneMs.length) lines.push(`<strong>Selesai Lajak:</strong> ${m.lateDoneMs.map(x => `${x.m.id} (${x.ev.label})`).join(", ")}.`);
         return lines.length ? lines.join("<br/>") : "Tiada tugasan <em>Delayed</em> atau milestone melebihi tarikh direkodkan dalam DB buat masa ini.";
       }
 
@@ -1074,8 +1064,7 @@
         wp: "Work Package mana paling perlahan?",
         owner: "Siapa ada beban MD tertinggi?"
       };
-      const qText = labels[topic] || topic;
-      appendAiMessage("user", qText);
+      appendAiMessage("user", labels[topic] || topic);
       appendAiMessage("ai", generateAiAnswer(topic));
     }
 
@@ -1095,24 +1084,9 @@
       if (!container || !badge) return;
 
       const items = [
-        ...overdueMs.map(({ m, ev }) => ({
-          title: `${m.id}: ${m.description}`,
-          sub: `${ev.label} • Target ${m.targetDate}`,
-          tone: "bg-rose-50 border-rose-200 text-rose-900",
-          action: () => switchTab("milestones")
-        })),
-        ...delayedTasks.map(t => ({
-          title: `${t.wbs}: ${t.task}`,
-          sub: `Delayed • Owner: ${t.owner || "-"}`,
-          tone: "bg-rose-50 border-rose-200 text-rose-900",
-          action: () => openTaskModal(t.id)
-        })),
-        ...lateDoneMs.map(({ m, ev }) => ({
-          title: `${m.id}: ${m.description}`,
-          sub: ev.label,
-          tone: "bg-amber-50 border-amber-200 text-amber-900",
-          action: () => switchTab("milestones")
-        }))
+        ...overdueMs.map(({ m, ev }) => ({ title: `${m.id}: ${m.description}`, sub: `${ev.label} • Target ${m.targetDate}`, tone: "bg-rose-50 border-rose-200 text-rose-900", action: () => switchTab("milestones") })),
+        ...delayedTasks.map(t => ({ title: `${t.wbs}: ${t.task}`, sub: `Delayed • Owner: ${t.owner || "-"}`, tone: "bg-rose-50 border-rose-200 text-rose-900", action: () => openTaskModal(t.id) })),
+        ...lateDoneMs.map(({ m, ev }) => ({ title: `${m.id}: ${m.description}`, sub: ev.label, tone: "bg-amber-50 border-amber-200 text-amber-900", action: () => switchTab("milestones") }))
       ];
 
       badge.textContent = items.length;
@@ -1230,14 +1204,8 @@
           const d = i + 1;
           const active = d >= sDay && d <= fDay;
           const isToday = d === todayDayIndex;
-          const barColor = isDelayedStatus(t.status)
-            ? "bg-rose-500"
-            : (isCompletedStatus(t.status) ? "bg-emerald-500" : "bg-[#0F172A]");
-          return `
-            <td class="p-0.5 border-l ${isToday ? "border-l-2 border-rose-500 bg-rose-50/40" : "border-slate-100"}">
-              ${active ? `<div title="${t.task} (D${t.startDay}–D${t.finishDay} • ${t.status})" class="h-4 w-full rounded ${barColor}"></div>` : ""}
-            </td>
-          `;
+          const barColor = isDelayedStatus(t.status) ? "bg-rose-500" : (isCompletedStatus(t.status) ? "bg-emerald-500" : "bg-[#0F172A]");
+          return `<td class="p-0.5 border-l ${isToday ? "border-l-2 border-rose-500 bg-rose-50/40" : "border-slate-100"}">${active ? `<div title="${t.task} (D${t.startDay}–D${t.finishDay} • ${t.status})" class="h-4 w-full rounded ${barColor}"></div>` : ""}</td>`;
         }).join("");
 
         return `
@@ -1291,9 +1259,7 @@
         return;
       }
       tbody.innerHTML = rows.map(t => {
-        const badgeClass = isDelayedStatus(t.status)
-          ? "bg-rose-100 text-rose-800"
-          : (isCompletedStatus(t.status) ? "bg-emerald-100 text-emerald-800" : "bg-slate-100 text-slate-600");
+        const badgeClass = isDelayedStatus(t.status) ? "bg-rose-100 text-rose-800" : (isCompletedStatus(t.status) ? "bg-emerald-100 text-emerald-800" : "bg-slate-100 text-slate-600");
         return `
           <tr onclick="openTaskModal('${t.id}')" class="hover:bg-[#F4F7FA] transition cursor-pointer">
             <td class="py-3 px-3 font-extrabold text-[#0F172A] whitespace-nowrap">${t.wbs}</td>
