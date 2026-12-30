@@ -213,6 +213,11 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="admin-auth-btn" onclick="handleAdminAuthClick()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-700 shadow-pill transition cursor-pointer" title="Log masuk atau keluar mod Admin">
+            <span id="admin-auth-icon">🔒</span>
+            <span id="admin-auth-label">Mod Lihat (Admin)</span>
+          </button>
+
           <button type="button" id="cloud-sync-badge" onclick="fetchLiveSpreadsheetData(true)" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 shadow-pill transition cursor-pointer" title="Klik untuk segerak data DB terkini">
             <span id="cloud-sync-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
             <span id="cloud-sync-label">Memuatkan DB...</span>
@@ -243,7 +248,7 @@
           <section class="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-8 shadow-bento bento-card border border-white/80 flex flex-col justify-between">
             <div>
               <div class="text-[11px] font-bold uppercase tracking-widest text-slate-400">
-                UMKB JABATAN KEWANGAN DBKL &bull; 2-WAY SYNC DB
+                UMKB JABATAN KEWANGAN DBKL &bull; 2-WAY SYNC DB (ADMIN PROTECTED)
               </div>
               <h1 class="mt-2 text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A]">
                 EZPAY, KCK &amp; Handheld Enhancement
@@ -409,6 +414,34 @@
     </div>
   </div>
 
+  <!-- MODAL LOG MASUK ADMIN -->
+  <div id="admin-login-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4" onclick="if(event.target === this) closeAdminLoginModal()">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#0F172A] text-emerald-300">KAWALAN AKSES</span>
+          <h3 class="text-lg font-extrabold text-[#0F172A] mt-1.5">Pengesahan Admin</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Masukkan kata laluan Admin untuk mengemas kini data ke DB.</p>
+        </div>
+        <button type="button" onclick="closeAdminLoginModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold cursor-pointer">&times;</button>
+      </div>
+
+      <div>
+        <label class="text-[11px] font-bold text-slate-500 block mb-1">Kata Laluan Admin</label>
+        <input id="admin-password-input" type="password" inputmode="numeric" placeholder="••••" onkeydown="if(event.key==='Enter') verifyAdminPassword()" class="w-full px-4 py-2.5 rounded-2xl border border-slate-200 text-sm font-extrabold tracking-widest text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#0F172A]/20" />
+      </div>
+
+      <div id="admin-login-error" class="hidden text-xs font-bold text-rose-700 bg-rose-50 border border-rose-200 px-3 py-2 rounded-xl">
+        Kata laluan tidak sah. Cuba lagi.
+      </div>
+
+      <div class="flex justify-end gap-2 pt-1">
+        <button type="button" onclick="closeAdminLoginModal()" class="px-4 py-2 rounded-full bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 cursor-pointer">Batal</button>
+        <button type="button" onclick="verifyAdminPassword()" class="px-5 py-2 rounded-full bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-bold cursor-pointer">Sahkan Admin</button>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL BUTIRAN & KEMAS KINI TUGASAN (2-WAY SYNC) -->
   <div id="task-detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4" onclick="if(event.target === this) closeModal()">
     <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-7 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
@@ -424,18 +457,23 @@
         <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold cursor-pointer">&times;</button>
       </div>
 
+      <div id="task-readonly-notice" class="hidden px-3.5 py-2.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-semibold flex items-center justify-between gap-2">
+        <span>Mod Lihat Sahaja: Hanya Admin boleh mengemas kini tugasan.</span>
+        <button type="button" onclick="closeModal(); openAdminLoginModal(true);" class="px-3 py-1 rounded-full bg-[#0F172A] text-white text-[11px] font-bold cursor-pointer shrink-0">Log Masuk Admin</button>
+      </div>
+
       <div class="grid grid-cols-3 gap-3 p-3.5 rounded-2xl bg-[#F4F7FA] text-xs">
         <div>
           <label class="text-slate-400 font-semibold block mb-1">Start Day</label>
-          <input id="edit-start-day" type="number" step="0.5" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-200 font-extrabold text-[#0F172A] bg-white" />
+          <input id="edit-start-day" type="number" step="0.5" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-200 font-extrabold text-[#0F172A] bg-white disabled:bg-slate-100 disabled:text-slate-500" />
         </div>
         <div>
           <label class="text-slate-400 font-semibold block mb-1">Finish Day</label>
-          <input id="edit-finish-day" type="number" step="0.5" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-200 font-extrabold text-[#0F172A] bg-white" />
+          <input id="edit-finish-day" type="number" step="0.5" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-200 font-extrabold text-[#0F172A] bg-white disabled:bg-slate-100 disabled:text-slate-500" />
         </div>
         <div>
           <label class="text-slate-400 font-semibold block mb-1">Status</label>
-          <select id="edit-status" class="w-full px-2 py-1.5 rounded-xl border border-slate-200 font-extrabold text-[#0F172A] bg-white">
+          <select id="edit-status" class="w-full px-2 py-1.5 rounded-xl border border-slate-200 font-extrabold text-[#0F172A] bg-white disabled:bg-slate-100 disabled:text-slate-500">
             <option value="Not Started">Not Started</option>
             <option value="In Progress">In Progress</option>
             <option value="Completed">Completed</option>
@@ -479,10 +517,15 @@
         <button type="button" onclick="closeMilestoneModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold cursor-pointer">&times;</button>
       </div>
 
+      <div id="ms-readonly-notice" class="hidden px-3.5 py-2.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-semibold flex items-center justify-between gap-2">
+        <span>Mod Lihat Sahaja: Hanya Admin boleh mengemas kini milestone.</span>
+        <button type="button" onclick="closeMilestoneModal(); openAdminLoginModal(true);" class="px-3 py-1 rounded-full bg-[#0F172A] text-white text-[11px] font-bold cursor-pointer shrink-0">Log Masuk Admin</button>
+      </div>
+
       <div class="space-y-3 p-4 rounded-2xl bg-[#F4F7FA] text-xs">
         <div>
           <label class="text-slate-400 font-semibold block mb-1">Status Milestone</label>
-          <select id="edit-ms-status" class="w-full px-3 py-2 rounded-xl border border-slate-200 font-extrabold text-[#0F172A] bg-white">
+          <select id="edit-ms-status" class="w-full px-3 py-2 rounded-xl border border-slate-200 font-extrabold text-[#0F172A] bg-white disabled:bg-slate-100 disabled:text-slate-500">
             <option value="Not Started">Not Started</option>
             <option value="In Progress">In Progress</option>
             <option value="Completed">Completed</option>
@@ -492,11 +535,11 @@
         </div>
         <div>
           <label class="text-slate-400 font-semibold block mb-1">Actual Date (cth: 30-Dec-2026 atau kosongkan)</label>
-          <input id="edit-ms-actual" type="text" placeholder="dd-MMM-yyyy" class="w-full px-3 py-2 rounded-xl border border-slate-200 font-bold text-[#0F172A] bg-white" />
+          <input id="edit-ms-actual" type="text" placeholder="dd-MMM-yyyy" class="w-full px-3 py-2 rounded-xl border border-slate-200 font-bold text-[#0F172A] bg-white disabled:bg-slate-100 disabled:text-slate-500" />
         </div>
         <div>
           <label class="text-slate-400 font-semibold block mb-1">Delay Note / Catatan</label>
-          <textarea id="edit-ms-note" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-200 font-medium text-[#0F172A] bg-white"></textarea>
+          <textarea id="edit-ms-note" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-200 font-medium text-[#0F172A] bg-white disabled:bg-slate-100 disabled:text-slate-500"></textarea>
         </div>
       </div>
 
@@ -515,7 +558,11 @@
     // =========================================================================
     const SHEET_ID = "1wZU3xdWzxROIxA0Yp6ptJRhuJMPccWuG";
     const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbw5X75qlUHe4yBYmWWrrMpughQ7sLHahGMbdDTddpaqWAZnYyKBcayH_O1uhbD4MwK6tQ/exec";
+    const ADMIN_PASSCODE = "4569";
     const AUTO_SYNC_INTERVAL_MS = 30000;
+
+    let isAdminAuthenticated = false;
+    let pendingModalAction = null;
 
     let LIVE_TASKS = [];
     let LIVE_MILESTONES = [];
@@ -530,6 +577,70 @@
     let globalSearchQuery = "";
     let activeEditTask = null;
     let activeEditMilestone = null;
+
+    function updateAdminBadge() {
+      const btn = document.getElementById("admin-auth-btn");
+      const icon = document.getElementById("admin-auth-icon");
+      const label = document.getElementById("admin-auth-label");
+      if (!btn || !icon || !label) return;
+      if (isAdminAuthenticated) {
+        btn.className = "inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-xs font-extrabold text-white shadow-pill transition cursor-pointer";
+        icon.textContent = "🔓";
+        label.textContent = "Admin Aktif (Keluar)";
+      } else {
+        btn.className = "inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-700 shadow-pill transition cursor-pointer";
+        icon.textContent = "🔒";
+        label.textContent = "Mod Lihat (Admin)";
+      }
+    }
+
+    function handleAdminAuthClick() {
+      if (isAdminAuthenticated) {
+        isAdminAuthenticated = false;
+        pendingModalAction = null;
+        updateAdminBadge();
+      } else {
+        openAdminLoginModal(false);
+      }
+    }
+
+    function openAdminLoginModal(resumeAfter = false) {
+      pendingModalAction = resumeAfter ? pendingModalAction : null;
+      const modal = document.getElementById("admin-login-modal");
+      const input = document.getElementById("admin-password-input");
+      const err = document.getElementById("admin-login-error");
+      if (err) err.classList.add("hidden");
+      if (input) input.value = "";
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      setTimeout(() => input?.focus(), 60);
+    }
+
+    function closeAdminLoginModal() {
+      const modal = document.getElementById("admin-login-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function verifyAdminPassword() {
+      const input = document.getElementById("admin-password-input");
+      const err = document.getElementById("admin-login-error");
+      if ((input?.value || "").trim() === ADMIN_PASSCODE) {
+        isAdminAuthenticated = true;
+        updateAdminBadge();
+        closeAdminLoginModal();
+        if (pendingModalAction === "task" && activeEditTask) {
+          const id = activeEditTask.id;
+          openTaskModal(id);
+        } else if (pendingModalAction === "milestone" && activeEditMilestone) {
+          const id = activeEditMilestone.id;
+          openMilestoneModal(id);
+        }
+        pendingModalAction = null;
+      } else {
+        if (err) err.classList.remove("hidden");
+      }
+    }
 
     function setSyncBadge(state, text) {
       const dot = document.getElementById("cloud-sync-dot");
@@ -979,6 +1090,7 @@
       const t = LIVE_TASKS.find(x => x.id === id);
       if (!t) return;
       activeEditTask = t;
+      pendingModalAction = "task";
 
       document.getElementById("modal-badge-wbs").textContent = t.wbs;
       document.getElementById("modal-badge-team").textContent = t.owner;
@@ -988,10 +1100,14 @@
       document.getElementById("modal-scope").textContent = t.scope || "-";
       document.getElementById("modal-deliverable").textContent = t.deliverable || "-";
 
-      document.getElementById("edit-start-day").value = t.startDay;
-      document.getElementById("edit-finish-day").value = t.finishDay;
-
+      const startInput = document.getElementById("edit-start-day");
+      const finishInput = document.getElementById("edit-finish-day");
       const statusSel = document.getElementById("edit-status");
+      const notice = document.getElementById("task-readonly-notice");
+      const saveBtn = document.getElementById("btn-save-task");
+
+      startInput.value = t.startDay;
+      finishInput.value = t.finishDay;
       if (![...statusSel.options].some(o => o.value === t.status)) {
         const opt = document.createElement("option");
         opt.value = t.status;
@@ -999,6 +1115,12 @@
         statusSel.appendChild(opt);
       }
       statusSel.value = t.status;
+
+      startInput.disabled = !isAdminAuthenticated;
+      finishInput.disabled = !isAdminAuthenticated;
+      statusSel.disabled = !isAdminAuthenticated;
+      notice.classList.toggle("hidden", isAdminAuthenticated);
+      saveBtn.classList.toggle("hidden", !isAdminAuthenticated);
 
       const fb = document.getElementById("modal-save-feedback");
       fb.classList.add("hidden");
@@ -1013,15 +1135,21 @@
       modal.classList.add("hidden");
       modal.classList.remove("flex");
       activeEditTask = null;
+      pendingModalAction = null;
     }
 
     async function saveTaskChanges() {
+      if (!isAdminAuthenticated) {
+        openAdminLoginModal(true);
+        return;
+      }
       if (!activeEditTask) return;
       const btn = document.getElementById("btn-save-task");
       const fb = document.getElementById("modal-save-feedback");
 
       const payload = {
         type: "task",
+        adminPass: ADMIN_PASSCODE,
         row: activeEditTask.row,
         startDay: parseFloat(document.getElementById("edit-start-day").value) || 0,
         finishDay: parseFloat(document.getElementById("edit-finish-day").value) || 0,
@@ -1066,12 +1194,18 @@
       const m = LIVE_MILESTONES.find(x => x.id === id);
       if (!m) return;
       activeEditMilestone = m;
+      pendingModalAction = "milestone";
 
       document.getElementById("ms-modal-badge").textContent = `${m.id} • ${m.wbs}`;
       document.getElementById("ms-modal-title").textContent = m.description;
       document.getElementById("ms-modal-target").textContent = `Target Date: ${m.targetDate} (Day ${m.targetDay})`;
 
       const statusSel = document.getElementById("edit-ms-status");
+      const actualInput = document.getElementById("edit-ms-actual");
+      const noteInput = document.getElementById("edit-ms-note");
+      const notice = document.getElementById("ms-readonly-notice");
+      const saveBtn = document.getElementById("btn-save-ms");
+
       if (![...statusSel.options].some(o => o.value === m.status)) {
         const opt = document.createElement("option");
         opt.value = m.status;
@@ -1079,8 +1213,14 @@
         statusSel.appendChild(opt);
       }
       statusSel.value = m.status || "Not Started";
-      document.getElementById("edit-ms-actual").value = m.actualDate !== "-" ? m.actualDate : "";
-      document.getElementById("edit-ms-note").value = m.delayNote || "";
+      actualInput.value = m.actualDate !== "-" ? m.actualDate : "";
+      noteInput.value = m.delayNote || "";
+
+      statusSel.disabled = !isAdminAuthenticated;
+      actualInput.disabled = !isAdminAuthenticated;
+      noteInput.disabled = !isAdminAuthenticated;
+      notice.classList.toggle("hidden", isAdminAuthenticated);
+      saveBtn.classList.toggle("hidden", !isAdminAuthenticated);
 
       const fb = document.getElementById("ms-modal-feedback");
       fb.classList.add("hidden");
@@ -1095,15 +1235,21 @@
       modal.classList.add("hidden");
       modal.classList.remove("flex");
       activeEditMilestone = null;
+      pendingModalAction = null;
     }
 
     async function saveMilestoneChanges() {
+      if (!isAdminAuthenticated) {
+        openAdminLoginModal(true);
+        return;
+      }
       if (!activeEditMilestone) return;
       const btn = document.getElementById("btn-save-ms");
       const fb = document.getElementById("ms-modal-feedback");
 
       const payload = {
         type: "milestone",
+        adminPass: ADMIN_PASSCODE,
         row: activeEditMilestone.row,
         status: document.getElementById("edit-ms-status").value,
         actualDate: document.getElementById("edit-ms-actual").value.trim(),
@@ -1230,6 +1376,7 @@
     }
 
     window.addEventListener("DOMContentLoaded", () => {
+      updateAdminBadge();
       positionNavSliders("overview");
       fetchLiveSpreadsheetData();
       setInterval(() => { if (!document.hidden) fetchLiveSpreadsheetData(); }, AUTO_SYNC_INTERVAL_MS);
