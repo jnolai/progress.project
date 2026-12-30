@@ -10,7 +10,6 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="EZPAY DBKL" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -234,7 +233,7 @@
 
       <!-- BANNER RALAT -->
       <div id="sync-error-banner" class="hidden p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-semibold flex items-center justify-between gap-3">
-        <span id="sync-error-text">Tidak dapat membaca data daripada DB. Pastikan tetapan perkongsian fail adalah "Anyone with the link can view".</span>
+        <span id="sync-error-text">Tidak dapat membaca data daripada DB. Semak Web App URL Apps Script.</span>
         <button type="button" onclick="fetchLiveSpreadsheetData(true)" class="px-3 py-1.5 rounded-full bg-rose-600 text-white font-bold cursor-pointer shrink-0">Cuba Semula</button>
       </div>
 
@@ -244,7 +243,7 @@
           <section class="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-8 shadow-bento bento-card border border-white/80 flex flex-col justify-between">
             <div>
               <div class="text-[11px] font-bold uppercase tracking-widest text-slate-400">
-                UMKB JABATAN KEWANGAN DBKL &bull; SUMBER DB LANGSUNG
+                UMKB JABATAN KEWANGAN DBKL &bull; 2-WAY SYNC DB
               </div>
               <h1 class="mt-2 text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A]">
                 EZPAY, KCK &amp; Handheld Enhancement
@@ -405,12 +404,12 @@
 
       <footer class="py-2 px-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 font-medium">
         <span>Papan Pemuka Prestasi EZPAY, KCK &amp; Handheld &bull; UMKB Jabatan Kewangan DBKL &bull; &copy; 2026 Design by JnolAi</span>
-        <span id="footer-sync-meta">Auto-Sync 30s daripada DB</span>
+        <span id="footer-sync-meta">2-Way Auto-Sync 30s daripada DB</span>
       </footer>
     </div>
   </div>
 
-  <!-- MODAL BUTIRAN TUGASAN -->
+  <!-- MODAL BUTIRAN & KEMAS KINI TUGASAN (2-WAY SYNC) -->
   <div id="task-detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4" onclick="if(event.target === this) closeModal()">
     <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-7 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex items-start justify-between gap-4">
@@ -424,11 +423,32 @@
         </div>
         <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold cursor-pointer">&times;</button>
       </div>
+
       <div class="grid grid-cols-3 gap-3 p-3.5 rounded-2xl bg-[#F4F7FA] text-xs">
-        <div><span class="text-slate-400 font-semibold block">Tempoh Hari</span><span id="modal-days" class="font-extrabold text-[#0F172A]"></span></div>
-        <div><span class="text-slate-400 font-semibold block">Effort</span><span id="modal-mandays" class="font-extrabold text-[#0F172A]"></span></div>
-        <div><span class="text-slate-400 font-semibold block">Status</span><span id="modal-status" class="font-extrabold text-[#0F172A]"></span></div>
+        <div>
+          <label class="text-slate-400 font-semibold block mb-1">Start Day</label>
+          <input id="edit-start-day" type="number" step="0.5" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-200 font-extrabold text-[#0F172A] bg-white" />
+        </div>
+        <div>
+          <label class="text-slate-400 font-semibold block mb-1">Finish Day</label>
+          <input id="edit-finish-day" type="number" step="0.5" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-200 font-extrabold text-[#0F172A] bg-white" />
+        </div>
+        <div>
+          <label class="text-slate-400 font-semibold block mb-1">Status</label>
+          <select id="edit-status" class="w-full px-2 py-1.5 rounded-xl border border-slate-200 font-extrabold text-[#0F172A] bg-white">
+            <option value="Not Started">Not Started</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Completed">Completed</option>
+            <option value="Delayed">Delayed</option>
+          </select>
+        </div>
       </div>
+
+      <div class="flex justify-between px-3 py-2 rounded-xl bg-slate-50 border border-slate-100 text-xs">
+        <span class="text-slate-500 font-semibold">Effort (Man-Days)</span>
+        <span id="modal-mandays" class="font-extrabold text-[#0F172A]"></span>
+      </div>
+
       <div>
         <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mb-1.5">Skop / Aktiviti</div>
         <p id="modal-scope" class="text-xs text-slate-600 leading-relaxed bg-slate-50 p-3.5 rounded-2xl border border-slate-100"></p>
@@ -437,18 +457,64 @@
         <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">Deliverable</div>
         <p id="modal-deliverable" class="text-xs font-bold text-[#0F172A] bg-emerald-50/70 border border-emerald-200/70 p-3 rounded-2xl"></p>
       </div>
-      <div class="pt-2 flex justify-end">
-        <button type="button" onclick="closeModal()" class="px-5 py-2.5 rounded-full bg-[#0F172A] text-white text-xs font-bold cursor-pointer">Tutup</button>
+
+      <div id="modal-save-feedback" class="hidden text-xs font-bold px-3 py-2 rounded-xl"></div>
+
+      <div class="pt-2 flex justify-end gap-2">
+        <button type="button" onclick="closeModal()" class="px-5 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">Tutup</button>
+        <button type="button" id="btn-save-task" onclick="saveTaskChanges()" class="px-5 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer">Simpan ke DB</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL KEMAS KINI MILESTONE (2-WAY SYNC) -->
+  <div id="milestone-detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4" onclick="if(event.target === this) closeMilestoneModal()">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span id="ms-modal-badge" class="px-3 py-0.5 rounded-full text-[11px] font-bold bg-[#0F172A] text-white"></span>
+          <h3 id="ms-modal-title" class="text-xl font-extrabold text-[#0F172A] mt-2"></h3>
+          <p id="ms-modal-target" class="text-xs font-semibold text-slate-500 mt-0.5"></p>
+        </div>
+        <button type="button" onclick="closeMilestoneModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold cursor-pointer">&times;</button>
+      </div>
+
+      <div class="space-y-3 p-4 rounded-2xl bg-[#F4F7FA] text-xs">
+        <div>
+          <label class="text-slate-400 font-semibold block mb-1">Status Milestone</label>
+          <select id="edit-ms-status" class="w-full px-3 py-2 rounded-xl border border-slate-200 font-extrabold text-[#0F172A] bg-white">
+            <option value="Not Started">Not Started</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Completed">Completed</option>
+            <option value="Completed Late">Completed Late</option>
+            <option value="Delayed">Delayed</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-slate-400 font-semibold block mb-1">Actual Date (cth: 30-Dec-2026 atau kosongkan)</label>
+          <input id="edit-ms-actual" type="text" placeholder="dd-MMM-yyyy" class="w-full px-3 py-2 rounded-xl border border-slate-200 font-bold text-[#0F172A] bg-white" />
+        </div>
+        <div>
+          <label class="text-slate-400 font-semibold block mb-1">Delay Note / Catatan</label>
+          <textarea id="edit-ms-note" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-200 font-medium text-[#0F172A] bg-white"></textarea>
+        </div>
+      </div>
+
+      <div id="ms-modal-feedback" class="hidden text-xs font-bold px-3 py-2 rounded-xl"></div>
+
+      <div class="pt-2 flex justify-end gap-2">
+        <button type="button" onclick="closeMilestoneModal()" class="px-5 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">Tutup</button>
+        <button type="button" id="btn-save-ms" onclick="saveMilestoneChanges()" class="px-5 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer">Simpan ke DB</button>
       </div>
     </div>
   </div>
 
   <script>
     // =========================================================================
-    // SUMBER DB TUNGGAL (LANGSUNG - TIADA DATA LOCAL)
+    // SUMBER DB TUNGGAL (2-WAY SYNC VIA GOOGLE APPS SCRIPT WEB APP)
     // =========================================================================
-    const SHEET_ID = "1bWiClUWXwy3fmETsZgkaOorKz6cO1LYi";
-    const XLSX_EXPORT_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=xlsx`;
+    const SHEET_ID = "1wZU3xdWzxROIxA0Yp6ptJRhuJMPccWuG";
+    const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbw5X75qlUHe4yBYmWWrrMpughQ7sLHahGMbdDTddpaqWAZnYyKBcayH_O1uhbD4MwK6tQ/exec";
     const AUTO_SYNC_INTERVAL_MS = 30000;
 
     let LIVE_TASKS = [];
@@ -462,6 +528,8 @@
 
     let currentTab = "overview";
     let globalSearchQuery = "";
+    let activeEditTask = null;
+    let activeEditMilestone = null;
 
     function setSyncBadge(state, text) {
       const dot = document.getElementById("cloud-sync-dot");
@@ -482,7 +550,6 @@
       const str = String(val).trim();
       if (!str || /^(-|n\/a|tbc)$/i.test(str)) return null;
 
-      // Sokong format DD-MMM-YYYY (cth: 06-Jan-2027)
       const months = {
         jan: 0, feb: 1, mar: 2, mac: 2, apr: 3, may: 4, mei: 4, jun: 5,
         jul: 6, aug: 7, ogo: 7, sep: 8, oct: 9, okt: 9, nov: 10, dec: 11, dis: 11
@@ -503,118 +570,6 @@
       const d = parseDateValue(val);
       if (!d) return val ? String(val).trim() : "-";
       return d.toLocaleDateString("ms-MY", { day: "2-digit", month: "short", year: "numeric" });
-    }
-
-    function findColumnIndex(headers, candidates, fallbackIdx = -1) {
-      const norm = headers.map(h => String(h || "").trim().toLowerCase().replace(/[^a-z0-9]/g, ""));
-      for (const c of candidates) {
-        const idx = norm.indexOf(c);
-        if (idx !== -1) return idx;
-      }
-      return fallbackIdx;
-    }
-
-    function parseWorkbook(wb) {
-      const taskSheetName = wb.SheetNames.find(n => n.toLowerCase().includes("task")) || wb.SheetNames[1];
-      const taskRows = XLSX.utils.sheet_to_json(wb.Sheets[taskSheetName], { header: 1, defval: "" });
-
-      let headerRowIdx = -1;
-      for (let i = 0; i < taskRows.length; i++) {
-        const rowStr = taskRows[i].join(" ").toLowerCase();
-        if (rowStr.includes("wbs") && rowStr.includes("work package") && rowStr.includes("task")) {
-          headerRowIdx = i;
-          break;
-        }
-        if (String(taskRows[i][0]).toLowerCase().includes("project start date") && taskRows[i][1]) {
-          LIVE_PROJECT_META.startDate = formatDateLabel(taskRows[i][1]);
-        }
-      }
-
-      const parsedTasks = [];
-      if (headerRowIdx !== -1) {
-        for (let i = headerRowIdx + 1; i < taskRows.length; i++) {
-          const r = taskRows[i];
-          const wbs = String(r[0] || "").trim();
-          const taskName = String(r[2] || "").trim();
-          if (!wbs || !taskName) continue;
-
-          parsedTasks.push({
-            id: `T-${parsedTasks.length + 1}`,
-            wbs,
-            workPackage: String(r[1] || "").trim(),
-            task: taskName,
-            owner: String(r[3] || "").trim(),
-            scope: String(r[4] || "").trim(),
-            deliverable: String(r[5] || "").trim(),
-            effortMD: parseFloat(r[6]) || 0,
-            startDay: parseFloat(r[7]) || 0,
-            finishDay: parseFloat(r[8]) || 0,
-            status: String(r[9] || "Not Started").trim()
-          });
-        }
-      }
-
-      const msSheetName = wb.SheetNames.find(n => n.toLowerCase().includes("milestone"));
-      const parsedMilestones = [];
-      if (msSheetName) {
-        const msRows = XLSX.utils.sheet_to_json(wb.Sheets[msSheetName], { header: 1, defval: "" });
-        let msHeaderIdx = -1;
-        for (let i = 0; i < msRows.length; i++) {
-          const rowStr = msRows[i].join(" ").toLowerCase();
-          if (rowStr.includes("milestone") && rowStr.includes("wbs") && rowStr.includes("target date")) {
-            msHeaderIdx = i;
-            break;
-          }
-        }
-        if (msHeaderIdx !== -1) {
-          const hdr = msRows[msHeaderIdx];
-          const colId = findColumnIndex(hdr, ["milestone"], 0);
-          const colDesc = findColumnIndex(hdr, ["milestonedescription", "description"], 1);
-          const colWbs = findColumnIndex(hdr, ["wbs"], 2);
-          const colCrit = findColumnIndex(hdr, ["acceptanceexitcriteria", "criteria"], 3);
-          const colDay = findColumnIndex(hdr, ["targetday", "day"], 4);
-          const colWeek = findColumnIndex(hdr, ["indicativeweek", "week"], 5);
-          const colTargetDate = findColumnIndex(hdr, ["targetdate"], 6);
-          const colStatus = findColumnIndex(hdr, ["status"], 7);
-          const colActualDate = findColumnIndex(hdr, ["actualdate", "actualcompletiondate", "tarikhsebenar"], 8);
-          const colDelayNote = findColumnIndex(hdr, ["delaynote", "delaynotes", "delay", "nota", "catatan", "note"], 9);
-
-          for (let i = msHeaderIdx + 1; i < msRows.length; i++) {
-            const r = msRows[i];
-            const id = String(r[colId] || "").trim();
-            if (!id || !/^M\d+/i.test(id)) continue;
-
-            const rawTarget = r[colTargetDate];
-            const rawActual = colActualDate >= 0 ? r[colActualDate] : "";
-            const delayNote = colDelayNote >= 0 ? String(r[colDelayNote] || "").trim() : "";
-
-            parsedMilestones.push({
-              id,
-              description: String(r[colDesc] || "").trim(),
-              wbs: String(r[colWbs] || "").trim(),
-              criteria: String(r[colCrit] || "").trim(),
-              targetDay: parseFloat(r[colDay]) || 0,
-              week: String(r[colWeek] || "").trim(),
-              targetDateObj: parseDateValue(rawTarget),
-              targetDate: formatDateLabel(rawTarget),
-              actualDateObj: parseDateValue(rawActual),
-              actualDate: formatDateLabel(rawActual),
-              delayNote,
-              status: String(r[colStatus] || "Not Started").trim()
-            });
-          }
-        }
-      }
-
-      if (parsedMilestones.length > 0) {
-        LIVE_PROJECT_META.finishDate = parsedMilestones[parsedMilestones.length - 1].targetDate;
-      }
-      const maxDay = Math.max(19, ...parsedTasks.map(t => t.finishDay || 0));
-      LIVE_PROJECT_META.durationDays = Math.ceil(maxDay);
-      LIVE_PROJECT_META.totalMD = parsedTasks.reduce((s, t) => s + t.effortMD, 0);
-
-      LIVE_TASKS = parsedTasks;
-      LIVE_MILESTONES = parsedMilestones;
     }
 
     function evaluateMilestoneStatus(m) {
@@ -696,11 +651,35 @@
       const errBanner = document.getElementById("sync-error-banner");
       try {
         setSyncBadge("syncing", "Menyegerak DB...");
-        const res = await fetch(`${XLSX_EXPORT_URL}&_ts=${Date.now()}`, { cache: "no-store" });
+        const res = await fetch(`${GAS_WEBAPP_URL}?_ts=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const arrayBuffer = await res.arrayBuffer();
-        const workbook = XLSX.read(arrayBuffer, { type: "array" });
-        parseWorkbook(workbook);
+        const data = await res.json();
+        if (data.status && data.status !== "ok") throw new Error(data.message || "Ralat API");
+
+        LIVE_TASKS = (data.tasks || []).map((t, idx) => ({
+          ...t,
+          id: `T-${idx + 1}`,
+          effortMD: parseFloat(t.effortMD) || 0,
+          startDay: parseFloat(t.startDay) || 0,
+          finishDay: parseFloat(t.finishDay) || 0
+        }));
+
+        LIVE_MILESTONES = (data.milestones || []).map((m, idx) => ({
+          ...m,
+          id: m.id || `M${idx + 1}`,
+          targetDateObj: parseDateValue(m.targetDate),
+          actualDateObj: parseDateValue(m.actualDate),
+          targetDate: formatDateLabel(m.targetDate),
+          actualDate: formatDateLabel(m.actualDate)
+        }));
+
+        LIVE_PROJECT_META.startDate = data.projectStartDate ? formatDateLabel(data.projectStartDate) : "-";
+        if (LIVE_MILESTONES.length > 0) {
+          LIVE_PROJECT_META.finishDate = LIVE_MILESTONES[LIVE_MILESTONES.length - 1].targetDate;
+        }
+        const maxDay = Math.max(19, ...LIVE_TASKS.map(t => t.finishDay || 0));
+        LIVE_PROJECT_META.durationDays = Math.ceil(maxDay);
+        LIVE_PROJECT_META.totalMD = LIVE_TASKS.reduce((s, t) => s + t.effortMD, 0);
 
         if (errBanner) errBanner.classList.add("hidden");
         populateFilterDropdowns();
@@ -709,14 +688,14 @@
         const timeStr = new Date().toLocaleTimeString("ms-MY", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
         setSyncBadge("connected", `Live DB (${timeStr})`);
         const footerMeta = document.getElementById("footer-sync-meta");
-        if (footerMeta) footerMeta.textContent = `Sumber: DB Langsung • Kemas kini terakhir: ${timeStr} • Auto-Sync 30s`;
+        if (footerMeta) footerMeta.textContent = `Sheet: ${SHEET_ID} • 2-Way Sync • Kemas kini: ${timeStr} • Auto-Sync 30s`;
       } catch (err) {
         console.error("Gagal membaca DB:", err);
         setSyncBadge("offline", "Gagal Segerak");
         if (errBanner) {
           errBanner.classList.remove("hidden");
           const txt = document.getElementById("sync-error-text");
-          if (txt) txt.textContent = `Gagal memuat turun data daripada DB (${err.message}). Pastikan akses pautan ditetapkan kepada "Anyone with the link can view".`;
+          if (txt) txt.textContent = `Gagal memuat turun data daripada DB (${err.message}). Semak deployment Web App Apps Script.`;
         }
       } finally {
         const splash = document.getElementById("intro-splash-screen");
@@ -745,7 +724,7 @@
 
     function isCompletedStatus(status) {
       const s = String(status || "").toLowerCase();
-      return s === "completed" || s === "done" || s === "selesai";
+      return s === "completed" || s === "done" || s === "selesai" || s === "completed late";
     }
 
     function refreshAllViews() {
@@ -939,7 +918,7 @@
       }
 
       grid.innerHTML = evaluated.map(({ m, ev }) => `
-        <div class="p-5 rounded-3xl border ${ev.cardClass} flex flex-col justify-between space-y-3.5 transition">
+        <div onclick="openMilestoneModal('${m.id}')" class="p-5 rounded-3xl border ${ev.cardClass} flex flex-col justify-between space-y-3.5 transition cursor-pointer hover:shadow-md">
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="px-2.5 py-0.5 rounded-full bg-[#0F172A] text-white text-[10px] font-extrabold">${m.id} &bull; ${m.wbs}</span>
@@ -999,15 +978,30 @@
     function openTaskModal(id) {
       const t = LIVE_TASKS.find(x => x.id === id);
       if (!t) return;
+      activeEditTask = t;
+
       document.getElementById("modal-badge-wbs").textContent = t.wbs;
       document.getElementById("modal-badge-team").textContent = t.owner;
       document.getElementById("modal-title").textContent = t.task;
       document.getElementById("modal-wp").textContent = t.workPackage;
-      document.getElementById("modal-days").textContent = `Day ${t.startDay} – Day ${t.finishDay}`;
       document.getElementById("modal-mandays").textContent = `${t.effortMD.toFixed(1)} Man-Days`;
-      document.getElementById("modal-status").textContent = t.status;
       document.getElementById("modal-scope").textContent = t.scope || "-";
       document.getElementById("modal-deliverable").textContent = t.deliverable || "-";
+
+      document.getElementById("edit-start-day").value = t.startDay;
+      document.getElementById("edit-finish-day").value = t.finishDay;
+
+      const statusSel = document.getElementById("edit-status");
+      if (![...statusSel.options].some(o => o.value === t.status)) {
+        const opt = document.createElement("option");
+        opt.value = t.status;
+        opt.textContent = t.status;
+        statusSel.appendChild(opt);
+      }
+      statusSel.value = t.status;
+
+      const fb = document.getElementById("modal-save-feedback");
+      fb.classList.add("hidden");
 
       const modal = document.getElementById("task-detail-modal");
       modal.classList.remove("hidden");
@@ -1018,6 +1012,137 @@
       const modal = document.getElementById("task-detail-modal");
       modal.classList.add("hidden");
       modal.classList.remove("flex");
+      activeEditTask = null;
+    }
+
+    async function saveTaskChanges() {
+      if (!activeEditTask) return;
+      const btn = document.getElementById("btn-save-task");
+      const fb = document.getElementById("modal-save-feedback");
+
+      const payload = {
+        type: "task",
+        row: activeEditTask.row,
+        startDay: parseFloat(document.getElementById("edit-start-day").value) || 0,
+        finishDay: parseFloat(document.getElementById("edit-finish-day").value) || 0,
+        status: document.getElementById("edit-status").value
+      };
+
+      btn.disabled = true;
+      btn.textContent = "Menyimpan...";
+
+      try {
+        await fetch(GAS_WEBAPP_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        activeEditTask.startDay = payload.startDay;
+        activeEditTask.finishDay = payload.finishDay;
+        activeEditTask.status = payload.status;
+        refreshAllViews();
+
+        fb.className = "text-xs font-bold px-3 py-2 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200";
+        fb.textContent = "Berjaya dihantar ke DB! Menyegerak semula...";
+        fb.classList.remove("hidden");
+
+        setTimeout(() => {
+          fetchLiveSpreadsheetData(true);
+          closeModal();
+        }, 900);
+      } catch (err) {
+        fb.className = "text-xs font-bold px-3 py-2 rounded-xl bg-rose-50 text-rose-800 border border-rose-200";
+        fb.textContent = `Gagal menyimpan: ${err.message}`;
+        fb.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Simpan ke DB";
+      }
+    }
+
+    function openMilestoneModal(id) {
+      const m = LIVE_MILESTONES.find(x => x.id === id);
+      if (!m) return;
+      activeEditMilestone = m;
+
+      document.getElementById("ms-modal-badge").textContent = `${m.id} • ${m.wbs}`;
+      document.getElementById("ms-modal-title").textContent = m.description;
+      document.getElementById("ms-modal-target").textContent = `Target Date: ${m.targetDate} (Day ${m.targetDay})`;
+
+      const statusSel = document.getElementById("edit-ms-status");
+      if (![...statusSel.options].some(o => o.value === m.status)) {
+        const opt = document.createElement("option");
+        opt.value = m.status;
+        opt.textContent = m.status;
+        statusSel.appendChild(opt);
+      }
+      statusSel.value = m.status || "Not Started";
+      document.getElementById("edit-ms-actual").value = m.actualDate !== "-" ? m.actualDate : "";
+      document.getElementById("edit-ms-note").value = m.delayNote || "";
+
+      const fb = document.getElementById("ms-modal-feedback");
+      fb.classList.add("hidden");
+
+      const modal = document.getElementById("milestone-detail-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeMilestoneModal() {
+      const modal = document.getElementById("milestone-detail-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      activeEditMilestone = null;
+    }
+
+    async function saveMilestoneChanges() {
+      if (!activeEditMilestone) return;
+      const btn = document.getElementById("btn-save-ms");
+      const fb = document.getElementById("ms-modal-feedback");
+
+      const payload = {
+        type: "milestone",
+        row: activeEditMilestone.row,
+        status: document.getElementById("edit-ms-status").value,
+        actualDate: document.getElementById("edit-ms-actual").value.trim(),
+        delayNote: document.getElementById("edit-ms-note").value.trim()
+      };
+
+      btn.disabled = true;
+      btn.textContent = "Menyimpan...";
+
+      try {
+        await fetch(GAS_WEBAPP_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        activeEditMilestone.status = payload.status;
+        activeEditMilestone.actualDate = payload.actualDate || "-";
+        activeEditMilestone.actualDateObj = parseDateValue(payload.actualDate);
+        activeEditMilestone.delayNote = payload.delayNote;
+        refreshAllViews();
+
+        fb.className = "text-xs font-bold px-3 py-2 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200";
+        fb.textContent = "Milestone berjaya dihantar ke DB! Menyegerak semula...";
+        fb.classList.remove("hidden");
+
+        setTimeout(() => {
+          fetchLiveSpreadsheetData(true);
+          closeMilestoneModal();
+        }, 900);
+      } catch (err) {
+        fb.className = "text-xs font-bold px-3 py-2 rounded-xl bg-rose-50 text-rose-800 border border-rose-200";
+        fb.textContent = `Gagal menyimpan: ${err.message}`;
+        fb.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Simpan ke DB";
+      }
     }
 
     function filterByWP(wp) {
