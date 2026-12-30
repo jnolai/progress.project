@@ -114,6 +114,13 @@
     .view-animate { animation: fadeIn 0.4s var(--ease-cinema) forwards; }
     .progress-fill-anim { transition: width 0.8s var(--ease-spring); }
 
+    @media print {
+      body { background: #FFFFFF !important; }
+      aside, header .no-print, #sync-error-banner, #intro-splash-screen, footer .no-print { display: none !important; }
+      .shadow-bento, .shadow-pill { box-shadow: none !important; }
+      .bento-card:hover { transform: none !important; }
+    }
+
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #E8F0F7; }
     ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
@@ -200,7 +207,7 @@
 
       <!-- TOP NAV -->
       <header class="flex flex-wrap items-center justify-between gap-3">
-        <div id="top-nav-container" class="relative inline-flex items-center bg-white/95 p-1.5 rounded-full shadow-pill border border-white overflow-x-auto max-w-full">
+        <div id="top-nav-container" class="relative inline-flex items-center bg-white/95 p-1.5 rounded-full shadow-pill border border-white overflow-x-auto max-w-full no-print">
           <div id="top-nav-slider"></div>
           <button type="button" onclick="switchTab('overview')" data-tab="overview" class="top-tab-btn relative z-10 px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-white transition-colors cursor-pointer whitespace-nowrap">Overview</button>
           <button type="button" onclick="switchTab('gantt')" data-tab="gantt" class="top-tab-btn relative z-10 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#0F172A] transition-colors cursor-pointer whitespace-nowrap">Jadual &amp; Gantt</button>
@@ -212,7 +219,7 @@
           <button type="button" onclick="switchTab('teams')" data-tab="teams" class="top-tab-btn relative z-10 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#0F172A] transition-colors cursor-pointer whitespace-nowrap">Pasukan &amp; WP</button>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2 no-print">
           <button type="button" id="admin-auth-btn" onclick="handleAdminAuthClick()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-700 shadow-pill transition cursor-pointer" title="Log masuk atau keluar mod Admin">
             <span id="admin-auth-icon">🔒</span>
             <span id="admin-auth-label">Mod Lihat (Admin)</span>
@@ -227,8 +234,12 @@
             <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" />
             </svg>
-            <input id="global-search-input" type="text" placeholder="Cari tugasan / WBS / pemilik..." oninput="handleGlobalSearch(this.value)" class="w-44 sm:w-56 pl-9 pr-4 py-2 rounded-full bg-white text-xs font-medium text-slate-700 placeholder-slate-400 shadow-pill focus:outline-none focus:ring-2 focus:ring-[#0F172A]/20" />
+            <input id="global-search-input" type="text" placeholder="Cari tugasan / WBS / pemilik..." oninput="handleGlobalSearch(this.value)" class="w-44 sm:w-52 pl-9 pr-4 py-2 rounded-full bg-white text-xs font-medium text-slate-700 placeholder-slate-400 shadow-pill focus:outline-none focus:ring-2 focus:ring-[#0F172A]/20" />
           </div>
+
+          <button type="button" onclick="window.print()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white hover:bg-slate-50 text-xs font-bold text-[#0F172A] shadow-pill transition cursor-pointer" title="Cetak atau simpan laporan PDF">
+            <span>Cetak / PDF</span>
+          </button>
 
           <button type="button" onclick="exportFilteredCSV()" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-bold shadow-pill transition cursor-pointer">
             <span>Eksport CSV</span>
@@ -245,17 +256,41 @@
       <!-- VIEW 1: OVERVIEW -->
       <main id="view-overview" class="space-y-5 view-animate">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <!-- HERO + RING CHART -->
           <section class="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-8 shadow-bento bento-card border border-white/80 flex flex-col justify-between">
-            <div>
-              <div class="text-[11px] font-bold uppercase tracking-widest text-slate-400">
-                UMKB JABATAN KEWANGAN DBKL &bull; 2-WAY SYNC DB (SERVER-VERIFIED)
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-5">
+              <div class="space-y-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-[11px] font-bold uppercase tracking-widest text-slate-400">
+                    UMKB JABATAN KEWANGAN DBKL &bull; 2-WAY SYNC
+                  </span>
+                  <span id="rag-status-badge" class="px-3 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-100 text-slate-700 border border-slate-200">
+                    MENILAI...
+                  </span>
+                </div>
+                <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A]">
+                  EZPAY, KCK &amp; Handheld Enhancement
+                </h1>
+                <p id="exec-summary-sentence" class="text-sm text-slate-600 leading-relaxed max-w-2xl">
+                  Menyelaraskan status eksekutif daripada pangkalan data langsung...
+                </p>
               </div>
-              <h1 class="mt-2 text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A]">
-                EZPAY, KCK &amp; Handheld Enhancement
-              </h1>
-              <p class="mt-2.5 text-sm text-slate-500 leading-relaxed max-w-2xl">
-                Prestasi keseluruhan berada pada <strong id="hero-overall-pct" class="text-[#0F172A]">0.0%</strong> (<span id="hero-completed-md" class="font-bold text-[#0F172A]">0.0</span> / <span id="hero-total-md" class="font-bold text-[#0F172A]">0.0</span> <em>man-days</em> &bull; <span id="hero-total-tasks" class="font-bold text-[#0F172A]">0</span> tugasan dalam <span id="hero-total-wp" class="font-bold text-[#0F172A]">0</span> pakej kerja) bermula <strong id="hero-start-date" class="text-[#0F172A]">-</strong> hingga <strong id="hero-finish-date" class="text-[#0F172A]">-</strong>.
-              </p>
+
+              <!-- RING / DONUT KEMAJUAN SEBENAR -->
+              <div class="flex items-center gap-4 bg-[#F4F7FA] px-4 py-3.5 rounded-2xl border border-slate-200/60 shrink-0">
+                <div class="relative w-16 h-16 flex items-center justify-center">
+                  <svg class="w-16 h-16 -rotate-90" viewBox="0 0 64 64">
+                    <circle cx="32" cy="32" r="26" fill="none" stroke="#CBD5E1" stroke-width="7" />
+                    <circle id="ring-progress-circle" cx="32" cy="32" r="26" fill="none" stroke="#10B981" stroke-width="7" stroke-linecap="round" stroke-dasharray="163.36" stroke-dashoffset="163.36" class="transition-all duration-700" />
+                  </svg>
+                  <span id="ring-progress-text" class="absolute text-xs font-extrabold text-[#0F172A]">0%</span>
+                </div>
+                <div class="text-xs space-y-0.5">
+                  <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Kemajuan Sebenar</div>
+                  <div class="font-extrabold text-[#0F172A]"><span id="hero-completed-md">0.0</span> / <span id="hero-total-md">0.0</span> MD</div>
+                  <div id="hero-status-breakdown" class="text-[10px] text-slate-500 font-semibold">0 Selesai &bull; 0 Aktif</div>
+                </div>
+              </div>
             </div>
 
             <div class="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -278,38 +313,54 @@
             </div>
           </section>
 
+          <!-- GARIS MASA + PERLU PERHATIAN SEGERA -->
           <div class="lg:col-span-4 flex flex-col gap-5">
-            <section class="bg-gradient-to-br from-[#0B132B] via-[#0F172A] to-[#172544] text-white rounded-3xl p-6 shadow-bento bento-card flex flex-col justify-between flex-1">
+            <section class="bg-gradient-to-br from-[#0B132B] via-[#0F172A] to-[#172544] text-white rounded-3xl p-5 shadow-bento bento-card flex flex-col justify-between">
               <div class="flex items-center justify-between">
                 <div class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-300">
                   <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                   <span>GARIS MASA PROJEK</span>
                 </div>
-                <button type="button" onclick="switchTab('milestones')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/25 flex items-center justify-center text-xs cursor-pointer">&#8599;</button>
+                <button type="button" onclick="switchTab('milestones')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/25 flex items-center justify-center text-xs cursor-pointer no-print">&#8599;</button>
               </div>
-              <div class="my-4">
-                <div id="card-date-range" class="text-2xl sm:text-3xl font-extrabold tracking-tight">-</div>
-                <p id="card-date-sub" class="mt-1.5 text-xs text-slate-300">Menyelaras daripada jadual DB...</p>
+              <div class="my-3">
+                <div id="card-date-range" class="text-xl sm:text-2xl font-extrabold tracking-tight">-</div>
+                <p id="card-date-sub" class="mt-1 text-xs text-slate-300">Menyelaras daripada jadual DB...</p>
               </div>
               <div class="flex items-center justify-between text-xs pt-2 border-t border-white/10">
                 <span class="text-slate-300">Tugasan Selesai</span>
                 <span id="card-completed-count" class="font-extrabold text-emerald-300">0 / 0</span>
               </div>
             </section>
+
+            <section class="bg-white rounded-3xl p-5 shadow-bento bento-card border border-white/80 flex-1 flex flex-col justify-between">
+              <div class="flex items-center justify-between mb-2.5">
+                <div>
+                  <h2 class="text-sm font-extrabold text-[#0F172A]">Perlu Perhatian Segera</h2>
+                  <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">RISIKO &amp; KELEWATAN</p>
+                </div>
+                <span id="attention-count-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-100 text-rose-700">0</span>
+              </div>
+              <div id="attention-list-container" class="space-y-2 text-xs">
+                <div class="text-slate-400 py-3 text-center">Menyemak risiko...</div>
+              </div>
+            </section>
           </div>
         </div>
 
+        <!-- WORK PACKAGES (KEMAJUAN SEBENAR + SKOP) -->
         <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-bento bento-card border border-white/80">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
             <div>
-              <h2 class="text-lg font-extrabold text-[#0F172A]">Agihan Effort (Man-Days) Mengikut Work Package</h2>
-              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mt-0.5">KLIK PAKEJ KERJA UNTUK MENAPIS TUGASAN</p>
+              <h2 class="text-lg font-extrabold text-[#0F172A]">Kemajuan Sebenar &amp; Effort Mengikut Work Package</h2>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mt-0.5">BAR HIJAU = % SIAP SEBENAR &bull; KLIK UNTUK TAPIS</p>
             </div>
-            <button type="button" onclick="switchTab('tasks')" class="px-4 py-2 rounded-full bg-[#0F172A] text-white text-xs font-bold cursor-pointer">Lihat Semua Tugasan &rarr;</button>
+            <button type="button" onclick="switchTab('tasks')" class="px-4 py-2 rounded-full bg-[#0F172A] text-white text-xs font-bold cursor-pointer no-print">Lihat Semua Tugasan &rarr;</button>
           </div>
           <div id="wp-bars-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
         </section>
 
+        <!-- OWNER / DISCIPLINE -->
         <section class="bg-white rounded-3xl p-6 shadow-bento bento-card border border-white/80">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div>
@@ -328,6 +379,7 @@
             <div>
               <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">CONCURRENT DELIVERY GANTT</div>
               <h2 class="text-2xl font-extrabold text-[#0F172A] mt-1">Carta Gantt 19 Hari Bekerja</h2>
+              <p id="gantt-today-caption" class="text-xs text-slate-500 mt-1">Garisan merah menandakan anggaran Hari Ini relatif kepada tarikh mula projek.</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <select id="gantt-wp-select" onchange="renderGantt(this.value)" class="px-3.5 py-2 rounded-full bg-[#F4F7FA] border border-slate-200 text-xs font-bold text-[#0F172A] cursor-pointer">
@@ -409,7 +461,7 @@
 
       <footer class="py-2 px-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 font-medium">
         <span>Papan Pemuka Prestasi EZPAY, KCK &amp; Handheld &bull; UMKB Jabatan Kewangan DBKL &bull; &copy; 2026 Design by JnolAi</span>
-        <span id="footer-sync-meta">2-Way Auto-Sync 30s daripada DB</span>
+        <span id="footer-sync-meta" class="no-print">2-Way Auto-Sync 30s daripada DB</span>
       </footer>
     </div>
   </div>
@@ -553,9 +605,6 @@
   </div>
 
   <script>
-    // =========================================================================
-    // SUMBER DB TUNGGAL (2-WAY SYNC VIA GOOGLE APPS SCRIPT WEB APP)
-    // =========================================================================
     const SHEET_ID = "1wZU3xdWzxROIxA0Yp6ptJRhuJMPccWuG";
     const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbw5X75qlUHe4yBYmWWrrMpughQ7sLHahGMbdDTddpaqWAZnYyKBcayH_O1uhbD4MwK6tQ/exec";
     const AUTO_SYNC_INTERVAL_MS = 30000;
@@ -568,6 +617,7 @@
     let LIVE_MILESTONES = [];
     let LIVE_PROJECT_META = {
       startDate: "-",
+      startDateObj: null,
       finishDate: "-",
       durationDays: 19,
       totalMD: 0
@@ -602,11 +652,8 @@
     }
 
     function handleAdminAuthClick() {
-      if (isAdminAuthenticated) {
-        clearAdminSession();
-      } else {
-        openAdminLoginModal(false);
-      }
+      if (isAdminAuthenticated) clearAdminSession();
+      else openAdminLoginModal(false);
     }
 
     function openAdminLoginModal(resumeAfter = false) {
@@ -631,7 +678,6 @@
       const input = document.getElementById("admin-password-input");
       const err = document.getElementById("admin-login-error");
       const typedPass = (input?.value || "").trim();
-
       if (!typedPass) {
         if (err) {
           err.textContent = "Sila masukkan kata laluan Admin.";
@@ -639,12 +685,10 @@
         }
         return;
       }
-
       sessionAdminPass = typedPass;
       isAdminAuthenticated = true;
       updateAdminBadge();
       closeAdminLoginModal();
-
       if (pendingModalAction === "task" && activeEditTask) {
         const id = activeEditTask.id;
         pendingModalAction = null;
@@ -676,7 +720,6 @@
       }
       const str = String(val).trim();
       if (!str || /^(-|n\/a|tbc)$/i.test(str)) return null;
-
       const months = {
         jan: 0, feb: 1, mar: 2, mac: 2, apr: 3, may: 4, mei: 4, jun: 5,
         jul: 6, aug: 7, ogo: 7, sep: 8, oct: 9, okt: 9, nov: 10, dec: 11, dis: 11
@@ -688,7 +731,6 @@
         const yr = Number(mMatch[3]);
         if (mon !== undefined) return new Date(yr, mon, day);
       }
-
       const d = new Date(str);
       return isNaN(d.getTime()) ? null : new Date(d.getFullYear(), d.getMonth(), d.getDate());
     }
@@ -699,13 +741,24 @@
       return d.toLocaleDateString("ms-MY", { day: "2-digit", month: "short", year: "numeric" });
     }
 
+    function addBusinessDays(startDate, daysToAdd) {
+      if (!startDate) return null;
+      const d = new Date(startDate.getTime());
+      let added = 0;
+      while (added < Math.max(0, daysToAdd - 1)) {
+        d.setDate(d.getDate() + 1);
+        const day = d.getDay();
+        if (day !== 0 && day !== 6) added++;
+      }
+      return d;
+    }
+
     function evaluateMilestoneStatus(m) {
       const now = new Date();
       const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
       const statusLower = String(m.status || "").trim().toLowerCase();
       const isDone = ["completed", "done", "selesai", "completed late"].includes(statusLower);
       const isExplicitLate = ["delayed", "overdue", "lajak", "lewat"].some(k => statusLower.includes(k));
-
       const dayMs = 86400000;
       const target = m.targetDateObj;
       const actual = m.actualDateObj;
@@ -714,64 +767,22 @@
         if (actual && target) {
           const diffDays = Math.round((actual - target) / dayMs);
           if (diffDays > 0) {
-            return {
-              category: "LATE_DONE",
-              label: `Selesai Lajak (+${diffDays}h)`,
-              cardClass: "bg-amber-50/90 border-amber-300",
-              badgeClass: "bg-amber-100 text-amber-900 border border-amber-300",
-              pillClass: "bg-amber-600 text-white",
-              metaText: `Siap: ${m.actualDate} (+${diffDays} hari)`
-            };
+            return { category: "LATE_DONE", label: `Selesai Lajak (+${diffDays}h)`, cardClass: "bg-amber-50/90 border-amber-300", badgeClass: "bg-amber-100 text-amber-900 border border-amber-300", pillClass: "bg-amber-600 text-white", metaText: `Siap: ${m.actualDate} (+${diffDays}h)` };
           }
-          return {
-            category: "ON_TIME",
-            label: "Tepat Masa",
-            cardClass: "bg-emerald-50/70 border-emerald-200",
-            badgeClass: "bg-emerald-100 text-emerald-800 border border-emerald-300",
-            pillClass: "bg-emerald-600 text-white",
-            metaText: `Siap: ${m.actualDate}`
-          };
+          return { category: "ON_TIME", label: "Tepat Masa", cardClass: "bg-emerald-50/70 border-emerald-200", badgeClass: "bg-emerald-100 text-emerald-800 border border-emerald-300", pillClass: "bg-emerald-600 text-white", metaText: `Siap: ${m.actualDate}` };
         }
         if (statusLower.includes("late") || statusLower.includes("lajak")) {
-          return {
-            category: "LATE_DONE",
-            label: "Selesai Lajak",
-            cardClass: "bg-amber-50/90 border-amber-300",
-            badgeClass: "bg-amber-100 text-amber-900 border border-amber-300",
-            pillClass: "bg-amber-600 text-white",
-            metaText: m.actualDate !== "-" ? `Siap: ${m.actualDate}` : "Selesai lewat"
-          };
+          return { category: "LATE_DONE", label: "Selesai Lajak", cardClass: "bg-amber-50/90 border-amber-300", badgeClass: "bg-amber-100 text-amber-900 border border-amber-300", pillClass: "bg-amber-600 text-white", metaText: m.actualDate !== "-" ? `Siap: ${m.actualDate}` : "Selesai lewat" };
         }
-        return {
-          category: "ON_TIME",
-          label: "Tepat Masa",
-          cardClass: "bg-emerald-50/70 border-emerald-200",
-          badgeClass: "bg-emerald-100 text-emerald-800 border border-emerald-300",
-          pillClass: "bg-emerald-600 text-white",
-          metaText: m.actualDate !== "-" ? `Siap: ${m.actualDate}` : "Selesai tepat masa"
-        };
+        return { category: "ON_TIME", label: "Tepat Masa", cardClass: "bg-emerald-50/70 border-emerald-200", badgeClass: "bg-emerald-100 text-emerald-800 border border-emerald-300", pillClass: "bg-emerald-600 text-white", metaText: m.actualDate !== "-" ? `Siap: ${m.actualDate}` : "Selesai tepat masa" };
       }
 
       if (isExplicitLate || (target && today > target)) {
         const overdueDays = target ? Math.max(1, Math.round((today - target) / dayMs)) : 0;
-        return {
-          category: "OVERDUE",
-          label: overdueDays > 0 ? `Melebihi Tarikh (+${overdueDays}h)` : "Melebihi Tarikh",
-          cardClass: "bg-rose-50/90 border-rose-300",
-          badgeClass: "bg-rose-100 text-rose-800 border border-rose-300",
-          pillClass: "bg-rose-600 text-white",
-          metaText: m.actualDate !== "-" ? `Actual: ${m.actualDate}` : "Belum selesai"
-        };
+        return { category: "OVERDUE", label: overdueDays > 0 ? `Melebihi Tarikh (+${overdueDays}h)` : "Melebihi Tarikh", cardClass: "bg-rose-50/90 border-rose-300", badgeClass: "bg-rose-100 text-rose-800 border border-rose-300", pillClass: "bg-rose-600 text-white", metaText: m.actualDate !== "-" ? `Actual: ${m.actualDate}` : "Belum selesai" };
       }
 
-      return {
-        category: "PENDING",
-        label: m.status || "Not Started",
-        cardClass: "bg-[#F4F7FA] border-slate-200/80",
-        badgeClass: "bg-white text-slate-700 border border-slate-200",
-        pillClass: "bg-[#0F172A] text-white",
-        metaText: m.actualDate !== "-" ? `Actual: ${m.actualDate}` : "Menunggu giliran"
-      };
+      return { category: "PENDING", label: m.status || "Not Started", cardClass: "bg-[#F4F7FA] border-slate-200/80", badgeClass: "bg-white text-slate-700 border border-slate-200", pillClass: "bg-[#0F172A] text-white", metaText: m.actualDate !== "-" ? `Actual: ${m.actualDate}` : "Menunggu giliran" };
     }
 
     async function fetchLiveSpreadsheetData(isManual = false) {
@@ -800,6 +811,7 @@
           actualDate: formatDateLabel(m.actualDate)
         }));
 
+        LIVE_PROJECT_META.startDateObj = parseDateValue(data.projectStartDate);
         LIVE_PROJECT_META.startDate = data.projectStartDate ? formatDateLabel(data.projectStartDate) : "-";
         if (LIVE_MILESTONES.length > 0) {
           LIVE_PROJECT_META.finishDate = LIVE_MILESTONES[LIVE_MILESTONES.length - 1].targetDate;
@@ -854,22 +866,55 @@
       return s === "completed" || s === "done" || s === "selesai" || s === "completed late";
     }
 
+    function isDelayedStatus(status) {
+      const s = String(status || "").toLowerCase();
+      return s.includes("delay") || s.includes("overdue") || s.includes("lajak") || s.includes("lewat");
+    }
+
     function refreshAllViews() {
       const totalMD = LIVE_TASKS.reduce((s, t) => s + t.effortMD, 0);
       const completedTasks = LIVE_TASKS.filter(t => isCompletedStatus(t.status));
+      const delayedTasks = LIVE_TASKS.filter(t => isDelayedStatus(t.status));
+      const inProgressTasks = LIVE_TASKS.filter(t => String(t.status || "").toLowerCase().includes("progress"));
       const completedMD = completedTasks.reduce((s, t) => s + t.effortMD, 0);
       const pct = totalMD > 0 ? (completedMD / totalMD) * 100 : 0;
       const wpSet = [...new Set(LIVE_TASKS.map(t => t.workPackage).filter(Boolean))];
 
-      document.getElementById("nav-task-count-badge").textContent = LIVE_TASKS.length;
-      document.getElementById("hero-overall-pct").textContent = `${pct.toFixed(1)}%`;
+      const evalMs = LIVE_MILESTONES.map(m => ({ m, ev: evaluateMilestoneStatus(m) }));
+      const overdueMs = evalMs.filter(x => x.ev.category === "OVERDUE");
+      const lateDoneMs = evalMs.filter(x => x.ev.category === "LATE_DONE");
+
+      // RAG Status
+      const ragBadge = document.getElementById("rag-status-badge");
+      if (overdueMs.length > 0 || delayedTasks.length > 0) {
+        ragBadge.className = "px-3 py-0.5 rounded-full text-[11px] font-extrabold bg-rose-100 text-rose-800 border border-rose-300";
+        ragBadge.textContent = "CRITICAL / DELAYED";
+      } else if (lateDoneMs.length > 0) {
+        ragBadge.className = "px-3 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-900 border border-amber-300";
+        ragBadge.textContent = "AT RISK";
+      } else {
+        ragBadge.className = "px-3 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300";
+        ragBadge.textContent = "ON TRACK";
+      }
+
+      // Ring Chart
+      const circumference = 2 * Math.PI * 26;
+      const circle = document.getElementById("ring-progress-circle");
+      if (circle) {
+        circle.style.strokeDasharray = circumference;
+        circle.style.strokeDashoffset = circumference - (Math.min(100, pct) / 100) * circumference;
+      }
+      document.getElementById("ring-progress-text").textContent = `${pct.toFixed(0)}%`;
       document.getElementById("hero-completed-md").textContent = completedMD.toFixed(1);
       document.getElementById("hero-total-md").textContent = totalMD.toFixed(1);
-      document.getElementById("hero-total-tasks").textContent = LIVE_TASKS.length;
-      document.getElementById("hero-total-wp").textContent = wpSet.length;
-      document.getElementById("hero-start-date").textContent = LIVE_PROJECT_META.startDate;
-      document.getElementById("hero-finish-date").textContent = LIVE_PROJECT_META.finishDate;
+      document.getElementById("hero-status-breakdown").textContent = `${completedTasks.length} Selesai • ${inProgressTasks.length} Aktif`;
 
+      // Executive 1-line summary
+      const riskTotal = overdueMs.length + delayedTasks.length;
+      document.getElementById("exec-summary-sentence").innerHTML =
+        `Prestasi keseluruhan pada <strong>${pct.toFixed(1)}%</strong> (${completedTasks.length}/${LIVE_TASKS.length} tugasan selesai, ${inProgressTasks.length} sedang berjalan${riskTotal > 0 ? `, dan <strong class="text-rose-700">${riskTotal} item berisiko/lewat</strong>` : ""}) bermula <strong>${LIVE_PROJECT_META.startDate}</strong> hingga <strong>${LIVE_PROJECT_META.finishDate}</strong>.`;
+
+      document.getElementById("nav-task-count-badge").textContent = LIVE_TASKS.length;
       document.getElementById("kpi-total-md").textContent = totalMD.toFixed(1).replace(/\.0$/, "");
       document.getElementById("kpi-total-wp").textContent = wpSet.length;
       document.getElementById("kpi-total-tasks").textContent = LIVE_TASKS.length;
@@ -879,12 +924,62 @@
       document.getElementById("card-date-sub").textContent = `${LIVE_PROJECT_META.durationDays} hari bekerja (concurrent workstreams)`;
       document.getElementById("card-completed-count").textContent = `${completedTasks.length} / ${LIVE_TASKS.length}`;
 
+      renderAttentionBox(delayedTasks, overdueMs, lateDoneMs);
       renderWorkPackageBars(wpSet, totalMD);
       renderOverviewTeams();
       renderGantt(document.getElementById("gantt-wp-select")?.value || "ALL");
       renderTasksTable();
       renderMilestones();
       renderTeamsGrid();
+    }
+
+    function renderAttentionBox(delayedTasks, overdueMs, lateDoneMs) {
+      const container = document.getElementById("attention-list-container");
+      const badge = document.getElementById("attention-count-badge");
+      if (!container || !badge) return;
+
+      const items = [
+        ...overdueMs.map(({ m, ev }) => ({
+          title: `${m.id}: ${m.description}`,
+          sub: `${ev.label} • Target ${m.targetDate}`,
+          tone: "bg-rose-50 border-rose-200 text-rose-900",
+          action: () => switchTab("milestones")
+        })),
+        ...delayedTasks.map(t => ({
+          title: `${t.wbs}: ${t.task}`,
+          sub: `Delayed • Owner: ${t.owner || "-"}`,
+          tone: "bg-rose-50 border-rose-200 text-rose-900",
+          action: () => openTaskModal(t.id)
+        })),
+        ...lateDoneMs.map(({ m, ev }) => ({
+          title: `${m.id}: ${m.description}`,
+          sub: ev.label,
+          tone: "bg-amber-50 border-amber-200 text-amber-900",
+          action: () => switchTab("milestones")
+        }))
+      ];
+
+      badge.textContent = items.length;
+      badge.className = items.length > 0
+        ? "px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-100 text-rose-700"
+        : "px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-700";
+
+      if (items.length === 0) {
+        container.innerHTML = `<div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 font-semibold text-center">Tiada kelewatan kritikal dikesan.</div>`;
+        return;
+      }
+
+      container.innerHTML = items.slice(0, 4).map((it, idx) => `
+        <button type="button" data-att-idx="${idx}" class="att-item w-full text-left p-2.5 rounded-2xl border ${it.tone} hover:opacity-90 transition cursor-pointer">
+          <div class="font-extrabold truncate">${it.title}</div>
+          <div class="text-[10px] opacity-80 font-semibold mt-0.5">${it.sub}</div>
+        </button>
+      `).join("");
+
+      container.querySelectorAll(".att-item").forEach(btn => {
+        const i = Number(btn.dataset.attIdx);
+        btn.addEventListener("click", items[i].action);
+      });
     }
 
     function renderWorkPackageBars(wpSet, totalMD) {
@@ -900,14 +995,14 @@
           <div onclick="filterByWP('${wp.replace(/'/g, "\\'")}')" class="p-4 rounded-2xl bg-[#F4F7FA] hover:bg-[#E8F0F7] transition cursor-pointer border border-slate-200/60">
             <div class="flex items-start justify-between gap-2 text-xs font-extrabold text-[#0F172A]">
               <span class="leading-snug">${wp}</span>
-              <span class="shrink-0 text-[#335C81]">${md.toFixed(1)} md</span>
+              <span class="shrink-0 text-emerald-700">${donePct.toFixed(0)}% siap</span>
             </div>
-            <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden mt-3">
-              <div class="h-full bg-[#0F172A] rounded-full progress-fill-anim" style="width: ${share.toFixed(1)}%"></div>
+            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden mt-3">
+              <div class="h-full bg-emerald-500 rounded-full progress-fill-anim" style="width: ${donePct.toFixed(1)}%"></div>
             </div>
             <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500 mt-2">
-              <span>${items.length} tugasan &bull; ${share.toFixed(1)}% skop</span>
-              <span>Siap: ${donePct.toFixed(0)}%</span>
+              <span>${items.length} tugasan &bull; ${md.toFixed(1)} md</span>
+              <span>${share.toFixed(1)}% skop</span>
             </div>
           </div>
         `;
@@ -944,15 +1039,52 @@
         return;
       }
 
-      const dayHeaders = Array.from({ length: maxDays }, (_, i) => `<th class="py-2 px-1 text-center text-[10px] font-bold border-l border-slate-100 min-w-[28px] text-slate-400">D${i + 1}</th>`).join("");
+      // Anggaran Hari Ini relatif kepada tarikh mula projek
+      let todayDayIndex = -1;
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      if (LIVE_PROJECT_META.startDateObj) {
+        const diff = Math.floor((today - LIVE_PROJECT_META.startDateObj) / 86400000) + 1;
+        if (diff >= 1 && diff <= maxDays) todayDayIndex = diff;
+      }
+
+      const caption = document.getElementById("gantt-today-caption");
+      if (caption) {
+        caption.textContent = todayDayIndex > 0
+          ? `Garisan merah menandakan Hari Ini (anggaran D${todayDayIndex} • ${formatDateLabel(today)}).`
+          : `Tarikh mula projek: ${LIVE_PROJECT_META.startDate} • Hari Ini di luar julat D1–D${maxDays}.`;
+      }
+
+      const dayHeaders = Array.from({ length: maxDays }, (_, i) => {
+        const d = i + 1;
+        const cal = addBusinessDays(LIVE_PROJECT_META.startDateObj, d);
+        const calStr = cal ? cal.toLocaleDateString("ms-MY", { day: "2-digit", month: "short" }) : "";
+        const isToday = d === todayDayIndex;
+        return `
+          <th class="py-2 px-1 text-center text-[10px] font-bold border-l ${isToday ? "border-rose-500 bg-rose-50 text-rose-700" : "border-slate-100 text-slate-400"} min-w-[42px]">
+            <div>D${d}</div>
+            ${calStr ? `<div class="text-[8px] font-semibold opacity-75">${calStr}</div>` : ""}
+          </th>
+        `;
+      }).join("");
+
       const bodyRows = rows.map(t => {
         const sDay = Math.floor(t.startDay || 1);
         const fDay = Math.ceil(t.finishDay || sDay);
         const cells = Array.from({ length: maxDays }, (_, i) => {
           const d = i + 1;
           const active = d >= sDay && d <= fDay;
-          return `<td class="p-0.5 border-l border-slate-100">${active ? `<div title="${t.task} (D${t.startDay}–D${t.finishDay})" class="h-4 w-full rounded ${isCompletedStatus(t.status) ? "bg-emerald-500" : "bg-[#0F172A]"}"></div>` : ""}</td>`;
+          const isToday = d === todayDayIndex;
+          const barColor = isDelayedStatus(t.status)
+            ? "bg-rose-500"
+            : (isCompletedStatus(t.status) ? "bg-emerald-500" : "bg-[#0F172A]");
+          return `
+            <td class="p-0.5 border-l ${isToday ? "border-l-2 border-rose-500 bg-rose-50/40" : "border-slate-100"}">
+              ${active ? `<div title="${t.task} (D${t.startDay}–D${t.finishDay} • ${t.status})" class="h-4 w-full rounded ${barColor}"></div>` : ""}
+            </td>
+          `;
         }).join("");
+
         return `
           <tr onclick="openTaskModal('${t.id}')" class="hover:bg-[#F4F7FA] cursor-pointer border-b border-slate-100">
             <td class="sticky left-0 z-10 bg-white py-2 px-3 text-[11px] font-bold text-[#0F172A] whitespace-nowrap border-r border-slate-200/80 max-w-[240px] truncate">${t.wbs} &bull; ${t.task}</td>
@@ -980,7 +1112,6 @@
       const wp = document.getElementById("filter-wp")?.value || "ALL";
       const team = document.getElementById("filter-team")?.value || "ALL";
       const status = document.getElementById("filter-status")?.value || "ALL";
-
       return LIVE_TASKS.filter(t => {
         if (wp !== "ALL" && t.workPackage !== wp) return false;
         if (team !== "ALL" && t.owner !== team) return false;
@@ -997,18 +1128,17 @@
       const tbody = document.getElementById("tasks-table-body");
       const counter = document.getElementById("task-counter-pill");
       if (!tbody) return;
-
       const rows = getFilteredTasks();
       const totalMD = rows.reduce((s, t) => s + t.effortMD, 0);
       if (counter) counter.textContent = `Menunjukkan ${rows.length} / ${LIVE_TASKS.length} tugasan • ${totalMD.toFixed(1)} md`;
-
       if (rows.length === 0) {
         tbody.innerHTML = `<tr><td colspan="7" class="py-10 text-center text-slate-400 font-semibold">Tiada tugasan sepadan.</td></tr>`;
         return;
       }
-
       tbody.innerHTML = rows.map(t => {
-        const badgeClass = isCompletedStatus(t.status) ? "bg-emerald-100 text-emerald-800" : "bg-slate-100 text-slate-600";
+        const badgeClass = isDelayedStatus(t.status)
+          ? "bg-rose-100 text-rose-800"
+          : (isCompletedStatus(t.status) ? "bg-emerald-100 text-emerald-800" : "bg-slate-100 text-slate-600");
         return `
           <tr onclick="openTaskModal('${t.id}')" class="hover:bg-[#F4F7FA] transition cursor-pointer">
             <td class="py-3 px-3 font-extrabold text-[#0F172A] whitespace-nowrap">${t.wbs}</td>
@@ -1030,7 +1160,6 @@
       const grid = document.getElementById("milestones-grid");
       const summaryPills = document.getElementById("milestone-summary-pills");
       if (!grid) return;
-
       const evaluated = LIVE_MILESTONES.map(m => ({ m, ev: evaluateMilestoneStatus(m) }));
       const onTimeCount = evaluated.filter(x => x.ev.category === "ON_TIME").length;
       const lateDoneCount = evaluated.filter(x => x.ev.category === "LATE_DONE").length;
@@ -1053,25 +1182,12 @@
             </div>
             <h3 class="text-base font-extrabold text-[#0F172A] mt-3">${m.description}</h3>
             <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${m.criteria}</p>
-
             <div class="mt-3 grid grid-cols-2 gap-2 text-[11px] bg-white/80 p-2.5 rounded-2xl border border-slate-200/60">
-              <div>
-                <span class="text-slate-400 block font-semibold">Target Date</span>
-                <span class="font-extrabold text-[#0F172A]">${m.targetDate}</span>
-              </div>
-              <div>
-                <span class="text-slate-400 block font-semibold">Actual Date</span>
-                <span class="font-extrabold text-[#0F172A]">${m.actualDate}</span>
-              </div>
+              <div><span class="text-slate-400 block font-semibold">Target Date</span><span class="font-extrabold text-[#0F172A]">${m.targetDate}</span></div>
+              <div><span class="text-slate-400 block font-semibold">Actual Date</span><span class="font-extrabold text-[#0F172A]">${m.actualDate}</span></div>
             </div>
-
-            ${m.delayNote ? `
-              <div class="mt-2.5 text-[11px] bg-white/90 px-3 py-2 rounded-xl border border-slate-200/70 text-slate-700">
-                <span class="font-extrabold text-[#0F172A]">Delay Note:</span> ${m.delayNote}
-              </div>
-            ` : ""}
+            ${m.delayNote ? `<div class="mt-2.5 text-[11px] bg-white/90 px-3 py-2 rounded-xl border border-slate-200/70 text-slate-700"><span class="font-extrabold text-[#0F172A]">Delay Note:</span> ${m.delayNote}</div>` : ""}
           </div>
-
           <div class="pt-2 border-t border-slate-200/70 flex items-center justify-between text-[11px] font-bold">
             <span class="text-slate-600">Day ${m.targetDay} (M${m.week})</span>
             <span class="px-2.5 py-0.5 rounded-full ${ev.pillClass}">${ev.metaText}</span>
@@ -1107,7 +1223,6 @@
       if (!t) return;
       activeEditTask = t;
       pendingModalAction = "task";
-
       document.getElementById("modal-badge-wbs").textContent = t.wbs;
       document.getElementById("modal-badge-team").textContent = t.owner;
       document.getElementById("modal-title").textContent = t.task;
@@ -1138,9 +1253,7 @@
       statusSel.disabled = !canEdit;
       notice.classList.toggle("hidden", canEdit);
       saveBtn.classList.toggle("hidden", !canEdit);
-
-      const fb = document.getElementById("modal-save-feedback");
-      fb.classList.add("hidden");
+      document.getElementById("modal-save-feedback").classList.add("hidden");
 
       const modal = document.getElementById("task-detail-modal");
       modal.classList.remove("hidden");
@@ -1159,30 +1272,17 @@
       const res = await fetch(GAS_WEBAPP_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({
-          ...payload,
-          adminPass: sessionAdminPass
-        })
+        body: JSON.stringify({ ...payload, adminPass: sessionAdminPass })
       });
-
-      if (!res.ok) {
-        throw new Error(`Ralat rangkaian (HTTP ${res.status}).`);
-      }
-
+      if (!res.ok) throw new Error(`Ralat rangkaian (HTTP ${res.status}).`);
       const text = await res.text();
       let data;
-      try {
-        data = JSON.parse(text);
-      } catch {
-        throw new Error("Respons pelayan tidak sah. Semak deployment Web App Apps Script.");
-      }
-
+      try { data = JSON.parse(text); } catch { throw new Error("Respons pelayan tidak sah."); }
       if (data.status !== "ok") {
         const err = new Error(data.message || "Kemas kini ditolak oleh pelayan.");
         err.code = data.code || "";
         throw err;
       }
-
       return data;
     }
 
@@ -1196,16 +1296,11 @@
     }
 
     async function saveTaskChanges() {
-      if (!isAdminAuthenticated || !sessionAdminPass) {
-        openAdminLoginModal(true);
-        return;
-      }
+      if (!isAdminAuthenticated || !sessionAdminPass) { openAdminLoginModal(true); return; }
       if (!activeEditTask) return;
-
       const btn = document.getElementById("btn-save-task");
       const fb = document.getElementById("modal-save-feedback");
       const taskRef = activeEditTask;
-
       const payload = {
         type: "task",
         row: taskRef.row,
@@ -1213,24 +1308,16 @@
         finishDay: parseFloat(document.getElementById("edit-finish-day").value) || 0,
         status: document.getElementById("edit-status").value
       };
-
       btn.disabled = true;
       btn.textContent = "Menyimpan...";
-
       try {
         const data = await postAdminUpdate(payload);
-
         taskRef.startDay = payload.startDay;
         taskRef.finishDay = payload.finishDay;
         taskRef.status = payload.status;
         refreshAllViews();
-
-        showFeedback(fb, false, data.message || "Berjaya disimpan ke DB! Menyegerak semula...");
-
-        setTimeout(() => {
-          fetchLiveSpreadsheetData(true);
-          closeModal();
-        }, 900);
+        showFeedback(fb, false, data.message || "Berjaya disimpan ke DB!");
+        setTimeout(() => { fetchLiveSpreadsheetData(true); closeModal(); }, 900);
       } catch (err) {
         if (err.code === "UNAUTHORIZED") {
           clearAdminSession();
@@ -1239,11 +1326,7 @@
           document.getElementById("edit-status").disabled = true;
           document.getElementById("task-readonly-notice")?.classList.remove("hidden");
           btn.classList.add("hidden");
-          showFeedback(
-            fb,
-            true,
-            "Ditolak: Kata laluan Admin tidak sah. Sesi dikunci — log masuk semula untuk mencuba."
-          );
+          showFeedback(fb, true, "Ditolak: Kata laluan Admin tidak sah. Sesi dikunci.");
         } else {
           showFeedback(fb, true, `Gagal menyimpan: ${err.message}`);
         }
@@ -1258,7 +1341,6 @@
       if (!m) return;
       activeEditMilestone = m;
       pendingModalAction = "milestone";
-
       document.getElementById("ms-modal-badge").textContent = `${m.id} • ${m.wbs}`;
       document.getElementById("ms-modal-title").textContent = m.description;
       document.getElementById("ms-modal-target").textContent = `Target Date: ${m.targetDate} (Day ${m.targetDay})`;
@@ -1285,9 +1367,7 @@
       noteInput.disabled = !canEdit;
       notice.classList.toggle("hidden", canEdit);
       saveBtn.classList.toggle("hidden", !canEdit);
-
-      const fb = document.getElementById("ms-modal-feedback");
-      fb.classList.add("hidden");
+      document.getElementById("ms-modal-feedback").classList.add("hidden");
 
       const modal = document.getElementById("milestone-detail-modal");
       modal.classList.remove("hidden");
@@ -1303,16 +1383,11 @@
     }
 
     async function saveMilestoneChanges() {
-      if (!isAdminAuthenticated || !sessionAdminPass) {
-        openAdminLoginModal(true);
-        return;
-      }
+      if (!isAdminAuthenticated || !sessionAdminPass) { openAdminLoginModal(true); return; }
       if (!activeEditMilestone) return;
-
       const btn = document.getElementById("btn-save-ms");
       const fb = document.getElementById("ms-modal-feedback");
       const msRef = activeEditMilestone;
-
       const payload = {
         type: "milestone",
         row: msRef.row,
@@ -1320,25 +1395,17 @@
         actualDate: document.getElementById("edit-ms-actual").value.trim(),
         delayNote: document.getElementById("edit-ms-note").value.trim()
       };
-
       btn.disabled = true;
       btn.textContent = "Menyimpan...";
-
       try {
         const data = await postAdminUpdate(payload);
-
         msRef.status = payload.status;
         msRef.actualDate = payload.actualDate || "-";
         msRef.actualDateObj = parseDateValue(payload.actualDate);
         msRef.delayNote = payload.delayNote;
         refreshAllViews();
-
-        showFeedback(fb, false, data.message || "Milestone berjaya disimpan ke DB! Menyegerak semula...");
-
-        setTimeout(() => {
-          fetchLiveSpreadsheetData(true);
-          closeMilestoneModal();
-        }, 900);
+        showFeedback(fb, false, data.message || "Milestone berjaya disimpan ke DB!");
+        setTimeout(() => { fetchLiveSpreadsheetData(true); closeMilestoneModal(); }, 900);
       } catch (err) {
         if (err.code === "UNAUTHORIZED") {
           clearAdminSession();
@@ -1347,11 +1414,7 @@
           document.getElementById("edit-ms-note").disabled = true;
           document.getElementById("ms-readonly-notice")?.classList.remove("hidden");
           btn.classList.add("hidden");
-          showFeedback(
-            fb,
-            true,
-            "Ditolak: Kata laluan Admin tidak sah. Sesi dikunci — log masuk semula untuk mencuba."
-          );
+          showFeedback(fb, true, "Ditolak: Kata laluan Admin tidak sah. Sesi dikunci.");
         } else {
           showFeedback(fb, true, `Gagal menyimpan: ${err.message}`);
         }
@@ -1399,21 +1462,18 @@
           if (v === tabId) { el.classList.remove("view-animate"); void el.offsetWidth; el.classList.add("view-animate"); }
         }
       });
-
       document.querySelectorAll(".top-tab-btn").forEach(btn => {
         const active = btn.dataset.tab === tabId;
         btn.className = active
           ? "top-tab-btn relative z-10 px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-white flex items-center gap-2 transition-colors cursor-pointer whitespace-nowrap"
           : "top-tab-btn relative z-10 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#0F172A] flex items-center gap-2 transition-colors cursor-pointer whitespace-nowrap";
       });
-
       document.querySelectorAll(".rail-btn").forEach(btn => {
         const active = btn.dataset.rail === tabId;
         btn.className = active
           ? "rail-btn relative z-10 w-11 h-11 rounded-2xl flex items-center justify-center text-white transition-colors cursor-pointer"
           : "rail-btn relative z-10 w-11 h-11 rounded-2xl flex items-center justify-center text-slate-400 hover:text-[#0F172A] transition-colors cursor-pointer";
       });
-
       positionNavSliders(tabId);
     }
 
