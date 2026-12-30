@@ -116,7 +116,7 @@
 
     @media print {
       body { background: #FFFFFF !important; }
-      aside, header .no-print, #sync-error-banner, #intro-splash-screen, footer .no-print { display: none !important; }
+      aside, header .no-print, #sync-error-banner, #intro-splash-screen, footer .no-print, #ai-assistant-fab, #ai-assistant-drawer { display: none !important; }
       .shadow-bento, .shadow-pill { box-shadow: none !important; }
       .bento-card:hover { transform: none !important; }
     }
@@ -220,6 +220,10 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2 no-print">
+          <button type="button" onclick="toggleAiDrawer(true)" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-pill transition cursor-pointer" title="Buka Pembantu AI Eksekutif">
+            <span>✨ Pembantu AI</span>
+          </button>
+
           <button type="button" id="admin-auth-btn" onclick="handleAdminAuthClick()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-700 shadow-pill transition cursor-pointer" title="Log masuk atau keluar mod Admin">
             <span id="admin-auth-icon">🔒</span>
             <span id="admin-auth-label">Mod Lihat (Admin)</span>
@@ -463,6 +467,45 @@
         <span>Papan Pemuka Prestasi EZPAY, KCK &amp; Handheld &bull; UMKB Jabatan Kewangan DBKL &bull; &copy; 2026 Design by JnolAi</span>
         <span id="footer-sync-meta" class="no-print">2-Way Auto-Sync 30s daripada DB</span>
       </footer>
+    </div>
+  </div>
+
+  <!-- FLOATING AI BUTTON & DRAWER -->
+  <button type="button" id="ai-assistant-fab" onclick="toggleAiDrawer(true)" class="fixed bottom-5 right-5 z-40 px-4 py-3 rounded-full bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-extrabold shadow-2xl flex items-center gap-2 cursor-pointer border border-white/15">
+    <span class="text-emerald-300">✨</span>
+    <span>Tanya AI</span>
+  </button>
+
+  <div id="ai-assistant-drawer" class="fixed inset-0 z-50 hidden justify-end bg-slate-900/40 backdrop-blur-sm" onclick="if(event.target === this) toggleAiDrawer(false)">
+    <div class="w-full max-w-md bg-white h-full shadow-2xl flex flex-col justify-between p-5 sm:p-6">
+      <div class="space-y-4 overflow-y-auto pr-1">
+        <div class="flex items-start justify-between gap-3 pb-3 border-b border-slate-100">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800">PEMBANTU AI EKSEKUTIF</span>
+            <h3 class="text-lg font-extrabold text-[#0F172A] mt-1">Penerangan Progress DBKL</h3>
+            <p class="text-[11px] text-slate-500">Dijana terus daripada data DB semasa (tiada rekaan).</p>
+          </div>
+          <button type="button" onclick="toggleAiDrawer(false)" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold cursor-pointer">&times;</button>
+        </div>
+
+        <div id="ai-brief-card" class="p-4 rounded-2xl bg-[#F4F7FA] border border-slate-200/70 text-xs text-slate-700 space-y-2 leading-relaxed">
+          Memuatkan ringkasan...
+        </div>
+
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" onclick="askAiPreset('ringkasan')" class="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-[11px] font-bold text-[#0F172A] cursor-pointer">Ringkasan Bos</button>
+          <button type="button" onclick="askAiPreset('risiko')" class="px-3 py-1.5 rounded-full bg-rose-50 hover:bg-rose-100 text-[11px] font-bold text-rose-800 cursor-pointer">Risiko &amp; Lewat</button>
+          <button type="button" onclick="askAiPreset('wp')" class="px-3 py-1.5 rounded-full bg-emerald-50 hover:bg-emerald-100 text-[11px] font-bold text-emerald-800 cursor-pointer">WP Perlahan</button>
+          <button type="button" onclick="askAiPreset('owner')" class="px-3 py-1.5 rounded-full bg-sky-50 hover:bg-sky-100 text-[11px] font-bold text-sky-900 cursor-pointer">Beban Owner</button>
+        </div>
+
+        <div id="ai-chat-log" class="space-y-2.5 text-xs"></div>
+      </div>
+
+      <form onsubmit="handleAiSubmit(event)" class="pt-3 border-t border-slate-100 flex items-center gap-2">
+        <input id="ai-question-input" type="text" placeholder="Tanya tentang progress, WP, milestone..." class="flex-1 px-4 py-2.5 rounded-full bg-[#F4F7FA] border border-slate-200 text-xs font-medium text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#0F172A]/20" />
+        <button type="submit" class="px-4 py-2.5 rounded-full bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-bold cursor-pointer">Hantar</button>
+      </form>
     </div>
   </div>
 
@@ -871,7 +914,7 @@
       return s.includes("delay") || s.includes("overdue") || s.includes("lajak") || s.includes("lewat");
     }
 
-    function refreshAllViews() {
+    function getProjectMetrics() {
       const totalMD = LIVE_TASKS.reduce((s, t) => s + t.effortMD, 0);
       const completedTasks = LIVE_TASKS.filter(t => isCompletedStatus(t.status));
       const delayedTasks = LIVE_TASKS.filter(t => isDelayedStatus(t.status));
@@ -884,53 +927,166 @@
       const overdueMs = evalMs.filter(x => x.ev.category === "OVERDUE");
       const lateDoneMs = evalMs.filter(x => x.ev.category === "LATE_DONE");
 
-      // RAG Status
+      let rag = "ON TRACK";
+      if (overdueMs.length > 0 || delayedTasks.length > 0) rag = "CRITICAL / DELAYED";
+      else if (lateDoneMs.length > 0) rag = "AT RISK";
+
+      const wpStats = wpSet.map(wp => {
+        const items = LIVE_TASKS.filter(t => t.workPackage === wp);
+        const md = items.reduce((s, t) => s + t.effortMD, 0);
+        const doneMD = items.filter(t => isCompletedStatus(t.status)).reduce((s, t) => s + t.effortMD, 0);
+        return { wp, count: items.length, md, donePct: md > 0 ? (doneMD / md) * 100 : 0 };
+      });
+
+      const owners = [...new Set(LIVE_TASKS.map(t => t.owner).filter(Boolean))];
+      const ownerStats = owners.map(owner => {
+        const items = LIVE_TASKS.filter(t => t.owner === owner);
+        const md = items.reduce((s, t) => s + t.effortMD, 0);
+        const delayed = items.filter(t => isDelayedStatus(t.status)).length;
+        return { owner, count: items.length, md, delayed };
+      }).sort((a, b) => b.md - a.md);
+
+      return { totalMD, completedTasks, delayedTasks, inProgressTasks, completedMD, pct, wpSet, overdueMs, lateDoneMs, rag, wpStats, ownerStats };
+    }
+
+    function refreshAllViews() {
+      const m = getProjectMetrics();
       const ragBadge = document.getElementById("rag-status-badge");
-      if (overdueMs.length > 0 || delayedTasks.length > 0) {
+      if (m.rag === "CRITICAL / DELAYED") {
         ragBadge.className = "px-3 py-0.5 rounded-full text-[11px] font-extrabold bg-rose-100 text-rose-800 border border-rose-300";
-        ragBadge.textContent = "CRITICAL / DELAYED";
-      } else if (lateDoneMs.length > 0) {
+      } else if (m.rag === "AT RISK") {
         ragBadge.className = "px-3 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-900 border border-amber-300";
-        ragBadge.textContent = "AT RISK";
       } else {
         ragBadge.className = "px-3 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300";
-        ragBadge.textContent = "ON TRACK";
       }
+      ragBadge.textContent = m.rag;
 
-      // Ring Chart
       const circumference = 2 * Math.PI * 26;
       const circle = document.getElementById("ring-progress-circle");
       if (circle) {
         circle.style.strokeDasharray = circumference;
-        circle.style.strokeDashoffset = circumference - (Math.min(100, pct) / 100) * circumference;
+        circle.style.strokeDashoffset = circumference - (Math.min(100, m.pct) / 100) * circumference;
       }
-      document.getElementById("ring-progress-text").textContent = `${pct.toFixed(0)}%`;
-      document.getElementById("hero-completed-md").textContent = completedMD.toFixed(1);
-      document.getElementById("hero-total-md").textContent = totalMD.toFixed(1);
-      document.getElementById("hero-status-breakdown").textContent = `${completedTasks.length} Selesai • ${inProgressTasks.length} Aktif`;
+      document.getElementById("ring-progress-text").textContent = `${m.pct.toFixed(0)}%`;
+      document.getElementById("hero-completed-md").textContent = m.completedMD.toFixed(1);
+      document.getElementById("hero-total-md").textContent = m.totalMD.toFixed(1);
+      document.getElementById("hero-status-breakdown").textContent = `${m.completedTasks.length} Selesai • ${m.inProgressTasks.length} Aktif`;
 
-      // Executive 1-line summary
-      const riskTotal = overdueMs.length + delayedTasks.length;
+      const riskTotal = m.overdueMs.length + m.delayedTasks.length;
       document.getElementById("exec-summary-sentence").innerHTML =
-        `Prestasi keseluruhan pada <strong>${pct.toFixed(1)}%</strong> (${completedTasks.length}/${LIVE_TASKS.length} tugasan selesai, ${inProgressTasks.length} sedang berjalan${riskTotal > 0 ? `, dan <strong class="text-rose-700">${riskTotal} item berisiko/lewat</strong>` : ""}) bermula <strong>${LIVE_PROJECT_META.startDate}</strong> hingga <strong>${LIVE_PROJECT_META.finishDate}</strong>.`;
+        `Prestasi keseluruhan pada <strong>${m.pct.toFixed(1)}%</strong> (${m.completedTasks.length}/${LIVE_TASKS.length} tugasan selesai, ${m.inProgressTasks.length} sedang berjalan${riskTotal > 0 ? `, dan <strong class="text-rose-700">${riskTotal} item berisiko/lewat</strong>` : ""}) bermula <strong>${LIVE_PROJECT_META.startDate}</strong> hingga <strong>${LIVE_PROJECT_META.finishDate}</strong>.`;
 
       document.getElementById("nav-task-count-badge").textContent = LIVE_TASKS.length;
-      document.getElementById("kpi-total-md").textContent = totalMD.toFixed(1).replace(/\.0$/, "");
-      document.getElementById("kpi-total-wp").textContent = wpSet.length;
+      document.getElementById("kpi-total-md").textContent = m.totalMD.toFixed(1).replace(/\.0$/, "");
+      document.getElementById("kpi-total-wp").textContent = m.wpSet.length;
       document.getElementById("kpi-total-tasks").textContent = LIVE_TASKS.length;
       document.getElementById("kpi-duration").textContent = `${LIVE_PROJECT_META.durationDays} Hari`;
 
       document.getElementById("card-date-range").textContent = `${LIVE_PROJECT_META.startDate} – ${LIVE_PROJECT_META.finishDate}`;
       document.getElementById("card-date-sub").textContent = `${LIVE_PROJECT_META.durationDays} hari bekerja (concurrent workstreams)`;
-      document.getElementById("card-completed-count").textContent = `${completedTasks.length} / ${LIVE_TASKS.length}`;
+      document.getElementById("card-completed-count").textContent = `${m.completedTasks.length} / ${LIVE_TASKS.length}`;
 
-      renderAttentionBox(delayedTasks, overdueMs, lateDoneMs);
-      renderWorkPackageBars(wpSet, totalMD);
+      renderAttentionBox(m.delayedTasks, m.overdueMs, m.lateDoneMs);
+      renderWorkPackageBars(m.wpSet, m.totalMD);
       renderOverviewTeams();
       renderGantt(document.getElementById("gantt-wp-select")?.value || "ALL");
       renderTasksTable();
       renderMilestones();
       renderTeamsGrid();
+      renderAiBriefCard(m);
+    }
+
+    // =========================================================================
+    // PEMBANTU AI EKSEKUTIF (GROUNDED ON LIVE DB DATA)
+    // =========================================================================
+    function toggleAiDrawer(open) {
+      const drawer = document.getElementById("ai-assistant-drawer");
+      if (!drawer) return;
+      drawer.classList.toggle("hidden", !open);
+      drawer.classList.toggle("flex", open);
+      if (open) {
+        renderAiBriefCard(getProjectMetrics());
+        setTimeout(() => document.getElementById("ai-question-input")?.focus(), 60);
+      }
+    }
+
+    function renderAiBriefCard(m) {
+      const card = document.getElementById("ai-brief-card");
+      if (!card) return;
+      const slowest = [...m.wpStats].sort((a, b) => a.donePct - b.donePct)[0];
+      const topOwner = m.ownerStats[0];
+      card.innerHTML = `
+        <div class="font-extrabold text-[#0F172A]">Status Semasa: ${m.rag} (${m.pct.toFixed(1)}%)</div>
+        <div>• Effort siap: <strong>${m.completedMD.toFixed(1)}</strong> / <strong>${m.totalMD.toFixed(1)} MD</strong> (${m.completedTasks.length}/${LIVE_TASKS.length} tugasan).</div>
+        <div>• Risiko/Lewat: <strong>${m.overdueMs.length}</strong> milestone melebihi tarikh, <strong>${m.delayedTasks.length}</strong> tugasan <em>Delayed</em>, <strong>${m.lateDoneMs.length}</strong> selesai lajak.</div>
+        ${slowest ? `<div>• WP paling perlahan: <strong>${slowest.wp}</strong> (${slowest.donePct.toFixed(0)}% siap).</div>` : ""}
+        ${topOwner ? `<div>• Beban MD tertinggi: <strong>${topOwner.owner}</strong> (${topOwner.md.toFixed(1)} MD).</div>` : ""}
+      `;
+    }
+
+    function appendAiMessage(role, html) {
+      const log = document.getElementById("ai-chat-log");
+      if (!log) return;
+      const bubble = document.createElement("div");
+      bubble.className = role === "user"
+        ? "ml-8 p-3 rounded-2xl bg-[#0F172A] text-white font-semibold"
+        : "mr-4 p-3 rounded-2xl bg-[#F4F7FA] border border-slate-200/70 text-slate-700 leading-relaxed";
+      bubble.innerHTML = html;
+      log.appendChild(bubble);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function generateAiAnswer(query) {
+      const q = (query || "").toLowerCase();
+      const m = getProjectMetrics();
+
+      if (q.includes("risiko") || q.includes("lewat") || q.includes("delay") || q.includes("lajak")) {
+        const lines = [];
+        if (m.overdueMs.length) {
+          lines.push(`<strong>Milestone Melebihi Tarikh:</strong> ${m.overdueMs.map(x => `${x.m.id} (${x.ev.label})`).join(", ")}.`);
+        }
+        if (m.delayedTasks.length) {
+          lines.push(`<strong>Tugasan Delayed:</strong> ${m.delayedTasks.map(t => `${t.wbs} [${t.owner}]`).join(", ")}.`);
+        }
+        if (m.lateDoneMs.length) {
+          lines.push(`<strong>Selesai Lajak:</strong> ${m.lateDoneMs.map(x => `${x.m.id} (${x.ev.label})`).join(", ")}.`);
+        }
+        return lines.length ? lines.join("<br/>") : "Tiada tugasan <em>Delayed</em> atau milestone melebihi tarikh direkodkan dalam DB buat masa ini.";
+      }
+
+      if (q.includes("wp") || q.includes("pakej") || q.includes("perlahan") || q.includes("siap")) {
+        const sorted = [...m.wpStats].sort((a, b) => a.donePct - b.donePct);
+        return sorted.map(w => `• <strong>${w.wp}</strong>: ${w.donePct.toFixed(0)}% siap (${w.md.toFixed(1)} MD, ${w.count} tugasan)`).join("<br/>");
+      }
+
+      if (q.includes("owner") || q.includes("pasukan") || q.includes("beban") || q.includes("siapa")) {
+        return m.ownerStats.slice(0, 6).map(o => `• <strong>${o.owner}</strong>: ${o.md.toFixed(1)} MD (${o.count} tugasan${o.delayed ? `, ${o.delayed} delayed` : ""})`).join("<br/>");
+      }
+
+      const slowest = [...m.wpStats].sort((a, b) => a.donePct - b.donePct)[0];
+      return `Projek berada pada status <strong>${m.rag}</strong> dengan <strong>${m.pct.toFixed(1)}%</strong> effort siap (${m.completedMD.toFixed(1)}/${m.totalMD.toFixed(1)} MD). ${slowest ? `Fokuskan semakan pada <strong>${slowest.wp}</strong> (${slowest.donePct.toFixed(0)}% siap).` : ""}`;
+    }
+
+    function askAiPreset(topic) {
+      const labels = {
+        ringkasan: "Ringkasan status untuk bos",
+        risiko: "Apa risiko dan kelewatan semasa?",
+        wp: "Work Package mana paling perlahan?",
+        owner: "Siapa ada beban MD tertinggi?"
+      };
+      const qText = labels[topic] || topic;
+      appendAiMessage("user", qText);
+      appendAiMessage("ai", generateAiAnswer(topic));
+    }
+
+    function handleAiSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById("ai-question-input");
+      const val = (input?.value || "").trim();
+      if (!val) return;
+      appendAiMessage("user", val);
+      appendAiMessage("ai", generateAiAnswer(val));
+      input.value = "";
     }
 
     function renderAttentionBox(delayedTasks, overdueMs, lateDoneMs) {
@@ -1039,7 +1195,6 @@
         return;
       }
 
-      // Anggaran Hari Ini relatif kepada tarikh mula projek
       let todayDayIndex = -1;
       const now = new Date();
       const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
