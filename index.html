@@ -248,7 +248,7 @@
           <section class="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-8 shadow-bento bento-card border border-white/80 flex flex-col justify-between">
             <div>
               <div class="text-[11px] font-bold uppercase tracking-widest text-slate-400">
-                UMKB JABATAN KEWANGAN DBKL &bull; 2-WAY SYNC DB (ADMIN PROTECTED)
+                UMKB JABATAN KEWANGAN DBKL &bull; 2-WAY SYNC DB (SERVER-VERIFIED)
               </div>
               <h1 class="mt-2 text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A]">
                 EZPAY, KCK &amp; Handheld Enhancement
@@ -421,23 +421,23 @@
         <div>
           <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#0F172A] text-emerald-300">KAWALAN AKSES</span>
           <h3 class="text-lg font-extrabold text-[#0F172A] mt-1.5">Pengesahan Admin</h3>
-          <p class="text-xs text-slate-500 mt-0.5">Masukkan kata laluan Admin untuk mengemas kini data ke DB.</p>
+          <p class="text-xs text-slate-500 mt-0.5">Kata laluan disahkan di pelayan (Script Properties) apabila anda menyimpan.</p>
         </div>
         <button type="button" onclick="closeAdminLoginModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold cursor-pointer">&times;</button>
       </div>
 
       <div>
         <label class="text-[11px] font-bold text-slate-500 block mb-1">Kata Laluan Admin</label>
-        <input id="admin-password-input" type="password" inputmode="numeric" placeholder="••••" onkeydown="if(event.key==='Enter') verifyAdminPassword()" class="w-full px-4 py-2.5 rounded-2xl border border-slate-200 text-sm font-extrabold tracking-widest text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#0F172A]/20" />
+        <input id="admin-password-input" type="password" autocomplete="off" placeholder="Masukkan kata laluan" onkeydown="if(event.key==='Enter') verifyAdminPassword()" class="w-full px-4 py-2.5 rounded-2xl border border-slate-200 text-sm font-extrabold tracking-widest text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#0F172A]/20" />
       </div>
 
       <div id="admin-login-error" class="hidden text-xs font-bold text-rose-700 bg-rose-50 border border-rose-200 px-3 py-2 rounded-xl">
-        Kata laluan tidak sah. Cuba lagi.
+        Sila masukkan kata laluan Admin.
       </div>
 
       <div class="flex justify-end gap-2 pt-1">
         <button type="button" onclick="closeAdminLoginModal()" class="px-4 py-2 rounded-full bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 cursor-pointer">Batal</button>
-        <button type="button" onclick="verifyAdminPassword()" class="px-5 py-2 rounded-full bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-bold cursor-pointer">Sahkan Admin</button>
+        <button type="button" onclick="verifyAdminPassword()" class="px-5 py-2 rounded-full bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-bold cursor-pointer">Aktifkan Sesi</button>
       </div>
     </div>
   </div>
@@ -558,10 +558,10 @@
     // =========================================================================
     const SHEET_ID = "1wZU3xdWzxROIxA0Yp6ptJRhuJMPccWuG";
     const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbw5X75qlUHe4yBYmWWrrMpughQ7sLHahGMbdDTddpaqWAZnYyKBcayH_O1uhbD4MwK6tQ/exec";
-    const ADMIN_PASSCODE = "4569";
     const AUTO_SYNC_INTERVAL_MS = 30000;
 
     let isAdminAuthenticated = false;
+    let sessionAdminPass = "";
     let pendingModalAction = null;
 
     let LIVE_TASKS = [];
@@ -583,7 +583,7 @@
       const icon = document.getElementById("admin-auth-icon");
       const label = document.getElementById("admin-auth-label");
       if (!btn || !icon || !label) return;
-      if (isAdminAuthenticated) {
+      if (isAdminAuthenticated && sessionAdminPass) {
         btn.className = "inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-xs font-extrabold text-white shadow-pill transition cursor-pointer";
         icon.textContent = "🔓";
         label.textContent = "Admin Aktif (Keluar)";
@@ -594,11 +594,16 @@
       }
     }
 
+    function clearAdminSession() {
+      isAdminAuthenticated = false;
+      sessionAdminPass = "";
+      pendingModalAction = null;
+      updateAdminBadge();
+    }
+
     function handleAdminAuthClick() {
       if (isAdminAuthenticated) {
-        isAdminAuthenticated = false;
-        pendingModalAction = null;
-        updateAdminBadge();
+        clearAdminSession();
       } else {
         openAdminLoginModal(false);
       }
@@ -625,20 +630,31 @@
     function verifyAdminPassword() {
       const input = document.getElementById("admin-password-input");
       const err = document.getElementById("admin-login-error");
-      if ((input?.value || "").trim() === ADMIN_PASSCODE) {
-        isAdminAuthenticated = true;
-        updateAdminBadge();
-        closeAdminLoginModal();
-        if (pendingModalAction === "task" && activeEditTask) {
-          const id = activeEditTask.id;
-          openTaskModal(id);
-        } else if (pendingModalAction === "milestone" && activeEditMilestone) {
-          const id = activeEditMilestone.id;
-          openMilestoneModal(id);
+      const typedPass = (input?.value || "").trim();
+
+      if (!typedPass) {
+        if (err) {
+          err.textContent = "Sila masukkan kata laluan Admin.";
+          err.classList.remove("hidden");
         }
+        return;
+      }
+
+      sessionAdminPass = typedPass;
+      isAdminAuthenticated = true;
+      updateAdminBadge();
+      closeAdminLoginModal();
+
+      if (pendingModalAction === "task" && activeEditTask) {
+        const id = activeEditTask.id;
         pendingModalAction = null;
+        openTaskModal(id);
+      } else if (pendingModalAction === "milestone" && activeEditMilestone) {
+        const id = activeEditMilestone.id;
+        pendingModalAction = null;
+        openMilestoneModal(id);
       } else {
-        if (err) err.classList.remove("hidden");
+        pendingModalAction = null;
       }
     }
 
@@ -1116,11 +1132,12 @@
       }
       statusSel.value = t.status;
 
-      startInput.disabled = !isAdminAuthenticated;
-      finishInput.disabled = !isAdminAuthenticated;
-      statusSel.disabled = !isAdminAuthenticated;
-      notice.classList.toggle("hidden", isAdminAuthenticated);
-      saveBtn.classList.toggle("hidden", !isAdminAuthenticated);
+      const canEdit = isAdminAuthenticated && Boolean(sessionAdminPass);
+      startInput.disabled = !canEdit;
+      finishInput.disabled = !canEdit;
+      statusSel.disabled = !canEdit;
+      notice.classList.toggle("hidden", canEdit);
+      saveBtn.classList.toggle("hidden", !canEdit);
 
       const fb = document.getElementById("modal-save-feedback");
       fb.classList.add("hidden");
@@ -1138,19 +1155,60 @@
       pendingModalAction = null;
     }
 
+    async function postAdminUpdate(payload) {
+      const res = await fetch(GAS_WEBAPP_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          ...payload,
+          adminPass: sessionAdminPass
+        })
+      });
+
+      if (!res.ok) {
+        throw new Error(`Ralat rangkaian (HTTP ${res.status}).`);
+      }
+
+      const text = await res.text();
+      let data;
+      try {
+        data = JSON.parse(text);
+      } catch {
+        throw new Error("Respons pelayan tidak sah. Semak deployment Web App Apps Script.");
+      }
+
+      if (data.status !== "ok") {
+        const err = new Error(data.message || "Kemas kini ditolak oleh pelayan.");
+        err.code = data.code || "";
+        throw err;
+      }
+
+      return data;
+    }
+
+    function showFeedback(el, isError, message) {
+      if (!el) return;
+      el.className = isError
+        ? "text-xs font-bold px-3 py-2 rounded-xl bg-rose-50 text-rose-800 border border-rose-200"
+        : "text-xs font-bold px-3 py-2 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200";
+      el.textContent = message;
+      el.classList.remove("hidden");
+    }
+
     async function saveTaskChanges() {
-      if (!isAdminAuthenticated) {
+      if (!isAdminAuthenticated || !sessionAdminPass) {
         openAdminLoginModal(true);
         return;
       }
       if (!activeEditTask) return;
+
       const btn = document.getElementById("btn-save-task");
       const fb = document.getElementById("modal-save-feedback");
+      const taskRef = activeEditTask;
 
       const payload = {
         type: "task",
-        adminPass: ADMIN_PASSCODE,
-        row: activeEditTask.row,
+        row: taskRef.row,
         startDay: parseFloat(document.getElementById("edit-start-day").value) || 0,
         finishDay: parseFloat(document.getElementById("edit-finish-day").value) || 0,
         status: document.getElementById("edit-status").value
@@ -1160,30 +1218,35 @@
       btn.textContent = "Menyimpan...";
 
       try {
-        await fetch(GAS_WEBAPP_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
+        const data = await postAdminUpdate(payload);
 
-        activeEditTask.startDay = payload.startDay;
-        activeEditTask.finishDay = payload.finishDay;
-        activeEditTask.status = payload.status;
+        taskRef.startDay = payload.startDay;
+        taskRef.finishDay = payload.finishDay;
+        taskRef.status = payload.status;
         refreshAllViews();
 
-        fb.className = "text-xs font-bold px-3 py-2 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200";
-        fb.textContent = "Berjaya dihantar ke DB! Menyegerak semula...";
-        fb.classList.remove("hidden");
+        showFeedback(fb, false, data.message || "Berjaya disimpan ke DB! Menyegerak semula...");
 
         setTimeout(() => {
           fetchLiveSpreadsheetData(true);
           closeModal();
         }, 900);
       } catch (err) {
-        fb.className = "text-xs font-bold px-3 py-2 rounded-xl bg-rose-50 text-rose-800 border border-rose-200";
-        fb.textContent = `Gagal menyimpan: ${err.message}`;
-        fb.classList.remove("hidden");
+        if (err.code === "UNAUTHORIZED") {
+          clearAdminSession();
+          document.getElementById("edit-start-day").disabled = true;
+          document.getElementById("edit-finish-day").disabled = true;
+          document.getElementById("edit-status").disabled = true;
+          document.getElementById("task-readonly-notice")?.classList.remove("hidden");
+          btn.classList.add("hidden");
+          showFeedback(
+            fb,
+            true,
+            "Ditolak: Kata laluan Admin tidak sah. Sesi dikunci — log masuk semula untuk mencuba."
+          );
+        } else {
+          showFeedback(fb, true, `Gagal menyimpan: ${err.message}`);
+        }
       } finally {
         btn.disabled = false;
         btn.textContent = "Simpan ke DB";
@@ -1216,11 +1279,12 @@
       actualInput.value = m.actualDate !== "-" ? m.actualDate : "";
       noteInput.value = m.delayNote || "";
 
-      statusSel.disabled = !isAdminAuthenticated;
-      actualInput.disabled = !isAdminAuthenticated;
-      noteInput.disabled = !isAdminAuthenticated;
-      notice.classList.toggle("hidden", isAdminAuthenticated);
-      saveBtn.classList.toggle("hidden", !isAdminAuthenticated);
+      const canEdit = isAdminAuthenticated && Boolean(sessionAdminPass);
+      statusSel.disabled = !canEdit;
+      actualInput.disabled = !canEdit;
+      noteInput.disabled = !canEdit;
+      notice.classList.toggle("hidden", canEdit);
+      saveBtn.classList.toggle("hidden", !canEdit);
 
       const fb = document.getElementById("ms-modal-feedback");
       fb.classList.add("hidden");
@@ -1239,18 +1303,19 @@
     }
 
     async function saveMilestoneChanges() {
-      if (!isAdminAuthenticated) {
+      if (!isAdminAuthenticated || !sessionAdminPass) {
         openAdminLoginModal(true);
         return;
       }
       if (!activeEditMilestone) return;
+
       const btn = document.getElementById("btn-save-ms");
       const fb = document.getElementById("ms-modal-feedback");
+      const msRef = activeEditMilestone;
 
       const payload = {
         type: "milestone",
-        adminPass: ADMIN_PASSCODE,
-        row: activeEditMilestone.row,
+        row: msRef.row,
         status: document.getElementById("edit-ms-status").value,
         actualDate: document.getElementById("edit-ms-actual").value.trim(),
         delayNote: document.getElementById("edit-ms-note").value.trim()
@@ -1260,31 +1325,36 @@
       btn.textContent = "Menyimpan...";
 
       try {
-        await fetch(GAS_WEBAPP_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
+        const data = await postAdminUpdate(payload);
 
-        activeEditMilestone.status = payload.status;
-        activeEditMilestone.actualDate = payload.actualDate || "-";
-        activeEditMilestone.actualDateObj = parseDateValue(payload.actualDate);
-        activeEditMilestone.delayNote = payload.delayNote;
+        msRef.status = payload.status;
+        msRef.actualDate = payload.actualDate || "-";
+        msRef.actualDateObj = parseDateValue(payload.actualDate);
+        msRef.delayNote = payload.delayNote;
         refreshAllViews();
 
-        fb.className = "text-xs font-bold px-3 py-2 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200";
-        fb.textContent = "Milestone berjaya dihantar ke DB! Menyegerak semula...";
-        fb.classList.remove("hidden");
+        showFeedback(fb, false, data.message || "Milestone berjaya disimpan ke DB! Menyegerak semula...");
 
         setTimeout(() => {
           fetchLiveSpreadsheetData(true);
           closeMilestoneModal();
         }, 900);
       } catch (err) {
-        fb.className = "text-xs font-bold px-3 py-2 rounded-xl bg-rose-50 text-rose-800 border border-rose-200";
-        fb.textContent = `Gagal menyimpan: ${err.message}`;
-        fb.classList.remove("hidden");
+        if (err.code === "UNAUTHORIZED") {
+          clearAdminSession();
+          document.getElementById("edit-ms-status").disabled = true;
+          document.getElementById("edit-ms-actual").disabled = true;
+          document.getElementById("edit-ms-note").disabled = true;
+          document.getElementById("ms-readonly-notice")?.classList.remove("hidden");
+          btn.classList.add("hidden");
+          showFeedback(
+            fb,
+            true,
+            "Ditolak: Kata laluan Admin tidak sah. Sesi dikunci — log masuk semula untuk mencuba."
+          );
+        } else {
+          showFeedback(fb, true, `Gagal menyimpan: ${err.message}`);
+        }
       } finally {
         btn.disabled = false;
         btn.textContent = "Simpan ke DB";
